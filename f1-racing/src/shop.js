@@ -1,5 +1,6 @@
 // ---- Wirtschaft: F1-Coins (nur Spielgeld), Prämien, Shop, Garage (Lackierung + Helm), Konto -------------
-const RARITY = { common: '#9aa3b2', rare: '#4da3ff', epic: '#b66dff', legendary: '#ffc933' };
+const RARITY = { common: '#9aa3b2', uncommon: '#4ade80', rare: '#4da3ff', epic: '#b66dff', legendary: '#ffc933', mythic: '#ff4d6d', collector: '#ffe08a' };
+const RAR_ORDER = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic', 'collector'];
 const PAL = ['#e8002d', '#ff8000', '#ffd60a', '#36d17a', '#04794f', '#27f4d2', '#0090ff', '#1b3a8f', '#7a3cff', '#ff4fa3', '#f4f4f6', '#8a93a6', '#2b2e36', '#0b0c10'];
 const PAL_PACKS = {
   c_metal: { r: 'rare', p: 30000, n: { de: 'Metallic-Farben', en: 'Metallic colours' }, cols: ['#c9ced6', '#d4af37', '#b87333', '#7e8794', '#3f4a5e', '#8c1d2b'] },
@@ -63,10 +64,6 @@ const fmtCoins = n => Math.round(n).toLocaleString(langInfo().loc) + ' €';
 function ecoAdd(amount, key, extra) {
   const d = eco(); d.bal += amount; d.hist.unshift({ t: Date.now(), k: key, x: extra || '', a: amount, b: d.bal }); if (d.hist.length > 80) d.hist.length = 80; ecoSave();
 }
-function ecoLook() {
-  const d = eco();
-  return { livery: d.liv.on ? { main: d.liv.main, sec: d.liv.sec, acc: d.liv.acc, pat: d.liv.pat } : null, helmet: d.helm.on ? d.helm : null };
-}
 const unlocked = it => !it.unlock || UNLOCKS[it.unlock](eco().stats);
 const nm = it => (it.n && (it.n[LANG] || it.n.de)) || it.id;
 
@@ -82,7 +79,9 @@ function ecoRaceReward(o) { // o: {pos, laps, diff, pole, fl, overs, clean, star
     if (o.clean) rows.push(['eco_clean', Math.round(8000 * m), '']);
     const gain = o.start - o.pos; if (gain >= 5) rows.push(['eco_comeback', Math.round((gain - 4) * 3000 * m), '+' + gain]);
   }
+  if (typeof sponsorRows === 'function') sponsorRows(o).forEach(r => rows.push(r));
   rows.forEach(r => ecoAdd(r[1], r[0], r[2] ? r[2] + ' · ' + o.track : o.track));
+  rows.shop = (typeof shopRefresh === 'function' && !o.noShop) ? shopRefresh() : null;       // Shop wechselt nach jedem abgeschlossenen Rennen
   return rows;
 }
 function ecoStats(o) {
@@ -119,128 +118,4 @@ function drawHelmet(cv, h, t) {
   g.beginPath(); g.moveTo(2, -10); g.bezierCurveTo(26, -14, 46, -8, 50, 6); g.bezierCurveTo(40, 16, 18, 18, 2, 14); g.closePath(); g.fillStyle = h.visor; g.fill();
   g.fillStyle = 'rgba(255,255,255,.28)'; g.beginPath(); g.moveTo(8, -6); g.quadraticCurveTo(26, -9, 40, -3); g.quadraticCurveTo(26, -2, 10, 0); g.fill();
   g.restore();
-}
-
-// ---- Oberfläche: Shop / Garage / Konto ------------------------------------------------------------------------
-let ecoTab = 'shop', shopTab = 'liv', garTab = 'liv', garT = 0;
-function openEco(tab) { ecoTab = tab || 'shop'; showScreen('eco'); renderEco(); }
-function renderEco() {
-  const r = $('#eco');
-  r.innerHTML = `<div class="ecowrap"><header class="ecohd"><div class="brand">Grand<i>·</i>Prix</div>
-      <nav class="ecotabs">${['shop', 'garage', 'account'].map(t => `<button class="pill${ecoTab === t ? ' on' : ''}" data-t="${t}" type="button">${tr('m_' + (t === 'shop' ? 'shop' : t === 'garage' ? 'garage' : 'account'))}</button>`).join('')}</nav>
-      <div class="bal" id="balChip"><small>${tr('eco_coins')}</small><b>${fmtCoins(eco().bal)}</b></div>
-      <button class="btn" id="ecoBack" type="button">${tr('btn_back')}</button></header>
-    <div id="ecoBody"></div><p class="mute small">${tr('eco_note')}</p></div>`;
-  r.querySelectorAll('.ecotabs .pill').forEach(b => b.onclick = () => { ecoTab = b.dataset.t; Aud.ui('tick'); renderEco(); });
-  $('#ecoBack').onclick = renderMain;
-  if (ecoTab === 'shop') renderShop(); else if (ecoTab === 'garage') renderGarage(); else renderAccount();
-}
-function refreshBal() { const b = $('#balChip b'); if (b) b.textContent = fmtCoins(eco().bal); }
-function rarPill(r) { return `<span class="rar" style="--rc:${RARITY[r]}">${tr('rar_' + r)}</span>`; }
-function liveryThumb(d, w, h) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'); g.translate(w / 2, h / 2); const s = w / 60; g.scale(s, s); carShape(g, d.main, d.acc, '', 0, d); return cv; }
-function helmetThumb(d, w) { const cv = document.createElement('canvas'); cv.width = w; cv.height = w; drawHelmet(cv, d, 0); return cv; }
-function swatchThumb(cols) { const e = el('div', 'swatches'); cols.forEach(c => { const i = el('i'); i.style.background = c; e.appendChild(i); }); return e; }
-
-function buy(it, onDone) {
-  const d = eco();
-  if (d.own[it.id]) return;
-  if (!unlocked(it)) { toastShop(tr('shop_locked')); return; }
-  if (d.bal < it.p) { toastShop(tr('shop_poor'), true); return; }
-  d.own[it.id] = 1; ecoAdd(-it.p, 'eco_buy', it.n ? nm(it) : it.id); Aud.ui('confirm'); toastShop(tr('shop_bought')); onDone();
-}
-function toastShop(t, bad) { const e = el('div', 'stoast' + (bad ? ' bad' : ''), t); document.body.appendChild(e); setTimeout(() => e.remove(), 1800); }
-function renderShop() {
-  const body = $('#ecoBody'), d = eco();
-  const tabs = ['liv', 'pat', 'helm'];
-  body.innerHTML = `<div class="shoptabs">${tabs.map(t => `<button class="pill${shopTab === t ? ' on' : ''}" data-t="${t}" type="button">${tr('shop_tab_' + t)}</button>`).join('')}</div><div class="shopgrid" id="shopGrid"></div>`;
-  body.querySelectorAll('.shoptabs .pill').forEach(b => b.onclick = () => { shopTab = b.dataset.t; Aud.ui('tick'); renderShop(); });
-  const grid = $('#shopGrid');
-  const card = (it, thumb, name, sub, action) => {
-    const c = el('div', 'scard'); c.style.setProperty('--rc', RARITY[it.r]);
-    const own = d.own[it.id], lock = !unlocked(it);
-    c.innerHTML = `<div class="th"></div><div class="nm">${name}</div><div class="sb">${rarPill(it.r)} ${sub || ''}</div>`;
-    c.querySelector('.th').appendChild(thumb);
-    const row = el('div', 'act');
-    if (own) { row.innerHTML = `<span class="ok">✓ ${tr('shop_owned')}</span>`; if (action) { const b = el('button', 'btn', tr('shop_equip')); b.type = 'button'; b.onclick = action; row.appendChild(b); } }
-    else if (lock) row.innerHTML = `<span class="lk">🔒 ${tr(UNLOCK_TXT[it.unlock])}</span><span class="pr">${fmtCoins(it.p)}</span>`;
-    else { const b = el('button', 'btn pri', `${tr('shop_buy')} · ${fmtCoins(it.p)}`); b.type = 'button'; b.onclick = () => buy(it, () => { refreshBal(); renderShop(); }); row.appendChild(b); }
-    c.appendChild(row); grid.appendChild(c);
-  };
-  if (shopTab === 'liv') LIVERIES.forEach(it => card(it, liveryThumb(it.d, 150, 70), nm(it), '', () => { Object.assign(eco().liv, it.d, { on: true }); ecoSave(); Aud.ui('confirm'); toastShop(tr('shop_equipped')); }));
-  else if (shopTab === 'pat') {
-    PATTERNS.forEach(it => card(it, liveryThumb({ main: '#8a93a6', sec: '#2b2e36', acc: '#ffd60a', pat: it.pat }, 150, 70), tr('pat_' + it.pat), ''));
-    Object.keys(PAL_PACKS).forEach(id => { const p = PAL_PACKS[id]; card({ id, r: p.r, p: p.p }, swatchThumb(p.cols), nm(p), ''); });
-  } else {
-    HELMETS.forEach(it => card(it, helmetThumb(it.d, 96), nm(it), '', () => { Object.assign(eco().helm, it.d, { on: true }); ecoSave(); Aud.ui('confirm'); toastShop(tr('shop_equipped')); }));
-    HPATS.forEach(it => card(it, helmetThumb({ main: '#d9dde6', acc: '#e8002d', pat: it.pat, visor: '#111' }, 96), tr('pat_' + it.pat), ''));
-    VISORS.forEach(it => card(it, swatchThumb([it.c]), nm(it), ''));
-  }
-}
-
-function ownedColors() { const d = eco(); let c = PAL.slice(); for (const id in PAL_PACKS) if (d.own[id]) c = c.concat(PAL_PACKS[id].cols); return c; }
-function ownedPats() { const d = eco(); return ['none'].concat(PATTERNS.filter(p => d.own[p.id]).map(p => p.pat)); }
-function ownedHPats() { const d = eco(); return ['none'].concat(HPATS.filter(p => d.own[p.id]).map(p => p.pat)); }
-function ownedVisors() { const d = eco(); return ['#111111', '#2a3550'].concat(VISORS.filter(v => d.own[v.id]).map(v => v.c)); }
-function renderGarage() {
-  const body = $('#ecoBody'), d = eco();
-  body.innerHTML = `<div class="shoptabs"><button class="pill${garTab === 'liv' ? ' on' : ''}" data-t="liv" type="button">${tr('gar_liv')}</button><button class="pill${garTab === 'helm' ? ' on' : ''}" data-t="helm" type="button">${tr('gar_helm')}</button></div>
-    <div class="garage"><div class="garprev"><canvas id="garCv" width="520" height="${garTab === 'liv' ? 260 : 300}"></canvas>
-      <div class="slots" id="slots"></div>
-      <div class="codebox"><input id="codeIn" type="text" placeholder="${tr('gar_code')}" aria-label="${tr('gar_code')}"><button class="btn" id="codeCopy" type="button">${tr('gar_copy')}</button><button class="btn" id="codeImp" type="button">${tr('gar_import')}</button></div>
-      <p class="mute small">${tr('gar_share_note')}</p></div>
-      <div class="garctl" id="garCtl"></div></div>`;
-  body.querySelectorAll('.shoptabs .pill').forEach(b => b.onclick = () => { garTab = b.dataset.t; Aud.ui('tick'); renderGarage(); });
-  const L = garTab === 'liv', cur = L ? d.liv : d.helm, ctl = $('#garCtl');
-  const team = TEAMS[state.teamIdx];
-  const colorRow = (label, key) => {
-    const row = el('div', 'crow', `<label>${label}</label>`); const sw = el('div', 'cols');
-    ownedColors().forEach(c => { const b = el('button', 'sw' + (cur[key] === c ? ' on' : '')); b.type = 'button'; b.style.background = c; b.setAttribute('aria-label', c); b.onclick = () => { cur[key] = c; cur.on = true; ecoSave(); Aud.ui('tick'); renderGarage(); }; sw.appendChild(b); });
-    row.appendChild(sw); ctl.appendChild(row);
-  };
-  const patRow = (label, list) => {
-    const row = el('div', 'crow', `<label>${label}</label>`); const sw = el('div', 'pats');
-    list.forEach(p => { const b = el('button', 'pill' + (cur.pat === p ? ' on' : ''), tr('pat_' + p)); b.type = 'button'; b.onclick = () => { cur.pat = p; cur.on = true; ecoSave(); Aud.ui('tick'); renderGarage(); }; sw.appendChild(b); });
-    row.appendChild(sw); ctl.appendChild(row);
-  };
-  if (L) {
-    colorRow(tr('gar_main'), 'main'); colorRow(tr('gar_sec'), 'sec'); colorRow(tr('gar_acc'), 'acc'); patRow(tr('gar_pat'), ownedPats());
-    const b = el('button', 'btn', tr('gar_default')); b.type = 'button'; b.onclick = () => { cur.on = false; ecoSave(); renderGarage(); }; ctl.appendChild(b);
-  } else {
-    colorRow(tr('gar_main'), 'main'); colorRow(tr('gar_acc'), 'acc'); patRow(tr('gar_pat'), ownedHPats());
-    const row = el('div', 'crow', `<label>${tr('gar_visor')}</label>`); const sw = el('div', 'cols');
-    ownedVisors().forEach(c => { const b = el('button', 'sw' + (cur.visor === c ? ' on' : '')); b.type = 'button'; b.style.background = c; b.onclick = () => { cur.visor = c; cur.on = true; ecoSave(); Aud.ui('tick'); renderGarage(); }; sw.appendChild(b); });
-    row.appendChild(sw); ctl.appendChild(row);
-  }
-  // Speicherplätze
-  const slotsArr = L ? d.slotsL : d.slotsH, sl = $('#slots'); sl.innerHTML = `<b>${tr('gar_slots')}</b>`;
-  slotsArr.forEach((s, i) => {
-    const b = el('button', 'slot' + (s ? ' full' : ''), s ? '' : '+'); b.type = 'button';
-    if (s) b.appendChild(L ? liveryThumb(s, 90, 44) : helmetThumb(s, 46));
-    b.title = s ? tr('gar_load') : tr('gar_save');
-    b.onclick = () => { if (s) { Object.assign(cur, s, { on: true }); } else slotsArr[i] = Object.assign({}, cur); ecoSave(); Aud.ui('confirm'); renderGarage(); };
-    b.oncontextmenu = e => { e.preventDefault(); slotsArr[i] = null; ecoSave(); renderGarage(); };
-    sl.appendChild(b);
-  });
-  // Design-Code teilen
-  $('#codeCopy').onclick = () => { const code = btoa(unescape(encodeURIComponent(JSON.stringify({ k: garTab, d: cur })))); $('#codeIn').value = code; try { navigator.clipboard.writeText(code); } catch (e) { /* manuell kopieren */ } toastShop(tr('gar_copied')); };
-  $('#codeImp').onclick = () => {
-    try { const o = JSON.parse(decodeURIComponent(escape(atob($('#codeIn').value.trim())))); if (o.k !== garTab || typeof o.d !== 'object') throw 0; const keys = L ? ['main', 'sec', 'acc', 'pat'] : ['main', 'acc', 'pat', 'visor']; const ok = /^#[0-9a-f]{6}$/i; keys.forEach(k => { if (k !== 'pat' ? ok.test(o.d[k]) : typeof o.d[k] === 'string') cur[k] = o.d[k]; }); if (!(L ? ownedPats() : ownedHPats()).includes(cur.pat)) cur.pat = 'none'; cur.on = true; ecoSave(); renderGarage(); }
-    catch (e) { toastShop(tr('gar_bad'), true); }
-  };
-  const cvg = $('#garCv'); garT = 0;
-  const drawG = () => {
-    if (!cvg.isConnected) return; garT += 0.016; const g = cvg.getContext('2d');
-    if (L) { g.clearRect(0, 0, cvg.width, cvg.height); g.save(); g.translate(cvg.width / 2, cvg.height / 2); g.rotate(-0.1 + Math.sin(garT) * 0.03); g.scale(10, 10); const lv = d.liv.on ? d.liv : { main: team.color, sec: team.color, acc: team.accent, pat: 'none' }; carShape(g, lv.main, lv.acc, TEAMS[state.teamIdx].drivers[state.drvIdx].num, Math.sin(garT * 1.3) * 0.25, lv); g.restore(); }
-    else drawHelmet(cvg, d.helm, garT);
-    requestAnimationFrame(drawG);
-  };
-  drawG();
-}
-function renderAccount() {
-  const body = $('#ecoBody'), d = eco(), s = d.stats;
-  const earned = d.hist.filter(h => h.a > 0).reduce((a, h) => a + h.a, 0), spent = -d.hist.filter(h => h.a < 0).reduce((a, h) => a + h.a, 0);
-  const rows = d.hist.length ? d.hist.slice(0, 40).map(h => `<tr><td>${new Date(h.t).toLocaleDateString(langInfo().loc)}</td><td>${tr(h.k)}</td><td class="mute">${h.x || ''}</td><td class="${h.a > 0 ? 'pos' : 'neg'}">${h.a > 0 ? '+' : ''}${fmtCoins(h.a)}</td><td>${fmtCoins(h.b)}</td></tr>`).join('') : `<tr><td colspan="5" class="mute">${tr('eco_none')}</td></tr>`;
-  body.innerHTML = `<div class="acc"><div class="accsum"><div><small>${tr('eco_balance')}</small><b>${fmtCoins(d.bal)}</b></div><div><small>+</small><b class="pos">${fmtCoins(earned)}</b></div><div><small>−</small><b class="neg">${fmtCoins(spent)}</b></div>
-    <div><small>${tr('res_pos')} 1</small><b>${s.wins}</b></div><div><small>Podium</small><b>${s.podiums}</b></div><div><small>Pole</small><b>${s.poles}</b></div></div>
-    <h3>${tr('eco_history')}</h3><div class="tblwrap"><table class="tbl"><tbody>${rows}</tbody></table></div></div>`;
 }

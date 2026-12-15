@@ -4,7 +4,7 @@ const MODE_ICON = { gp: '🏁', quick: '⚡', quali: '⏱', career: '🏆', cham
 const SEASON_MODES = ['career', 'champ'];
 const NO_LAPS_MODES = ['quali', 'tt', 'free', 'gp-fp'];
 const sprintLaps = tdef => Math.max(2, Math.round(100 / tdef.km));
-const modeUsesLen = m => ['quick', 'gp', 'rain', 'duel', 'career', 'champ'].includes(m);
+const modeUsesLen = m => ['quick', 'gp', 'rain', 'duel', 'career', 'champ', 'rainchamp'].includes(m);
 
 // Optionen, die Rennen und Saison gemeinsam betreffen
 function raceBase() { return { weather: state.weather }; }
@@ -18,6 +18,7 @@ function launchMode(mode) {
   else if (mode === 'quali') startSession({ type: 'quali', trackIdx: ti, laps: 3, mode });
   else if (mode === 'tt') startSession({ type: 'quali', trackIdx: ti, laps: 99, tt: true, mode });
   else if (mode === 'free') startSession({ type: 'practice', trackIdx: ti, laps: 99, free: true, mode });
+  else if (mode === 'endurance') startSession({ type: 'race', trackIdx: ti, laps: Math.max(20, lapsFor('p50', tdef)), mode, rwMul: 1.8 });
   else if (mode === 'gp') startSession({ type: 'practice', trackIdx: ti, laps: 99, free: true, gp: { stage: 'fp' }, mode });
 }
 

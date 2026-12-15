@@ -404,16 +404,16 @@ function mergeGeoms(list) {
   const r = new THREE.BufferGeometry(); r.setAttribute('position', new THREE.BufferAttribute(P, 3)); r.setAttribute('normal', new THREE.BufferAttribute(N, 3)); r.setAttribute('uv', new THREE.BufferAttribute(U, 2));
   return r;
 }
-function makeCarModel(c, isPlayer) {
+function makeCarModel(c, isPlayer, noAttach) {
   const g = new THREE.Group();
-  const lv = c.livery;
-  const L0 = TEAM_LOOK[c.team && c.team.id] || { tier: 1, main: c.color, sec: c.color, acc: c.accent, trim: '#ffffff', nose: 'needle', side: 'wide', rw: 'plain', suit: c.color };
+  const lv = c.livery ? livNorm(c.livery) : null;
+  const L0 = TEAM_LOOK[c.team && c.team.id] || { tier: 1, main: c.color || '#cccccc', sec: c.color || '#cccccc', acc: c.accent || '#ffffff', trim: '#ffffff', nose: 'needle', side: 'wide', rw: 'plain', suit: c.color || '#cccccc' };
   const L = Object.assign({}, L0); if (lv) { L.main = lv.main; L.sec = lv.sec; L.acc = lv.acc; L.trim = lv.acc; L.suit = lv.main; }
   const T = L.tier;
-  const useTex = lv && lv.pat && lv.pat !== 'none';
-  const mBody = new THREE.MeshPhongMaterial({ color: useTex ? 0xffffff : new THREE.Color(L.main), shininess: 80, specular: 0x666666 });
-  if (useTex) mBody.map = liveryTexture(lv);
-  const mSec = new THREE.MeshPhongMaterial({ color: new THREE.Color(L.sec), shininess: 80, specular: 0x555555 });
+  const fin = lv ? lv.fin : 'gloss';
+  const useTex = !!lv && (lv.pat !== 'none' || lv.grad || fin === 'carbon' || fin === 'holo');
+  const mBody = finishMat(fin, L.main, useTex ? liveryTexture(lv) : null);
+  const mSec = finishMat(fin, L.sec, fin === 'carbon' ? carbonTexture() : null, true);
   const mAcc = new THREE.MeshPhongMaterial({ color: new THREE.Color(L.acc), shininess: 50 });
   const mTrim = new THREE.MeshPhongMaterial({ color: new THREE.Color(L.trim), shininess: 50 });
   const mDark = new THREE.MeshLambertMaterial({ color: 0x131418 });
@@ -421,6 +421,10 @@ function makeCarModel(c, isPlayer) {
   const mTi = new THREE.MeshPhongMaterial({ color: 0x3a3d45, shininess: 90, specular: 0x888888 });
   const mTyre = new THREE.MeshLambertMaterial({ color: 0x0e0e10 });
   const mSuit = new THREE.MeshLambertMaterial({ color: new THREE.Color(L.suit) });
+  const fxList = [];
+  if (lv && lv.fx === 'pulse') fxList.push({ k: 'pulse', mats: [mAcc, mTrim], cols: [new THREE.Color(L.acc), new THREE.Color(L.trim)] });
+  if (lv && lv.fx === 'rainbow') fxList.push({ k: 'rainbow', mats: [mAcc, mTrim] });
+  if (fin === 'holo') fxList.push({ k: 'holo', mats: [mBody] });
   const mGlass = new THREE.MeshPhongMaterial({ color: 0x0b0c10, shininess: 140, specular: 0xffffff });
   const mRain = new THREE.MeshBasicMaterial({ color: 0xff2a1f });
   // statische Teile werden pro Material zu einem Mesh verschmolzen (schnell)
@@ -489,34 +493,45 @@ function makeCarModel(c, isPlayer) {
   bk.forEach(b => { const mesh = new THREE.Mesh(mergeGeoms(b.list), b.mat); g.add(mesh); b.list.forEach(x => x.dispose()); });
   // Fahrer: Helm, Visier, Oberkörper (in der Cockpit-Kamera ausgeblendet)
   const helmetG = new THREE.Group(); g.add(helmetG);
-  const hm = c.helmet ? new THREE.MeshPhongMaterial({ color: c.helmet.main, shininess: 90 }) : new THREE.MeshPhongMaterial({ color: new THREE.Color(L.trim), shininess: 90 });
-  const hel = new THREE.Mesh(new THREE.SphereGeometry(1.8, 12, 10), hm); hel.position.set(2.6, 7.8, 0); hel.scale.set(1.05, 1.05, 0.95); helmetG.add(hel);
-  const vis = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.9, 2.5), c.helmet && c.helmet.visor ? new THREE.MeshPhongMaterial({ color: c.helmet.visor, shininess: 140 }) : mGlass); vis.position.set(4.1, 7.95, 0); helmetG.add(vis);
+  const hs0 = c.helmet ? helmNorm(c.helmet) : null;
+  const hm = hs0 ? new THREE.MeshPhongMaterial({ color: 0xffffff, map: helmetTexture(hs0, 512), shininess: hs0.fin === 'matte' ? 8 : 100, specular: hs0.fin === 'matte' ? 0x111111 : 0x888888 }) : new THREE.MeshPhongMaterial({ color: new THREE.Color(L.trim), shininess: 90 });
+  const hel = new THREE.Mesh(new THREE.SphereGeometry(1.8, 16, 12), hm); hel.position.set(2.6, 7.8, 0); hel.scale.set(1.05, 1.05, 0.95); helmetG.add(hel);
+  const vis = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.9, 2.5), hs0 ? new THREE.MeshPhongMaterial({ color: hs0.visor, shininess: 140, specular: hs0.visorFin === 'tint' ? 0x888888 : 0xffffff }) : mGlass); vis.position.set(4.1, 7.95, 0); helmetG.add(vis);
   const hs = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.3, 0.8), mAcc); hs.position.set(2.6, 9.55, 0); helmetG.add(hs);
   const tor = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.4, 4.6), mSuit); tor.position.set(0.8, 6.5, 0); helmetG.add(tor);
   // Räder
-  const rings = [], wheels = {};
+  const rings = [], wheels = {}, rimN = c.rim ? rimNorm(c.rim) : null;
   const mkWheel = (x, z, r, wd, name, front) => {
     const steer = new THREE.Group(); steer.position.set(x, r, z); g.add(steer);
     const spin = new THREE.Group(); steer.add(spin);
     const t = new THREE.Mesh(new THREE.CylinderGeometry(r, r, wd, 18), mTyre); t.rotation.x = Math.PI / 2; spin.add(t);
-    const ringM = new THREE.MeshBasicMaterial({ color: COMP[c.tyre].col });
-    const rg = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.985, r * 0.985, 0.5, 18, 1, true), ringM); rg.rotation.x = Math.PI / 2; rg.position.z = (z > 0 ? 1 : -1) * (wd / 2 + 0.05); spin.add(rg);
-    const rim = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.7, r * 0.7, 0.5, 14), mTi); rim.rotation.x = Math.PI / 2; rim.position.z = (z > 0 ? 1 : -1) * (wd / 2 + 0.08); spin.add(rim);
-    const hub = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.3, r * 0.3, 0.6, 8), mAcc); hub.rotation.x = Math.PI / 2; hub.position.z = (z > 0 ? 1 : -1) * (wd / 2 + 0.2); spin.add(hub);
+    const ringM = new THREE.MeshBasicMaterial({ color: (COMP[c.tyre] || COMP.M).col });
+    const sg = z > 0 ? 1 : -1;
+    const rg = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.985, r * 0.985, 0.5, 18, 1, true), ringM); rg.rotation.x = Math.PI / 2; rg.position.z = sg * (wd / 2 + 0.05); spin.add(rg);
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.7, r * 0.7, 0.5, 14), rimN ? rimBaseMat(rimN) : mTi); rim.rotation.x = Math.PI / 2; rim.position.z = sg * (wd / 2 + 0.08); spin.add(rim);
+    if (rimN) { const rgp = rimGroup(rimN, r * 0.7); rgp.position.z = sg * (wd / 2 + 0.08 + 0.27); if (sg < 0) rgp.rotation.y = Math.PI; spin.add(rgp); }
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.3, r * 0.3, 0.6, 8), mAcc); hub.rotation.x = Math.PI / 2; hub.position.z = sg * (wd / 2 + 0.2 + (rimN ? 0.35 : 0)); spin.add(hub);
     rings.push(ringM); wheels[name] = { steer, spin, front };
   };
   mkWheel(15, 9.8, 3.0, 4.2, 'fr', true); mkWheel(15, -9.8, 3.0, 4.2, 'fl', true);
   mkWheel(-14.5, 10.2, 3.3, 5.8, 'rr', false); mkWheel(-14.5, -10.2, 3.3, 5.8, 'rl', false);
   // Startnummer
-  const numTex = canvasTex(128, 64, (cx, w, h) => { cx.fillStyle = 'rgba(0,0,0,0)'; cx.clearRect(0, 0, w, h); cx.fillStyle = lum(L.main) > 0.5 ? '#101010' : '#ffffff'; cx.font = '800 54px Impact, "Arial Narrow", sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(c.num, w / 2, h / 2 + 2); }, 1, 1);
+  const numTex = canvasTex(128, 64, (cx, w, h) => { cx.fillStyle = 'rgba(0,0,0,0)'; cx.clearRect(0, 0, w, h); cx.fillStyle = lum(L.main) > 0.5 ? '#101010' : '#ffffff'; cx.font = '800 54px Impact, "Arial Narrow", sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(String(c.num == null ? '' : c.num), w / 2, h / 2 + 2); }, 1, 1);
   const nm = new THREE.Mesh(new THREE.PlaneGeometry(9, 4.5), new THREE.MeshBasicMaterial({ map: numTex, transparent: true })); nm.rotation.set(-Math.PI / 2, 0, -Math.PI / 2); nm.position.set(-10, 7.1, 0); g.add(nm);
   // Schatten
   const shTex = canvasTex(64, 64, (cx, w, h) => { const gr = cx.createRadialGradient(32, 32, 4, 32, 32, 30); gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, w, h); }, 1, 1);
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(62, 32), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.set(0, 0.2, 0); g.add(sh);
   g.userData = { wheels, rings, helmet: helmetG, spin: 0, fw, mats: { mDark, mSuit, mAcc, mTrim, mCarb }, look: L };
+  if (fxList.length) {
+    g.userData.fx = fxList;
+    if (lv.fx !== 'none') {   // Unterboden-Leuchten
+      const gm = new THREE.MeshBasicMaterial({ map: glowTex(), color: new THREE.Color(L.acc), transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false });
+      const gp = new THREE.Mesh(new THREE.PlaneGeometry(70, 40), gm); gp.rotation.x = -Math.PI / 2; gp.position.y = 0.35; g.add(gp);
+      fxList.push({ k: lv.fx === 'rainbow' ? 'rainbow-glow' : 'pulse-glow', mats: [gm], col: new THREE.Color(L.acc) });
+    }
+  }
   g.traverse(o => { o.matrixAutoUpdate = true; });
-  SC.W.group.add(g);
+  if (SC.W && !noAttach) SC.W.group.add(g);
   c.obj = g;
   return g;
 }
@@ -534,8 +549,12 @@ function buildCockpit(g) {
   const wheelG = new THREE.Group(); wheelG.position.set(7.4, 6.5, 0); wheelG.rotation.z = -0.4; wheelG.scale.set(0.6, 0.6, 0.6); g.add(wheelG);
   const wInner = new THREE.Group(); wheelG.add(wInner);
   const bx = (w, h, d, x, y, z, m, par) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); (par || wInner).add(o); return o; };
-  bx(0.7, 2.4, 4.8, 0, 0, 0, M.mCarb);                                              // Platte
-  for (const sg of [-1, 1]) bx(1.0, 3.2, 1.5, 0, -0.2, sg * 3.0, M.mDark);           // Griffe
+  const WL = wheelNorm(window.WHEEL_LOOK);
+  const mPlate = WL.fin === 'carbon' || !window.WHEEL_LOOK ? new THREE.MeshPhongMaterial({ color: window.WHEEL_LOOK ? 0xffffff : 0x24262c, map: window.WHEEL_LOOK ? carbonTexture(WL.body) : null, shininess: 40, specular: 0x333333 }) : finishMat(WL.fin, WL.body, null);
+  const mWAcc = new THREE.MeshPhongMaterial({ color: new THREE.Color(WL.acc), shininess: 60 });
+  bx(0.7, 2.4, 4.8, 0, 0, 0, mPlate);                                              // Platte
+  for (const sg of [-1, 1]) bx(1.0, 3.2, 1.5, 0, -0.2, sg * 3.0, window.WHEEL_LOOK ? mPlate : M.mDark);           // Griffe
+  if (window.WHEEL_LOOK) { bx(0.1, 0.16, 4.7, -0.38, -1.1, 0, mWAcc); bx(0.1, 0.16, 4.7, -0.38, 1.3, 0, mWAcc); for (const sg of [-1, 1]) bx(0.12, 2.6, 0.22, -0.52, -0.2, sg * 3.0, mWAcc); }
   // Display mit Live-Anzeige
   const scrC = document.createElement('canvas'); scrC.width = 192; scrC.height = 88; const scrT = new THREE.CanvasTexture(scrC);
   const scr = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.15), new THREE.MeshBasicMaterial({ map: scrT })); scr.rotation.y = -Math.PI / 2; scr.position.set(-0.43, 0.3, 0); wInner.add(scr);
@@ -687,16 +706,119 @@ function animateCrew(slot, st, t, dt) {
   });
 }
 // ---- Lackierung ----------------------------------------------------------------------------
-function liveryTexture(lv) {
-  return canvasTex(128, 128, (g, w, h) => {
-    g.fillStyle = lv.main; g.fillRect(0, 0, w, h);
-    const band = (a, b, col) => { g.fillStyle = col; g.fillRect(0, a * h, w, (b - a) * h); };
-    if (lv.pat === 'stripe') band(0.41, 0.59, lv.acc);
-    else if (lv.pat === 'dual') { band(0.28, 0.37, lv.acc); band(0.63, 0.72, lv.acc); }
-    else if (lv.pat === 'split') band(0.5, 1, lv.sec);
-    else if (lv.pat === 'checker') { const n = 8; for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) { g.fillStyle = (i + j) % 2 ? lv.acc : lv.sec; g.fillRect(i * w / n, h * (0.36 + j * 0.095), w / n, h * 0.095); } }
-    else if (lv.pat === 'chevron') { g.fillStyle = lv.acc; for (let i = -1; i < 6; i++) { g.beginPath(); g.moveTo(i * 26, 0); g.lineTo(i * 26 + 13, h / 2); g.lineTo(i * 26, h); g.lineTo(i * 26 + 8, h); g.lineTo(i * 26 + 21, h / 2); g.lineTo(i * 26 + 8, 0); g.fill(); } }
+// Gemeinsame Textur-/Material-Helfer (auch vom Showroom genutzt). Gecachte Texturen tragen userData.shared = true und werden nie entsorgt.
+const _texCache = new Map();
+function cachedTex(key, make) { let t = _texCache.get(key); if (!t) { t = make(); t.userData = t.userData || {}; t.userData.shared = true; _texCache.set(key, t); } return t; }
+let _weaveC = null;
+function weaveCanvas() {   // 16x16 Karbon-Gewebe (nahtlos)
+  if (_weaveC) return _weaveC;
+  const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d');
+  g.fillStyle = '#0d0e11'; g.fillRect(0, 0, 16, 16);
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+    const lt = (i + j) % 2 === 0, x = i * 4, y = j * 4; const gr = lt ? g.createLinearGradient(x, y, x + 4, y) : g.createLinearGradient(x, y, x, y + 4);
+    gr.addColorStop(0, lt ? '#3a3d45' : '#1b1c21'); gr.addColorStop(0.5, lt ? '#24262c' : '#33353d'); gr.addColorStop(1, lt ? '#16171b' : '#0f1013'); g.fillStyle = gr; g.fillRect(x, y, 4, 4);
+  }
+  return (_weaveC = c);
+}
+function carbonTexture(tint) {
+  return cachedTex('carbon' + (tint || ''), () => {
+    const t = canvasTex(64, 64, (g, w, h) => { g.imageSmoothingEnabled = false; g.drawImage(weaveCanvas(), 0, 0, 64, 64); if (tint) { g.globalAlpha = 0.18; g.fillStyle = tint; g.fillRect(0, 0, w, h); } }, 6, 6);
+    t.magFilter = THREE.NearestFilter; return t;
   });
+}
+function glowTex() { return cachedTex('glow', () => canvasTex(64, 64, (g, w, h) => { const gr = g.createRadialGradient(32, 32, 2, 32, 32, 31); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }, 1, 1)); }
+// kleine prozedurale Studio-Umgebung (Cube) für metallische / verchromte Oberflächen
+function envCube() {
+  return cachedTex('env', () => {
+    const S = 128, faces = [];
+    const mk = fn => { const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'); fn(g); faces.push(c); };
+    const wall = (g, strips) => { const gr = g.createLinearGradient(0, 0, 0, S); gr.addColorStop(0, '#c8d2e6'); gr.addColorStop(0.5, '#6a7488'); gr.addColorStop(0.52, '#2a2d36'); gr.addColorStop(1, '#14161b'); g.fillStyle = gr; g.fillRect(0, 0, S, S); g.fillStyle = '#ffffff'; strips.forEach(r => { g.globalAlpha = r[4] || 0.95; g.fillRect(r[0], r[1], r[2], r[3]); }); g.globalAlpha = 1; };
+    mk(g => wall(g, [[20, 10, 26, 80], [82, 14, 18, 70, 0.7]]));      // +x
+    mk(g => wall(g, [[50, 8, 30, 60, 0.8]]));                           // -x
+    mk(g => { g.fillStyle = '#8a93a6'; g.fillRect(0, 0, S, S); g.fillStyle = '#fff'; g.fillRect(22, 36, 84, 18); g.fillRect(22, 74, 84, 18); });   // +y (Decke mit Softboxen)
+    mk(g => { g.fillStyle = '#23262e'; g.fillRect(0, 0, S, S); });     // -y
+    mk(g => wall(g, [[10, 12, 24, 76], [94, 12, 24, 76], [50, 30, 28, 14, 0.5]]));   // +z
+    mk(g => wall(g, [[30, 10, 70, 22, 0.85]]));                         // -z
+    const t = new THREE.CubeTexture(faces); t.needsUpdate = true; t.userData = {}; return t;
+  });
+}
+// Material je nach Oberfläche
+function finishMat(fin, col, map, isSec) {
+  const c = new THREE.Color(col);
+  if (map) c.set(0xffffff);
+  const env = envCube();
+  switch (fin) {
+    case 'matte': return new THREE.MeshPhongMaterial({ color: c, map, shininess: 6, specular: 0x111111 });
+    case 'metal': return new THREE.MeshStandardMaterial({ color: c, map, metalness: 0.6, roughness: 0.34, envMap: env, envMapIntensity: 1.5 });
+    case 'chrome': { if (!map) c.lerp(new THREE.Color(0xffffff), 0.45); return new THREE.MeshStandardMaterial({ color: c, map, metalness: 0.92, roughness: 0.06, envMap: env, envMapIntensity: 1.7 }); }
+    case 'carbon': { if (isSec) c.set(new THREE.Color(col).lerp(new THREE.Color(0xffffff), 0.55)); return new THREE.MeshStandardMaterial({ color: c, map, metalness: 0.3, roughness: 0.28, envMap: env, envMapIntensity: 0.7 }); }
+    case 'holo': return new THREE.MeshPhongMaterial({ color: c, map, shininess: 130, specular: 0xffffff });
+    case 'pearl': return new THREE.MeshPhysicalMaterial({ color: c, map, metalness: 0.25, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.08, envMap: env, envMapIntensity: 0.9 });
+    case 'gold': { if (!map) c.lerp(new THREE.Color(0xe2b24a), 0.75); return new THREE.MeshStandardMaterial({ color: c, map, metalness: 0.85, roughness: 0.22, envMap: env, envMapIntensity: 1.5 }); }
+    default: return new THREE.MeshPhongMaterial({ color: c, map, shininess: 80, specular: isSec ? 0x555555 : 0x666666 });
+  }
+}
+// Regenbogen-Verlauf (Holo)
+function rainbowGrad(g, x0, y0, x1, y1) { const gr = g.createLinearGradient(x0, y0, x1, y1); ['#ff4d6d', '#ffb84d', '#e5ff4d', '#4dff9a', '#4dc9ff', '#9a4dff', '#ff4dd2', '#ff4d6d'].forEach((c, i) => gr.addColorStop(i / 7, c)); return gr; }
+function paintFinishOver(g, fin, x, y, w, h) {   // Oberflächen-Overlay für Texturen und 2D-Thumbnails
+  if (fin === 'carbon') { g.save(); g.globalAlpha = 0.5; g.fillStyle = g.createPattern(weaveCanvas(), 'repeat'); g.fillRect(x, y, w, h); g.restore(); }
+  else if (fin === 'holo') { g.save(); g.globalAlpha = 0.55; g.globalCompositeOperation = 'overlay'; g.fillStyle = rainbowGrad(g, x, y, x + w, y + h); g.fillRect(x, y, w, h); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 0.22; g.fillRect(x, y, w, h); g.restore(); }
+  else if (fin === 'gold') { g.save(); g.globalAlpha = 0.55; g.fillStyle = '#d9a93a'; g.fillRect(x, y, w, h); g.globalAlpha = 0.35; const gr = g.createLinearGradient(x, y, x + w, y + h); gr.addColorStop(0, '#fff3b0'); gr.addColorStop(0.5, 'rgba(255,255,255,0)'); gr.addColorStop(1, '#8a6410'); g.fillStyle = gr; g.fillRect(x, y, w, h); g.restore(); }
+  else if (fin === 'chrome' || fin === 'metal') { g.save(); g.globalAlpha = fin === 'chrome' ? 0.7 : 0.4; const gr = g.createLinearGradient(x, y, x + w, y + h); gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(0.28, 'rgba(255,255,255,.05)'); gr.addColorStop(0.55, 'rgba(0,0,0,.35)'); gr.addColorStop(0.75, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(0,0,0,.4)'); g.fillStyle = gr; g.fillRect(x, y, w, h); g.restore(); }
+  else if (fin === 'pearl') { g.save(); const gr = g.createRadialGradient(x + w * 0.35, y + h * 0.3, 1, x + w * 0.35, y + h * 0.3, Math.max(w, h) * 0.8); gr.addColorStop(0, 'rgba(255,255,255,.6)'); gr.addColorStop(0.6, 'rgba(255,230,250,.15)'); gr.addColorStop(1, 'rgba(120,160,255,.2)'); g.fillStyle = gr; g.fillRect(x, y, w, h); g.restore(); }
+}
+// Lack-Muster auf 128x128-Raster (Textur-v läuft entlang des Autos, oben = Front)
+function paintLivery(g, lv, W, H) {
+  g.save(); g.scale(W / 128, H / 128); const w = 128, h = 128;
+  if (lv.grad) { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, lv.main); gr.addColorStop(1, lv.sec); g.fillStyle = gr; } else g.fillStyle = lv.main;
+  g.fillRect(0, 0, w, h);
+  const band = (a, b, col) => { g.fillStyle = col; g.fillRect(0, a * h, w, (b - a) * h); };
+  const P = lv.pat;
+  if (P === 'stripe') band(0.41, 0.59, lv.acc);
+  else if (P === 'dual') { band(0.28, 0.37, lv.acc); band(0.63, 0.72, lv.acc); }
+  else if (P === 'split') band(0.5, 1, lv.sec);
+  else if (P === 'checker') { const n = 8; for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) { g.fillStyle = (i + j) % 2 ? lv.acc : lv.sec; g.fillRect(i * w / n, h * (0.36 + j * 0.095), w / n, h * 0.095); } }
+  else if (P === 'chevron') { g.fillStyle = lv.acc; for (let i = -1; i < 6; i++) { g.beginPath(); g.moveTo(i * 26, 0); g.lineTo(i * 26 + 13, h / 2); g.lineTo(i * 26, h); g.lineTo(i * 26 + 8, h); g.lineTo(i * 26 + 21, h / 2); g.lineTo(i * 26 + 8, 0); g.fill(); } }
+  else if (P === 'diag') { g.fillStyle = lv.acc; for (let i = -6; i < 8; i++) { g.beginPath(); g.moveTo(i * 22, h); g.lineTo(i * 22 + 9, h); g.lineTo(i * 22 + 9 + h, 0); g.lineTo(i * 22 + h, 0); g.fill(); } }
+  else if (P === 'hoops') { band(0.12, 0.2, lv.acc); band(0.34, 0.4, lv.sec); band(0.56, 0.64, lv.acc); band(0.78, 0.84, lv.sec); }
+  else if (P === 'fade') { const gr = g.createLinearGradient(0, h * 0.25, 0, h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, lv.acc); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
+  else if (P === 'dots') { g.fillStyle = lv.acc; for (let j = 0; j < 7; j++) for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(i * 20 + (j % 2) * 10 + 4, j * 19 + 8, 4.6, 0, 7); g.fill(); } }
+  g.restore();
+  paintFinishOver(g, lv.fin, 0, 0, W, H);
+}
+function liveryTexture(lv) {
+  lv = livNorm(lv);
+  const big = lv.grad || lv.fin !== 'gloss', S = big ? 256 : 128;
+  return cachedTex('liv' + [lv.main, lv.sec, lv.acc, lv.pat, lv.fin, lv.grad, S].join('|'), () => canvasTex(S, S, (g, w, h) => paintLivery(g, lv, w, h)));
+}
+// Animierte Lichteffekte (nur Autos mit userData.fx)
+const _fxC = new THREE.Color();
+function updateCarFx(g, t) {
+  const fx = g.userData && g.userData.fx; if (!fx) return;
+  for (const f of fx) {
+    if (f.k === 'pulse') { const e = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 3.4)); f.mats.forEach((m, i) => m.emissive.copy(f.cols[i]).multiplyScalar(e)); }
+    else if (f.k === 'rainbow') { f.mats.forEach(m => { m.color.setHSL((t * 0.15) % 1, 0.95, 0.55); m.emissive.setHSL((t * 0.15) % 1, 0.95, 0.3); }); }
+    else if (f.k === 'holo') f.mats.forEach(m => m.color.setHSL((t * 0.05) % 1, 0.3, 0.9));
+    else if (f.k === 'pulse-glow') f.mats[0].opacity = 0.2 + 0.4 * (0.5 + 0.5 * Math.sin(t * 3.4));
+    else if (f.k === 'rainbow-glow') { f.mats[0].color.setHSL((t * 0.15) % 1, 1, 0.55); f.mats[0].opacity = 0.5; }
+  }
+}
+// Felgen
+const _rimMats = new Map();
+function rimMat(col, glow, basic) { const k = col + (glow ? 'g' : '') + (basic ? 'b' : ''); let m = _rimMats.get(k); if (!m) { m = basic ? new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }) : new THREE.MeshPhongMaterial({ color: col, shininess: 90, specular: 0x777777 }); m.userData = m.userData || {}; m.userData.shared = true; _rimMats.set(k, m); } return m; }
+function rimBaseMat(rim) { return rimMat('#0c0d10'); }
+// Felgen-Design (zeigt zu +z); R = Felgenradius
+function rimGroup(rim, R) {
+  const G = new THREE.Group(), mc = rimMat(rim.col), md = rimMat('#0c0d10');
+  const add = (geo, m, x, y, z, rz) => { const o = new THREE.Mesh(geo, m); o.position.set(x || 0, y || 0, z || 0); if (rz) o.rotation.z = rz; G.add(o); return o; };
+  const sp = (n, len, wd, rad, off, m, z) => { const geo = new THREE.BoxGeometry(len, wd, 0.12); for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + (off || 0); add(geo, m, Math.cos(a) * rad, Math.sin(a) * rad, z || 0.02, a); } };
+  add(new THREE.RingGeometry(R * 0.9, R, 24), mc, 0, 0, 0.03);
+  if (rim.style === 'spoke5') { sp(5, R * 0.92, R * 0.24, R * 0.48, 0.3, mc); add(new THREE.CircleGeometry(R * 0.26, 14), mc, 0, 0, 0.06); }
+  else if (rim.style === 'aero') { add(new THREE.CircleGeometry(R * 0.9, 24), mc, 0, 0, 0.02); sp(10, R * 0.3, R * 0.07, R * 0.66, 0, md, 0.04); add(new THREE.RingGeometry(R * 0.3, R * 0.38, 20), md, 0, 0, 0.04); }
+  else if (rim.style === 'mesh') { add(new THREE.RingGeometry(R * 0.55, R * 0.62, 24), mc, 0, 0, 0.03); add(new THREE.RingGeometry(R * 0.28, R * 0.34, 20), mc, 0, 0, 0.03); sp(14, R * 0.9, R * 0.045, R * 0.45, 0.1, mc, 0.02); }
+  else { const geo = new THREE.BoxGeometry(R * 0.92, R * 0.1, 0.12); for (let i = 0; i < 5; i++) for (const d of [-1, 1]) { const a = i / 5 * Math.PI * 2 + d * 0.13; add(geo, mc, Math.cos(a) * R * 0.46, Math.sin(a) * R * 0.46, 0.02, a); } add(new THREE.CircleGeometry(R * 0.2, 12), mc, 0, 0, 0.06); }
+  if (rim.glow) { add(new THREE.RingGeometry(R * 0.82, R * 0.9, 28), rimMat(rim.glow, 1, 1), 0, 0, 0.08); }
+  return G;
 }
 
 // ---- Wetter: Regen, Nässe, Pfützen ----------------------------------------------------------

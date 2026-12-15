@@ -127,6 +127,7 @@ function gfxHtml() {
   return `<div class="arow"><label for="gScale">${tr('gfx_scale')}</label><input type="range" id="gScale" min="50" max="100" step="5" value="${OPT.scale}"><output id="o_gScale">${OPT.scale}%</output></div>
     <label class="chk" for="gShadow"><input type="checkbox" id="gShadow"${OPT.shadow ? ' checked' : ''}> ${tr('gfx_shadow')}</label>
     <label class="chk" for="gFps"><input type="checkbox" id="gFps"${OPT.fps ? ' checked' : ''}> ${tr('gfx_fps')}</label>
+    <div class="arow"><label for="gMenu3d">${tr('gfx_menu3d')}</label><select id="gMenu3d"><option value="0">${tr('gar_off')}</option><option value="1">${tr('gar_on')}</option></select><output></output></div>
     <div class="arow"><label for="gCrowd">${tr('gfx_crowd')}</label><select id="gCrowd"><option value="0">${tr('lvl_low')}</option><option value="1">${tr('lvl_mid')}</option><option value="2">${tr('lvl_high')}</option></select><output></output></div>
     <p class="mute">${tr('gfx_note')}</p>`;
 }
@@ -134,6 +135,7 @@ function bindGfx(root) {
   $('#gScale', root).oninput = e => { OPT.scale = +e.target.value; $('#o_gScale', root).textContent = OPT.scale + '%'; saveOpts(); resize(); };
   $('#gShadow', root).onchange = e => { OPT.shadow = e.target.checked ? 1 : 0; saveOpts(); applyGfx(); };
   $('#gFps', root).onchange = e => { OPT.fps = e.target.checked ? 1 : 0; saveOpts(); };
+  const m3 = $('#gMenu3d', root); m3.value = OPT.menu3d; m3.onchange = e => { OPT.menu3d = +e.target.value; saveOpts(); };
   const c = $('#gCrowd', root); c.value = OPT.crowd; c.onchange = e => { OPT.crowd = +e.target.value; saveOpts(); };
 }
 // Steuerung

@@ -94,7 +94,7 @@ function startSession(o) {
     c.wearK = WEAR_K[OPT.wear]; c.fuel = FUEL_K[OPT.fuel] * (o.laps > 40 ? 25 : 1.75 * o.laps + 2); c.fuelBurn = o.laps > 40 ? 0 : FUEL_K[OPT.fuel] * 1.75 / trk.L;
     c.tyreLife = tyreLifeFor(c);
     c.ai.pitAt = session.laps >= 2 ? clamp((0.28 + Math.random() * 0.22) * session.laps * trk.L, trk.L * 0.6, (session.laps - 1) * trk.L - 1700) : 1e12;
-    if (isP) { player = c; c.bias = SETUP.bias; c.diff = SETUP.diff; applySetupWing(c); if (mine) { c.livery = mine.livery; c.helmet = mine.helmet; } if (o.career && !(career && career.champ) && typeof applyUpgrades === 'function') applyUpgrades(c); }
+    if (isP) { player = c; c.bias = SETUP.bias; c.diff = SETUP.diff; applySetupWing(c); if (mine) { c.livery = mine.livery; c.helmet = mine.helmet; c.rim = mine.rim; } if (o.career && !(career && career.champ) && typeof applyUpgrades === 'function') applyUpgrades(c); }
     cars.push(c);
   }
   if (!player) player = cars[0];
@@ -566,6 +566,7 @@ function frame(ts) {
     if (flow !== 'none') {
       if (gl3d) {
         if (flow !== 'replay') for (const c of cars) updateCarObj(c, dt);
+        { const tf = performance.now() / 1000; for (const c of cars) if (c.obj && c.obj.userData.fx) updateCarFx(c.obj, tf); }
         updateCrowd(flow === 'paused' ? 0 : dt); updateLandmarks(flow === 'paused' ? 0 : dt); if (player && flow !== 'podium') updateSun(player); if (flow === 'podium') updatePodium(dt);
         updateSCObj(RC.sc, performance.now() / 1000); updateWeather(flow === 'paused' ? 0 : dt, player ? player.speed : 0);
         startLightsTick(dt); for (const c of cars) animateCrew(c.slot, c.pit ? (c.pit.stage === 'service' ? 2 : c.pit.stage === 'in' ? 1 : 0) : c.pitReq ? 1 : 0, raceT, dt);

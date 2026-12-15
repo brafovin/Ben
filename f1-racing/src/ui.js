@@ -11,6 +11,8 @@ function showScreen(name) {
   scr = name;
   const id = name === 'intro' ? 'race' : name;
   SCREENS.forEach(s => { $('#' + s).hidden = s !== id; });
+  if (name !== 'eco' && typeof killShow === 'function') killShow();
+  if (name !== 'main' && typeof killMenuShow === 'function') killMenuShow();
   $('#introOv').hidden = name !== 'intro';
   document.body.dataset.scr = name;
   if (name === 'race' || name === 'intro') resize();
@@ -53,14 +55,15 @@ function endIntro() {
 function quitToMain() { flow = 'none'; Aud.stop(); if (window.speechSynthesis) speechSynthesis.cancel(); $('#pauseOv').hidden = true; renderMain(); }
 
 // ---- Hauptmenü ---------------------------------------------------------------------------------
+function shopNote(r) { if (!r) return ''; return `<div class="shopnote">🛒 ${tr('rw_shop_new')}${r.notice.length ? ` <b>★ ${tr('shop_wishhit', { n: r.notice.map(id => itName(CAT[id])).join(', ') })}</b>` : ''}${r.coll.length ? ` <b class="gold">👑 ${tr('rw_coll_new')}</b>` : ''}</div>`; }
 function renderMain() {
   showScreen('main'); flow = 'none';
   const r = $('#main');
   const cc = career && career.round < career.season ? `<button class="mode cont" data-m="continue" type="button"><b>${tr('m_continue')}</b><span>${tr('m_continue_d', { r: career.round + 1, n: career.season, team: TEAMS[career.team].short, pts: playerPts() })}</span></button>` : '';
-  r.innerHTML = `<div class="mainwrap"><header><div class="brand big">Grand<i>·</i>Prix</div><div class="bal" id="balChip"><small>${tr('eco_coins')}</small><b>${fmtCoins(eco().bal)}</b></div><p>${tr('main_sub')}</p></header>
+  r.innerHTML = `<canvas id="menuCv" class="menucv" width="640" height="360"></canvas><div class="mainwrap"><header><div class="brand big">Grand<i>·</i>Prix</div><div class="bal" id="balChip"><small>${tr('eco_coins')}</small><b>${fmtCoins(eco().bal)}</b></div><p>${tr('main_sub')}</p></header>
     <div class="modes m11">${cc}${MODE_LIST.map((m, i) => `<button class="mode" data-m="${m}" type="button" style="--i:${i}"><i>${MODE_ICON[m]}</i><b>${tr('m_' + m)}</b><span>${tr('m_' + m + '_d')}</span></button>`).join('')}
     </div>
-    <div class="opts sec"><button class="pill" data-m="garage" type="button">🏎 ${tr('m_garage')}</button><button class="pill" data-m="shop" type="button">🛒 ${tr('m_shop')}</button><button class="pill" data-m="account" type="button">💶 ${tr('m_account')}</button><button class="pill" data-m="settings" type="button">🎚 ${tr('m_settings')}</button></div>
+    <div class="opts sec">${[['garage', '🏎', 'm_garage'], ['shop', '🛒', 'm_shop'], ['collection', '💎', 'm_collection'], ['profile', '👤', 'm_profile'], ['stats', '📊', 'm_stats'], ['sponsors', '🏷', 'm_sponsors'], ['account', '💶', 'm_account'], ['settings', '🎚', 'm_settings']].map(([k, ic, tk]) => `<button class="pill" data-m="${k}" type="button">${ic} ${tr(tk)}${k === 'shop' && ecoX().shop.pending ? ' <i class="dot"></i>' : ''}</button>`).join('')}</div>
     <div class="opts"><span>${tr('opt_lang')}</span>${LANGS.map(l => `<button class="pill${LANG === l.c ? ' on' : ''}" data-l="${l.c}" type="button">${l.n}</button>`).join('')}
       <label class="chk" for="voiceChk"><input type="checkbox" id="voiceChk"${state.voice ? ' checked' : ''}> ${tr('opt_voice')}</label>
       <label class="chk" for="commChk"><input type="checkbox" id="commChk"${state.comm ? ' checked' : ''}> ${tr('lbl_comm')}</label>
@@ -69,17 +72,18 @@ function renderMain() {
     const m = b.dataset.m;
     if (m === 'continue') showHub();
     else if (m === 'tut') renderTutIntro();
+    else if (m === 'legends') openLegends();
+    else if (m === 'challenge') openChallenges();
     else openSetup(m);
   });
   r.querySelectorAll('.pill[data-l]').forEach(b => b.onclick = () => { setLang(b.dataset.l); renderMain(); });
   r.querySelector('.pill[data-m="intro"]').onclick = startIntro;
-  r.querySelector('.pill[data-m="garage"]').onclick = () => openEco('garage');
-  r.querySelector('.pill[data-m="shop"]').onclick = () => openEco('shop');
-  r.querySelector('.pill[data-m="account"]').onclick = () => openEco('account');
+  ['garage', 'shop', 'collection', 'profile', 'stats', 'sponsors', 'account'].forEach(k => r.querySelector('.pill[data-m="' + k + '"]').onclick = () => openEco(k));
   r.querySelector('.pill[data-m="settings"]').onclick = () => openSettingsMenu();
   $('#voiceChk').onchange = e => { state.voice = e.target.checked; store.set('voice', state.voice ? '1' : '0'); };
   $('#commChk').onchange = e => { state.comm = e.target.checked; store.set('comm', state.comm ? '1' : '0'); };
   const f = r.querySelector('.mode'); if (f) f.focus();
+  if (OPT.menu3d) startMenuShow();
 }
 
 // ---- Audio-Einstellungen --------------------------------------------------------------------------------
@@ -190,7 +194,7 @@ function refreshSetup() {
 }
 function startFromSetup() {
   if (!SEASON_MODES.includes(setupMode)) return launchMode(setupMode);
-  career = { team: state.teamIdx, drv: state.drvIdx, laps: 3, len: state.len, champ: setupMode === 'champ', diff: state.diff, mand: state.mand, tyre: state.tyre, season: state.season, round: 0, pts: {}, tpts: {}, grid: null, wins: 0,
+  career = { team: state.teamIdx, drv: state.drvIdx, laps: 3, len: state.len, champ: setupMode === 'champ' || setupMode === 'sprintchamp' || setupMode === 'rainchamp', kind: setupMode === 'sprintchamp' ? 'sprint' : setupMode === 'rainchamp' ? 'rain' : '', diff: state.diff, mand: state.mand, tyre: state.tyre, season: state.season, round: 0, pts: {}, tpts: {}, grid: null, wins: 0,
     up: { eng: 0, aero: 0, chas: 0, crew: 0 }, carry: 0, seatBase: 0, offers: [], seasonNo: 1, paid: false, weather: state.weather, events: state.events };
   saveCareer(); showHub();
 }
@@ -315,7 +319,7 @@ function showHub() {
       <div class="btns"><button class="btn pri" id="hNext" type="button">${tr('hub_next_season')}</button><button class="btn" id="hNew" type="button">${tr('hub_new')}</button><button class="btn" id="hMenu" type="button">${tr('btn_menu')}</button></div></div>`;
     bind();
     $('#hNext').onclick = () => { Object.assign(career, { round: 0, pts: {}, tpts: {}, grid: null, wins: 0, paid: false, carry: 0, seatBase: 0, offers: [], seasonNo: (career.seasonNo || 1) + 1 }); saveCareer(); showHub(); };
-    $('#hNew').onclick = () => { const m = career.champ ? 'champ' : 'career'; career = null; store.set('career', 'null'); openSetup(m); };
+    $('#hNew').onclick = () => { const m = career.kind === 'sprint' ? 'sprintchamp' : career.kind === 'rain' ? 'rainchamp' : career.champ ? 'champ' : 'career'; career = null; store.set('career', 'null'); openSetup(m); };
     $('#hMenu').onclick = renderMain; return;
   }
   const tdef = TRACKS[career.round];
@@ -335,7 +339,7 @@ function showHub() {
   g.lineJoin = 'round'; g.lineCap = 'round'; g.beginPath(); for (let i = 0; i <= t.N; i += 4) { const k = i % t.N; i ? g.lineTo(ox + t.x[k] * sc, oy + t.y[k] * sc) : g.moveTo(ox + t.x[k] * sc, oy + t.y[k] * sc); } g.closePath();
   g.strokeStyle = '#2b303b'; g.lineWidth = 11; g.stroke(); g.strokeStyle = team.ui; g.lineWidth = 3; g.stroke();
   $('#hQ').onclick = () => { applyCareerState(); startSession({ type: 'quali', trackIdx: tdef.idx, laps: 3, career: true, mode: career.champ ? 'champ' : 'career' }); };
-  $('#hR').onclick = () => { applyCareerState(); startSession({ type: 'race', trackIdx: tdef.idx, laps: cLaps(tdef), grid: q ? career.grid.order : null, career: true, mode: career.champ ? 'champ' : 'career' }); };
+  $('#hR').onclick = () => { applyCareerState(); startSession({ type: 'race', trackIdx: tdef.idx, laps: career.kind === 'sprint' ? sprintLaps(tdef) : cLaps(tdef), sprint: career.kind === 'sprint', weather: career.kind === 'rain' ? 'rain' : undefined, rwMul: career.kind === 'sprint' ? 0.6 : career.kind === 'rain' ? 1.15 : undefined, grid: q ? career.grid.order : null, career: true, mode: career.champ ? 'champ' : 'career' }); };
   $('#hMenu').onclick = renderMain;
 }
 let hubTab = 'drv';
@@ -377,7 +381,7 @@ function raceResults() {
   if (session.career) { rk.forEach((c, i) => { if (c.dnf) return; const p = PTS()[i] || 0; career.pts[c.id] = (career.pts[c.id] || 0) + p; career.tpts = career.tpts || {}; career.tpts[c.team.id] = (career.tpts[c.team.id] || 0) + p; }); if (myPos === 1 && !player.dnf) career.wins++; career.round++; career.grid = null; career.offers = []; saveCareer(); }
   // Prämien auf das Spielerkonto
   const ctx = { rw: session.rwMul, pos: myPos, laps: session.laps, diff: state.diff, pole: !!session.grid && player.startPos === 1, fl: fl === player, overs: player.overs || 0, clean: !player.dirty && !player.penalty && !player.dnf, start: player.startPos || myPos, track: trk.def.country, dnf: player.dnf, rain: !!session.rainSeen };
-  const reward = ecoRaceReward(ctx); ecoStats(ctx);
+  const reward = ecoRaceReward(ctx); ecoStats(ctx); legendCheck(reward, myPos);
   if (session.career && !career.champ && career.round >= 2 && (career.round === Math.floor(career.season / 2) || career.round >= career.season)) { genOffers(); saveCareer(); }
   const total = reward.reduce((a, x) => a + x[1], 0);
   const r = $('#results'); r.style.setProperty('--team', player.color === '#0b0c10' ? '#8a93a6' : player.color);
@@ -390,7 +394,7 @@ function raceResults() {
   const title = player.dnf ? tr('res_retired') : myPos === 1 ? tr('res_win') : myPos === 2 ? tr('res_second') : myPos === 3 ? tr('res_podium') : tr('res_place', { p: myPos });
   const rec = !player.dnf && player.bestLap && (!trk.best || player.bestLap < trk.best) ? ' · ' + tr('res_record') : '';
   const isC = session.career;
-  const rewHtml = `<div class="reward"><h3>${tr('rw_title')}</h3>${reward.map(x => `<div><span>${tr(x[0])} <small>${x[2] || ''}</small></span><b>+${fmtCoins(x[1])}</b></div>`).join('')}<div class="tot"><span>${tr('rw_total')}</span><b>+${fmtCoins(total)}</b></div></div>`;
+  const rewHtml = `<div class="reward"><h3>${tr('rw_title')}</h3>${reward.map(x => `<div><span>${tr(x[0])} <small>${x[2] || ''}</small></span><b>+${fmtCoins(x[1])}</b></div>`).join('')}<div class="tot"><span>${tr('rw_total')}</span><b>+${fmtCoins(total)}</b></div>${shopNote(reward.shop)}</div>`;
   r.innerHTML = `<div class="res"><h1>${title}</h1>
     <p class="sub">${trk.def.country} · ${trk.def.circuit} · ${session.laps} ${tr('lbl_laps')} · ${player.drv.first} ${player.drv.last}, ${player.team.name} · ${tr('res_best_lap')} ${fmtLap(player.bestLap)}${rec}${player.penalty ? ' · ' + tr('res_penalty', { s: player.penalty }) : ''}</p>
     <div class="podium">${podHtml}</div>${rewHtml}

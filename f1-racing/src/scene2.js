@@ -118,7 +118,8 @@ function startPodium(rk) {
   // Konfetti
   const nC = 260, conf = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.1, 1.8), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), nC);
   const cc = new THREE.Color(); POD.cp = [];
-  for (let i = 0; i < nC; i++) { cc.setHSL(Math.random(), 0.9, 0.55); conf.setColorAt(i, cc); POD.cp.push({ x: (Math.random() - 0.5) * 120, y: Math.random() * 90, z: (Math.random() - 0.5) * 80, vy: 8 + Math.random() * 10, r: Math.random() * 6, rv: 2 + Math.random() * 5 }); }
+  const an = typeof ecoLook === 'function' ? ecoLook().anim : null;   // gekaufte Sieges-Animation färbt das Konfetti
+  for (let i = 0; i < nC; i++) { if (an) { if (an.kind === 'golden') cc.setHSL(0.11 + Math.random() * 0.04, 0.95, 0.45 + Math.random() * 0.25); else { cc.set(i % 2 ? an.c1 : an.c2); cc.offsetHSL(0, 0, (Math.random() - 0.5) * 0.25); } } else cc.setHSL(Math.random(), 0.9, 0.55); conf.setColorAt(i, cc); POD.cp.push({ x: (Math.random() - 0.5) * 120, y: Math.random() * 90, z: (Math.random() - 0.5) * 80, vy: 8 + Math.random() * 10, r: Math.random() * 6, rv: 2 + Math.random() * 5 }); }
   conf.frustumCulled = false; g.add(conf); POD.conf = conf;
   SC.scene.add(g); cars.forEach(c => { if (c.obj) c.obj.visible = false; });
   crowdCheer(1);

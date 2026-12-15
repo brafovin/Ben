@@ -1,5 +1,5 @@
 // ---- Renneinstellungen, Tastenbelegung, Wetter-Takt, Strafen ---------------------------
-const OPT_DEF = { aiAgg: 2, aiPace: 100, dmg: 2, fw: 1, tdmg: 1, pen: 2, lim: 1, sc: 2, vsc: 1, len: '3', wear: 2, fuel: 2, shadow: 1, fps: 0, scale: 100, crowd: 2 };
+const OPT_DEF = { aiAgg: 2, aiPace: 100, dmg: 2, fw: 1, tdmg: 1, pen: 2, lim: 1, sc: 2, vsc: 1, len: '3', wear: 2, fuel: 2, shadow: 1, fps: 0, scale: 100, crowd: 2, menu3d: 1 };
 const OPT = Object.assign({}, OPT_DEF);
 function loadOpts() { try { Object.assign(OPT, JSON.parse(store.get('opts', '{}'))); } catch (e) { /* Standardwerte */ } }
 function saveOpts() { store.set('opts', JSON.stringify(OPT)); }
@@ -8,7 +8,7 @@ const DIFF = [0.8, 0.87, 0.93, 0.975, 1.0];                 // KI-Schwierigkeit:
 // Rennlänge: Anteil der echten Rennlänge (ca. 305 km, Monaco 260 km)
 const realLaps = tdef => Math.round((tdef.id === 'monaco' ? 260 : 305) / tdef.km);
 function lapsFor(len, tdef) { len = String(len); if (len[0] === 'p') return Math.max(1, Math.round(realLaps(tdef) * +len.slice(1) / 100)); return Math.max(1, +len || 3); }
-const LEN_OPTS = ['1', '2', '3', '5', '10', 'p5', 'p10', 'p25', 'p50', 'p100'];
+const LEN_OPTS = Array.from({ length: 30 }, (_, i) => String(i + 1)).concat(['35', '40', '45', '50', '60', '70', '80', '100', 'p5', 'p10', 'p25', 'p50', 'p75', 'p100']);
 
 // ---- Tastenbelegung (frei belegbar) -----------------------------------------------------------
 const KB_DEF = {
