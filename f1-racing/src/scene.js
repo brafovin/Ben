@@ -32,6 +32,8 @@ function resize3D(w, h, dpr) {
 
 function disposeWorld() {
   if (!SC.W) return;
+  if (SC.W.rain) { SC.cam.remove(SC.W.rain.mesh); SC.W.rain.mesh.geometry.dispose(); SC.W.rain.mesh.material.dispose(); }
+  SC.r.domElement.style.filter = '';
   SC.scene.remove(SC.W.group);
   SC.W.group.traverse(o => {
     if (o.geometry) o.geometry.dispose();
@@ -107,6 +109,7 @@ function makeHash(trk) {
 // ---- Welt aufbauen -----------------------------------------------------------
 function buildWorld(trk, tdef) {
   disposeWorld();
+  window.__tod = tdef.tod;
   const th = THEMES[tdef.tod], N = trk.N, ds = trk.ds, w2 = trk.w / 2;
   const g = new THREE.Group(); SC.scene.add(g);
   const rand = rng(tdef.idx * 7919 + 13);
@@ -117,7 +120,7 @@ function buildWorld(trk, tdef) {
   SC.scene.background = canvasTex(4, 256, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, th.sky[0]); gr.addColorStop(0.62, th.sky[1]); gr.addColorStop(1, th.sky[2]); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
   SC.scene.fog = new THREE.Fog(th.fog, th.fn, th.ff);
   const sun = new THREE.DirectionalLight(th.sun, th.si); sun.position.set(-300, 700, 250); g.add(sun);
-  g.add(new THREE.HemisphereLight(th.hs, th.hg, th.hi));
+  const hemi = new THREE.HemisphereLight(th.hs, th.hg, th.hi); g.add(hemi); W.sun = sun; W.hemi = hemi; W.wxK = 0; W.pudA = 0;
 
   // Boden
   const cx = trk.width / 2, cz = trk.height / 2, GS = Math.max(trk.width, trk.height) + 9000;
@@ -136,7 +139,7 @@ function buildWorld(trk, tdef) {
     c.fillStyle = '#e8e8ec'; c.fillRect(w * 0.012, 0, w * 0.022, h); c.fillRect(w * 0.966, 0, w * 0.022, h);
   }, 1, 1);
   asphaltTex.wrapS = asphaltTex.wrapT = THREE.RepeatWrapping;
-  const asphalt = flatRibbon(trk, { i0: 0, i1: N, step: 2, fA: () => -w2, fB: () => w2, y: 0.08, mat: new THREE.MeshLambertMaterial({ map: asphaltTex }), vs: 70 });
+  const asphalt = flatRibbon(trk, { i0: 0, i1: N, step: 2, fA: () => -w2, fB: () => w2, y: 0.08, mat: W.asphaltMat = new THREE.MeshPhongMaterial({ map: asphaltTex, shininess: 70, specular: 0x000000 }), vs: 70 });
   g.add(asphalt);
   const kerbMat = new THREE.MeshLambertMaterial({ vertexColors: true });
   const kc = k => k % 2 ? [0.84, 0.14, 0.17] : [0.95, 0.95, 0.96];
@@ -187,6 +190,14 @@ function buildWorld(trk, tdef) {
 
   buildPit(W, trk, tdef, g);
   buildScenery(W, trk, tdef, g, hash, nearOther, rand, th);
+  // Wasserlachen (nur sichtbar bei Starkregen)
+  W.pudMat = new THREE.MeshPhongMaterial({ color: 0x1a2a46, transparent: true, opacity: 0, shininess: 160, specular: 0xaabbdd, depthWrite: false });
+  for (const p of (WX.puddles || [])) {
+    const a = Math.floor(p.s0 / ds), b = Math.floor(p.s1 / ds);
+    g.add(flatRibbon(trk, { i0: a, i1: b, step: 2, fA: () => -w2 * 0.92, fB: () => w2 * 0.92, y: 0.16, mat: W.pudMat, vs: 200 }));
+  }
+  makeRain(W);
+  W.sc = makeSCModel(); g.add(W.sc); W.sc.visible = false;
   return W;
 }
 
@@ -369,8 +380,11 @@ function buildScenery(W, trk, tdef, g, hash, nearOther, rand, th) {
 // ---- Fahrzeugmodelle ----------------------------------------------------------
 function makeCarModel(c, isPlayer) {
   const g = new THREE.Group();
-  const col = new THREE.Color(c.color), acc = new THREE.Color(c.accent);
-  const mBody = new THREE.MeshPhongMaterial({ color: col, shininess: 70, specular: 0x555555 });
+  const lv = c.livery;
+  const col = new THREE.Color(lv ? lv.main : c.color), acc = new THREE.Color(lv ? lv.acc : c.accent), sec = new THREE.Color(lv ? lv.sec : c.color);
+  const mBody = new THREE.MeshPhongMaterial({ color: lv && lv.pat && lv.pat !== 'none' ? 0xffffff : col, shininess: 70, specular: 0x555555 });
+  if (lv && lv.pat && lv.pat !== 'none') mBody.map = liveryTexture(lv);
+  const mSec = new THREE.MeshPhongMaterial({ color: sec, shininess: 70, specular: 0x555555 });
   const mAcc = new THREE.MeshPhongMaterial({ color: acc, shininess: 40 });
   const mDark = new THREE.MeshLambertMaterial({ color: 0x141519 });
   const mTyre = new THREE.MeshLambertMaterial({ color: 0x0e0e10 });
@@ -378,18 +392,18 @@ function makeCarModel(c, isPlayer) {
   box(40, 0.9, 15, 1, 1.5, 0, mDark);                                  // Unterboden
   box(24, 4.2, 5.8, 3, 4, 0, mBody);                                    // Monocoque
   const nose = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 2.5, 19, 8), mBody); nose.rotation.z = -Math.PI / 2; nose.position.set(23, 3.5, 0); g.add(nose);
-  box(15, 3.6, 4.2, -4, 3.6, 5.4, mBody); box(15, 3.6, 4.2, -4, 3.6, -5.4, mBody); // Seitenkästen
+  box(15, 3.6, 4.2, -4, 3.6, 5.4, lv ? mSec : mBody); box(15, 3.6, 4.2, -4, 3.6, -5.4, lv ? mSec : mBody); // Seitenkästen
   box(18, 3.6, 4.4, -10, 5.6, 0, mBody);                                // Motorabdeckung
   box(5, 3.2, 3.4, -1, 7.6, 0, mDark);                                  // Airbox
   box(13, 4.4, 0.5, -15.5, 8.2, 0, mAcc);                               // Finne
   box(6, 0.7, 3.4, 3.5, 6.3, 0, mDark);                                 // Cockpit
   box(3.4, 0.4, 3.2, 8, 5.2, 0, mAcc);
-  const helmet = new THREE.Mesh(new THREE.SphereGeometry(1.8, 10, 8), mAcc); helmet.position.set(2.6, 7.6, 0); g.add(helmet);
+  const helmet = new THREE.Mesh(new THREE.SphereGeometry(1.8, 10, 8), c.helmet ? new THREE.MeshPhongMaterial({ color: c.helmet.main, shininess: 90 }) : mAcc); helmet.position.set(2.6, 7.6, 0); g.add(helmet);
   const halo = new THREE.Mesh(new THREE.TorusGeometry(2.9, 0.32, 5, 12, Math.PI), mDark); halo.rotation.set(Math.PI / 2, 0, 0); halo.rotation.z = Math.PI / 2; halo.position.set(3.4, 7.6, 0); g.add(halo);
   box(0.5, 2.6, 0.5, 9.2, 6.2, 0, mDark);
   // Frontflügel
-  box(4.5, 0.5, 21, 25.5, 1.8, 0, mDark); box(3.2, 0.5, 19, 22.4, 2.9, 0, mAcc);
-  box(6, 3.4, 0.5, 24.5, 3, 10.6, mBody); box(6, 3.4, 0.5, 24.5, 3, -10.6, mBody);
+  const fw = [box(4.5, 0.5, 21, 25.5, 1.8, 0, mDark), box(3.2, 0.5, 19, 22.4, 2.9, 0, mAcc),
+    box(6, 3.4, 0.5, 24.5, 3, 10.6, mBody), box(6, 3.4, 0.5, 24.5, 3, -10.6, mBody)];
   // Heckflügel
   box(5.5, 0.7, 17, -22, 10, 0, mDark); box(3.6, 0.6, 16, -21.6, 7.6, 0, mAcc);
   box(8, 7.4, 0.5, -21.5, 8.6, 8.6, mBody); box(8, 7.4, 0.5, -21.5, 8.6, -8.6, mBody);
@@ -422,7 +436,7 @@ function makeCarModel(c, isPlayer) {
   const wl = new THREE.Mesh(new THREE.BoxGeometry(0.9, 2.8, 1.4), mDark); wl.position.z = 3; wInner.add(wl); const wr = wl.clone(); wr.position.z = -3; wInner.add(wr);
   const scr = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.2, 2.4), new THREE.MeshBasicMaterial({ color: 0x35ff8a })); scr.position.set(-0.4, 0.2, 0); wInner.add(scr);
   wheelG.visible = false;
-  g.userData = { wheels, rings, helmet, wheelG, wInner, spin: 0 };
+  g.userData = { wheels, rings, helmet, wheelG, wInner, spin: 0, fw };
   g.traverse(o => { o.matrixAutoUpdate = true; });
   SC.W.group.add(g);
   c.obj = g;
@@ -432,10 +446,12 @@ function setTyreColor(c) { if (c.obj) c.obj.userData.rings.forEach(m => m.color.
 function updateCarObj(c, dt, isPlayerCockpit) {
   const g = c.obj; if (!g) return;
   g.position.set(c.x, 0, c.y); g.rotation.y = -c.a;
+  g.rotation.z = c.dnf ? 0.22 : 0; if (c.out) { g.visible = false; return; }
   const u = g.userData, ang = c.vf * dt / 3.1;
   u.spin -= ang;
   for (const k in u.wheels) { const w = u.wheels[k]; w.spin.rotation.z = u.spin; if (w.front) w.steer.rotation.y = -c.steer * 0.5; }
   u.wInner.rotation.x = c.steer * 1.4;
+  u.wheels.rl.steer.scale.y = c.punct ? 0.78 : 1;
 }
 
 // ---- Kameras ---------------------------------------------------------------------
@@ -480,4 +496,81 @@ function animateCrew(slot, active, t) {
     m.position.y = active ? Math.abs(Math.sin(t * 9 + k * 1.7)) * 3 : 0;
     m.position.x = b.x + (active ? (k < 2 ? 1 : -1) * 5 + Math.sin(t * 6 + k) * 2 : 0);
   });
+}
+
+
+// ---- Lackierung ----------------------------------------------------------------------------
+function liveryTexture(lv) {
+  return canvasTex(128, 128, (g, w, h) => {
+    g.fillStyle = lv.main; g.fillRect(0, 0, w, h);
+    const band = (a, b, col) => { g.fillStyle = col; g.fillRect(0, a * h, w, (b - a) * h); };
+    if (lv.pat === 'stripe') band(0.41, 0.59, lv.acc);
+    else if (lv.pat === 'dual') { band(0.28, 0.37, lv.acc); band(0.63, 0.72, lv.acc); }
+    else if (lv.pat === 'split') band(0.5, 1, lv.sec);
+    else if (lv.pat === 'checker') { const n = 8; for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) { g.fillStyle = (i + j) % 2 ? lv.acc : lv.sec; g.fillRect(i * w / n, h * (0.36 + j * 0.095), w / n, h * 0.095); } }
+    else if (lv.pat === 'chevron') { g.fillStyle = lv.acc; for (let i = -1; i < 6; i++) { g.beginPath(); g.moveTo(i * 26, 0); g.lineTo(i * 26 + 13, h / 2); g.lineTo(i * 26, h); g.lineTo(i * 26 + 8, h); g.lineTo(i * 26 + 21, h / 2); g.lineTo(i * 26 + 8, 0); g.fill(); } }
+  });
+}
+
+// ---- Wetter: Regen, Nässe, Pfützen ----------------------------------------------------------
+function makeRain(W) {
+  const n = 1400, pos = new Float32Array(n * 6), base = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { base[i * 3] = (Math.random() - 0.5) * 140; base[i * 3 + 1] = Math.random() * 90 - 45; base[i * 3 + 2] = -6 - Math.random() * 230; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const m = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xb9c7dc, transparent: true, opacity: 0, depthWrite: false, fog: false }));
+  m.frustumCulled = false; m.visible = false; SC.cam.add(m);
+  W.rain = { mesh: m, base, n, t: 0 };
+}
+function updateWeather(dt, spd) {
+  const W = SC.W; if (!W) return;
+  const k = clamp(WX.rain + WX.wet * 0.45, 0, 1), th = W.th;
+  W.wxK += (k - W.wxK) * Math.min(1, dt * 2);
+  const wk = W.wxK;
+  if (W.asphaltMat) { W.asphaltMat.color.setScalar(1 - 0.5 * clamp(WX.wet, 0, 1)); W.asphaltMat.specular.setScalar(0.42 * clamp(WX.wet, 0, 1)); }
+  const pt = WX.puddleOn ? clamp((WX.wet - 0.5) * 2.4, 0, 0.7) : 0; W.pudA += (pt - W.pudA) * Math.min(1, dt * 1.5); W.pudMat.opacity = W.pudA;
+  const lf = { day: 1, dusk: 0.6, night: 0.22 }[window.__tod || 'day'] || 1;
+  const gray = new THREE.Color(0x6d7782).multiplyScalar(lf);
+  SC.scene.fog.color.copy(new THREE.Color(th.fog)).lerp(gray, 0.65 * wk);
+  SC.scene.fog.near = th.fn * (1 - 0.55 * wk); SC.scene.fog.far = th.ff * (1 - 0.5 * wk);
+  W.sun.intensity = th.si * (1 - 0.65 * wk); W.hemi.intensity = th.hi * (1 - 0.18 * wk);
+  const cvs = SC.r.domElement, f = wk > 0.04 ? 'saturate(' + (1 - 0.4 * wk).toFixed(2) + ') brightness(' + (1 - 0.14 * wk).toFixed(2) + ')' : '';
+  if (cvs.style.filter !== f) cvs.style.filter = f;
+  // Regen
+  const R = W.rain, show = WX.rain > 0.04;
+  R.mesh.visible = show;
+  if (show) {
+    R.mesh.material.opacity = Math.min(0.55, 0.12 + WX.rain * 0.5);
+    R.t += dt; const pos = R.mesh.geometry.attributes.position.array, fall = 70 + 40 * WX.rain, slant = clamp(spd / 700, 0, 1) * 26, len = 3 + WX.rain * 4;
+    for (let i = 0; i < R.n; i++) {
+      let y = R.base[i * 3 + 1] - (fall * 0.75) * dt; if (y < -45) y += 90; R.base[i * 3 + 1] = y;
+      const x = R.base[i * 3], z = R.base[i * 3 + 2], o = i * 6;
+      pos[o] = x; pos[o + 1] = y; pos[o + 2] = z; pos[o + 3] = x; pos[o + 4] = y - len; pos[o + 5] = z + slant * 0.25 * len / 6;
+    }
+    R.mesh.geometry.attributes.position.needsUpdate = true;
+  }
+}
+
+// ---- Safety Car -------------------------------------------------------------------------------
+function makeSCModel() {
+  const g = new THREE.Group();
+  const body = new THREE.MeshPhongMaterial({ color: 0xffc400, shininess: 80 }), dark = new THREE.MeshLambertMaterial({ color: 0x15171c });
+  const add = (w, h, d, x, y, z, m) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); g.add(o); return o; };
+  add(50, 5, 20, 0, 6, 0, body); add(26, 5, 17, -4, 10.5, 0, body); add(14, 3.4, 18, -6, 11.4, 0, dark);
+  add(4, 1.4, 22, -22, 11, 0, dark); add(3, 3, 18, 24, 5, 0, dark);
+  const lm = new THREE.MeshBasicMaterial({ color: 0xff8800 });
+  const l1 = add(3, 1.8, 6, -6, 13.8, 5, lm), l2 = add(3, 1.8, 6, -6, 13.8, -5, lm);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 4, 12), dark); w.rotation.x = Math.PI / 2; w.position.set(sx * 17, 4.2, sz * 10.5); g.add(w); }
+  g.userData = { lm };
+  return g;
+}
+function updateSCObj(sc, t) {
+  const W = SC.W; if (!W || !W.sc) return;
+  W.sc.visible = !!sc; if (!sc) return;
+  W.sc.position.set(sc.x, 0, sc.y); W.sc.rotation.y = -sc.a;
+  W.sc.userData.lm.color.setHex(Math.floor(t * 6) % 2 ? 0xff8800 : 0x331a00);
+}
+function updateDamageVisual(c) {
+  if (!c.obj) return; const fw = c.obj.userData.fw, d = c.dmgFW;
+  fw[0].scale.z = 1 - 0.38 * d; fw[1].scale.z = 1 - 0.3 * d; fw[1].rotation.x = 0.35 * d;
+  fw[2].visible = d < 0.45; fw[3].visible = d < 0.75; fw[0].position.x = 25.5 - 3 * d; fw[0].rotation.z = 0.12 * d;
 }

@@ -4,6 +4,8 @@
   <section id="setup" class="screen" hidden></section>
   <section id="hub" class="screen scroll" hidden></section>
   <section id="tut" class="screen scroll" hidden></section>
+  <section id="eco" class="screen scroll" hidden></section>
+  <div id="audSet" class="ov" hidden></div>
 
   <section id="race" class="screen" hidden>
     <canvas id="cv"></canvas>
@@ -15,6 +17,7 @@
       <div class="u" id="spdUnit">km/h</div>
       <div id="rev"></div>
       <div id="pedals"><i class="th"><b id="pTh"></b></i><i class="br"><b id="pBr"></b></i></div>
+      <div id="warn"></div>
       <div id="tyreRow"><b id="tyreDot">M</b><i class="wear"><u id="wearFill"></u></i><span id="nextTyre"></span></div>
     </div>
     <div id="mini" class="hud"><canvas id="miniCv" width="190" height="150"></canvas></div>
@@ -23,6 +26,11 @@
     <div id="toast" class="hud"></div>
     <div id="radio" class="hud"></div>
     <div id="pitBox" class="hud pit" hidden></div>
+    <div id="wx" class="hud" hidden></div>
+    <div id="rcBanner" class="hud" hidden></div>
+    <div id="battle" class="hud"></div>
+    <div id="tvline" class="hud"></div>
+    <div id="replayOv" class="hud" hidden></div>
     <div id="tutBox" class="hud" hidden></div>
     <div id="wrong" class="hud" hidden>!</div>
     <div id="camLbl" class="hud"></div>
@@ -39,6 +47,7 @@
         <button id="resumeBtn" class="btn pri" type="button"></button>
         <button id="restartBtn" class="btn" type="button"></button>
         <button id="endBtn" class="btn" type="button" hidden></button>
+        <button id="audBtn" class="btn" type="button">Audio</button>
         <button id="quitBtn" class="btn" type="button"></button>
       </div>
     </div>

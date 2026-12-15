@@ -23,7 +23,7 @@ echo '</head>'
 echo '<body>'
 cat src/body.html
 echo '<script>'
-cat src/i18n.js src/data.js src/track.js src/sim.js src/scene.js src/game.js src/ui.js
+cat src/i18n.js src/i18n2.js src/data.js src/track.js src/sim.js src/rc.js src/scene.js src/audio.js src/broadcast.js src/shop.js src/game.js src/ui.js
 echo '</script>'
 echo '</body>'
 echo '</html>'
