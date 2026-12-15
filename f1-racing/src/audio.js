@@ -14,6 +14,12 @@ const PROG_MAJ = { ch: [[60, 64, 67], [53, 57, 60], [55, 59, 62], [60, 64, 67]],
 const ARP_PAT = [0, 1, 2, 1, 0, 2, 1, 2, 0, 1, 2, 3, 2, 1, 0, 1];
 const BASS_PAT = [0, -1, 12, -1, 0, -1, 7, -1, 0, -1, 12, -1, 7, -1, 5, -1];
 
+const ENG_PROFILE = {
+  ferrari: { p: 1.0, m: [1, .46, .30, .24], b: 1.12 }, mclaren: { p: .96, m: [1, .28, .50, .10], b: .95 }, redbull: { p: 1.06, m: [1, .52, .34, .30], b: 1.18 },
+  mercedes: { p: .94, m: [1, .24, .54, .08], b: .92 }, rb: { p: 1.04, m: [1, .50, .36, .28], b: 1.14 }, alpine: { p: .97, m: [1, .30, .46, .12], b: 1.0 },
+  aston: { p: 1.02, m: [1, .38, .40, .20], b: 1.06 }, williams: { p: .99, m: [1, .26, .52, .10], b: .96 }, haas: { p: .985, m: [1, .44, .32, .22], b: 1.08 },
+  audi: { p: .975, m: [1, .34, .46, .28], b: 1.02 }, cadillac: { p: 1.012, m: [1, .42, .34, .24], b: 1.1 },
+};
 const Aud = {
   ctx: null, muted: false, paused: false, rep: false, battle: 0, moodName: 'menu', running: false,
   vol: { master: 0.8, menu: 0.55, race: 0.4, engine: 0.8, radio: 0.9, amb: 0.7, sfx: 0.8, comm: 0.9 },
@@ -61,13 +67,18 @@ const Aud = {
   // ---- Motoren ----------------------------------------------------------------------------------------
   voice(out, o) {
     const c = this.ctx, f = c.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 1.4; f.frequency.value = 1200;
-    const g = c.createGain(); g.gain.value = 0; const mix = [1, .32, .42, .16];
-    const types = ['sawtooth', 'square', 'sawtooth', 'triangle'], os = types.map((ty, i) => { const x = c.createOscillator(); x.type = ty; const m = c.createGain(); m.gain.value = mix[i]; x.connect(m); m.connect(f); x.start(); return x; });
+    const g = c.createGain(); g.gain.value = 0; const mix = [1, .32, .42, .16], mg = [];
+    const types = ['sawtooth', 'square', 'sawtooth', 'triangle'], os = types.map((ty, i) => { const x = c.createOscillator(); x.type = ty; const m = c.createGain(); m.gain.value = mix[i]; mg.push(m); x.connect(m); m.connect(f); x.start(); return x; });
     f.connect(g);
     let pan = null; if (o && o.pan && c.createStereoPanner) { pan = c.createStereoPanner(); g.connect(pan); pan.connect(out); } else g.connect(out);
-    return { os, f, g, pan };
+    return { os, f, g, pan, mg, pm: 1, bm: 1, tid: null };
   },
-  setF0(v, f0, t, tc) { v.os[0].frequency.setTargetAtTime(f0, t, tc); v.os[1].frequency.setTargetAtTime(f0 * 2.004, t, tc); v.os[2].frequency.setTargetAtTime(f0 * 0.5, t, tc); v.os[3].frequency.setTargetAtTime(f0 * 3.01, t, tc); },
+  // Jeder Rennstall bekommt einen eigenen Klang: Tonhöhe, Obertöne, Helligkeit
+  setTimbre(v, tid) {
+    if (v.tid === tid) return; v.tid = tid; const P = ENG_PROFILE[tid] || ENG_PROFILE.ferrari, t = this.ctx.currentTime;
+    v.pm = P.p; v.bm = P.b; P.m.forEach((x, i) => v.mg[i].gain.setTargetAtTime(x, t, 0.05));
+  },
+  setF0(v, f0, t, tc) { f0 *= v.pm || 1; v.os[0].frequency.setTargetAtTime(f0, t, tc); v.os[1].frequency.setTargetAtTime(f0 * 2.004, t, tc); v.os[2].frequency.setTargetAtTime(f0 * 0.5, t, tc); v.os[3].frequency.setTargetAtTime(f0 * 3.01, t, tc); },
   buildEngine() {
     const c = this.ctx; this.eng = this.voice(this.bus.engine);
     const oppBus = c.createGain(); oppBus.gain.value = 0.55; oppBus.connect(this.bus.engine);
@@ -86,6 +97,9 @@ const Aud = {
     n.grav = this.noiseVoice(this.bus.sfx, 'bandpass', 700, 0.7);
     n.wind = this.noiseVoice(this.bus.amb, 'lowpass', 800, 0.5);
     n.rain = this.noiseVoice(this.bus.amb, 'highpass', 3200, 0.5);
+    n.spray = this.noiseVoice(this.bus.sfx, 'bandpass', 2400, 0.7);
+    n.wetT = this.noiseVoice(this.bus.sfx, 'bandpass', 4200, 1.6);
+    n.splash = this.noiseVoice(this.bus.sfx, 'lowpass', 900, 0.6);
     n.crowd = this.noiseVoice(this.bus.amb, 'bandpass', 550, 0.6);
     n.radiobed = this.noiseVoice(this.bus.radio, 'bandpass', 1900, 1.1);
     // Curb-Rumpeln: tiefer Ton, mit 17-Hz-Pulsen moduliert
@@ -110,8 +124,9 @@ const Aud = {
     this.rpmOff *= Math.exp(-dt * 9); this.shiftT -= dt;
     this.rpm += (clamp(tgt + this.rpmOff, 0.1, 1.05) - this.rpm) * (1 - Math.exp(-dt * 22));
     const f0 = 80 + this.rpm * 430;
+    this.setTimbre(this.eng, p.team.id);
     this.setF0(this.eng, f0, t, 0.025);
-    this.eng.f.frequency.setTargetAtTime(450 + this.rpm * 1500 + p.pt * 900 + (camIdx === 3 ? 300 : 0), t, 0.05);
+    this.eng.f.frequency.setTargetAtTime((450 + this.rpm * 1500 + p.pt * 900 + (camIdx === 3 ? 300 : 0)) * this.eng.bm, t, 0.05);
     const eg = run ? (0.05 + 0.12 * p.pt + 0.05 * this.rpm) * camF * (this.shiftT > 0 ? 0.4 : 1) : 0;
     this.eng.g.gain.setTargetAtTime(eg, t, 0.04);
     // Turbo und Schubumkehr
@@ -129,6 +144,12 @@ const Aud = {
     const gg = run && (p.surf === 'grass' || p.surf === 'gravel') && p.speed > 25 ? clamp(p.speed / 300, 0, 1) * (p.surf === 'gravel' ? 0.34 : 0.18) * (0.6 + 0.4 * Math.random()) : 0;
     n.grav.g.gain.setTargetAtTime(gg, t, 0.04);
     n.rain.g.gain.setTargetAtTime(run ? (WX.rain * 0.16 + WX.wet * sf * 0.12) * (camIdx === 1 ? 1.4 : 1) : 0, t, 0.3);
+    // Regen: Tropfen auf Helm und Cockpit, aufgewirbeltes Wasser, nasse Reifen, Pfützen
+    const wetK = run ? WX.wet : 0;
+    n.spray.g.gain.setTargetAtTime(wetK > 0.12 ? clamp(wetK, 0, 1) * clamp(p.speed / p.vmax, 0, 1) * 0.3 * (camIdx === 1 ? 0.8 : 1.1) : 0, t, 0.15); n.spray.f.frequency.setTargetAtTime(1800 + sf * 2200, t, 0.2);
+    n.wetT.g.gain.setTargetAtTime(wetK > 0.12 && p.speed > 40 ? clamp(wetK, 0, 1) * 0.1 * (0.5 + sf) : 0, t, 0.15);
+    n.splash.g.gain.setTargetAtTime(run && p.inPud && p.speed > 60 ? 0.3 : 0, t, 0.08);
+    if (run && WX.rain > 0.08 && camIdx >= 1 && Math.random() < dt * (10 + WX.rain * 70)) this.burst(this.bus.amb, 'bandpass', 2800 + Math.random() * 3500, 6, 0.001, 0.002, 0.035, (0.04 + WX.rain * 0.08) * (camIdx === 1 ? 1.5 : 0.9));
     // Publikum (laut an der Start-/Zielgeraden)
     const rs = relS(trk, p.idx), prox = clamp(1 - Math.abs(rs) / 900, 0, 1);
     n.crowd.g.gain.setTargetAtTime(run && session.type === 'race' ? 0.02 + 0.06 * prox + (RC.mode === 'green' ? 0 : 0.01) : 0, t, 0.4);
@@ -143,8 +164,8 @@ const Aud = {
       const o = e.o, d = Math.max(20, e.d), ux = e.dx / d, uy = e.dy / d;
       const vr = (o.vx - p.vx) * ux + (o.vy - p.vy) * uy, dop = 2744 / (2744 + vr);
       const rpm = this.rpmOf(o), fo = (80 + rpm * 430) * dop;
-      this.setF0(v, fo, t, 0.05);
-      v.f.frequency.setTargetAtTime(500 + (1 - d / 1100) * 1500 + rpm * 800, t, 0.08);
+      this.setTimbre(v, o.team.id); this.setF0(v, fo, t, 0.05);
+      v.f.frequency.setTargetAtTime((500 + (1 - d / 1100) * 1500 + rpm * 800) * v.bm, t, 0.08);
       const gv = Math.pow(clamp(1 - d / 1100, 0, 1), 1.7) * (0.22 + 0.78 * o.pt) * (o.pit ? 0.5 : 1) * 0.5;
       v.g.gain.setTargetAtTime(gv, t, 0.07);
       if (v.pan) v.pan.pan.setTargetAtTime(clamp((-pf[1] * e.dx + pf[0] * e.dy) / 260, -1, 1), t, 0.06);

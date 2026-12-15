@@ -8,10 +8,13 @@ function wxInit(mode, tdef, laps, trk) {
   WX.mode = mode; WX.rain = 0; WX.wet = 0; WX.puddleOn = false; WX.puddles = []; WX.plan = null; WX.announced = {};
   WX.temp = ({ day: 36, dusk: 29, night: 23 })[tdef.tod] + (tdef.env === 'desert' ? 6 : 0) + Math.round((Math.random() - 0.5) * 4);
   const dur = laps * trk.L / 420;
-  if (mode === 'rain') {
+  WX.wind.spd = 1 + Math.random() * 7; WX.wind.dir = Math.random() * 6.283; WX.wind.tSpd = WX.wind.spd; WX.wind.tDir = WX.wind.dir;
+  if (mode === 'drizzle') {
+    WX.plan = { t0: dur * (0.1 + Math.random() * 0.25), peak: 0.22 + Math.random() * 0.18, t1: 1e9 };
+  } else if (mode === 'rain') {
     const peak = 0.45 + Math.random() * 0.55;
     WX.plan = { t0: -1, peak, t1: 1e9, fluct: true }; WX.rain = peak * 0.8; WX.wet = 0.5 + 0.3 * peak;
-  } else if (mode === 'dynamic' && Math.random() < 0.85) {
+  } else if (mode === 'dynamic') {
     const t0 = dur * (0.22 + Math.random() * 0.3), peak = 0.3 + Math.random() * 0.7, hold = dur * (0.3 + Math.random() * 0.5);
     WX.plan = { t0, peak, t1: t0 + 25 + hold };
   }
@@ -19,7 +22,9 @@ function wxInit(mode, tdef, laps, trk) {
   if (WX.mode !== 'dry') WX.temp -= 0;
 }
 function wxStep(dt, t) {
-  const p = WX.plan;
+  const p = WX.plan, wd = WX.wind;
+  if (Math.random() < dt * 0.12) { wd.tSpd = clamp(wd.tSpd + (Math.random() - 0.45) * 4, 0.5, 11 + 6 * WX.rain); wd.tDir += (Math.random() - 0.5) * 1.2; }
+  wd.spd += (wd.tSpd - wd.spd) * Math.min(1, dt * 0.15); wd.dir += (wd.tDir - wd.dir) * Math.min(1, dt * 0.15);
   let target = 0;
   if (p && t >= p.t0 && t < p.t1) target = p.peak * (p.fluct ? 0.85 + 0.15 * Math.sin(t * 0.05) : 1);
   WX.rain += clamp(target - WX.rain, -0.05 * dt, 0.05 * dt);
@@ -51,6 +56,8 @@ function rcReset() {
 function rcLeader() { for (const c of rcSorted) if (!c.dnf && !c.out) return c; return null; }
 function rcDeploy(kind, cause) {
   if (!session || session.type !== 'race' || RC.mode !== 'green' || !RC.ev || flow !== 'run') return false;
+  if (kind === 'sc' && (!OPT.sc || (OPT.sc === 1 && Math.random() < 0.5))) kind = 'vsc';
+  if (kind === 'vsc' && !OPT.vsc) return false;
   const lead = rcLeader(); if (!lead) return false;
   if (raceT < 10 || raceT - RC.last < 30) return false;
   if (lead.prog > (session.laps - 1) * trk.L - 250 || lead.finished) return false;
@@ -112,7 +119,7 @@ function rcStep(dt) {
     // Spieler: Tempolimit
     if (player && !player.pit && !player.dnf && !player.finished) {
       const over = player.speed - RC.vscSpeed;
-      if (over > 30) { player.rcViol = (player.rcViol || 0) + dt; if (player.rcViol > 1.6) { player.rcViol = 0; player.penalty += 3; player.sanction += 3; radioSay('r_pen_vsc', {}, 2); toast(tr('t_penalty_add', { s: 3 }), 'warn'); } }
+      if (over > 30 && OPT.pen) { player.rcViol = (player.rcViol || 0) + dt; if (player.rcViol > 1.6) { player.rcViol = 0; player.penalty += 3; player.sanction += 3; radioSay('r_pen_vsc', {}, 2); toast(tr('t_penalty_add', { s: 3 }), 'warn'); } }
       else player.rcViol = Math.max(0, (player.rcViol || 0) - dt);
     }
   } else if (RC.sc) {
@@ -129,7 +136,7 @@ function rcStep(dt) {
       const ahead = player.rcAhead, gap = ahead ? player.rcGap : sc.prog - player.prog;
       if (gap < 18) { /* Kollision wird von der Physik behandelt */ }
       const over = player.speed - (ahead ? ahead.speed : sc.speed) - 70;
-      if (over > 0 && gap < 130 && (!ahead || gap < 70)) { player.rcViol = (player.rcViol || 0) + dt; if (player.rcViol > 2.2) { player.rcViol = 0; player.penalty += 3; player.sanction += 3; radioSay('r_pen_sc', {}, 2); toast(tr('t_penalty_add', { s: 3 }), 'warn'); } }
+      if (OPT.pen && over > 0 && gap < 130 && (!ahead || gap < 70)) { player.rcViol = (player.rcViol || 0) + dt; if (player.rcViol > 2.2) { player.rcViol = 0; player.penalty += 3; player.sanction += 3; radioSay('r_pen_sc', {}, 2); toast(tr('t_penalty_add', { s: 3 }), 'warn'); } }
       else player.rcViol = Math.max(0, (player.rcViol || 0) - dt);
     }
   }
@@ -137,6 +144,8 @@ function rcStep(dt) {
 
 // ---- Zwischenfälle ------------------------------------------------------------------------------------
 function incWing(c, v) {
+  if (!OPT.fw || !OPT.dmg) return;
+  v *= DMG_K[OPT.dmg];
   if (c.dmgFW > 0.05 && v < c.dmgFW) return;
   c.dmgFW = Math.max(c.dmgFW, v); c.hitFlag = 'wing';
   if (c.isPlayer) { radioSay('r_wing', {}, 3); toast(tr('t_wing'), 'warn'); replayMark(c, 'wing'); }
@@ -145,17 +154,17 @@ function incWing(c, v) {
   commentSay('c_wing', { n: c.drv.last }, 1);
 }
 function incPunct(c) {
-  if (c.punct) return;
+  if (c.punct || !OPT.tdmg || !OPT.dmg) return;
   c.punct = 1; c.punctSide = Math.random() < 0.5 ? -1 : 1;
   if (c.isPlayer) { radioSay('r_punct', {}, 3); toast(tr('t_punct'), 'warn'); replayMark(c, 'punct'); } else c.pitReq = true;
   commentSay('c_punct', { n: c.drv.last }, 1);
 }
 function incCrash(c, v) {
-  if (c.dnf) return;
+  if (c.dnf || !OPT.dmg) return;
   c.dnf = true; c.dnfT = 0; c.vx *= 0.15; c.vy *= 0.15; c.crashed = true; c.pit = null; c.pitReq = false;
   if (c.isPlayer) { radioSay('r_crash', {}, 3); toast(tr('t_crash'), 'warn', tr('t_retired')); replayMark(c, 'crash'); }
   commentSay('c_crash', { n: c.drv.last }, 3);
-  if (typeof Aud !== 'undefined') Aud.crash(c, 1.4);
+  if (typeof Aud !== 'undefined') Aud.crash(c, 1.4); crowdCheer(1);
   if (!rcDeploy(Math.random() < 0.8 ? 'sc' : 'vsc', 'crash')) { /* zu früh/spät im Rennen */ }
 }
 function incSpin(c) {

@@ -59,7 +59,7 @@ function eco() {
   return (ECO_D = d);
 }
 const ecoSave = () => store.set('eco', JSON.stringify(eco()));
-const fmtCoins = n => Math.round(n).toLocaleString(LANG === 'de' ? 'de-DE' : 'en-GB') + ' €';
+const fmtCoins = n => Math.round(n).toLocaleString(langInfo().loc) + ' €';
 function ecoAdd(amount, key, extra) {
   const d = eco(); d.bal += amount; d.hist.unshift({ t: Date.now(), k: key, x: extra || '', a: amount, b: d.bal }); if (d.hist.length > 80) d.hist.length = 80; ecoSave();
 }
@@ -72,7 +72,7 @@ const nm = it => (it.n && (it.n[LANG] || it.n.de)) || it.id;
 
 // Belohnung nach einem Rennen. Liefert Aufstellung (Zeilen) und schreibt sie auf das Konto.
 function ecoRaceReward(o) { // o: {pos, laps, diff, pole, fl, overs, clean, start, track}
-  const lapMul = { 1: 0.4, 2: 0.6, 3: 0.8, 5: 1, 10: 1.5 }[o.laps] || 1, diffMul = [0.7, 1, 1.4][o.diff] || 1, m = lapMul * diffMul;
+  const lapMul = clamp(0.3 + o.laps * 0.14, 0.4, 1.8), diffMul = [0.55, 0.78, 1, 1.25, 1.5][o.diff] || 1, m = lapMul * diffMul * (o.rw == null ? 1 : o.rw);
   const rows = [];
   rows.push(['eco_race', o.dnf ? 1000 : Math.round(REWARD_TABLE[clamp(o.pos - 1, 0, 21)] * m), 'P' + o.pos]);
   if (!o.dnf) {
@@ -239,7 +239,7 @@ function renderGarage() {
 function renderAccount() {
   const body = $('#ecoBody'), d = eco(), s = d.stats;
   const earned = d.hist.filter(h => h.a > 0).reduce((a, h) => a + h.a, 0), spent = -d.hist.filter(h => h.a < 0).reduce((a, h) => a + h.a, 0);
-  const rows = d.hist.length ? d.hist.slice(0, 40).map(h => `<tr><td>${new Date(h.t).toLocaleDateString(LANG === 'de' ? 'de-DE' : 'en-GB')}</td><td>${tr(h.k)}</td><td class="mute">${h.x || ''}</td><td class="${h.a > 0 ? 'pos' : 'neg'}">${h.a > 0 ? '+' : ''}${fmtCoins(h.a)}</td><td>${fmtCoins(h.b)}</td></tr>`).join('') : `<tr><td colspan="5" class="mute">${tr('eco_none')}</td></tr>`;
+  const rows = d.hist.length ? d.hist.slice(0, 40).map(h => `<tr><td>${new Date(h.t).toLocaleDateString(langInfo().loc)}</td><td>${tr(h.k)}</td><td class="mute">${h.x || ''}</td><td class="${h.a > 0 ? 'pos' : 'neg'}">${h.a > 0 ? '+' : ''}${fmtCoins(h.a)}</td><td>${fmtCoins(h.b)}</td></tr>`).join('') : `<tr><td colspan="5" class="mute">${tr('eco_none')}</td></tr>`;
   body.innerHTML = `<div class="acc"><div class="accsum"><div><small>${tr('eco_balance')}</small><b>${fmtCoins(d.bal)}</b></div><div><small>+</small><b class="pos">${fmtCoins(earned)}</b></div><div><small>−</small><b class="neg">${fmtCoins(spent)}</b></div>
     <div><small>${tr('res_pos')} 1</small><b>${s.wins}</b></div><div><small>Podium</small><b>${s.podiums}</b></div><div><small>Pole</small><b>${s.poles}</b></div></div>
     <h3>${tr('eco_history')}</h3><div class="tblwrap"><table class="tbl"><tbody>${rows}</tbody></table></div></div>`;

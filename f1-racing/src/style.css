@@ -396,3 +396,93 @@ kbd { font-family: var(--mono); font-weight: 600; font-size: 13px; background: #
 @media (max-width: 760px) { .garage { grid-template-columns: 1fr; } #battle { display: none; } }
 body.replaying #toast, body.replaying #rcBanner, body.replaying #wx, body.replaying #battle, body.replaying #tvline, body.replaying #radio, body.replaying #camLbl, body.replaying #warn { display: none !important; }
 #replayOv .rtag { left: 270px !important; }
+/* ---- Update 2.0: Zusatz-HUD ---- */
+#info .row.x { font-size: 11px; opacity: .92; }
+#info .ers { display: inline-block; width: 70px; height: 6px; background: #2a2e38; border-radius: 3px; overflow: hidden; vertical-align: middle; }
+#info .ers u { display: block; height: 100%; background: #36d17a; text-decoration: none; transition: width .15s; }
+#info .ers u.on { background: #ffd60a; box-shadow: 0 0 8px #ffd60a; }
+#info .pn b { color: #ffb020; }
+#wx .wnd { display: inline-flex; align-items: center; gap: 3px; margin-left: 4px; color: #aab4c8; }
+#wx .wnd s { display: inline-block; text-decoration: none; font-size: 13px; line-height: 1; }
+#flagBox { left: 50%; top: 150px; transform: translateX(-50%); text-align: center; padding: 6px 18px; border: 1px solid #2f8bff; background: rgba(8, 18, 40, .85); border-radius: 4px; color: #8fc1ff; animation: blink 1s steps(2) infinite; }
+#flagBox b { display: block; font-family: var(--display); font-weight: 900; font-size: 22px; letter-spacing: .06em; }
+#flagBox span { font-size: 12px; }
+
+/* ---- Update 2.0: Modi, Sprachen, Pausenmenü, Lektionen, Optionen ---- */
+.modes.m11 { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.modes.m11 .mode { padding: 14px 16px; gap: 4px; animation: modeIn .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 38ms); }
+.modes.m11 .mode i { font-size: 18px; letter-spacing: 0; }
+.modes.m11 .mode b { font-size: 26px; }
+.modes.m11 .mode span { font-size: 11.5px; line-height: 1.35; }
+@keyframes modeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.screen:not([hidden]), #main:not([hidden]), #tut:not([hidden]), #hub:not([hidden]), #results:not([hidden]) { animation: scrIn .35s ease both; }
+@keyframes scrIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.langbtns { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.lb { padding: 18px 16px; }
+.lb b { font-size: 26px; }
+.lb span { font-size: 11px; }
+.langbox { width: min(980px, 94vw); }
+#main .opts { flex-wrap: wrap; }
+@media (max-width: 900px) { .modes.m11 { grid-template-columns: 1fr 1fr; } .langbtns { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .modes.m11 { grid-template-columns: 1fr; } }
+
+.ov.pm { background: rgba(5, 6, 9, .82); padding: 24px; }
+.pmbox { display: grid; grid-template-columns: 240px 1fr; width: min(1080px, 96vw); height: min(640px, 92vh); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; text-align: left; animation: scrIn .25s ease both; }
+.pmnav { background: #0d0f14; border-right: 1px solid var(--line); padding: 20px 14px; display: flex; flex-direction: column; gap: 6px; }
+.pmnav h2 { font-size: 40px; margin: 0; text-align: left; justify-content: flex-start; }
+.pmnav small { color: var(--mute); margin-bottom: 12px; font-size: 11px; }
+.pmb { text-align: left; padding: 11px 14px; border-radius: 4px; border: 1px solid transparent; background: transparent; font-weight: 600; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.pmb:hover { background: var(--panel2); }
+.pmb.on { background: var(--panel2); border-color: var(--line); box-shadow: inset 3px 0 0 var(--flag); }
+.pmb.pri { background: var(--flag); color: #151100; margin-bottom: 8px; }
+.pmb:disabled { opacity: .35; }
+.pmmain { padding: 22px 26px; overflow: auto; }
+.pmmain h3 { margin: 0 0 14px; font-family: var(--display); font-size: 30px; font-weight: 900; text-transform: uppercase; }
+.pmcards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+.pmc { background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; display: grid; gap: 2px; }
+.pmc small { color: var(--mute); font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; }
+.pmc b { font-family: var(--display); font-size: 26px; font-weight: 900; line-height: 1.1; }
+.pmc em { color: var(--mute); font-style: normal; font-size: 11px; }
+.pmtbl { max-height: 280px; }
+.pmset { display: grid; gap: 10px; margin-top: 12px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.keytbl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
+.kt { display: grid; grid-template-columns: 1fr 100px 100px; gap: 6px; align-items: center; }
+.kslot { min-height: 30px; text-align: center; font-family: var(--mono, monospace); }
+.kslot.wait { background: var(--flag); color: #151100; border-color: var(--flag); animation: blink .7s infinite; }
+@keyframes blink { 50% { opacity: .55; } }
+.audbox.wide { width: min(760px, 94vw); }
+.rogrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+.rogrid label { display: grid; gap: 4px; font-size: 11px; color: var(--mute); text-transform: uppercase; letter-spacing: .08em; }
+.rogrid select { padding: 8px; }
+@media (max-width: 760px) { .pmbox { grid-template-columns: 1fr; height: 94vh; } .pmnav { flex-direction: row; flex-wrap: wrap; } .pmcards { grid-template-columns: 1fr 1fr; } .keytbl, .rogrid { grid-template-columns: 1fr; } }
+
+.lessons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+.les { text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; display: grid; gap: 4px; position: relative; }
+.les:hover { border-color: var(--flag); background: var(--panel2); }
+.les i { font-style: normal; color: var(--mute); font-size: 11px; }
+.les b { font-family: var(--display); font-size: 26px; font-weight: 900; text-transform: uppercase; line-height: 1; }
+.les span { color: var(--mute); font-size: 12px; }
+.les em { font-style: normal; font-size: 11px; color: var(--flag); text-transform: uppercase; letter-spacing: .08em; }
+.les.done { border-color: #2c6b43; }
+.les.done em { color: #43d17a; }
+.les.guide { border-color: var(--flag); }
+.tutbar { display: flex; align-items: center; gap: 12px; } .tutbar i { flex: 1; height: 6px; background: var(--panel2); border-radius: 3px; overflow: hidden; } .tutbar u { display: block; height: 100%; background: var(--flag); }
+.tutwrap.guide .gdbody { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: center; margin: 18px 0; }
+.gdart { height: 220px; border-radius: 6px; background: linear-gradient(135deg, #1a1d25, #0d0f14); border: 1px solid var(--line); position: relative; overflow: hidden; }
+.gdart::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 70% 30%, color-mix(in srgb, var(--flag) 35%, transparent), transparent 55%); animation: gdp 3s ease-in-out infinite alternate; }
+@keyframes gdp { to { transform: scale(1.25); opacity: .6; } }
+.gdbody ul { margin: 0; padding-left: 20px; display: grid; gap: 10px; line-height: 1.5; }
+.gdp { color: var(--mute); letter-spacing: .12em; }
+@media (max-width: 900px) { .lessons { grid-template-columns: 1fr; } .tutwrap.guide .gdbody { grid-template-columns: 1fr; } }
+
+#race.cockpit #speedo { left: auto; right: 236px; transform: scale(.74); transform-origin: bottom right; }
+
+#podOv { inset: auto 0 36px 0; display: flex; flex-direction: column; align-items: center; gap: 12px; pointer-events: none; text-align: center; }
+#podOv h2 { font-size: 64px; margin: 0; text-shadow: 0 4px 20px rgba(0,0,0,.6); color: var(--flag); animation: podT 1s ease both; }
+#podOv .podl { display: flex; gap: 14px; } #podOv .podl div { background: rgba(8, 9, 12, .78); border-left: 4px solid var(--tc); padding: 8px 16px; text-align: left; display: grid; animation: podT .8s ease both; }
+#podOv .podl div:nth-child(2) { animation-delay: .15s; } #podOv .podl div:nth-child(3) { animation-delay: .3s; }
+#podOv .podl i { font-style: normal; color: var(--flag); font-family: var(--display); font-size: 22px; font-weight: 900; } #podOv .podl b { font-size: 18px; } #podOv .podl small { color: var(--mute); }
+#podOv .btn { pointer-events: auto; }
+@keyframes podT { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+#race.podiumOn .hud:not(#podOv), #race.podiumOn #pauseBtn { display: none !important; }

@@ -1,7 +1,7 @@
 // ---- Oberfläche: Sprache, Intro, Hauptmenü, Auswahl, Karriere, Ergebnisse -------
 let LANG = 'de';
 function tr(k, v) {
-  let s = (I18N[LANG] && I18N[LANG][k]); if (s == null) s = I18N.de[k]; if (s == null) s = k;
+  let s = (I18N[LANG] && I18N[LANG][k]); if (s == null) s = I18N.en[k]; if (s == null) s = I18N.de[k]; if (s == null) s = k;
   if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]);
   return s;
 }
@@ -24,11 +24,12 @@ const saveCareer = () => store.set('career', JSON.stringify(career));
 
 // ---- Sprache -------------------------------------------------------------------------
 function setLang(l) { LANG = l; store.set('lang', l); document.documentElement.lang = l; }
+const LANG_HINT = { de: 'Spielen auf Deutsch', en: 'Play in English', fr: 'Jouer en français', es: 'Jugar en español', it: 'Gioca in italiano', nl: 'Speel in het Nederlands', pt: 'Jogar em português', br: 'Jogar em português do Brasil' };
 function renderLang() {
   showScreen('lang');
   const r = $('#lang');
   r.innerHTML = `<div class="langbox"><div class="brand big">Grand<i>·</i>Prix</div><p>Sprache wählen · Choose language</p>
-    <div class="langbtns"><button class="lb" data-l="de" type="button"><b>Deutsch</b><span>Spielen auf Deutsch</span></button><button class="lb" data-l="en" type="button"><b>English</b><span>Play in English</span></button></div>
+    <div class="langbtns">${LANGS.map(l => `<button class="lb" data-l="${l.c}" type="button"><b>${l.n}</b><span>${LANG_HINT[l.c]}</span></button>`).join('')}</div>
     ${gl3d ? '' : '<p class="err">WebGL wird von diesem Browser nicht unterstützt. / WebGL is not supported by this browser.</p>'}</div>`;
   r.querySelectorAll('.lb').forEach(b => { b.onclick = () => { setLang(b.dataset.l); Aud.init(); gl3d ? startIntro() : renderMain(); }; });
   const pre = r.querySelector(`.lb[data-l="${LANG}"]`); if (pre) pre.focus();
@@ -49,31 +50,6 @@ function endIntro() {
   if (store.get('tutdone', '0') !== '1') renderTutIntro(); else renderMain();
 }
 
-// ---- Tutorial-Startseite ------------------------------------------------------------------
-function renderTutIntro() {
-  showScreen('tut');
-  const r = $('#tut');
-  const kb = (arr) => arr.map(k => `<kbd>${k}</kbd>`).join('');
-  r.innerHTML = `<div class="tutwrap"><h1>${tr('tut_h')}</h1><p class="lead">${tr('tut_lead')}</p>
-    <div class="keysgrid">
-      <div class="kcard"><div class="kk">${kb(['W', '↑'])}</div><b>${tr('k_gas')}</b></div>
-      <div class="kcard"><div class="kk">${kb(['S', '↓'])}</div><b>${tr('k_brake')}</b></div>
-      <div class="kcard"><div class="kk">${kb(['A', '←'])}</div><b>${tr('k_left')}</b></div>
-      <div class="kcard"><div class="kk">${kb(['D', '→'])}</div><b>${tr('k_right')}</b></div>
-      <div class="kcard"><div class="kk">${kb(['C'])}</div><b>${tr('k_cam')}</b><small>${tr('k_cam_d')}</small></div>
-      <div class="kcard"><div class="kk">${kb(['B'])}</div><b>${tr('k_box')}</b><small>${tr('k_box_d')}</small></div>
-      <div class="kcard"><div class="kk">${kb(['Q', 'E'])}</div><b>${tr('k_tyre')}</b><small>${tr('k_tyre_d')}</small></div>
-      <div class="kcard"><div class="kk">${kb(['R'])}</div><b>${tr('k_reset')}</b></div>
-      <div class="kcard"><div class="kk">${kb(['P', 'Esc'])}</div><b>${tr('k_pause')}</b></div>
-      <div class="kcard"><div class="kk">${kb(['M'])}</div><b>${tr('k_sound')}</b></div>
-      <div class="kcard"><div class="kk">${kb(['V'])}</div><b>${tr('k_replay')}</b><small>${tr('k_replay_d')}</small></div>
-    </div>
-    <p class="note">${tr('tut_note')}</p>
-    <div class="btns"><button class="btn pri" id="tutGo" type="button">${tr('tut_go')}</button><button class="btn" id="tutSkip" type="button">${tr('tut_skip')}</button></div></div>`;
-  $('#tutGo').onclick = startPractice;
-  $('#tutSkip').onclick = () => { store.set('tutdone', '1'); renderMain(); };
-}
-function startPractice() { startSession({ type: 'practice', trackIdx: 0, laps: 99 }); }
 function quitToMain() { flow = 'none'; Aud.stop(); if (window.speechSynthesis) speechSynthesis.cancel(); $('#pauseOv').hidden = true; renderMain(); }
 
 // ---- Hauptmenü ---------------------------------------------------------------------------------
@@ -82,14 +58,10 @@ function renderMain() {
   const r = $('#main');
   const cc = career && career.round < career.season ? `<button class="mode cont" data-m="continue" type="button"><b>${tr('m_continue')}</b><span>${tr('m_continue_d', { r: career.round + 1, n: career.season, team: TEAMS[career.team].short, pts: playerPts() })}</span></button>` : '';
   r.innerHTML = `<div class="mainwrap"><header><div class="brand big">Grand<i>·</i>Prix</div><div class="bal" id="balChip"><small>${tr('eco_coins')}</small><b>${fmtCoins(eco().bal)}</b></div><p>${tr('main_sub')}</p></header>
-    <div class="modes">${cc}
-      <button class="mode" data-m="quick" type="button"><i>01</i><b>${tr('m_quick')}</b><span>${tr('m_quick_d')}</span></button>
-      <button class="mode" data-m="quali" type="button"><i>02</i><b>${tr('m_quali')}</b><span>${tr('m_quali_d')}</span></button>
-      <button class="mode" data-m="career" type="button"><i>03</i><b>${tr('m_career')}</b><span>${tr('m_career_d')}</span></button>
-      <button class="mode" data-m="tut" type="button"><i>04</i><b>${tr('m_tut')}</b><span>${tr('m_tut_d')}</span></button>
+    <div class="modes m11">${cc}${MODE_LIST.map((m, i) => `<button class="mode" data-m="${m}" type="button" style="--i:${i}"><i>${MODE_ICON[m]}</i><b>${tr('m_' + m)}</b><span>${tr('m_' + m + '_d')}</span></button>`).join('')}
     </div>
     <div class="opts sec"><button class="pill" data-m="garage" type="button">🏎 ${tr('m_garage')}</button><button class="pill" data-m="shop" type="button">🛒 ${tr('m_shop')}</button><button class="pill" data-m="account" type="button">💶 ${tr('m_account')}</button><button class="pill" data-m="settings" type="button">🎚 ${tr('m_settings')}</button></div>
-    <div class="opts"><span>${tr('opt_lang')}</span><button class="pill${LANG === 'de' ? ' on' : ''}" data-l="de" type="button">Deutsch</button><button class="pill${LANG === 'en' ? ' on' : ''}" data-l="en" type="button">English</button>
+    <div class="opts"><span>${tr('opt_lang')}</span>${LANGS.map(l => `<button class="pill${LANG === l.c ? ' on' : ''}" data-l="${l.c}" type="button">${l.n}</button>`).join('')}
       <label class="chk" for="voiceChk"><input type="checkbox" id="voiceChk"${state.voice ? ' checked' : ''}> ${tr('opt_voice')}</label>
       <label class="chk" for="commChk"><input type="checkbox" id="commChk"${state.comm ? ' checked' : ''}> ${tr('lbl_comm')}</label>
       <button class="pill" data-m="intro" type="button">${tr('opt_intro')}</button></div></div>`;
@@ -104,7 +76,7 @@ function renderMain() {
   r.querySelector('.pill[data-m="garage"]').onclick = () => openEco('garage');
   r.querySelector('.pill[data-m="shop"]').onclick = () => openEco('shop');
   r.querySelector('.pill[data-m="account"]').onclick = () => openEco('account');
-  r.querySelector('.pill[data-m="settings"]').onclick = openAudio;
+  r.querySelector('.pill[data-m="settings"]').onclick = () => openSettingsMenu();
   $('#voiceChk').onchange = e => { state.voice = e.target.checked; store.set('voice', state.voice ? '1' : '0'); };
   $('#commChk').onchange = e => { state.comm = e.target.checked; store.set('comm', state.comm ? '1' : '0'); };
   const f = r.querySelector('.mode'); if (f) f.focus();
@@ -130,12 +102,13 @@ const CAREER_TEAMS = TEAMS.map((t, i) => i).sort((a, b) => TEAMS[a].pace - TEAMS
 function openSetup(mode) {
   setupMode = mode;
   if (mode === 'career' && !CAREER_TEAMS.includes(state.teamIdx)) { state.teamIdx = CAREER_TEAMS[0]; state.drvIdx = 0; }
+  const me = state.teamIdx * 2 + state.drvIdx; if (state.duel == null || state.duel === me) state.duel = me === 0 ? 2 : 0;
   showScreen('setup');
   renderSetup();
 }
 function renderSetup() {
   const root = $('#setup');
-  const career_ = setupMode === 'career';
+  const career_ = SEASON_MODES.includes(setupMode), restrict_ = setupMode === 'career';
   root.className = 'screen' + (career_ ? ' nocol3' : '');
   root.innerHTML = `<header class="top"><div class="brand">Grand<i>·</i>Prix</div><p>${tr('mode_' + setupMode)}</p></header>
     <main class="sel">
@@ -148,12 +121,12 @@ function renderSetup() {
     <footer class="foot">
       <button class="btn" id="backBtn" type="button">${tr('btn_back')}</button>
       ${career_ ? `<label for="seasonSel">${tr('lbl_season')}<select id="seasonSel"><option value="3">3</option><option value="6">6</option><option value="12">12</option><option value="24">24</option></select></label>` : ''}
-      ${setupMode === 'quali' ? '' : `<label for="lapsSel">${tr('lbl_laps')}<select id="lapsSel"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="10">10</option></select></label>`}
-      <label for="diffSel">${tr('lbl_diff')}<select id="diffSel"><option value="0">${tr('diff_0')}</option><option value="1">${tr('diff_1')}</option><option value="2">${tr('diff_2')}</option></select></label>
+      ${modeUsesLen(setupMode) ? `<label for="lenSel">${tr('ro_len')}<select id="lenSel">${LEN_OPTS.map(v => `<option value="${v}">${v[0] === 'p' ? v.slice(1) + ' %' : v + ' ' + tr('lbl_laps')}</option>`).join('')}</select></label>` : ''}
+      ${['tt', 'free', 'quali'].includes(setupMode) ? '' : `<label for="diffSel">${tr('lbl_diff')}<select id="diffSel">${[0, 1, 2, 3, 4].map(i => `<option value="${i}">${tr('diff_' + i)}</option>`).join('')}</select></label>`}
       <label for="tyreSel">${tr('lbl_tyre')}<select id="tyreSel">${TYRES.map(t => `<option value="${t}">${tr('tyre_' + t)}</option>`).join('')}</select></label>
-      ${setupMode === 'quali' ? '' : `<label for="wxSel">${tr('lbl_weather')}<select id="wxSel"><option value="dry">${tr('wx_m_dry')}</option><option value="dynamic">${tr('wx_m_dynamic')}</option><option value="rain">${tr('wx_m_rain')}</option></select></label>
-      <label for="evSel">${tr('lbl_events')}<select id="evSel"><option value="0">${tr('ev_0')}</option><option value="1">${tr('ev_1')}</option><option value="2">${tr('ev_2')}</option></select></label>`}
-      ${setupMode === 'quali' ? '' : `<label class="chk" for="mandChk"><input type="checkbox" id="mandChk"> ${tr('lbl_mand')}</label>`}
+      ${setupMode === 'duel' ? `<label for="duelSel">${tr('lbl_opp')}<select id="duelSel">${TEAMS.map((t, ti) => `<optgroup label="${t.short}">${t.drivers.map((d, di) => `<option value="${ti * 2 + di}">${d.first} ${d.last}</option>`).join('')}</optgroup>`).join('')}</select></label>` : ''}
+      ${['quick', 'gp', 'career', 'champ'].includes(setupMode) ? `<label class="chk" for="mandChk"><input type="checkbox" id="mandChk"> ${tr('lbl_mand')}</label>` : ''}
+      ${['tt', 'free', 'quali'].includes(setupMode) ? '' : `<button class="btn" id="optBtn" type="button">⚙ ${tr('ro_title')}</button>`}
       <div class="spacer"></div>
       <button id="startBtn" class="go" type="button">${tr('go_' + setupMode)}</button>
     </footer>`;
@@ -161,7 +134,7 @@ function renderSetup() {
   TEAMS.forEach((t, i) => {
     const b = el('button', 'item team', `<i class="bar"></i><span class="nm">${t.short}</span><span class="sub">${t.drivers.map(d => d.tla).join(' · ')}</span>`);
     b.type = 'button'; b.style.setProperty('--tc', t.ui); b.dataset.i = i;
-    if (career_ && !CAREER_TEAMS.includes(i)) { b.disabled = true; b.classList.add('locked'); b.querySelector('.sub').textContent = tr('car_locked'); }
+    if (restrict_ && !CAREER_TEAMS.includes(i)) { b.disabled = true; b.classList.add('locked'); b.querySelector('.sub').textContent = tr('car_locked'); }
     b.onclick = () => { state.teamIdx = i; state.drvIdx = 0; refreshSetup(); };
     tl.appendChild(b);
   });
@@ -175,14 +148,14 @@ function renderSetup() {
     });
   }
   const bind = (id, fn) => { const e = $(id); if (e) e.onchange = fn; };
-  bind('#lapsSel', e => { state.laps = +e.target.value; });
+  bind('#lenSel', e => { state.len = e.target.value; });
+  bind('#duelSel', e => { state.duel = +e.target.value; });
+  const ob = $('#optBtn'); if (ob) ob.onclick = () => openRaceOptions(() => refreshSetup());
   bind('#diffSel', e => { state.diff = +e.target.value; });
   bind('#tyreSel', e => { state.tyre = e.target.value; });
   bind('#mandChk', e => { state.mand = e.target.checked; });
   bind('#seasonSel', e => { state.season = +e.target.value; });
-  bind('#wxSel', e => { state.weather = e.target.value; });
-  bind('#evSel', e => { state.events = +e.target.value; });
-  $('#backBtn').onclick = renderMain;
+    $('#backBtn').onclick = renderMain;
   $('#startBtn').onclick = startFromSetup;
   refreshSetup();
 }
@@ -204,7 +177,7 @@ function refreshSetup() {
     b.type = 'button'; b.onclick = () => { state.drvIdx = i; refreshSetup(); };
     cards.appendChild(b);
   });
-  if (setupMode !== 'career') {
+  if (!SEASON_MODES.includes(setupMode)) {
     const best = +store.get('best.' + tdef.id, 0);
     $('#trackInfo').innerHTML = `<h3>${tdef.country}</h3><p>${tdef.circuit}, ${tdef.city}</p>
       <dl><dt>${tr('lbl_length')}</dt><dd>${tdef.km.toFixed(3)} km</dd></dl><dl><dt>${tr('lbl_turns')}</dt><dd>${tdef.turns}</dd></dl><dl><dt>${tr('lbl_record')}</dt><dd>${best ? fmtLap(best) : '–'}</dd></dl>`;
@@ -212,17 +185,14 @@ function refreshSetup() {
     const sel = $('#trackList .item.on'); if (sel) sel.scrollIntoView({ block: 'nearest' });
   }
   const set = (id, v) => { const e = $(id); if (e) e.value = v; };
-  set('#lapsSel', state.laps); set('#diffSel', state.diff); set('#tyreSel', state.tyre); set('#seasonSel', state.season); set('#wxSel', state.weather); set('#evSel', state.events);
+  set('#lenSel', state.len); set('#diffSel', state.diff); set('#tyreSel', state.tyre); set('#seasonSel', state.season); set('#duelSel', state.duel);
   const mc = $('#mandChk'); if (mc) mc.checked = state.mand;
 }
 function startFromSetup() {
-  if (setupMode === 'quick') startSession({ type: 'race', trackIdx: state.trackIdx, laps: state.laps });
-  else if (setupMode === 'quali') startSession({ type: 'quali', trackIdx: state.trackIdx, laps: 3 });
-  else {
-    career = { team: state.teamIdx, drv: state.drvIdx, laps: state.laps, diff: state.diff, mand: state.mand, tyre: state.tyre, season: state.season, round: 0, pts: {}, tpts: {}, grid: null, wins: 0,
-      up: { eng: 0, aero: 0, chas: 0, crew: 0 }, carry: 0, seatBase: 0, offers: [], seasonNo: 1, paid: false, weather: state.weather, events: state.events };
-    saveCareer(); showHub();
-  }
+  if (!SEASON_MODES.includes(setupMode)) return launchMode(setupMode);
+  career = { team: state.teamIdx, drv: state.drvIdx, laps: 3, len: state.len, champ: setupMode === 'champ', diff: state.diff, mand: state.mand, tyre: state.tyre, season: state.season, round: 0, pts: {}, tpts: {}, grid: null, wins: 0,
+    up: { eng: 0, aero: 0, chas: 0, crew: 0 }, carry: 0, seatBase: 0, offers: [], seasonNo: 1, paid: false, weather: state.weather, events: state.events };
+  saveCareer(); showHub();
 }
 
 // ---- 2D-Vorschauen (Menü) ----------------------------------------------------------------------------------
@@ -295,7 +265,8 @@ function standingsRows(limit, kind) {
   if (mi >= limit) h += `<tr><td colspan="5" class="dots">…</td></tr>` + html(all[mi], mi);
   return hdr(h);
 }
-function applyCareerState() { state.teamIdx = career.team; state.drvIdx = career.drv; state.laps = career.laps; state.diff = career.diff; state.mand = career.mand; state.tyre = career.tyre; state.weather = career.weather || 'dynamic'; state.events = career.events == null ? 1 : career.events; }
+const cLaps = tdef => career.len ? lapsFor(career.len, tdef) : career.laps;
+function applyCareerState() { state.teamIdx = career.team; state.drvIdx = career.drv; state.len = career.len || String(career.laps || 3); state.diff = career.diff; state.mand = career.mand; state.tyre = career.tyre; state.weather = career.weather || 'random'; state.events = career.events == null ? 1 : career.events; }
 
 // Entwicklung (Upgrades) und Verträge
 const UPG = ['eng', 'aero', 'chas', 'crew'];
@@ -337,14 +308,14 @@ function showHub() {
       career.paid = true; const bonus = [];
       if (pos === 1) { ecoAdd(500000, 'eco_season', tr('hub_wdc')); eco().stats.titles++; ecoSave(); } else ecoAdd(Math.max(0, 23 - pos) * 5000, 'eco_season', 'P' + pos);
       if (tpos === 1) ecoAdd(250000, 'eco_season', tr('hub_wcc'));
-      genOffers(); saveCareer();
+      if (!career.champ) genOffers(); saveCareer();
     }
     r.innerHTML = `<div class="res"><h1>${pos === 1 ? tr('hub_champion') : tr('hub_season_end')}</h1>${balHtml}<p class="sub">${drv.first} ${drv.last} · ${team.name} · ${tr('hub_season_n', { n: career.seasonNo || 1 })} · ${tr('hub_final', { p: pos })}${tpos === 1 ? ' · ' + tr('hub_champion_team') : ''}</p>
-      <div class="hubgrid"><div>${tabsHtml(22)}</div><div><h3>${tr('hub_contracts')}</h3>${offersHtml()}<h3>${tr('hub_upgrades')}</h3>${upHtml()}</div></div>
+      <div class="hubgrid"><div>${tabsHtml(22)}</div>${career.champ ? '<div></div>' : `<div><h3>${tr('hub_contracts')}</h3>${offersHtml()}<h3>${tr('hub_upgrades')}</h3>${upHtml()}</div>`}</div>
       <div class="btns"><button class="btn pri" id="hNext" type="button">${tr('hub_next_season')}</button><button class="btn" id="hNew" type="button">${tr('hub_new')}</button><button class="btn" id="hMenu" type="button">${tr('btn_menu')}</button></div></div>`;
     bind();
     $('#hNext').onclick = () => { Object.assign(career, { round: 0, pts: {}, tpts: {}, grid: null, wins: 0, paid: false, carry: 0, seatBase: 0, offers: [], seasonNo: (career.seasonNo || 1) + 1 }); saveCareer(); showHub(); };
-    $('#hNew').onclick = () => { career = null; store.set('career', 'null'); openSetup('career'); };
+    $('#hNew').onclick = () => { const m = career.champ ? 'champ' : 'career'; career = null; store.set('career', 'null'); openSetup(m); };
     $('#hMenu').onclick = renderMain; return;
   }
   const tdef = TRACKS[career.round];
@@ -352,19 +323,19 @@ function showHub() {
   r.innerHTML = `<div class="res"><h1>${tr('hub_round', { r: career.round + 1, n: career.season })}</h1>${balHtml}
     <p class="sub">${drv.first} ${drv.last} #${drv.num} · ${team.name} · ${tr('hub_season_n', { n: career.seasonNo || 1 })}</p>
     <div class="hubgrid"><div class="hubtrack"><h3>${tdef.country}</h3><p>${tdef.circuit}, ${tdef.city}</p><canvas id="hubPrev" width="520" height="260"></canvas>
-      <p class="mute">${tdef.km.toFixed(3)} km · ${tdef.turns} ${tr('lbl_turns')} · ${career.laps} ${tr('lbl_laps')} · ${tr('tod_' + tdef.tod)}</p>
+      <p class="mute">${tdef.km.toFixed(3)} km · ${tdef.turns} ${tr('lbl_turns')} · ${cLaps(tdef)} ${tr('lbl_laps')} · ${tr('tod_' + tdef.tod)}</p>
       ${q ? `<p class="okline">${tr('hub_grid', { p: career.grid.pos })}</p>` : ''}
       <div class="btns"><button class="btn${q ? '' : ' pri'}" id="hQ" type="button">${tr('hub_quali')}</button><button class="btn${q ? ' pri' : ''}" id="hR" type="button">${tr('hub_race')}</button><button class="btn" id="hMenu" type="button">${tr('btn_menu')}</button></div></div>
       <div>${tabsHtml(10)}</div></div>
-    <div class="hubgrid"><div><h3>${tr('hub_upgrades')}</h3>${upHtml()}</div><div><h3>${tr('hub_contracts')}</h3>${offersHtml()}</div></div></div>`;
+    ${career.champ ? '' : `<div class="hubgrid"><div><h3>${tr('hub_upgrades')}</h3>${upHtml()}</div><div><h3>${tr('hub_contracts')}</h3>${offersHtml()}</div></div>`}</div>`;
   bind();
   state.trackIdx = tdef.idx; applyCareerState();
   const cvp = $('#hubPrev'), g = cvp.getContext('2d'), t = buildTrack(tdef);
   const sc = Math.min((cvp.width - 40) / t.width, (cvp.height - 30) / t.height), ox = (cvp.width - t.width * sc) / 2, oy = (cvp.height - t.height * sc) / 2;
   g.lineJoin = 'round'; g.lineCap = 'round'; g.beginPath(); for (let i = 0; i <= t.N; i += 4) { const k = i % t.N; i ? g.lineTo(ox + t.x[k] * sc, oy + t.y[k] * sc) : g.moveTo(ox + t.x[k] * sc, oy + t.y[k] * sc); } g.closePath();
   g.strokeStyle = '#2b303b'; g.lineWidth = 11; g.stroke(); g.strokeStyle = team.ui; g.lineWidth = 3; g.stroke();
-  $('#hQ').onclick = () => { applyCareerState(); startSession({ type: 'quali', trackIdx: tdef.idx, laps: 3, career: true }); };
-  $('#hR').onclick = () => { applyCareerState(); startSession({ type: 'race', trackIdx: tdef.idx, laps: career.laps, grid: q ? career.grid.order : null, career: true }); };
+  $('#hQ').onclick = () => { applyCareerState(); startSession({ type: 'quali', trackIdx: tdef.idx, laps: 3, career: true, mode: career.champ ? 'champ' : 'career' }); };
+  $('#hR').onclick = () => { applyCareerState(); startSession({ type: 'race', trackIdx: tdef.idx, laps: cLaps(tdef), grid: q ? career.grid.order : null, career: true, mode: career.champ ? 'champ' : 'career' }); };
   $('#hMenu').onclick = renderMain;
 }
 let hubTab = 'drv';
@@ -373,7 +344,7 @@ let hubTab = 'drv';
 function showSessionResults() {
   flow = 'none'; Aud.stop(); if (window.speechSynthesis) speechSynthesis.cancel();
   $('#radio').classList.remove('show'); Aud.radio(false);
-  if (session.type === 'quali') qualiResults(); else raceResults();
+  if (session.lesson && session.type !== 'race') lessonResults(); else if (session.type === 'practice' || session.tt) practiceResults(); else if (session.type === 'quali') qualiResults(); else raceResults();
 }
 function driverInfo(id) { const t = TEAMS[id >> 1]; return { t, d: t.drivers[id & 1] }; }
 function qualiResults() {
@@ -392,28 +363,29 @@ function qualiResults() {
     <div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>${tr('res_pos')}</th><th>${tr('res_nr')}</th><th>${tr('res_driver')}</th><th>${tr('res_team')}</th><th>${tr('res_best')}</th><th>${tr('res_gap')}</th></tr></thead><tbody>${rows}</tbody></table></div>
     <div class="btns"><button class="btn pri" id="rRace" type="button">${tr('q_to_race')}</button><button class="btn" id="rAgain" type="button">${tr('q_again')}</button><button class="btn" id="rMenu" type="button">${tr(session.career ? 'btn_hub' : 'btn_menu')}</button></div></div>`;
   showScreen('results'); r.scrollTop = 0; Aud.mood(pos <= 3 ? 'podium' : 'menu');
-  const laps = session.career ? career.laps : state.laps, tIdx = session.trackIdx, isC = session.career;
-  $('#rRace').onclick = () => startSession({ type: 'race', trackIdx: tIdx, laps, grid: ids, career: isC });
-  $('#rAgain').onclick = () => startSession({ type: 'quali', trackIdx: tIdx, laps: 3, career: isC });
+  const tIdx = session.trackIdx, isC = session.career, laps = isC ? cLaps(trk.def) : lapsFor(state.len, trk.def), gpo = session.gp ? { stage: 'race' } : null, md = session.mode;
+  $('#rRace').onclick = () => startSession({ type: 'race', trackIdx: tIdx, laps, grid: ids, career: isC, gp: gpo, mode: md });
+  $('#rAgain').onclick = () => startSession({ type: 'quali', trackIdx: tIdx, laps: 3, career: isC, gp: session.gp, mode: md });
   $('#rMenu').onclick = () => (isC ? showHub() : renderMain());
 }
+const PTS = () => session.sprint ? SPRINT_POINTS : POINTS;
 function raceResults() {
   fastForward();
   const rk = ranking(), lead = rk[0], myPos = rk.indexOf(player) + 1;
   if (!player.dnf && player.bestLap && (!trk.best || player.bestLap < trk.best)) store.set('best.' + trk.id, player.bestLap);
   const fl = cars.filter(c => c.bestLap && !c.dnf).sort((a, b) => a.bestLap - b.bestLap)[0];
-  if (session.career) { rk.forEach((c, i) => { if (c.dnf) return; const p = POINTS[i] || 0; career.pts[c.id] = (career.pts[c.id] || 0) + p; career.tpts = career.tpts || {}; career.tpts[c.team.id] = (career.tpts[c.team.id] || 0) + p; }); if (myPos === 1 && !player.dnf) career.wins++; career.round++; career.grid = null; career.offers = []; saveCareer(); }
+  if (session.career) { rk.forEach((c, i) => { if (c.dnf) return; const p = PTS()[i] || 0; career.pts[c.id] = (career.pts[c.id] || 0) + p; career.tpts = career.tpts || {}; career.tpts[c.team.id] = (career.tpts[c.team.id] || 0) + p; }); if (myPos === 1 && !player.dnf) career.wins++; career.round++; career.grid = null; career.offers = []; saveCareer(); }
   // Prämien auf das Spielerkonto
-  const ctx = { pos: myPos, laps: session.laps, diff: state.diff, pole: !!session.grid && player.startPos === 1, fl: fl === player, overs: player.overs || 0, clean: !player.dirty && !player.penalty && !player.dnf, start: player.startPos || myPos, track: trk.def.country, dnf: player.dnf, rain: !!session.rainSeen };
+  const ctx = { rw: session.rwMul, pos: myPos, laps: session.laps, diff: state.diff, pole: !!session.grid && player.startPos === 1, fl: fl === player, overs: player.overs || 0, clean: !player.dirty && !player.penalty && !player.dnf, start: player.startPos || myPos, track: trk.def.country, dnf: player.dnf, rain: !!session.rainSeen };
   const reward = ecoRaceReward(ctx); ecoStats(ctx);
-  if (session.career && career.round >= 2 && (career.round === Math.floor(career.season / 2) || career.round >= career.season)) { genOffers(); saveCareer(); }
+  if (session.career && !career.champ && career.round >= 2 && (career.round === Math.floor(career.season / 2) || career.round >= career.season)) { genOffers(); saveCareer(); }
   const total = reward.reduce((a, x) => a + x[1], 0);
   const r = $('#results'); r.style.setProperty('--team', player.color === '#0b0c10' ? '#8a93a6' : player.color);
   const cls = ['p2', 'p1', 'p3'];
   const podHtml = [1, 0, 2].map((i, k) => { const c = rk[i]; return `<div class="pod ${cls[k]}" style="--tc:${c.ui}"><span class="pp">P${i + 1}</span><b>${c.drv.last}</b><small>#${c.num} · ${c.team.short}</small><small>${c.dnf ? tr('res_dnf') : fmtTotal(c.finishT)}</small></div>`; }).join('');
   const rows = rk.map((c, i) => {
     const gap = c.dnf ? tr('res_dnf') : i === 0 ? fmtTotal(c.finishT) : (c.finished ? '+' + (c.finishT - lead.finishT).toFixed(3) : tr('res_dnf'));
-    return `<tr class="${c === player ? 'me' : ''}" style="--tc:${c.ui}"><td class="tc"><i></i></td><td>${i + 1}</td><td>#${c.num}</td><td>${c.drv.first} ${c.drv.last}</td><td>${c.team.short}</td><td>${gap}${c.penalty ? ` <small>(+${c.penalty} s)</small>` : ''}</td><td>${c.pitCount}</td><td class="${c === fl ? 'fl' : ''}">${fmtLap(c.bestLap)}</td><td>${c.dnf ? '–' : POINTS[i] || '–'}</td></tr>`;
+    return `<tr class="${c === player ? 'me' : ''}" style="--tc:${c.ui}"><td class="tc"><i></i></td><td>${i + 1}</td><td>#${c.num}</td><td>${c.drv.first} ${c.drv.last}</td><td>${c.team.short}</td><td>${gap}${c.penalty ? ` <small>(+${c.penalty} s)</small>` : ''}</td><td>${c.pitCount}</td><td class="${c === fl ? 'fl' : ''}">${fmtLap(c.bestLap)}</td><td>${c.dnf || !PTS()[i] ? '–' : PTS()[i]}</td></tr>`;
   }).join('');
   const title = player.dnf ? tr('res_retired') : myPos === 1 ? tr('res_win') : myPos === 2 ? tr('res_second') : myPos === 3 ? tr('res_podium') : tr('res_place', { p: myPos });
   const rec = !player.dnf && player.bestLap && (!trk.best || player.bestLap < trk.best) ? ' · ' + tr('res_record') : '';
@@ -428,27 +400,23 @@ function raceResults() {
   const tIdx = session.trackIdx, laps = session.laps;
   if (isC) $('#rHub').onclick = showHub;
   else {
-    $('#rAgain').onclick = () => startSession({ type: 'race', trackIdx: tIdx, laps });
-    $('#rNext').onclick = () => { state.trackIdx = (tIdx + 1) % TRACKS.length; startSession({ type: 'race', trackIdx: state.trackIdx, laps }); };
+    const so = Object.assign({}, session.opts, { grid: null, wxFixed: null });
+    $('#rAgain').onclick = () => startSession(so);
+    $('#rNext').onclick = () => { state.trackIdx = (tIdx + 1) % TRACKS.length; startSession(Object.assign({}, so, { trackIdx: state.trackIdx, laps: session.sprint ? sprintLaps(TRACKS[state.trackIdx]) : lapsFor(state.len, TRACKS[state.trackIdx]) })); };
     $('#rMenu').onclick = renderMain;
   }
 }
 
 // ---- Pause-Menü --------------------------------------------------------------------------------------------------------
-$('#resumeBtn').onclick = () => pause(false);
 $('#pauseBtn').onclick = () => pause(flow !== 'paused');
-$('#restartBtn').onclick = () => { $('#pauseOv').hidden = true; const s = session; startSession({ type: s.type, trackIdx: s.trackIdx, laps: s.type === 'practice' ? 99 : s.laps, grid: s.grid, career: s.career }); };
-$('#audBtn').onclick = openAudio;
-$('#quitBtn').onclick = () => { $('#pauseOv').hidden = true; if (session.career) showHub(); else quitToMain(); };
-$('#endBtn').onclick = () => { $('#pauseOv').hidden = true; flow = 'run'; player.finished = true; player.finishT = raceT; lastTs = performance.now(); Aud.resume(); };
 
 // ---- Start ----------------------------------------------------------------------------------------------------------------
 function boot(data) {
   if (data && data.sel) Object.assign(state, data.sel);
   state.teamIdx = clamp(state.teamIdx | 0, 0, TEAMS.length - 1); state.trackIdx = clamp(state.trackIdx | 0, 0, TRACKS.length - 1); state.drvIdx = clamp(state.drvIdx | 0, 0, 1);
-  state.voice = store.get('voice', '1') === '1'; state.comm = store.get('comm', '1') === '1'; Aud.load();
+  loadOpts(); loadKB(); loadSetup(); state.voice = store.get('voice', '1') === '1'; state.comm = store.get('comm', '1') === '1'; Aud.load();
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b && !b.classList.contains('lb')) { Aud.init(); Aud.ui('tick'); } }, true);
-  LANG = store.get('lang', (navigator.language || 'de').startsWith('de') ? 'de' : 'en');
+  { const nl = (navigator.language || 'de').toLowerCase(); LANG = store.get('lang', nl === 'pt-br' ? 'br' : (LANGS.find(l => nl.startsWith(l.c)) || LANGS[1]).c); if (!LANGS.some(l => l.c === LANG)) LANG = 'en'; }
   setLang(LANG);
   renderLang();
   lastTs = performance.now(); requestAnimationFrame(frame);

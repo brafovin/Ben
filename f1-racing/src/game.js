@@ -10,9 +10,9 @@ const store = {
   set(k, v) { try { localStorage.setItem('gp.' + k, v); } catch (e) { /* ohne Speicher weiter */ } },
 };
 
-const state = { teamIdx: 0, drvIdx: 0, trackIdx: 0, laps: 3, diff: 1, tyre: 'M', mand: true, season: 6, voice: true, weather: 'dynamic', events: 1, comm: true };
-const DIFF = [0.86, 0.93, 0.985];
-const POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
+const state = { teamIdx: 0, drvIdx: 0, trackIdx: 0, len: '3', laps: 3, diff: 2, tyre: 'M', mand: true, season: 6, voice: true, weather: 'dynamic', events: 1, comm: true, duel: 0 };
+const POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], SPRINT_POINTS = [8, 7, 6, 5, 4, 3, 2, 1];
+const SETUP = { bias: 0, diff: 0, wing: 0 };
 const STEP = 1 / 120;
 const PROFILE_G = 1350;
 const NO_STOP_PENALTY = 20;
@@ -49,7 +49,7 @@ function buildMini(t) {
 }
 
 // ---- Sitzung starten -----------------------------------------------------------------
-function tyreLifeFor(c) { return trk.L * clamp(session.laps * 0.62, 1.6, 9) * COMP[c.tyre].life * (c.tyreMul || 1); }
+function tyreLifeFor(c) { return trk.L * clamp(session.laps * 0.62, 1.6, 9 + Math.max(0, session.laps - 14) * 0.45) * COMP[c.tyre].life * (c.tyreMul || 1); }
 // Welche Reifenart passt zum aktuellen Wetter?
 function wxIdeal(cur) {
   if (WX.wet > 0.74 || (cur === 'W' && WX.wet > 0.45)) return 'W';
@@ -68,32 +68,38 @@ function startSession(o) {
   trk = buildTrack(tdef); buildMini(trk);
   trk.best = +store.get('best.' + trk.id, 0);
   prof = buildSpeedProfile(trk, PROFILE_G, 700, 640);
-  session = { type: o.type, laps: o.laps, tdef, trackIdx: o.trackIdx, mand: o.type === 'race' && state.mand && o.laps >= 2, fastest: { t: 0, car: null }, grid: o.grid || null, career: !!o.career, replays: 0 };
-  rcReset();
-  wxInit(o.type === 'race' ? (o.weather || state.weather) : 'dry', tdef, o.laps, trk);
+  session = { type: o.type, laps: o.laps, tdef, trackIdx: o.trackIdx, mand: o.type === 'race' && state.mand && o.laps >= 2 && !o.sprint, fastest: { t: 0, car: null }, grid: o.grid || null, career: !!o.career, replays: 0,
+    mode: o.mode || o.type, duel: o.duel == null ? null : o.duel, lesson: o.lesson || null, rwMul: o.rwMul == null ? 1 : o.rwMul, tt: !!o.tt, sprint: !!o.sprint, champ: !!o.champ, gp: o.gp || null, opts: o };
+  rcReset(); penReset();
+  session.wxMode = o.type === 'race' ? (o.wxFixed || wxResolve(o.weather || state.weather, tdef)) : 'dry';
+  wxInit(session.wxMode, tdef, o.laps, trk);
   if (gl3d) buildWorld(trk, tdef);
   cars = []; player = null;
   const solo = o.type === 'quali' || o.type === 'practice';
+  const extra = o.extra || [];
   const wetStart = WX.wet > 0.6 ? 'W' : WX.wet > 0.3 ? 'I' : null;
   const mine = typeof ecoLook === 'function' ? ecoLook() : null;
   for (const t of TEAMS) for (const d of t.drivers) {
     const isP = t === team && d === drv && o.type !== 'demo';
-    if (solo && !isP) continue;
+    if (solo && !isP && !extra.includes(d.id)) continue;
+    if (o.duel != null && !isP && d.id !== o.duel) continue;
     const perf = t.pace * 0.55 + d.skill * 0.45;
     const c = makeCar({ id: d.id, slot: d.slot, team: t, drv: d, perf, isPlayer: isP });
-    c.ai.skill = DIFF[state.diff] * (0.965 + 0.035 * c.k) + (Math.random() - 0.5) * 0.012;
+    c.ai.skill = (DIFF[state.diff] * (0.965 + 0.035 * c.k) + (Math.random() - 0.5) * 0.012) * OPT.aiPace / 100; c.ai.agg = OPT.aiAgg / 4;
+    if (o.lessonSkill && !isP) c.ai.skill = o.lessonSkill[d.id] || 0.8;
     c.ai.lane = Math.random() * 2 - 1; c.ai.react = Math.random() * 0.3;
     c.ai.wxBias = (Math.random() - 0.5) * 0.14 - (c.k - 0.5) * 0.06; c.ai.wxDelay = 3 + Math.random() * 16; c.ai.wxT = 0;
     c.tyre = isP ? state.tyre : (wetStart || ['S', 'M', 'M', 'H'][Math.floor(Math.random() * 4)]);
     c.nextTyre = isP ? (state.tyre === 'H' ? 'M' : 'H') : 'M';
+    c.wearK = WEAR_K[OPT.wear]; c.fuel = FUEL_K[OPT.fuel] * (o.laps > 40 ? 25 : 1.75 * o.laps + 2); c.fuelBurn = o.laps > 40 ? 0 : FUEL_K[OPT.fuel] * 1.75 / trk.L;
     c.tyreLife = tyreLifeFor(c);
     c.ai.pitAt = session.laps >= 2 ? clamp((0.28 + Math.random() * 0.22) * session.laps * trk.L, trk.L * 0.6, (session.laps - 1) * trk.L - 1700) : 1e12;
-    if (isP) { player = c; if (mine) { c.livery = mine.livery; c.helmet = mine.helmet; } if (o.career && typeof applyUpgrades === 'function') applyUpgrades(c); }
+    if (isP) { player = c; c.bias = SETUP.bias; c.diff = SETUP.diff; applySetupWing(c); if (mine) { c.livery = mine.livery; c.helmet = mine.helmet; } if (o.career && !(career && career.champ) && typeof applyUpgrades === 'function') applyUpgrades(c); }
     cars.push(c);
   }
   if (!player) player = cars[0];
   // Aufstellung
-  if (solo) placeCar(player, trk, 240, 0);
+  if (solo) { placeCar(player, trk, 240, 0); cars.filter(c => c !== player).forEach((c, i) => placeCar(c, trk, o.extraAt ? o.extraAt[c.id] : 200 - i * 50, (i % 2 ? 1 : -1) * trk.w * 0.1)); }
   else {
     let order;
     if (o.grid) order = o.grid.map(id => cars.find(c => c.id === id)).filter(Boolean);
@@ -104,9 +110,9 @@ function startSession(o) {
   raceT = 0; cdT = 0; acc = 0; finishT = 0; demoT = 0;
   goAt = 5.6 + Math.random() * 1.2;
   radioQ.length = 0; radioCur = null; radioLast = 0; sayFlags = {};
-  tut.reset(); bcReset();
+  tut.reset(); bcReset(); clearPodium(); CHEER = CHEER_T = 0; $('#podOv').hidden = true;
   if (o.type === 'demo') { flow = 'run'; session.laps = 99; }
-  else if (o.type === 'practice') { flow = 'run'; session.laps = 99; }
+  else if (o.type === 'practice') { flow = 'run'; session.laps = o.laps || 99; }
   else flow = 'countdown';
   buildHud();
   showScreen(o.type === 'demo' ? 'intro' : 'race');
@@ -115,14 +121,13 @@ function startSession(o) {
   $('#grid').textContent = o.type === 'quali' ? tr('grid_quali') : tr('grid_pos', { p: player.grid, n: cars.length });
   $('#pauseOv').hidden = true; $('#replayOv').hidden = true;
   $('#race').classList.toggle('demo', o.type === 'demo'); $('#race').classList.toggle('solo', solo);
-  $('#tutBox').hidden = o.type !== 'practice';
-  $('#endBtn').hidden = o.type !== 'quali';
-  resize();
+  $('#tutBox').hidden = !o.lesson;
+  resize(); if (gl3d) applyGfx();
   toastClear();
   camIdx = 0; SC.camMode = -1;
   if (o.type === 'race' || o.type === 'quali') radioSay(o.type === 'quali' ? 'r_quali_start' : 'r_start', {}, 2);
   if (o.type === 'race' && WX.wet > 0.3) radioSay('r_wet_start', {}, 2);
-  if (o.type === 'practice') tut.start();
+  if (o.lesson) tut.start();
   Aud.mood(o.type === 'demo' ? 'menu' : 'race');
   lastTs = performance.now();
 }
@@ -171,30 +176,37 @@ function speak(text) {
   if (!state.voice || !window.speechSynthesis) return;
   try {
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text); u.lang = LANG === 'de' ? 'de-DE' : 'en-GB'; u.rate = 1.12; u.pitch = 0.85; u.volume = clamp(0.85 * Aud.vol.radio * Aud.vol.master, 0, 1); if (Aud.muted) return;
+    const u = new SpeechSynthesisUtterance(text); u.lang = langInfo().tts; u.rate = 1.12; u.pitch = 0.85; u.volume = clamp(0.85 * Aud.vol.radio * Aud.vol.master, 0, 1); if (Aud.muted) return;
     setTimeout(() => { try { speechSynthesis.speak(u); } catch (e) { /* keine Stimme */ } }, 250);
   } catch (e) { /* keine Stimme */ }
 }
 
 // ---- Eingabe -----------------------------------------------------------------------------------
-const KEYMAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'gas', KeyW: 'gas', ArrowDown: 'brake', KeyS: 'brake', Space: 'brake' };
 const inRace = () => scr === 'race' && session && session.type !== 'demo';
+let rebindHook = null;
+const MOVE_ACT = ['left', 'right', 'gas', 'brake'];
 window.addEventListener('keydown', e => {
   if (scr === 'intro') { endIntro(); e.preventDefault(); return; }
-  const k = KEYMAP[e.code];
-  if (k && inRace()) { keys[k] = true; e.preventDefault(); }
+  if (rebindHook && rebindHook(e)) { e.preventDefault(); return; }
+  const act = KBR[e.code];
+  if (act && MOVE_ACT.includes(act) && inRace() && flow !== 'paused') { keys[act] = true; e.preventDefault(); }
   if (e.repeat) return;
   if (!inRace()) return;
-  if (flow === 'replay') { if (['KeyV', 'Escape', 'Space', 'Enter', 'KeyP'].includes(e.code)) replayStop(); return; }
-  if (e.code === 'KeyP' || e.code === 'Escape') { if (flow === 'paused') pause(false); else pause(true); }
-  else if (e.code === 'KeyC') { camIdx = (camIdx + 1) % 4; toast(tr('cam_' + camIdx), 'warn'); tut.event('cam'); }
-  else if (e.code === 'KeyR' && !player.finished && flow === 'run' && !player.pit) { respawn(player, trk); toast(tr('t_reset'), 'warn'); }
-  else if (e.code === 'KeyM') Aud.toggle();
-  else if (e.code === 'KeyV') replayStart();
-  else if (e.code === 'KeyB') callPit();
-  else if (e.code === 'KeyQ' || e.code === 'KeyE') cycleTyre(e.code === 'KeyE' ? 1 : -1);
+  if (flow === 'replay') { if (['KeyV', 'Escape', 'Space', 'Enter', 'KeyP'].includes(e.code) || act === 'replay' || act === 'pause') replayStop(); return; }
+  if (act === 'pause') { if (flow === 'paused') pause(false); else pause(true); return; }
+  if (flow === 'paused') return;
+  if (act === 'cam') { camIdx = (camIdx + 1) % 4; toast(tr('cam_' + camIdx), 'warn'); tut.event('cam'); }
+  else if (act === 'reset' && !player.finished && flow === 'run' && !player.pit) { respawn(player, trk); toast(tr('t_reset'), 'warn'); }
+  else if (act === 'mute') Aud.toggle();
+  else if (act === 'replay') replayStart();
+  else if (act === 'pit') { wheelPress('pit'); callPit(); }
+  else if (act === 'tyreM' || act === 'tyreP') { wheelPress('tyre'); cycleTyre(act === 'tyreP' ? 1 : -1); }
+  else if (act === 'ovt') toggleOvt();
+  else if (act === 'bbm' || act === 'bbp') adjSetup('bias', act === 'bbp' ? 1 : -1);
+  else if (act === 'difm' || act === 'difp') adjSetup('diff', act === 'difp' ? 1 : -1);
+  else if (act === 'talk') radioTalk();
 });
-window.addEventListener('keyup', e => { const k = KEYMAP[e.code]; if (k) keys[k] = false; });
+window.addEventListener('keyup', e => { const k = KBR[e.code]; if (k && MOVE_ACT.includes(k)) keys[k] = false; });
 window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; if (inRace() && (flow === 'run' || flow === 'countdown')) pause(true); });
 document.querySelectorAll('.tb').forEach(b => {
   const k = b.dataset.k;
@@ -229,7 +241,7 @@ function playerInput() {
   return { steer, throttle: thr, brake: brk };
 }
 function pause(on) {
-  if (on) { if (flow === 'paused' || flow === 'none') return; pause.prev = flow; flow = 'paused'; $('#pauseOv').hidden = false; Aud.suspend(); if (window.speechSynthesis) speechSynthesis.cancel(); }
+  if (on) { if (flow === 'paused' || flow === 'none') return; pause.prev = flow; flow = 'paused'; renderPause('info'); $('#pauseOv').hidden = false; Aud.suspend(); if (window.speechSynthesis) speechSynthesis.cancel(); }
   else { if (flow !== 'paused') return; flow = pause.prev || 'run'; $('#pauseOv').hidden = true; lastTs = performance.now(); Aud.resume(); }
 }
 
@@ -245,6 +257,7 @@ function lapLogic(c, final) {
     const pb = !c.bestLap || lt < c.bestLap; if (pb) c.bestLap = lt;
     const f = session.fastest;
     if (!final && session.type !== 'demo') {
+      if (c === player) { tut.event('lap'); if (pb && c.lapTimes.length > 1) tut.event('pb'); }
       if (session.type === 'practice' || session.type === 'quali') { if (c === player && pb) { toast(tr('t_pb'), 'go', fmtLap(lt)); radioSay('r_pb', { t: fmtLap(lt) }, 2); } }
       else if (!f.t || lt < f.t) { toast(tr('t_fastest'), 'purple', c.tla + ' · ' + fmtLap(lt)); if (c === player) radioSay('r_fastest', {}, 2); }
       else if (c === player && pb) toast(tr('t_pb'), 'go', fmtLap(lt));
@@ -309,12 +322,13 @@ function pitFinish(c) {
 
 function simStep(dt, final) {
   const race = session.type === 'race';
-  if (race) { wxStep(dt, raceT); rcStep(dt); rcRandomEvent(dt); if (RC.live) { wxRadio(raceT); if (WX.wet > 0.45) session.rainSeen = true; } }
+  if (race) { wxStep(dt, raceT); rcStep(dt); rcRandomEvent(dt); penStep(dt); if (RC.live) { wxRadio(raceT); if (WX.wet > 0.45) session.rainSeen = true; } }
   for (let i = 0; i < cars.length; i++) {
     const c = cars[i];
     if (c.dnf) { rcIncidents(c, dt); continue; }
     if (session.type === 'race' || session.type === 'demo') { if (!c.isPlayer) aiPitLogic(c, dt); }
     pitEntryCheck(c, trk);
+    if (c.fuel > 0 && !c.finished && c.fuelBurn) c.fuel = Math.max(0, c.fuel - c.fuelBurn * c.speed * dt);
     let inp;
     if (c.pit) {
       inp = pitInput(c, trk, dt);
@@ -325,7 +339,7 @@ function simStep(dt, final) {
         for (let w = 0; w < 4; w++) if (!pl.done[w] && t >= pl.jack + pl.w[w]) { pl.done[w] = true; if (c.isPlayer) Aud.sfx('gun'); }
         if (pl.err && c.isPlayer && !pl.said && t > 1.7) { pl.said = true; radioSay('r_slowstop', {}, 2); }
         if (t >= pl.dur) pitFinish(c);
-      } else if (c.pit.stage === 'out' && relS(trk, c.idx) > PIT.sOut - 5) { c.pit = null; c.pitReq = false; }
+      } else if (c.pit.stage === 'out' && relS(trk, c.idx) > PIT.sOut - 5) { const dr = c.pit.drive; c.pit = null; c.pitReq = false; if (dr) { c.pitDrive = false; if (c === player) { PEN.dtT = 0; toast(tr('t_dt_served'), 'go'); radioSay('r_pen_served', {}, 2); penNote(tr('t_dt_served')); } } }
     } else if (c.isPlayer && !c.finished) inp = playerInput();
     else if (raceT < (c.ai.react || 0)) inp = { steer: 0, throttle: 0, brake: 0 };
     else { inp = aiInput(c, trk, prof, cars); if (c.finished) inp.throttle *= 0.6; }
@@ -335,6 +349,7 @@ function simStep(dt, final) {
     lapLogic(c, final);
   }
   collide(cars);
+  if (race && player && !player.dnf && RC.live) penContact();
   raceT += dt;
   if (race && !final) { repRecord(dt); bcStep(dt); }
 }
@@ -371,13 +386,13 @@ function buildHud() {
   $('#tower').hidden = !(session.type === 'race');
   const inf = $('#info');
   inf.innerHTML = `<div class="trkname">${trk.def.country} · ${trk.def.city}</div><div class="lap" id="iLap"></div><div class="cur" id="iCur"></div>
-    <div class="row"><span>${tr('hud_last')}</span><b id="iLast"></b></div><div class="row"><span>${tr('hud_best')}</span><b id="iBest"></b></div><div class="row"><span>${tr('hud_record')}</span><b id="iRec"></b></div>`;
+    <div class="row"><span>${tr('hud_last')}</span><b id="iLast"></b></div><div class="row"><span>${tr('hud_best')}</span><b id="iBest"></b></div><div class="row"><span>${tr('hud_record')}</span><b id="iRec"></b></div>
+    <div class="row x"><span>ERS</span><i class="ers"><u id="iErs"></u></i></div>
+    <div class="row x"><span>${tr('hud_bb')}</span><b id="iBB"></b></div><div class="row x"><span>${tr('hud_fuel')}</span><b id="iFuel"></b></div><div class="row x pn" id="iPenRow"><span>${tr('hud_pen')}</span><b id="iPen"></b></div>`;
   const r = $('#rev'); r.innerHTML = ''; revLeds = [];
   for (let i = 0; i < 14; i++) { const d = document.createElement('i'); d.className = i < 7 ? 'g' : i < 11 ? 'r' : 'b'; r.appendChild(d); revLeds.push(d); }
   $('#gearLbl').textContent = tr('hud_gear'); $('#spdUnit').textContent = 'km/h';
   $('#pauseBtn').textContent = tr('btn_pause'); $('#camLbl').textContent = '';
-  $('#pauseTitle').textContent = tr('pause');
-  $('#resumeBtn').textContent = tr('btn_resume'); $('#restartBtn').textContent = tr('btn_restart'); $('#quitBtn').textContent = tr('btn_menu'); $('#endBtn').textContent = tr('btn_end_session');
   document.querySelectorAll('.tb').forEach(b => b.textContent = tr('tb_' + b.dataset.k));
   $('#tyreRow').hidden = session.type === 'quali';
 }
@@ -424,6 +439,11 @@ function updateHud() {
   $('#iCur').textContent = fmtLap(p.finished ? p.lastLap : (session.type === 'quali' && p.maxLap < 0 ? 0 : cur));
   $('#iLast').textContent = fmtLap(p.lastLap); $('#iBest').textContent = fmtLap(p.bestLap); $('#iRec').textContent = fmtLap(trk.best);
   $('#wrong').hidden = !(p.wrong && flow === 'run');
+  $('#iErs').style.width = Math.round(p.ers * 100) + '%'; $('#iErs').className = p.ovt ? 'on' : '';
+  $('#iBB').textContent = Math.round(56 + p.bias * 4) + '% · ' + tr('hud_diff') + ' ' + Math.round(50 + p.diff * 30) + '%';
+  $('#iFuel').textContent = OPT.fuel && p.fuel ? p.fuel.toFixed(1) + ' kg' : '–';
+  $('#iPenRow').hidden = session.type !== 'race' || !OPT.pen; $('#iPen').textContent = p.penalty ? '+' + p.penalty + ' s' : (PEN.strikes ? '⚠ ' + PEN.strikes : '0');
+  wheelHud(p);
   // Reifen
   const tyr = $('#tyreDot'); tyr.textContent = p.tyre; tyr.style.background = COMP[p.tyre].col; tyr.style.color = (p.tyre === 'H' || p.tyre === 'M') ? '#111' : '#fff';
   const wl = $('#warn'); const warnTxt = p.lock > 0.2 ? tr('w_lock') : p.ws > 0.25 ? tr('w_spin') : p.punct ? tr('w_punct') : p.dmgFW > 0.1 ? tr('w_wing') + ' ' + Math.round(p.dmgFW * 100) + '%' : p.inPud ? tr('w_aqua') : (p.tt < 0.45 ? tr('w_cold') : p.tt > 0.9 ? tr('w_hot') : '');
@@ -443,7 +463,7 @@ function updateHud() {
     else pb.innerHTML = `<b>${tr('pit_limiter')}</b><span>${Math.round(PIT.speed * U2KMH)} km/h</span>`;
   } else if (p.pitReq) { pb.hidden = false; pb.className = 'hud pit req'; pb.innerHTML = `<b>${tr('pit_box')}</b><span>${tr('pit_next', { t: tr('tyre_' + p.nextTyre) })}</span>`; }
   else pb.hidden = true;
-  $('#camLbl').textContent = tr('cam_label') + ': ' + tr('cam_' + camIdx);
+  $('#camLbl').textContent = tr('cam_label') + ': ' + tr('cam_' + camIdx); $('#race').classList.toggle('cockpit', camIdx === 1);
   hudExtras();
 }
 function hudExtras() {
@@ -452,7 +472,8 @@ function hudExtras() {
   if (session.type === 'race') {
     wxEl.hidden = false;
     const ic = WX.rain > 0.6 ? '⛈' : WX.rain > 0.08 ? '🌧' : WX.wet > 0.25 ? '☁' : '☀';
-    const html = `<b>${ic}</b> ${tr(wxLabel())} · ${Math.round(WX.temp - 8 * WX.wet)}°C<i><u style="width:${Math.round(WX.wet * 100)}%"></u></i>`;
+    const wr = Math.round((WX.wind.dir - player.a) * 57.3 / 15) * 15;
+    const html = `<b>${ic}</b> ${tr(wxLabel())} · ${Math.round(WX.temp - 8 * WX.wet)}°C<i><u style="width:${Math.round(WX.wet * 100)}%"></u></i><span class="wnd"><s style="transform:rotate(${wr}deg)">↑</s>${Math.round(WX.wind.spd)} m/s</span>`;
     if (wxEl._h !== html) { wxEl.innerHTML = html; wxEl._h = html; }
   } else wxEl.hidden = true;
   // Safety Car / VSC
@@ -464,6 +485,8 @@ function hudExtras() {
     if (RC.mode === 'vsc') { const lim = Math.round(RC.vscSpeed * U2KMH), ok = kmh <= lim + 10; rb.innerHTML = `<b>VSC</b><span class="${ok ? 'ok' : 'bad'}">${kmh} / ${lim} km/h</span>`; }
     else rb.innerHTML = `<b>${RC.mode === 'scEnd' ? tr('sc_in') : 'SAFETY CAR'}</b><span>${tr('sc_keep')}</span>`;
   }
+  const fb = $('#flagBox'); const wantFlag = session.type === 'race' && PEN.blue && flow === 'run';
+  if (fb.hidden === wantFlag) { fb.hidden = !wantFlag; if (wantFlag) fb.innerHTML = `<b>🔵 ${tr('flag_blue')}</b><span>${tr('flag_blue_d')}</span>`; }
   // TV: Duelle (Abstand, Reifen)
   const bt = $('#battle');
   if (session.type === 'race' && !player.dnf) {
@@ -489,44 +512,16 @@ function toast(text, cls, sub) {
 }
 function toastClear() { $('#toast').className = 'hud'; }
 
-// ---- Tutorial (Probefahrt) ------------------------------------------------------------------------
-const tut = {
-  step: 0, left: 0, right: 0, brake: 0, cams: 0, done: false, t: 0,
-  steps: ['gas', 'steer', 'brake', 'cam', 'tyre', 'pit', 'radio'],
-  reset() { this.step = 0; this.left = this.right = this.brake = this.cams = 0; this.done = false; this.t = 0; },
-  start() { this.render(); radioSay('r_tut', {}, 2); },
-  event(k) {
-    if (!session || session.type !== 'practice' || this.done) return;
-    const s = this.steps[this.step];
-    if (k === 'cam' && s === 'cam') { this.cams++; if (this.cams >= 3) this.next(); }
-    else if (k === 'tyre' && s === 'tyre') this.next();
-    else if (k === 'pitdone' && s === 'pit') this.next();
-  },
-  next() { this.step++; this.t = 0; if (this.step >= this.steps.length) { this.done = true; } this.render(); Aud.beep(660, 0.12); },
-  update(dt) {
-    if (!session || session.type !== 'practice' || this.done || flow !== 'run') return;
-    const s = this.steps[this.step], p = player, kmh = p.speed * U2KMH;
-    if (s === 'gas' && kmh > 110) this.next();
-    else if (s === 'steer') { if ((keys.left || touch.left) && kmh > 25) this.left += dt; if ((keys.right || touch.right) && kmh > 25) this.right += dt; if (this.left > 0.5 && this.right > 0.5) this.next(); }
-    else if (s === 'brake') { if ((keys.brake || touch.brake) && kmh > 70) this.brake += dt; if (this.brake > 0.7) this.next(); }
-    else if (s === 'radio') { this.t += dt; if (this.t > 7) this.next(); }
-    if (p.wrong && p.speed > 40) { /* Hinweis erscheint über das HUD */ }
-  },
-  render() {
-    const box = $('#tutBox');
-    if (this.done) {
-      box.innerHTML = `<h3>${tr('tut_done_t')}</h3><p>${tr('tut_done')}</p><button class="btn pri" id="tutExit" type="button">${tr('tut_exit')}</button>`;
-      store.set('tutdone', '1'); $('#tutExit').onclick = () => { quitToMain(); };
-      radioSay('r_tut_done', {}, 2); return;
-    }
-    const s = this.steps[this.step];
-    const dots = this.steps.map((x, i) => `<i class="${i < this.step ? 'ok' : i === this.step ? 'cur' : ''}"></i>`).join('');
-    box.innerHTML = `<div class="dots">${dots}</div><h3>${tr('tut_' + s + '_t')}</h3><p>${tr('tut_' + s)}</p>`;
-  },
-};
-
 // ---- Ablaufsteuerung --------------------------------------------------------------------------------------------
 let lastLightN = 0, fCheer = false;
+function beginPodium() {
+  fastForward(); const rk = ranking(); flow = 'podium'; startPodium(rk); Aud.mood('victory'); Aud.sfx('cheer'); setTimeout(() => Aud.sfx('cheer'), 1800);
+  $('#race').classList.add('podiumOn'); const o = $('#podOv'); o.hidden = false;
+  o.innerHTML = `<h2>${tr('pod_title')}</h2><div class="podl">${rk.slice(0, 3).map((c, i) => `<div style="--tc:${c.ui}"><i>${i + 1}</i><b>${c.drv.first} ${c.drv.last}</b><small>${c.team.name}</small></div>`).join('')}</div><button class="btn pri" id="podGo" type="button">${tr('pod_go')}</button>`;
+  $('#podGo').onclick = endPodium; podTimer = setTimeout(endPodium, 14000);
+}
+let podTimer = 0;
+function endPodium() { if (flow !== 'podium') return; clearTimeout(podTimer); $('#race').classList.remove('podiumOn'); $('#podOv').hidden = true; clearPodium(); showSessionResults(); }
 function updateFlow(dt) {
   if (flow === 'countdown') {
     cdT += dt;
@@ -536,7 +531,7 @@ function updateFlow(dt) {
     if (gl3d) setStartLights(n, on);
     if (n !== lastLightN) { if (n > 0 && on) Aud.beep(440, 0.12); lastLightN = n; }
     if (cdT >= goAt) {
-      flow = 'run'; raceT = 0; Aud.beep(880, 0.35); lastLightN = 0; Aud.sfx('lightsout'); RC.live = session.type === 'race';
+      flow = 'run'; raceT = 0; Aud.beep(880, 0.35); lastLightN = 0; Aud.sfx('lightsout'); crowdCheer(0.8); RC.live = session.type === 'race';
       $('#lights').hidden = true; $('#grid').hidden = true; toast(tr('t_go'), 'go');
       if (gl3d) setStartLights(0, false);
       radioSay(session.type === 'quali' ? 'r_quali_go' : 'r_go', {}, 2);
@@ -550,7 +545,7 @@ function updateFlow(dt) {
     else toast(tr('t_session_end'), 'warn');
   } else if (flow === 'finish') {
     finishT += dt;
-    if (finishT > (session.type === 'race' ? 3.4 : 2.0)) showSessionResults();
+    if (finishT > (session.type === 'race' ? 3.4 : 2.0)) { if (session.type === 'race' && !player.dnf && gl3d && session.mode !== 'duel' && !session.lesson) beginPodium(); else showSessionResults(); }
     if (flow === 'finish' && session.type === 'race' && player.finished && !fCheer && finishT > 0.6) { fCheer = true; if (ranking().indexOf(player) < 3) Aud.sfx('cheer'); }
   }
 }
@@ -571,14 +566,17 @@ function frame(ts) {
     if (flow !== 'none') {
       if (gl3d) {
         if (flow !== 'replay') for (const c of cars) updateCarObj(c, dt);
+        updateCrowd(flow === 'paused' ? 0 : dt); updateLandmarks(flow === 'paused' ? 0 : dt); if (player && flow !== 'podium') updateSun(player); if (flow === 'podium') updatePodium(dt);
         updateSCObj(RC.sc, performance.now() / 1000); updateWeather(flow === 'paused' ? 0 : dt, player ? player.speed : 0);
-        for (const c of cars) animateCrew(c.slot, !!(c.pit && c.pit.stage === 'service'), raceT);
+        startLightsTick(dt); for (const c of cars) animateCrew(c.slot, c.pit ? (c.pit.stage === 'service' ? 2 : c.pit.stage === 'in' ? 1 : 0) : c.pitReq ? 1 : 0, raceT, dt);
         if (session.type === 'demo') {
           demoT += dt; const lead = ranking()[0]; cinematicCamera(demoT, lead, trk);
         } else if (flow === 'replay') replayCamera(dt);
-        else updateCamera(camIdx, player, flow === 'paused' ? 0.0001 : dt);
+        else if (flow === 'podium') podiumCamera();
+        else { updateCamera(camIdx, player, flow === 'paused' ? 0.0001 : dt); if (flow === 'run' && player.kerbV > 0.5) SC.cam.position.y += (Math.random() - 0.5) * (camIdx === 1 ? 1.2 : 0.6); }
         renderScene();
       }
+      if (flow === 'paused') pmTick(dt);
       if (session.type !== 'demo' && flow !== 'paused') {
         updateHud(); updateMini(); Aud.update(player, cars, dt); radioUpdate(dt); playerRadio(dt); commentUpdate(dt);
         towerT += dt; if (towerT > 0.12) { towerT = 0; updateTower(); }

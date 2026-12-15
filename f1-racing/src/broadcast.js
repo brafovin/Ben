@@ -24,7 +24,7 @@ function tvShow(text, cls, ms) {
 function speakComment(text) {
   if (!state.voice || !window.speechSynthesis || !Aud.vol || Aud.vol.comm <= 0 || Aud.muted || radioCur) return;
   try {
-    const u = new SpeechSynthesisUtterance(text); u.lang = LANG === 'de' ? 'de-DE' : 'en-GB'; u.rate = 1.08; u.pitch = 1.1; u.volume = clamp(Aud.vol.comm * Aud.vol.master, 0, 1);
+    const u = new SpeechSynthesisUtterance(text); u.lang = langInfo().tts; u.rate = 1.08; u.pitch = 1.1; u.volume = clamp(Aud.vol.comm * Aud.vol.master, 0, 1);
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   } catch (e) { /* keine Stimme */ }
 }
@@ -51,8 +51,9 @@ function bcStep(dt) {
       if (y === x) continue;
       const yo = bc.pos[y.id], yn = np[y.id];
       if (yo != null && yo >= pn && yo < po && yn > pn && ovPass(x, y, pn)) {
-        if (x === player) { x.overs++; toast(tr('t_overtake', { n: y.tla }), 'go', 'P' + pn); radioSay('r_overtake', { p: pn }, 1); replayMark(x, 'ot'); Aud.sfx('cheerS'); }
+        if (x === player) { x.overs++; toast(tr('t_overtake', { n: y.tla }), 'go', 'P' + pn); radioSay('r_overtake', { p: pn }, 1); replayMark(x, 'ot'); Aud.sfx('cheerS'); crowdCheer(0.7); }
         else if (y === player) { radioSay('r_passed', { n: x.drv.last }, 1); }
+        if (pn <= 6 && x !== player) crowdCheer(0.45);
         if (pn <= 4 || x === player || y === player) commentSay('c_overtake', { a: x.drv.last, b: y.drv.last, p: pn }, x === player || y === player ? 2 : 1);
       }
     }
