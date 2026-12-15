@@ -27,4 +27,5 @@ echo '</script>'
 echo '</body>'
 echo '</html>'
 } > index.html
+cp index.html ../index.html
 echo "index.html: $(wc -c < index.html) bytes"
