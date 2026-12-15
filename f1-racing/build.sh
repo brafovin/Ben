@@ -1,28 +1,29 @@
 #!/bin/bash
-# Baut index.html aus src/
+# Baut index.html aus src/ (und kopiert sie ins Repo-Hauptverzeichnis für Hosting)
 set -e
 cd "$(dirname "$0")"
 {
-cat <<'EOF'
+cat <<'HEAD'
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Formel 1 Rennspiel</title>
-<meta name="claude:search" content="Ein Formel-1-Rennspiel in der Vogelperspektive. Man wählt eines von 11 Teams mit 22 Fahrern und eine von 24 Strecken, startet an der Ampel und fährt gegen 21 KI-Gegner um den Sieg. Dunkles Timing-Screen-Design mit Rundenzeiten, Tower, Minimap und Ergebnistafel; ähnlich wie ein Arcade-Racer oder Top-Down-Racing-Game.">
+<meta name="claude:search" content="Ein 3D-Formel-1-Rennspiel im Browser. Man wählt Sprache (Deutsch oder Englisch), Team, Fahrer und Strecke und fährt Schnelles Rennen, Qualifikation oder eine Karriere-Saison mit Boxenstopps und Funksprüchen. Kameras: Außenansicht, Cockpit, Frontflügel, Heckflügel. Dunkles Timing-Screen-Design; ähnlich wie ein Arcade-Racer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
-EOF
+HEAD
 cat src/style.css
 echo '</style>'
 echo '</head>'
 echo '<body>'
 cat src/body.html
 echo '<script>'
-cat src/data.js src/track.js src/sim.js src/game.js
+cat src/i18n.js src/data.js src/track.js src/sim.js src/scene.js src/game.js src/ui.js
 echo '</script>'
 echo '</body>'
 echo '</html>'

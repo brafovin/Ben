@@ -95,3 +95,15 @@ function buildSpeedProfile(trk, Gc, aBrake, vcap) {
   }
   return v;
 }
+
+// ---- Boxengasse (rechts der Start/Ziel-Geraden), s relativ zur Ziellinie ----
+const PIT = { sIn: -1200, sFull0: -960, sFull1: 440, sOut: 700, spot0: -800, spotGap: 52, speed: 150, svc: 2.5, laneOff: 44, workOff: 22 };
+function smoothstep(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+function relS(trk, i) { let s = i * trk.ds; if (s > trk.L / 2) s -= trk.L; return s; }
+function pitLatAt(trk, s) {
+  const P = trk.w / 2 + PIT.laneOff;
+  if (s <= PIT.sIn || s >= PIT.sOut) return 0;
+  if (s < PIT.sFull0) return P * smoothstep((s - PIT.sIn) / (PIT.sFull0 - PIT.sIn));
+  if (s <= PIT.sFull1) return P;
+  return P * smoothstep(1 - (s - PIT.sFull1) / (PIT.sOut - PIT.sFull1));
+}

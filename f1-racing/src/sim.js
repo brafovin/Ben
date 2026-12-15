@@ -8,6 +8,7 @@ const SURF = {
   gravel:  { mu: 0.45, pw: 0.30, roll: 2.4 },
 };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const COMP = { S: { grip: 1.07, life: 0.7, col: '#ff3b30' }, M: { grip: 1.0, life: 1.0, col: '#ffd60a' }, H: { grip: 0.95, life: 1.5, col: '#f4f4f6' } };
 
 function carPerf(k) { // k 0..1
   return { vmax: 596 + 38 * k, A: 205 + 26 * k, B: 820, G0: 1060 + 130 * k };
@@ -26,7 +27,8 @@ function makeCar(o) {
     lap: 0, lapStart: 0, lastLap: 0, bestLap: 0, lapTimes: [],
     finished: false, finishT: 0, wall: 0, stuck: 0,
     ai: { skill: 1, lane: 0, laneT: 0 },
-    grid: 0,
+    grid: 0, slot: o.slot || 0,
+    tyre: 'M', wear: 0, tyreLife: 1e12, nextTyre: 'M', pit: null, pitReq: false, pitCount: 0, hit: 0, penalty: 0, maxLap: -1,
   };
 }
 
@@ -42,6 +44,7 @@ function placeCar(c, trk, sOffset, lat) {
   c.off = lat; c.surf = 'asphalt';
   c.lap = 0; c.lapStart = 0; c.lastLap = 0; c.bestLap = 0; c.lapTimes = [];
   c.finished = false; c.finishT = 0; c.wall = 0; c.stuck = 0;
+  c.pit = null; c.pitReq = false; c.pitCount = 0; c.wear = 0; c.maxLap = -1; c.penalty = 0; c.hit = 0;
 }
 
 function respawn(c, trk) {
@@ -107,8 +110,10 @@ function stepCar(c, inp, dt, trk) {
   vf = wx * ca + wy * sa;
   vl = -wx * sa + wy * ca;
   // Haftung
-  const G = (c.G0 + 640 * Math.min(1, sp / c.vmax)) * S.mu;
+  const gm = COMP[c.tyre].grip * (1 - 0.24 * c.wear * c.wear);
+  const G = (c.G0 + 640 * Math.min(1, sp / c.vmax)) * S.mu * gm;
   const dv = clamp(vl, -G * dt, G * dt);
+  c.wear = Math.min(1, c.wear + c.speed * dt / c.tyreLife * (1 + 0.9 * Math.abs(dv) / (G * dt + 1e-6)));
   vl -= dv;
   vf -= Math.sign(vf) * Math.abs(dv) * 0.12;
   c.vx = vf * ca - vl * sa; c.vy = vf * sa + vl * ca;
@@ -127,7 +132,7 @@ function stepCar(c, inp, dt, trk) {
     if (vn > 0) { c.vx -= 1.25 * vn * nx * sg; c.vy -= 1.25 * vn * ny * sg; c.vx *= 0.9; c.vy *= 0.9; if (vn > 60) c.wall = 0.25; }
     c.off = sg * lim;
   }
-  c.surf = surfaceOf(c.off, trk.w);
+  c.surf = c.pit ? 'asphalt' : surfaceOf(c.off, trk.w);
   const dth = wrapAngle(c.a - trk.th[c.idx]);
   c.wrong = Math.abs(dth) > 2.0 && c.speed > 40;
   if (c.wall > 0) c.wall -= dt;
@@ -195,9 +200,39 @@ function collide(cars) {
           const jn = -(1.18) * rv / 2;
           a.vx -= jn * dx; a.vy -= jn * dy; b.vx += jn * dx; b.vy += jn * dy;
           a.vx *= 0.995; a.vy *= 0.995; b.vx *= 0.995; b.vy *= 0.995;
-          if (-rv > 50) { a.wall = Math.max(a.wall, 0.2); b.wall = Math.max(b.wall, 0.2); }
+          if (-rv > 50) { a.wall = Math.max(a.wall, 0.2); b.wall = Math.max(b.wall, 0.2); a.hit = Math.max(a.hit, -rv); b.hit = Math.max(b.hit, -rv); }
         }
       }
     }
   }
+}
+
+// ---- Boxenstopp-Steuerung (automatisch) -------------------------------------
+function pitEntryCheck(c, trk) {
+  if (!c.pitReq || c.pit || c.finished) return;
+  const s = relS(trk, c.idx);
+  if (s > PIT.sIn && s < PIT.sIn + 200) c.pit = { stage: 'in', t: 0, work: false, lw: 0 };
+}
+function pitInput(c, trk, dt) {
+  const p = c.pit, N = trk.N, ds = trk.ds;
+  const s = relS(trk, c.idx);
+  if (p.stage === 'service') { p.t += dt; c.vx = c.vy = 0; return { steer: 0, throttle: 0, brake: 0 }; }
+  const spot = PIT.spot0 + c.slot * PIT.spotGap;
+  const dist = spot - s;
+  if (p.stage === 'in' && dist < 170) p.work = true;
+  if (p.stage === 'out' && s > spot + 80) p.work = false;
+  p.lw += ((p.work ? PIT.workOff : 0) - p.lw) * Math.min(1, dt * 2.5);
+  const look = Math.max(40, 28 + c.speed * 0.2);
+  const li = (c.idx + Math.round(look / ds)) % N;
+  const base = pitLatAt(trk, s + look);
+  const want = base + (base > 10 ? p.lw : 0);
+  let tv;
+  if (p.stage === 'in') {
+    tv = Math.min(PIT.speed, Math.sqrt(2 * 380 * Math.max(0, dist - 3)) + 8);
+    if (dist < 12 && c.speed < 14) { p.stage = 'service'; p.t = 0; }
+  } else tv = s < PIT.sFull1 ? PIT.speed : 420;
+  const tx = trk.x[li] + trk.nx[li] * want, ty = trk.y[li] + trk.ny[li] * want;
+  const err = wrapAngle(Math.atan2(ty - c.y, tx - c.x) - c.a);
+  const diff = tv - c.speed;
+  return { steer: clamp(err * 2.6, -1, 1), throttle: clamp(diff / 24, 0, 1), brake: clamp(-diff / 40, 0, 1) };
 }

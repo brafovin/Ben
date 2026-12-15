@@ -99,3 +99,11 @@ const TRACKS = [
   { id: 'yasmarina', country: 'Abu Dhabi', circuit: 'Yas Marina Circuit', city: 'Abu Dhabi', km: 5.281, turns: 16, w: 118,
     pts: [[10,76],[40,78],[74,78],[88,70],[92,56],[82,48],[70,54],[62,44],[72,32],[88,30],[86,16],[66,14],[52,24],[36,18],[22,26],[28,38],[14,44],[8,58]] },
 ];
+
+// env: green | mix | desert | city   tod: day | dusk | night
+const ENVS = { bahrain:['desert','night'], jeddah:['city','night'], albertpark:['green','day'], suzuka:['green','day'], shanghai:['city','day'],
+  miami:['city','day'], montreal:['green','day'], monaco:['city','day'], portimao:['mix','day'], silverstone:['green','day'], redbullring:['green','day'],
+  spa:['green','day'], hungaroring:['mix','day'], monza:['green','day'], madring:['city','day'], baku:['city','day'], istanbul:['mix','day'],
+  singapore:['city','night'], cota:['mix','day'], mexico:['city','day'], interlagos:['mix','day'], lasvegas:['city','night'], lusail:['desert','night'], yasmarina:['desert','dusk'] };
+TRACKS.forEach((t, i) => { t.env = ENVS[t.id][0]; t.tod = ENVS[t.id][1]; t.idx = i; });
+TEAMS.forEach((t, ti) => t.drivers.forEach((d, di) => { d.id = ti * 2 + di; d.slot = ti * 2 + di; }));
