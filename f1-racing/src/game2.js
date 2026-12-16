@@ -1,11 +1,12 @@
 // ---- Fahrzeug-Setup, Funk-Abfrage, Pausenmenü, Grafik-Einstellungen ------------------------------
 function applySetupWing(c) {
-  const w = SETUP.wing || 0;
-  if (c._wingApplied !== undefined) { c.G0 /= 1 + 0.012 * c._wingApplied; c.vmax /= 1 - 0.006 * c._wingApplied; }
-  c.G0 *= 1 + 0.012 * w; c.vmax *= 1 - 0.006 * w; c._wingApplied = w;
+  const fw = SETUP.fw || 0, rw = SETUP.rw || 0, w = SETUP.wing || 0;
+  if (c._wg !== undefined) { c.G0 /= c._wg; c.vmax /= c._wv; }
+  c._wg = 1 + 0.012 * w + 0.006 * fw + 0.009 * rw; c._wv = 1 - 0.006 * w - 0.0025 * fw - 0.0055 * rw;
+  c.G0 *= c._wg; c.vmax *= c._wv; c.setFW = fw; c.setRW = rw;
 }
 function saveSetup() { store.set('setup', JSON.stringify(SETUP)); }
-function loadSetup() { try { Object.assign(SETUP, JSON.parse(store.get('setup', '{}'))); } catch (e) { /* Standard */ } }
+function loadSetup() { try { Object.assign(SETUP, JSON.parse(store.get('setup', '{}'))); } catch (e) { /* Standard */ } if (SETUP.wing) { SETUP.fw = SETUP.fw || SETUP.wing; SETUP.rw = SETUP.rw || SETUP.wing; SETUP.wing = 0; } }
 function toggleOvt() {
   const p = player; if (!p || p.pit || p.finished) return;
   wheelPress('ovt');
@@ -57,14 +58,16 @@ function pmCarHtml() {
   return `<h3>${tr('pm_car')}</h3><p class="mute">${tr('pm_car_d')}</p>
     ${row('sBias', 'set_bias', -10, 10, Math.round(p.bias * 10), v => (56 + v * 0.4).toFixed(1) + ' %')}
     ${row('sDiff', 'set_diff', -10, 10, Math.round(p.diff * 10), v => Math.round(50 + v * 3) + ' %')}
-    ${row('sWing', 'set_wing', -5, 5, SETUP.wing, v => (v > 0 ? '+' : '') + v)}
+    ${row('sFW', 'cs_fw', -5, 5, SETUP.fw || 0, v => (v > 0 ? '+' : '') + v)}
+    ${row('sRW', 'cs_rw', -5, 5, SETUP.rw || 0, v => (v > 0 ? '+' : '') + v)}
     <p class="mute">${tr('set_wing_d')}</p>`;
 }
 function pmSettingsHtml() {
-  const tabs = ['audio', 'gfx', 'keys'].map(k => `<button class="pill${pmSub === k ? ' on' : ''}" data-s="${k}" type="button">${tr('pm_s_' + k)}</button>`).join('');
+  const tabs = ['audio', 'gfx', 'keys', 'design'].map(k => `<button class="pill${pmSub === k ? ' on' : ''}" data-s="${k}" type="button">${tr('pm_s_' + k)}</button>`).join('');
   let body = '';
   if (pmSub === 'audio') body = audioRowsHtml() + `<label class="chk" for="pmVoice"><input type="checkbox" id="pmVoice"${state.voice ? ' checked' : ''}> ${tr('opt_voice')}</label> <label class="chk" for="pmComm"><input type="checkbox" id="pmComm"${state.comm ? ' checked' : ''}> ${tr('lbl_comm')}</label>`;
   else if (pmSub === 'gfx') body = gfxHtml();
+  else if (pmSub === 'design') body = designHtml();
   else body = keysHtml();
   return `<h3>${tr('pm_settings')}</h3><div class="shoptabs">${tabs}</div><div class="pmset">${body}</div>`;
 }
@@ -92,12 +95,13 @@ function pmContent() {
   else if (pmTab === 'car') {
     m.innerHTML = pmCarHtml();
     const bind = (id, k, f) => { $('#' + id).oninput = e => { const v = +e.target.value; $('#o_' + id).textContent = id === 'sBias' ? (56 + v * 0.4).toFixed(1) + ' %' : id === 'sDiff' ? Math.round(50 + v * 3) + ' %' : (v > 0 ? '+' : '') + v; f(v); saveSetup(); }; };
-    bind('sBias', 'bias', v => { player.bias = SETUP.bias = v / 10; }); bind('sDiff', 'diff', v => { player.diff = SETUP.diff = v / 10; }); bind('sWing', 'wing', v => { SETUP.wing = v; applySetupWing(player); });
+    bind('sBias', 'bias', v => { player.bias = SETUP.bias = v / 10; }); bind('sDiff', 'diff', v => { player.diff = SETUP.diff = v / 10; }); bind('sFW', 'fw', v => { SETUP.fw = v; applySetupWing(player); }); bind('sRW', 'rw', v => { SETUP.rw = v; applySetupWing(player); });
   } else {
     m.innerHTML = pmSettingsHtml();
     m.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { pmSub = b.dataset.s; pmContent(); });
     if (pmSub === 'audio') bindAudioRows(m);
     else if (pmSub === 'gfx') bindGfx(m);
+    else if (pmSub === 'design') bindDesign(m, pmContent);
     else bindKeys(m);
     const v = $('#pmVoice'); if (v) { v.onchange = e => { state.voice = e.target.checked; store.set('voice', state.voice ? '1' : '0'); }; $('#pmComm').onchange = e => { state.comm = e.target.checked; store.set('comm', state.comm ? '1' : '0'); }; }
   }
@@ -155,12 +159,12 @@ function openSettingsMenu(sub) {
   pmSub = sub || 'audio';
   const ov = $('#audSet'); ov.hidden = false;
   const draw = () => {
-    const tabs = ['audio', 'gfx', 'keys'].map(k => `<button class="pill${pmSub === k ? ' on' : ''}" data-s="${k}" type="button">${tr('pm_s_' + k)}</button>`).join('');
-    ov.innerHTML = `<div class="audbox wide" role="dialog"><h2>${tr('m_settings')}</h2><div class="shoptabs">${tabs}</div><div class="pmset">${pmSub === 'audio' ? audioRowsHtml() + `<div class="btns"><button class="btn" id="audTest" type="button">${tr('aud_test')}</button></div>` : pmSub === 'gfx' ? gfxHtml() : keysHtml()}</div>
+    const tabs = ['audio', 'gfx', 'keys', 'design'].map(k => `<button class="pill${pmSub === k ? ' on' : ''}" data-s="${k}" type="button">${tr('pm_s_' + k)}</button>`).join('');
+    ov.innerHTML = `<div class="audbox wide" role="dialog"><h2>${tr('m_settings')}</h2><div class="shoptabs">${tabs}</div><div class="pmset">${pmSub === 'audio' ? audioRowsHtml() + `<div class="btns"><button class="btn" id="audTest" type="button">${tr('aud_test')}</button></div>` : pmSub === 'gfx' ? gfxHtml() : pmSub === 'design' ? designHtml() : keysHtml()}</div>
       <div class="btns"><button class="btn pri" id="audClose" type="button">${tr('aud_close')}</button></div></div>`;
     ov.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { pmSub = b.dataset.s; rebindHook = null; draw(); });
     if (pmSub === 'audio') { bindAudioRows(ov); $('#audTest').onclick = () => { Aud.init(); Aud.radio(true); setTimeout(() => Aud.radio(false), 700); speak(tr('r_box', { t: tr('tyre_M') })); }; }
-    else if (pmSub === 'gfx') bindGfx(ov); else bindKeysMenu(ov, draw);
+    else if (pmSub === 'gfx') bindGfx(ov); else if (pmSub === 'design') bindDesign(ov, draw); else bindKeysMenu(ov, draw);
     $('#audClose').onclick = () => { ov.hidden = true; rebindHook = null; };
   };
   draw();

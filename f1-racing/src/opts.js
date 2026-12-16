@@ -1,5 +1,5 @@
 // ---- Renneinstellungen, Tastenbelegung, Wetter-Takt, Strafen ---------------------------
-const OPT_DEF = { aiAgg: 2, aiPace: 100, dmg: 2, fw: 1, tdmg: 1, pen: 2, lim: 1, sc: 2, vsc: 1, len: '3', wear: 2, fuel: 2, shadow: 1, fps: 0, scale: 100, crowd: 2, menu3d: 1 };
+const OPT_DEF = { aiAgg: 2, aiPace: 100, dmg: 2, fw: 1, tdmg: 1, pen: 2, lim: 1, sc: 2, vsc: 1, len: '3', wear: 2, fuel: 2, shadow: 1, fps: 0, scale: 100, crowd: 2, menu3d: 1, drs: 1 };
 const OPT = Object.assign({}, OPT_DEF);
 function loadOpts() { try { Object.assign(OPT, JSON.parse(store.get('opts', '{}'))); } catch (e) { /* Standardwerte */ } }
 function saveOpts() { store.set('opts', JSON.stringify(OPT)); }
@@ -13,11 +13,11 @@ const LEN_OPTS = Array.from({ length: 30 }, (_, i) => String(i + 1)).concat(['35
 // ---- Tastenbelegung (frei belegbar) -----------------------------------------------------------
 const KB_DEF = {
   gas: ['KeyW', 'ArrowUp'], brake: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'],
-  pit: ['KeyB', ''], cam: ['KeyC', ''], tyreM: ['KeyQ', ''], tyreP: ['KeyE', ''], ovt: ['KeyO', 'ShiftLeft'],
+  pit: ['KeyB', ''], cam: ['KeyC', ''], tyreM: ['KeyQ', ''], tyreP: ['KeyE', ''], ovt: ['KeyO', 'ShiftLeft'], drs: ['KeyN', ''],
   bbm: ['KeyZ', ''], bbp: ['KeyX', ''], difm: ['KeyF', ''], difp: ['KeyG', ''], talk: ['KeyT', ''],
   replay: ['KeyV', ''], pause: ['KeyP', 'Escape'], reset: ['KeyR', ''], mute: ['KeyM', ''],
 };
-const KB_ORDER = ['gas', 'brake', 'left', 'right', 'pit', 'ovt', 'bbm', 'bbp', 'difm', 'difp', 'tyreM', 'tyreP', 'talk', 'cam', 'replay', 'reset', 'pause', 'mute'];
+const KB_ORDER = ['gas', 'brake', 'left', 'right', 'pit', 'ovt', 'drs', 'bbm', 'bbp', 'difm', 'difp', 'tyreM', 'tyreP', 'talk', 'cam', 'replay', 'reset', 'pause', 'mute'];
 let KB = {}, KBR = {};
 function buildKBR() { KBR = { Space: 'brake' }; for (const a in KB) KB[a].forEach(k => { if (k) KBR[k] = a; }); }
 function loadKB() { KB = {}; for (const a in KB_DEF) KB[a] = KB_DEF[a].slice(); try { const s = JSON.parse(store.get('kb', '{}')); for (const a in s) if (KB[a]) KB[a] = s[a]; } catch (e) { /* Standard */ } buildKBR(); }

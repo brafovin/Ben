@@ -783,13 +783,14 @@ function paintLivery(g, lv, W, H) {
   else if (P === 'hoops') { band(0.12, 0.2, lv.acc); band(0.34, 0.4, lv.sec); band(0.56, 0.64, lv.acc); band(0.78, 0.84, lv.sec); }
   else if (P === 'fade') { const gr = g.createLinearGradient(0, h * 0.25, 0, h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, lv.acc); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
   else if (P === 'dots') { g.fillStyle = lv.acc; for (let j = 0; j < 7; j++) for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(i * 20 + (j % 2) * 10 + 4, j * 19 + 8, 4.6, 0, 7); g.fill(); } }
+  if (lv.sp) { g.fillStyle = lv.spc || '#fff'; g.font = '800 15px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (const px of [24, 104]) { g.save(); g.translate(px, 64); g.rotate(-Math.PI / 2); g.fillText(lv.sp.toUpperCase(), 0, 0); g.restore(); } }
   g.restore();
   paintFinishOver(g, lv.fin, 0, 0, W, H);
 }
 function liveryTexture(lv) {
   lv = livNorm(lv);
   const big = lv.grad || lv.fin !== 'gloss', S = big ? 256 : 128;
-  return cachedTex('liv' + [lv.main, lv.sec, lv.acc, lv.pat, lv.fin, lv.grad, S].join('|'), () => canvasTex(S, S, (g, w, h) => paintLivery(g, lv, w, h)));
+  return cachedTex('liv' + [lv.main, lv.sec, lv.acc, lv.pat, lv.fin, lv.grad, lv.sp, lv.spc, S].join('|'), () => canvasTex(S, S, (g, w, h) => paintLivery(g, lv, w, h)));
 }
 // Animierte Lichteffekte (nur Autos mit userData.fx)
 const _fxC = new THREE.Color();

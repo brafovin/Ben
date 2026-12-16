@@ -41,6 +41,7 @@ function buildMini(t) {
   g.beginPath(); for (let i = 0; i <= t.N; i += 6) { const k = i % t.N; const X = ox + t.x[k] * sc, Y = oy + t.y[k] * sc; i ? g.lineTo(X, Y) : g.moveTo(X, Y); } g.closePath();
   g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 7; g.stroke();
   g.strokeStyle = '#6b7384'; g.lineWidth = 3.4; g.stroke();
+  if (typeof drsMini === 'function') drsMini(g, t, sc, ox, oy);
   g.fillStyle = '#fff'; g.fillRect(ox + t.x[0] * sc - 1.5, oy + t.y[0] * sc - 5, 3, 10);
   g.strokeStyle = '#ffd60a'; g.lineWidth = 2; g.beginPath();
   for (let s = PIT.sIn; s <= PIT.sOut; s += 40) { const i = (((Math.round(s / t.ds)) % t.N) + t.N) % t.N, lat = pitLatAt(t, s) * 0.5; const X = ox + (t.x[i] + t.nx[i] * lat) * sc, Y = oy + (t.y[i] + t.ny[i] * lat) * sc; s === PIT.sIn ? g.moveTo(X, Y) : g.lineTo(X, Y); }
@@ -62,10 +63,12 @@ function idealTyre(c) {
 }
 
 function startSession(o) {
+  if (typeof applyDriverKit === 'function') applyDriverKit();
+  if (typeof needCarSetup === 'function' && needCarSetup(o)) { openCarSetup(o); return; }
   const team = TEAMS[state.teamIdx], drv = team.drivers[state.drvIdx];
   Aud.init();
   const tdef = TRACKS[o.trackIdx];
-  trk = buildTrack(tdef); buildMini(trk);
+  trk = buildTrack(tdef); trk.drs = drsBuildZones(trk); buildMini(trk);
   trk.best = +store.get('best.' + trk.id, 0);
   prof = buildSpeedProfile(trk, PROFILE_G, 700, 640);
   session = { type: o.type, laps: o.laps, tdef, trackIdx: o.trackIdx, mand: o.type === 'race' && state.mand && o.laps >= 2 && !o.sprint, fastest: { t: 0, car: null }, grid: o.grid || null, career: !!o.career, replays: 0,
@@ -73,7 +76,7 @@ function startSession(o) {
   rcReset(); penReset();
   session.wxMode = o.type === 'race' ? (o.wxFixed || wxResolve(o.weather || state.weather, tdef)) : 'dry';
   wxInit(session.wxMode, tdef, o.laps, trk);
-  if (gl3d) buildWorld(trk, tdef);
+  if (gl3d) { buildWorld(trk, tdef); drsBuildWorld(trk); }
   cars = []; player = null;
   const solo = o.type === 'quali' || o.type === 'practice';
   const extra = o.extra || [];
@@ -86,6 +89,7 @@ function startSession(o) {
     const perf = t.pace * 0.55 + d.skill * 0.45;
     const c = makeCar({ id: d.id, slot: d.slot, team: t, drv: d, perf, isPlayer: isP });
     c.ai.skill = (DIFF[state.diff] * (0.965 + 0.035 * c.k) + (Math.random() - 0.5) * 0.012) * OPT.aiPace / 100; c.ai.agg = OPT.aiAgg / 4;
+    if (!isP) applyPersona(c, OPT.aiAgg / 4);
     if (o.lessonSkill && !isP) c.ai.skill = o.lessonSkill[d.id] || 0.8;
     c.ai.lane = Math.random() * 2 - 1; c.ai.react = Math.random() * 0.3;
     c.ai.wxBias = (Math.random() - 0.5) * 0.14 - (c.k - 0.5) * 0.06; c.ai.wxDelay = 3 + Math.random() * 16; c.ai.wxT = 0;
@@ -202,6 +206,7 @@ window.addEventListener('keydown', e => {
   else if (act === 'pit') { wheelPress('pit'); callPit(); }
   else if (act === 'tyreM' || act === 'tyreP') { wheelPress('tyre'); cycleTyre(act === 'tyreP' ? 1 : -1); }
   else if (act === 'ovt') toggleOvt();
+  else if (act === 'drs') drsPress();
   else if (act === 'bbm' || act === 'bbp') adjSetup('bias', act === 'bbp' ? 1 : -1);
   else if (act === 'difm' || act === 'difp') adjSetup('diff', act === 'difp' ? 1 : -1);
   else if (act === 'talk') radioTalk();
@@ -343,6 +348,7 @@ function simStep(dt, final) {
     } else if (c.isPlayer && !c.finished) inp = playerInput();
     else if (raceT < (c.ai.react || 0)) inp = { steer: 0, throttle: 0, brake: 0 };
     else { inp = aiInput(c, trk, prof, cars); if (c.finished) inp.throttle *= 0.6; }
+    if (race) drsStep(c, dt);
     stepCar(c, inp, dt, trk);
     if (race) rcIncidents(c, dt);
     if (!c.isPlayer && !c.pit && !c.dnf && c.speed < 14 && raceT > 3) { c.stuck += dt; if (c.stuck > 2.2) { if (!c.stuckFlag) { c.stuckFlag = true; rcStranded(c); } respawn(c, trk); } } else if (!c.isPlayer) { c.stuck = 0; if (c.speed > 60) c.stuckFlag = false; }
@@ -464,7 +470,7 @@ function updateHud() {
   } else if (p.pitReq) { pb.hidden = false; pb.className = 'hud pit req'; pb.innerHTML = `<b>${tr('pit_box')}</b><span>${tr('pit_next', { t: tr('tyre_' + p.nextTyre) })}</span>`; }
   else pb.hidden = true;
   $('#camLbl').textContent = tr('cam_label') + ': ' + tr('cam_' + camIdx); $('#race').classList.toggle('cockpit', camIdx === 1);
-  hudExtras();
+  hudExtras(); drsHud(); qsTick(); qsHud();
 }
 function hudExtras() {
   // Wetter

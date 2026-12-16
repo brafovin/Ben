@@ -49,7 +49,7 @@ function makeCar(o) {
     grid: 0, slot: o.slot || 0,
     tyre: 'M', wear: 0, tyreLife: 1e12, nextTyre: 'M', pit: null, pitReq: false, pitCount: 0, hit: 0, penalty: 0, maxLap: -1,
     pt: 0, pb: 0, tt: 0.5, ws: 0, lock: 0, gripNow: 1, brCap: 0.9, slipA: 0, imp: 0, hitF: 0, hitR: 0, dmgFW: 0, punct: 0, punctSide: 1,
-    fuel: 0, bias: 0, diff: 0, ers: 1, ovt: false, rlock: 0, kerbV: 0, bump: 0, dnf: false, dnfT: 0, spunT: 0, inPud: false, aero: 1, slip: 0, overs: 0, lastStop: 0, startPos: 0, sanction: 0, flat: 0, gear: 1,
+    drs: 0, drsReq: false, drsEl: -1, drsAvail: false, fuel: 0, bias: 0, diff: 0, ers: 1, ovt: false, rlock: 0, kerbV: 0, bump: 0, dnf: false, dnfT: 0, spunT: 0, inPud: false, aero: 1, slip: 0, overs: 0, lastStop: 0, startPos: 0, sanction: 0, flat: 0, gear: 1,
   };
 }
 
@@ -130,23 +130,23 @@ function stepCar(c, inp, dt, trk) {
   const mu = S.mu * c.gripNow;
   // --- Aerodynamik: Abtrieb ~ v², Luftwiderstand begrenzt Vmax, Windschatten / schmutzige Luft
   const aero = c.aero; // 1 = freie Luft, <1 = schmutzige Luft
-  const dfAero = Math.pow(x, 1.4) * (1 - 0.4 * c.dmgFW) * (0.65 + 0.35 * aero) * (0.94 + 0.06 * Math.min(1.3, c.aeroW || 1));
+  const dfAero = Math.pow(x, 1.4) * (1 - 0.4 * c.dmgFW) * (0.65 + 0.35 * aero) * (0.94 + 0.06 * Math.min(1.3, c.aeroW || 1)) * (1 - 0.3 * (c.drs || 0));
   const G = (c.G0 + 640 * dfAero) * mu;
   // Wind (Rückenwind erhöht, Gegenwind senkt die Höchstgeschwindigkeit), Überholmodus (ERS)
   const wd = WX.wind, wAlong = wd.spd * Math.cos(wd.dir - c.a), wCross = wd.spd * Math.sin(wd.dir - c.a);
   if (c.ovt && c.ers <= 0.01) c.ovt = false;
   const ovK = c.ovt ? 1 : 0;
   c.ers = clamp(c.ers + (ovK ? -0.075 : (c.pb > 0.3 ? 0.05 : 0.012)) * dt, 0, 1);
-  const vcap = c.vmax * (1 + 0.012 * c.dmgFW) * (c.slipS || 1) * (1 + 0.0035 * wAlong) * (1 + 0.028 * ovK);
+  const vcap = c.vmax * (1 + 0.012 * c.dmgFW) * (c.slipS || 1) * (1 + 0.0035 * wAlong) * (1 + 0.028 * ovK) * (1 + 0.05 * (c.drs || 0));
   // --- Antrieb (mit Traktionsgrenze)
   let acc = 0, ws = 0;
   const thr = c.pt;
   if (thr > 0) {
     const r = vf < 0 ? 1.2 : Math.max(0, 1 - (vf / vcap) * (vf / vcap));
-    const demand = thr * c.A * (1 - 0.08 * fuelN) * (1 + 0.22 * ovK) * r * S.pw;
+    const demand = thr * c.A * (1 - 0.08 * fuelN) * (1 + 0.22 * ovK) * (1 + 0.06 * (c.drs || 0)) * r * S.pw;
     const latAcc = Math.abs(c.yaw) * sp;
     const useLat = clamp(latAcc / (G + 1), 0, 1.2);
-    const lim = G * 0.185 * (1 - 0.82 * useLat * useLat) * (1 + 0.1 * c.diff) + 6;
+    const lim = G * 0.185 * (1 - 0.82 * useLat * useLat) * (1 + 0.1 * c.diff) * (1 + 0.02 * (c.setRW || 0)) + 6;
     ws = clamp((demand - lim) / (lim + 30), 0, 1.6);
     acc += demand * (1 - 0.45 * Math.min(1, ws));
   }
@@ -171,7 +171,7 @@ function stepCar(c, inp, dt, trk) {
   const dir = vf >= 0 ? 1 : -1;
   const lockU = 1 - 0.65 * c.lock;                // blockierende Vorderräder lenken kaum
   const dmgU = 1 - 0.16 * c.dmgFW;
-  let yaw = c.steer * dir * sp / (55 + 0.17 * sp) * (1 - 0.28 * Math.min(1, sp / c.vmax)) * (0.6 + 0.4 * Math.min(1, mu * 1.2)) * lockU * dmgU;
+  let yaw = c.steer * dir * sp / (55 + 0.17 * sp) * (1 - 0.28 * Math.min(1, sp / c.vmax)) * (0.6 + 0.4 * Math.min(1, mu * 1.2)) * lockU * dmgU * (1 + 0.016 * (c.setFW || 0));
   // Heck bricht aus: Gas beim Kurvenausgang, Reifenschaden zieht zur Seite
   yaw += -clamp(vl / 80, -1, 1) * (c.ws * 1.15 + c.rlock * 1.7) * (sp > 40 ? 1 : 0);
   yaw *= 1 + 0.06 * c.diff * (c.pt > 0.25 ? -1 : 1);
@@ -185,7 +185,7 @@ function stepCar(c, inp, dt, trk) {
   vf = wx * ca + wy * sa;
   vl = -wx * sa + wy * ca;
   // --- Querhaftung: Heck verliert bei Radschlupf und Blockieren Grip
-  const rear = 1 - 0.5 * Math.min(1, c.ws) - 0.2 * c.lock - 0.45 * c.rlock;
+  const rear = (1 - 0.5 * Math.min(1, c.ws) - 0.2 * c.lock - 0.45 * c.rlock) * (1 + 0.012 * (c.setRW || 0));
   const Gl = G * rear;
   const dv = clamp(vl, -Gl * dt, Gl * dt);
   const slipFrac = Math.abs(dv) / (Gl * dt + 1e-6);
@@ -255,7 +255,7 @@ function aiInput(c, trk, prof, cars) {
     else if (p.t > 7 || !green || c.pit) { ai.pass = null; ai.cool = 4; }
   }
   const agg = ai.agg == null ? 0.5 : ai.agg;
-  if (!ai.pass && ah && green && ag < 70 + 50 * agg && ai.cool <= 0 && c.speed > 120 && pace - ah.speed > -45 + 40 * (1 - agg) && !ah.pit && !c.pit) {
+  if (!ai.pass && ah && green && ag < 70 + 50 * agg + (ai.style === 'dive' ? 30 : 0) && ai.cool <= 0 && c.speed > 120 && pace - ah.speed > -45 + 40 * (1 - agg) && !ah.pit && !c.pit && (ai.style !== 'patient' || c.drs > 0.3 || c.drsAvail || ag < 48 || pace - ah.speed > 12)) {
     let side = Math.abs(kA) > 0.0008 ? Math.sign(kA) : ((c.off - ah.off) >= 0 ? 1 : -1);
     if (half - 8 - side * ah.off < 34) side = -side;
     ai.pass = { o: ah, side, t: 0 };
@@ -264,7 +264,7 @@ function aiInput(c, trk, prof, cars) {
     const p = ai.pass, o = p.o, gp = o.prog - c.prog, lat = Math.abs(o.off - c.off);
     want = clamp(o.off + p.side * (36 - 12 * agg), -half + 12, half - 12);
     if (gp > 0 && lat < 22) cap = o.speed * 1.02 + 8;              // im Windschatten bleiben
-    else if (gp < 40 && lat >= 22) boost = c.k > 0.55 ? 1.03 : 1.015; // später bremsen
+    else if (gp < 40 && lat >= 22) boost = (c.k > 0.55 ? 1.03 : 1.015) + (ai.style === 'late' ? 0.022 : 0); // später bremsen
   } else if (ah && ag < 120 && Math.abs(ah.off - c.off) < 34) {
     const lat = ah.off - c.off, away = (c.off - ah.off) >= 0 ? 1 : -1, room = half - 4 - away * c.off, d = room > 24 ? away : -away;
     want += d * 38 * (1 - ag / 120);
@@ -272,7 +272,7 @@ function aiInput(c, trk, prof, cars) {
   }
   // Verteidigen
   if (ai.def) { ai.def.t -= AI_DT; if (ai.def.t <= 0 || !green) ai.def = null; }
-  if (!ai.def && bh && green && bg < 60 && straight && ai.defCool <= 0 && !ai.pass && bh.speed > c.speed + 4 && !c.pit && Math.random() < (0.45 + 0.9 * agg) * AI_DT * (0.4 + c.k)) {
+  if (!ai.def && bh && green && bg < 60 && straight && ai.defCool <= 0 && !ai.pass && bh.speed > c.speed + 4 && !c.pit && Math.random() < (ai.defP != null ? 0.25 + 1.25 * ai.defP : 0.45 + 0.9 * agg) * AI_DT * (0.4 + c.k)) {
     ai.def = { lat: clamp(bh.off, -half + 14, half - 14), t: 1.1 }; ai.defCool = 7;
   }
   if (ai.def) want += (ai.def.lat - want) * 0.8;
@@ -282,7 +282,7 @@ function aiInput(c, trk, prof, cars) {
   if (RC.live && green && !c.pit && !c.finished) {
     if (!ai.mist) {
       const pressure = (bg < 45 ? 1 - bg / 45 : 0) + (ag < 30 ? 0.6 * (1 - ag / 30) : 0);
-      const rate = (0.0032 + 0.03 * pressure) * (1.25 - 0.55 * c.k) * RC.ev * (0.8 + 0.6 * agg) * (1 + 1.6 * WX.wet) * (c.dmgFW > 0 ? 1.5 : 1);
+      const rate = (0.0032 + 0.03 * pressure) * (1.25 - 0.55 * c.k) * RC.ev * (0.8 + 0.6 * agg) * (ai.err == null ? 1 : ai.err) * (1 + 1.6 * WX.wet) * (c.dmgFW > 0 ? 1.5 : 1);
       if (Math.abs(kA) > 0.0007 && sp > 170 && RC.t > 6 && Math.random() < rate * AI_DT) {
         const r = Math.random(), type = r < 0.66 ? 'wide' : r < 0.82 ? 'lock' : r < 0.95 ? 'spin' : 'crash';
         ai.mist = { type, t: type === 'crash' ? 1.5 : type === 'spin' ? 0.3 : 1.15, side: kA > 0 ? 1 : -1, first: true };
@@ -302,8 +302,8 @@ function aiInput(c, trk, prof, cars) {
   const err = wrapAngle(Math.atan2(ty - c.y, tx - c.x) - c.a);
   let steer = clamp(err * 2.3, -1, 1);
   if (steerForce != null) steer = steerForce;
-  let tv = pace * boost;
-  tv = Math.min(tv, c.vmax * ai.skill * (c.slipS || 1), cap);
+  let tv = pace * boost * (1 + 0.045 * (c.drs || 0));
+  tv = Math.min(tv, c.vmax * ai.skill * (c.slipS || 1) * (1 + 0.05 * (c.drs || 0)), cap);
   if (c.surf === 'grass' || c.surf === 'gravel') tv = Math.min(tv, 220);
   if (!green && typeof rcCap === 'function') tv = Math.min(tv, rcCap(c, cars, tv));
   if (c.punct > 0 || c.dmgFW > 0.5) tv *= 0.85;

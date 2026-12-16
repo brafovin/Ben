@@ -18,7 +18,7 @@ const oneOf = (v, list, d) => list.includes(v) ? v : d;
 // Lackierung: {main, sec, acc, pat, fin, grad(0|1: Verlauf main->sec entlang des Autos), fx}
 function livNorm(d) {
   d = d || {};
-  return { main: hx(d.main, '#e8002d'), sec: hx(d.sec, '#151515'), acc: hx(d.acc, '#ffffff'), pat: oneOf(d.pat, L_PATS, 'none'), fin: oneOf(d.fin, FIN, 'gloss'), grad: d.grad ? 1 : 0, fx: oneOf(d.fx, FX, 'none') };
+  return { main: hx(d.main, '#e8002d'), sec: hx(d.sec, '#151515'), acc: hx(d.acc, '#ffffff'), pat: oneOf(d.pat, L_PATS, 'none'), fin: oneOf(d.fin, FIN, 'gloss'), grad: d.grad ? 1 : 0, fx: oneOf(d.fx, FX, 'none'), sp: String(d.sp || '').slice(0, 10), spc: hx(d.spc, '#ffffff') };
 }
 // Helm: Basis plus pro Bereich überschreibbare Werte.  area = {c, c2, pat, acc}  (alle optional)
 // {base, acc, pat, grad(#hex|null), fin, visor, visorFin, vents(0|1), ventCol, num, numCol, name, nameCol, spon:[ids], areas:{top,left,right,front,back}}

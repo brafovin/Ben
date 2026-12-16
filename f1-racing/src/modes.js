@@ -1,8 +1,8 @@
 // ---- Spielmodi, Renneinstellungen, Grand-Prix-Wochenende ----------------------------------------------------
-const MODE_LIST = ['gp', 'quick', 'quali', 'career', 'champ', 'sprint', 'rain', 'tt', 'duel', 'free', 'tut'];
-const MODE_ICON = { gp: '🏁', quick: '⚡', quali: '⏱', career: '🏆', champ: '🌍', sprint: '💨', rain: '🌧', tt: '⏲', duel: '⚔', free: '🔧', tut: '🎓' };
+const MODE_LIST = ['gp', 'quick', 'quali', 'qpro', 'career', 'champ', 'sprint', 'rain', 'tt', 'duel', 'free', 'tut'];
+const MODE_ICON = { gp: '🏁', quick: '⚡', quali: '⏱', qpro: '🏎', career: '🏆', champ: '🌍', sprint: '💨', rain: '🌧', tt: '⏲', duel: '⚔', free: '🔧', tut: '🎓' };
 const SEASON_MODES = ['career', 'champ'];
-const NO_LAPS_MODES = ['quali', 'tt', 'free', 'gp-fp'];
+const NO_LAPS_MODES = ['quali', 'qpro', 'tt', 'free', 'gp-fp'];
 const sprintLaps = tdef => Math.max(2, Math.round(100 / tdef.km));
 const modeUsesLen = m => ['quick', 'gp', 'rain', 'duel', 'career', 'champ', 'rainchamp'].includes(m);
 
@@ -15,6 +15,7 @@ function launchMode(mode) {
   else if (mode === 'rain') startSession({ type: 'race', trackIdx: ti, laps, weather: 'rain', mode, rwMul: 1.15 });
   else if (mode === 'sprint') startSession({ type: 'race', trackIdx: ti, laps: sprintLaps(tdef), sprint: true, mode, rwMul: 0.6 });
   else if (mode === 'duel') startSession({ type: 'race', trackIdx: ti, laps, duel: state.duel, mode, rwMul: 0.35 });
+  else if (mode === 'qpro') qsStart(ti, null, 'qpro');
   else if (mode === 'quali') startSession({ type: 'quali', trackIdx: ti, laps: 3, mode });
   else if (mode === 'tt') startSession({ type: 'quali', trackIdx: ti, laps: 99, tt: true, mode });
   else if (mode === 'free') startSession({ type: 'practice', trackIdx: ti, laps: 99, free: true, mode });
@@ -39,7 +40,7 @@ function practiceResults() {
     ${lapListHtml(player)}
     <div class="btns">${gp ? `<button class="btn pri" id="rGo" type="button">${tr('gp_to_quali')}</button>` : `<button class="btn pri" id="rGo" type="button">${tr('res_again')}</button>`}<button class="btn" id="rMenu" type="button">${tr('btn_menu')}</button></div></div>`;
   showScreen('results'); r.scrollTop = 0; Aud.mood('menu');
-  $('#rGo').onclick = () => gp ? startSession({ type: 'quali', trackIdx: tIdx, laps: 3, gp: { stage: 'quali' }, mode: 'gp' }) : launchMode(tt ? 'tt' : 'free');
+  $('#rGo').onclick = () => gp ? qsStart(tIdx, { stage: 'quali' }, 'gp') : launchMode(tt ? 'tt' : 'free');
   $('#rMenu').onclick = renderMain;
 }
 function lessonResults() {
