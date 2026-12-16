@@ -4,7 +4,7 @@ const HAIR_STYLES = ['short', 'long', 'curly', 'bun', 'mohawk', 'bald'];
 const HAIR_COLS = ['#15120f', '#3b2a1a', '#6b4423', '#b07a3a', '#d8b46a', '#c9ccd2', '#a02a1a', '#3a5bd0'];
 const EYE_COLS = ['#3b6fa8', '#2f7a4f', '#6b4423', '#2a2a2a', '#7a8794'];
 const BEARDS = ['none', 'stubble', 'full', 'goatee'];
-const KIT_DEF = { on: 0, first: 'Alex', last: 'Racer', tla: 'RAC', num: 7, skin: 1, hair: 'short', hairCol: '#3b2a1a', eyes: '#3b6fa8', beard: 'none', glasses: 0, sponsor: '', sponsorCol: '#ffffff' };
+const KIT_DEF = { on: 0, first: 'Alex', last: 'Racer', tla: 'RAC', num: 7, skin: 1, hair: 'short', hairCol: '#3b2a1a', eyes: '#3b6fa8', beard: 'none', glasses: 0, sponsor: '', sponsorCol: '#ffffff', nat: 'GBR' };
 let KIT = null;
 function kitGet() {
   if (KIT) return KIT;
@@ -17,10 +17,10 @@ function kitSave() { store.set('drvkit', JSON.stringify(KIT)); }
 const kitTla = last => (String(last || 'XXX').normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase() + 'XXX').slice(0, 3);
 const DRV_ORIG = {};
 function applyDriverKit() {
-  TEAMS.forEach((t, ti) => t.drivers.forEach((d, di) => { const k = ti + ':' + di; if (!DRV_ORIG[k]) DRV_ORIG[k] = { first: d.first, last: d.last, tla: d.tla, num: d.num }; Object.assign(d, DRV_ORIG[k]); delete d.custom; }));
+  TEAMS.forEach((t, ti) => t.drivers.forEach((d, di) => { const k = ti + ':' + di; if (!DRV_ORIG[k]) DRV_ORIG[k] = { first: d.first, last: d.last, tla: d.tla, num: d.num, nat: d.nat }; Object.assign(d, DRV_ORIG[k]); delete d.custom; }));
   const kit = kitGet(); if (!kit.on) return;
   const d = TEAMS[state.teamIdx].drivers[state.drvIdx];
-  d.first = kit.first || 'Alex'; d.last = kit.last || 'Racer'; d.tla = kit.tla || kitTla(kit.last); d.num = kit.num; d.custom = true;
+  d.first = kit.first || 'Alex'; d.last = kit.last || 'Racer'; d.tla = kit.tla || kitTla(kit.last); d.num = kit.num; d.nat = kit.nat || 'GBR'; d.custom = true;
   const h = eco().helm; h.num = String(kit.num); h.name = (kit.last || '').toUpperCase().slice(0, 10);
 }
 function drvOrig(ti, di) { const k = ti + ':' + di; return DRV_ORIG[k] || TEAMS[ti].drivers[di]; }
@@ -82,7 +82,7 @@ function renderDriverKit() {
   body.innerHTML = `<div class="kit"><div class="kitl"><canvas id="kitCv" width="240" height="280"></canvas>
       <label class="chk big" for="kitOn"><input type="checkbox" id="kitOn"${k.on ? ' checked' : ''}> ${tr('kit_on')}</label>
       <div class="kitf"><label>${tr('kit_first')}<input id="kFirst" maxlength="14" value="${k.first.replace(/"/g, '')}"></label><label>${tr('kit_last')}<input id="kLast" maxlength="14" value="${k.last.replace(/"/g, '')}"></label>
-      <label>${tr('kit_tla')}<input id="kTla" maxlength="3" value="${k.tla}"></label><label>${tr('kit_num')}<input id="kNum" type="number" min="1" max="99" value="${k.num}"></label></div>
+      <label>${tr('kit_tla')}<input id="kTla" maxlength="3" value="${k.tla}"></label><label>${tr('kit_num')}<input id="kNum" type="number" min="1" max="99" value="${k.num}"></label><label>${AD('Nationalität', 'Nationality')} ${flagOf(k.nat || 'GBR')}<select id="kNat">${NAT_LIST.map(n => `<option value="${n}"${n === (k.nat || 'GBR') ? ' selected' : ''}>${flagOf(n)} ${n}</option>`).join('')}</select></label></div>
       <p class="mute small" id="kNote"></p></div>
     <div class="kitr" id="kitCtl"></div></div>`;
   const ctl = $('#kitCtl'), re = () => { renderDriverKit(); };
@@ -122,7 +122,8 @@ function renderDriverKit() {
   ctl.appendChild(el('p', 'mute small', tr('kit_car_note')));
   const bind = (id, f) => { const e = document.getElementById(id); e.oninput = () => { f(e.value); upd(); }; };
   bind('kFirst', v => { k.first = v.trim().slice(0, 14) || 'Alex'; }); bind('kLast', v => { k.last = v.trim().slice(0, 14) || 'Racer'; k.tla = kitTla(k.last); document.getElementById('kTla').value = k.tla; });
-  bind('kTla', v => { k.tla = v.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3) || kitTla(k.last); }); bind('kNum', v => { k.num = clamp(parseInt(v, 10) || 1, 1, 99); noteNum(); });
+  bind('kTla', v => { k.tla = v.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3) || kitTla(k.last); });   const nsel = $('#kNat'); if (nsel) nsel.onchange = e => { k.nat = e.target.value; kitSave(); applyDriverKit(); ecoSave(); renderDriverKit(); };
+  bind('kNum', v => { k.num = clamp(parseInt(v, 10) || 1, 1, 99); noteNum(); });
   const noteNum = () => { const clash = TEAMS.flatMap((tm, ti) => tm.drivers.map((dr, di) => ({ o: drvOrig(ti, di), me: ti === state.teamIdx && di === state.drvIdx }))).find(q => !q.me && q.o.num === k.num); document.getElementById('kNote').textContent = clash ? tr('kit_num_clash', { n: clash.o.last }) : ''; }; noteNum();
   document.getElementById('kitOn').onchange = e => { k.on = e.target.checked ? 1 : 0; upd(); };
   const ks = document.getElementById('kSpon'); ks.oninput = () => { lv.sp = ks.value.slice(0, 10); lv.on = true; ecoSave(); };

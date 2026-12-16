@@ -74,7 +74,7 @@ function openWorld(tab, sel) { wTab = WTABS.includes(tab) ? tab : 'teams'; wSel 
 function renderWorld() {
   const body = $('#ecoBody');
   const nav = `<div class="shoptabs wnav">${WTABS.map(t => `<button class="pill${wTab === t ? ' on' : ''}" data-w="${t}" type="button">${tr('w_' + t)}</button>`).join('')}</div>`;
-  const fn = { teams: wTeams, drivers: wDrivers, tracks: wTracks, cal: wCal, champ: wChamp, rec: wRec, trophy: wTrophy, news: wNews, hist: wHist, rules: wRules }[wTab];
+  const fn = { teams: wTeams, drivers: wDrivers, tracks: wTracks, cal: wCal, champ: wChamp, rec: wRec, trophy: wTrophy, news: wNews, hist: wHist, rules: wRules }[wTab] || WEXT[wTab];
   body.innerHTML = nav + `<div id="wBody"></div>`;
   body.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { wTab = b.dataset.w; wSel = null; Aud.ui('tick'); renderWorld(); });
   fn($('#wBody'));
@@ -83,7 +83,7 @@ function wTeams(r) {
   const cur = wSel != null ? +wSel : state.teamIdx, t = TEAMS[cur];
   r.innerHTML = `<div class="wgrid"><div class="wlist">${TEAMS.map((x, i) => `<button class="wrow${i === cur ? ' on' : ''}" data-i="${i}" style="--tc:${x.ui}" type="button"><i></i><b>${x.name}</b><small>${teamPerf(x)}</small></button>`).join('')}</div>
     <div class="wdet" style="--tc:${t.ui}"><h3>${t.name}</h3><p class="mute">${tr('w_perf')}: <b>${teamPerf(t)}</b> / 100 · ${tr('w_rank')}: ${TEAMS.slice().sort((a, b) => b.pace - a.pace).indexOf(t) + 1} / ${TEAMS.length}</p>
-    ${t.drivers.map(d => { const s = driverStats(d); return `<div class="wcard"><b>#${d.num} ${d.first} ${d.last}</b> <small>${d.nat} · ${dAge(d)} ${tr('w_years')}</small>${wbar(tr('ds_speed'), s.speed)}${wbar(tr('ds_over'), s.over)}${wbar(tr('ds_cons'), s.cons)}<button class="pill sm" data-d="${d.tla}" type="button">${tr('w_card')}</button></div>`; }).join('')}
+    ${t.drivers.map(d => { const s = driverStats(d); return `<div class="wcard"><b>#${d.num} ${d.first} ${d.last}</b> <small>${flagOf(d.nat)} ${d.nat} · ${dAge(d)} ${tr('w_years')}</small>${wbar(tr('ds_speed'), s.speed)}${wbar(tr('ds_over'), s.over)}${wbar(tr('ds_cons'), s.cons)}<button class="pill sm" data-d="${d.tla}" type="button">${tr('w_card')}</button></div>`; }).join('')}
     <p class="mute">${tr('w_mates')}: ${(() => { const [a, b] = t.drivers.map(driverStats); const sa = a.speed + a.over + a.cons, sb = b.speed + b.over + b.cons; return (sa >= sb ? t.drivers[0] : t.drivers[1]).last + ' ' + tr('w_edge'); })()}</p>
     <button class="btn pri" id="wSwitch" type="button">${tr('w_switch', { t: t.short })}</button><p class="mute small">${tr('w_switch_d')}</p></div></div>`;
   r.querySelectorAll('.wrow').forEach(b => b.onclick = () => { wSel = b.dataset.i; wTeams(r); });
@@ -95,7 +95,7 @@ function wDrivers(r) {
   const wins = h.filter(x => x.pod[0][0] === d.tla).length, pods = h.filter(x => x.pod.some(p => p[0] === d.tla)).length, fls = h.filter(x => x.fl && x.fl[0] === d.tla).length, poles = h.filter(x => x.pole === d.tla).length;
   const cp = career && career.pts ? (career.pts[d.id] || 0) : 0;
   r.innerHTML = `<div class="wgrid"><div class="wlist">${L.map(x => `<button class="wrow${x.d === d ? ' on' : ''}" data-t="${x.d.tla}" style="--tc:${x.t.ui}" type="button"><i></i><b>${x.d.last}</b><small>#${x.d.num}</small></button>`).join('')}</div>
-    <div class="wdet" style="--tc:${t.ui}"><div class="dcard"><canvas id="dcv" width="150" height="170"></canvas><div><h3>${d.first} ${d.last}</h3><p class="mute">#${d.num} · ${d.tla} · ${d.nat} · ${t.name}</p>
+    <div class="wdet" style="--tc:${t.ui}"><div class="dcard"><canvas id="dcv" width="150" height="170"></canvas><div><h3>${d.first} ${d.last}</h3><p class="mute">#${d.num} · ${d.tla} · ${flagOf(d.nat)} ${d.nat} · ${t.name}</p>
     <p>${tr('w_age')}: <input type="number" id="dAge" min="17" max="60" value="${dAge(d)}" style="width:64px"> <small class="mute">${tr('w_age_d')}</small></p>
     <p class="mute">${tr('w_styl')}: <b>${tr('persona_' + personaOf(d).tag)}</b></p></div></div>
     ${wbar(tr('ds_speed'), s.speed)}${wbar(tr('ds_tyre'), s.tyre)}${wbar(tr('ds_over'), s.over)}${wbar(tr('ds_def'), s.def)}${wbar(tr('ds_cons'), s.cons)}${wbar(tr('ds_rain'), s.rain)}${wbar(tr('ds_exp'), s.exp)}${wbar(tr('ds_agg'), s.agg)}
@@ -163,6 +163,7 @@ function newsList() {
   h.slice(0, 4).forEach(r => { if (r.outs.length) n.push([r.t - 1, 'inc', tr('nw_out', { t: trackName(r.tid), n: r.outs.length })]); if (r.up) n.push([r.t - 2, 'inc', tr('nw_up', { d: r.up.t, n: r.up.n, t: trackName(r.tid) })]); if (r.wx && r.wx !== 'dry') n.push([r.t - 3, 'wx', tr('nw_wx', { t: trackName(r.tid) })]); });
   if (career) { const dt = driverTable(), tt = teamTable(); n.push([Date.now(), 'ch', tr('nw_lead', { d: dt[0].d.last, p: dt[0].pts, g: dt[0].pts - dt[1].pts })]); n.push([Date.now() - 5, 'ch', tr('nw_tlead', { t: tt[0].t.name, p: tt[0].pts })]); const nx = TRACKS[Math.min(career.round, TRACKS.length - 1)]; n.push([Date.now() - 6, 'rem', tr('nw_next', { t: nx.country, r: career.round + 1 })]); n.push([Date.now() - 7, 'team', tr('nw_team', { t: me.name, p: teamPerf(me) })]); }
   else n.push([Date.now(), 'rem', tr('nw_start')]);
+  if (typeof mktNews === 'function') mktNews().forEach(x => n.push(x));
   return n.sort((a, b) => b[0] - a[0]);
 }
 function wNews(r) {

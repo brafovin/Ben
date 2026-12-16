@@ -321,7 +321,7 @@ function showHub() {
       <div class="hubgrid"><div>${tabsHtml(22)}</div>${career.champ ? '<div></div>' : `<div><h3>${tr('hub_contracts')}</h3>${offersHtml()}<h3>${tr('hub_upgrades')}</h3>${upHtml()}</div>`}</div>
       <div class="btns"><button class="btn pri" id="hNext" type="button">${tr('hub_next_season')}</button><button class="btn" id="hNew" type="button">${tr('hub_new')}</button><button class="btn" id="hMenu" type="button">${tr('btn_menu')}</button></div></div>`;
     bind();
-    $('#hNext').onclick = () => { Object.assign(career, { round: 0, pts: {}, tpts: {}, grid: null, wins: 0, paid: false, carry: 0, seatBase: 0, offers: [], seasonNo: (career.seasonNo || 1) + 1 }); saveCareer(); showHub(); };
+    $('#hNext').onclick = () => { try { mktRun(3); } catch (e) { /* */ } Object.assign(career, { round: 0, pts: {}, tpts: {}, grid: null, wins: 0, paid: false, carry: 0, seatBase: 0, offers: [], seasonNo: (career.seasonNo || 1) + 1 }); saveCareer(); showHub(); };
     $('#hNew').onclick = () => { const m = career.kind === 'sprint' ? 'sprintchamp' : career.kind === 'rain' ? 'rainchamp' : career.champ ? 'champ' : 'career'; career = null; store.set('career', 'null'); openSetup(m); };
     $('#hMenu').onclick = renderMain; return;
   }
@@ -394,7 +394,7 @@ function raceResults() {
   const podHtml = [1, 0, 2].map((i, k) => { const c = rk[i]; return `<div class="pod ${cls[k]}" style="--tc:${c.ui}"><span class="pp">P${i + 1}</span><b>${c.drv.last}</b><small>#${c.num} · ${c.team.short}</small><small>${c.dnf ? tr('res_dnf') : fmtTotal(c.finishT)}</small></div>`; }).join('');
   const rows = rk.map((c, i) => {
     const gap = c.dnf ? tr('res_dnf') : i === 0 ? fmtTotal(c.finishT) : (c.finished ? '+' + (c.finishT - lead.finishT).toFixed(3) : tr('res_dnf'));
-    return `<tr class="${c === player ? 'me' : ''}" style="--tc:${c.ui}"><td class="tc"><i></i></td><td>${i + 1}</td><td>#${c.num}</td><td>${c.drv.first} ${c.drv.last}</td><td>${c.team.short}</td><td>${gap}${c.penalty ? ` <small>(+${c.penalty} s)</small>` : ''}</td><td>${c.pitCount}</td><td class="${c === fl ? 'fl' : ''}">${fmtLap(c.bestLap)}</td><td>${c.dnf || !PTS()[i] ? '–' : PTS()[i]}</td></tr>`;
+    return `<tr class="${c === player ? 'me' : ''}" style="--tc:${c.ui}"><td class="tc"><i></i></td><td>${i + 1}</td><td>#${c.num}</td><td>${flagOf(c.drv.nat)} ${c.drv.first} ${c.drv.last}</td><td>${c.team.short}</td><td>${gap}${c.penalty ? ` <small>(+${c.penalty} s)</small>` : ''}</td><td>${c.pitCount}</td><td class="${c === fl ? 'fl' : ''}">${fmtLap(c.bestLap)}</td><td>${c.dnf || !PTS()[i] ? '–' : PTS()[i]}</td></tr>`;
   }).join('');
   const title = player.dnf ? tr('res_retired') : myPos === 1 ? tr('res_win') : myPos === 2 ? tr('res_second') : myPos === 3 ? tr('res_podium') : tr('res_place', { p: myPos });
   const rec = !player.dnf && player.bestLap && (!trk.best || player.bestLap < trk.best) ? ' · ' + tr('res_record') : '';
@@ -423,7 +423,7 @@ $('#pauseBtn').onclick = () => pause(flow !== 'paused');
 function boot(data) {
   if (data && data.sel) Object.assign(state, data.sel);
   state.teamIdx = clamp(state.teamIdx | 0, 0, TEAMS.length - 1); state.trackIdx = clamp(state.trackIdx | 0, 0, TRACKS.length - 1); state.drvIdx = clamp(state.drvIdx | 0, 0, 1);
-  try { themeApply(); } catch (e) { /* Standard */ } try { admApplyAll(); } catch (e) { /* Standard */ } loadOpts(); loadKB(); loadSetup(); try { applyDriverKit(); } catch (e) { /* Standard */ } state.voice = store.get('voice', '1') === '1'; state.comm = store.get('comm', '1') === '1'; Aud.load();
+  try { themeApply(); } catch (e) { /* Standard */ } try { mktApplyAll(); } catch (e) { /* */ } try { admApplyAll(); } catch (e) { /* Standard */ } try { rulesApply(); } catch (e) { /* */ } loadOpts(); loadKB(); loadSetup(); try { applyDriverKit(); } catch (e) { /* Standard */ } state.voice = store.get('voice', '1') === '1'; state.comm = store.get('comm', '1') === '1'; Aud.load();
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b && !b.classList.contains('lb')) { Aud.init(); Aud.ui('tick'); } }, true);
   { const nl = (navigator.language || 'de').toLowerCase(); LANG = store.get('lang', nl === 'pt-br' ? 'br' : (LANGS.find(l => nl.startsWith(l.c)) || LANGS[1]).c); if (!LANGS.some(l => l.c === LANG)) LANG = 'en'; }
   setLang(LANG);
