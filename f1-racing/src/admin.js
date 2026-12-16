@@ -19,7 +19,7 @@ function openAdminGate() {
     <input id="admCode" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••"><p id="admErr" class="admerr" aria-live="polite"></p>
     <div class="btns"><button class="btn pri" id="admEnter" type="button">${AD('Öffnen', 'Open')}</button><button class="btn" id="admCancel" type="button">${tr('btn_back')}</button></div></div>`;
   const inp = $('#admCode'); inp.focus();
-  const go = () => { if (inp.value === ADMIN_CODE) { admOk = true; admLog(AD('Admin-Zugang', 'Admin login')); openAdmin(); } else { $('#admErr').textContent = AD('Falscher Code', 'Wrong code'); inp.value = ''; inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); admLog(AD('Fehlversuch beim Code', 'Failed code attempt')); } };
+  const go = () => { if (typeof ocGate === 'function' && ocGate(inp.value)) return; if (inp.value === ADMIN_CODE) { admOk = true; admLog(AD('Admin-Zugang', 'Admin login')); openAdmin(); } else { $('#admErr').textContent = AD('Falscher Code', 'Wrong code'); inp.value = ''; inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); admLog(AD('Fehlversuch beim Code', 'Failed code attempt')); } };
   $('#admEnter').onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); if (e.key === 'Escape') admClose(); };
   $('#admCancel').onclick = admClose;
 }

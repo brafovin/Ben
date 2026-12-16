@@ -165,8 +165,15 @@ const ocCatN = c => { const x = OC_CATS.find(q => q[0] === c); return x ? x[1] +
 const ocRarN = r => OCX(OC_RARN[r][0], OC_RARN[r][1]);
 const ocDate = t => new Date(t).toLocaleString(langInfo().loc);
 function ocDeny(p) { ocLog(OCX('Aktion ohne Recht: ', 'Action without permission: ') + p, false); return `<div class="admcard"><small>${OCX('Kein Zugriff', 'No access')}</small><b>🔒</b><em>${OCX('Dir fehlt das Recht „', 'Missing permission “') + p + OCX('“ (Rolle: ', '” (role: ') + OC.role + ')'}</em></div>`; }
+// Admin-Zugang: der Owner-Code öffnet das Panel direkt als OWNER
+function ocGate(v) {
+  if (ocSha(OC_SALT + v) !== ((admGet('own.cfg', {}).hash) || OC_HASH) && !(OC.unlocked && false)) return false;
+  const res = ocUnlock(v); if (!res.ok) { $('#admErr').textContent = res.msg; return true; }
+  admOk = true; admTab = 'owner'; OC.pendRec = res.rec || null; admLog(AD('Admin-Zugang als Owner', 'Admin login as owner')); openAdmin('owner'); return true;
+}
 // ---- Owner-Unlock-Fenster ----
 function aOwner(r) {
+  if (OC.unlocked && OC.pendRec) { const k = OC.pendRec; OC.pendRec = null; r.innerHTML = `<div class="ocgate"><div class="occrown">👑</div><h2>${OCX('Du bist jetzt OWNER', 'You are now OWNER')}</h2><p>${OCX('Dein Wiederherstellungsschlüssel – nur EINMAL sichtbar. Notiere ihn:', 'Your recovery key – shown ONCE. Write it down:')}</p><p class="occode">${k}</p><button class="btn pri" id="ocRecOk" type="button">${OCX('Weiter', 'Continue')}</button></div>`; $('#ocRecOk').onclick = () => renderAdmin(); return; }
   if (OC.unlocked) { aCenter(r); return; }
   r.innerHTML = `<div class="ocgate"><div class="occrown">👑</div><h2>${OCX('Owner freischalten', 'Unlock owner')}</h2><p class="mute">${OCX('Gib den Freischaltcode ein, um das OWNER CONTROL CENTER zu öffnen.', 'Enter the unlock code to open the OWNER CONTROL CENTER.')}</p>
     <input id="ocCode" type="password" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="••••"><p id="ocSt" class="admerr" aria-live="polite"></p>
