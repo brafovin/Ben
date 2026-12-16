@@ -51,3 +51,6 @@
 @media (max-width: 800px) { .lp-hero { grid-template-columns: 1fr; min-height: auto; } .lp-carwrap { order: -1; } .lp-play { width: 100%; justify-content: center; padding: 22px 20px; } .lp-hero h1 { transform: none; } }
 .lp-hero p.lp-slogan { color: #fff; margin: 0 0 30px; } .lp-hero .lp-stats { margin: 10px 0 0; } .lp-car { max-width: 760px; width: 118%; }
 @media (max-width: 800px) { .lp-car { width: 100%; } }
+
+.lp-cv { display: none; width: 100%; max-width: 820px; aspect-ratio: 900 / 560; border-radius: 14px; box-shadow: 0 0 70px rgba(225, 6, 0, .45), inset 0 0 0 1px rgba(255, 255, 255, .12); background: #0a0b10; }
+.lp3d .lp-cv { display: block; } .lp3d .lp-carfb { display: none; } .lp-carfb { width: 100%; display: flex; justify-content: center; }

@@ -29,7 +29,9 @@ const LP_SLOGAN = { de: 'Brumm, Brumm, Autos machen Brumm', en: 'Vroom, vroom �
 const LP_CAR = `<svg class="lp-car" viewBox="0 0 640 210" aria-hidden="true"><g class="cb"><path d="M40 128 L70 96 L150 92 L205 70 L290 66 L330 84 L470 112 L600 132 L604 146 L60 150 Z" fill="#e10600"/><path d="M205 70 L290 66 L330 84 L250 88 Z" fill="#ff5a4d"/><path d="M250 66 Q285 40 322 66" fill="none" stroke="#1b1d26" stroke-width="7" stroke-linecap="round"/><ellipse cx="275" cy="70" rx="20" ry="11" fill="#f4f6ff"/><rect x="26" y="46" width="54" height="10" rx="3" fill="#1b1d26"/><rect x="40" y="56" width="8" height="60" fill="#1b1d26"/><rect x="548" y="150" width="86" height="10" rx="3" fill="#1b1d26"/><rect x="620" y="132" width="8" height="30" fill="#1b1d26"/><rect x="90" y="146" width="430" height="8" fill="#15161d"/></g><g class="wh"><circle cx="130" cy="150" r="44" fill="#0b0c10"/><circle cx="130" cy="150" r="22" fill="#9aa0ae"/><circle cx="130" cy="150" r="7" fill="#0b0c10"/><circle cx="482" cy="156" r="38" fill="#0b0c10"/><circle cx="482" cy="156" r="19" fill="#9aa0ae"/><circle cx="482" cy="156" r="6" fill="#0b0c10"/></g></svg>`;
 const LP_ICON = ['🏎', '🌍', '🏆', '🌧', '🎮', '🎨'];
 let lpOpen = false, lpDone = null, lpKey = null;
-function lpClose() { const o = document.getElementById('landing'); if (o) o.remove(); lpOpen = false; if (lpKey) { document.removeEventListener('keydown', lpKey, true); lpKey = null; } }
+let lpShow = null;
+function lpKill() { if (lpShow) { try { lpShow.dispose(); } catch (e) { /* weg */ } lpShow = null; } }
+function lpClose() { lpKill(); const o = document.getElementById('landing'); if (o) o.remove(); lpOpen = false; if (lpKey) { document.removeEventListener('keydown', lpKey, true); lpKey = null; } }
 function lpGo(skipIntro) {
   if (!lpOpen) return; const cb = lpDone; lpClose(); lpDone = null; if (!cb) return;
   if (skipIntro && typeof gl3d !== 'undefined' && gl3d) { try { startIntro(); endIntro(); } catch (e) { cb(); } } else cb();
@@ -43,7 +45,7 @@ function showLanding(next) {
     <section class="lp-hero"><div class="lp-copy"><small>${L.k}</small><h1><span>Formel</span> Fritten</h1><p class="lp-slogan">${LP_SLOGAN[LANG] || LP_SLOGAN.en}</p>
       <button class="lp-play" id="lpPlay" type="button"><b>▶</b> ${L.cta}</button>
       <div class="lp-sub"><button class="lp-link" id="lpSkip" type="button">${L.skip} »</button><em>${L.hint}</em></div></div>
-      <div class="lp-carwrap">${LP_CAR}</div>
+      <div class="lp-carwrap"><canvas id="lpCv" class="lp-cv" width="900" height="560"></canvas><div class="lp-carfb">${LP_CAR}</div></div>
       <div class="lp-stats">${nums.map((n, i) => `<div><b data-n="${n}">0</b><span>${L.st[i]}</span></div>`).join('')}</div></section>
     <section class="lp-feat"><h2>${L.fh}</h2><div class="lp-grid">${L.f.map((f, i) => `<article style="--d:${i * 70}ms"><i>${LP_ICON[i]}</i><h3>${f[0]}</h3><p>${f[1]}</p></article>`).join('')}</div>
       <div class="lp-cta end"><button class="lp-play sm" id="lpPlay2" type="button"><b>▶</b> ${L.cta}</button></div></section>
@@ -55,5 +57,6 @@ function showLanding(next) {
   lpKey = e => { if (!lpOpen) return; if (e.code === 'Enter' || e.code === 'Space') { e.preventDefault(); e.stopPropagation(); lpGo(false); } else if (e.code === 'KeyX' || e.code === 'Escape') { e.preventDefault(); e.stopPropagation(); lpGo(true); } };
   document.addEventListener('keydown', lpKey, true);
   o.querySelectorAll('.lp-stats b').forEach(b => { const n = +b.dataset.n, t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 900); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1 && b.isConnected) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  try { if (typeof has3D === 'function' && has3D() && typeof Showroom === 'function') { const cv = o.querySelector('#lpCv'); lpShow = new Showroom(cv, { mode: 'menu' }); lpShow.setLoadout(loadoutNow()); SR_PRESETS.lp = { auto: true, el: 0.16, rad: 78, t: [0, 6, 0], fov: 42 }; lpShow.camPreset('lp'); lpShow.start(); o.classList.add('lp3d'); } } catch (e) { lpKill(); }
   const pb = o.querySelector('#lpPlay'); if (pb) pb.focus({ preventScroll: true });
 }
