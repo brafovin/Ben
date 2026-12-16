@@ -867,6 +867,7 @@ body:not(.noanim) #pauseOv .pmnav > *:nth-child(2) { animation-delay: .04s; } bo
 .cz-touch button.on { background: rgba(255, 214, 10, .4); } .cz-touch [data-k=left] { left: 14px; bottom: 28px; } .cz-touch [data-k=right] { left: 106px; bottom: 28px; } .cz-touch [data-k=gas] { right: 14px; bottom: 28px; width: 96px; height: 96px; font-size: 18px; background: rgba(77, 224, 138, .22); }
 .cz-touch [data-k=brake] { right: 120px; bottom: 28px; width: 56px; height: 56px; } .cz-touch [data-k=drift] { right: 120px; bottom: 96px; width: 62px; height: 62px; font-size: 11px; } .cz-touch [data-k=item] { right: 18px; bottom: 134px; width: 70px; height: 70px; background: rgba(255, 214, 10, .22); font-size: 13px; }
 @media (max-width: 760px) { .cz-pos b { font-size: 56px; } .cz-pos span { font-size: 22px; } .cz-lap { font-size: 18px; } .cz-time { font-size: 24px; } .cz-tr canvas { width: 96px; height: 96px; } .cz-coinchip { font-size: 16px; } .cz-pausebtn { right: 116px; top: 10px; width: 36px; height: 36px; } .cz-item { left: 10px; top: 104px; width: 70px; height: 70px; border-radius: 16px; } .cz-item i { font-size: 36px; } .cz-item small { font-size: 9px; } .cz-speedo { left: auto; right: 12px; bottom: 262px; width: 150px; text-align: right; } .cz-kmh b { font-size: 40px; } .cz-kmh small { font-size: 13px; } .cz-count { font-size: 110px; } .cz-m { font-size: 22px; } .cz-grid { bottom: 36%; min-width: 220px; } .cz-tl { left: 10px; top: 8px; } .cz-tc2 { top: 6px; } }
+// mgr.css – wird vom Manager-Modus befüllt
 </style>
 </head>
 <body>
@@ -13874,6 +13875,9 @@ function register() {
 }
 setTimeout(register, 0);
 })();
+// mgr.js – wird vom Manager-Modus befüllt
+// mgr2.js – wird vom Manager-Modus befüllt
+// mgrui.js – wird vom Manager-Modus befüllt
 // ---- Oberfläche: Sprache, Intro, Hauptmenü, Auswahl, Karriere, Ergebnisse -------
 let LANG = 'de';
 function tr(k, v) {
