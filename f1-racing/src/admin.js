@@ -45,6 +45,7 @@ function admApplyAll() {
 }
 (function () { const base = drsBuildZones; drsBuildZones = function (t) { const off = admGet('adm.drsoff', []); return off.includes(t.id) ? [] : base(t); }; })();
 // ---- Panel ------------------------------------------------------------------------------------------------------------
+const ADM_EXT = {};
 const ADM_TABS = [['dash', '📊', 'Dashboard', 'Dashboard'], ['money', '💶', 'Geld', 'Money'], ['career', '🏆', 'Karriere', 'Career'], ['drivers', '🧑', 'Fahrer', 'Drivers'], ['teams', '🏁', 'Teams', 'Teams'], ['cars', '🏎', 'Fahrzeuge', 'Cars'], ['tracks', '🛣', 'Strecken', 'Tracks'], ['unlock', '🔓', 'Freischaltungen', 'Unlocks'], ['race', '🚦', 'Rennkontrolle', 'Race control'], ['log', '📜', 'Protokoll', 'Log']];
 function openAdmin(tab) {
   if (!admOk) { openAdminGate(); return; }
@@ -56,7 +57,7 @@ function renderAdmin() {
     <section class="admmain"><header class="admbal"><small>${AD('Kontostand', 'Balance')}${admGet('adm.inf', false) ? ' · ∞' : ''}</small><b>${fmtCoins(d.bal)}</b></header><div id="admBody" class="admbody"></div></section></div>`;
   o.querySelectorAll('.admb[data-t]').forEach(b => b.onclick = () => { admTab = b.dataset.t; renderAdmin(); });
   $('#admExit').onclick = () => { admOk = false; admLog(AD('Admin verlassen', 'Left admin')); admClose(); };
-  ({ dash: aDash, money: aMoney, career: aCareer, drivers: aDrivers, teams: aTeams, cars: aCars, tracks: aTracks, unlock: aUnlock, race: aRace, log: aLog })[admTab]($('#admBody'));
+  (ADM_EXT[admTab] || ({ dash: aDash, money: aMoney, career: aCareer, drivers: aDrivers, teams: aTeams, cars: aCars, tracks: aTracks, unlock: aUnlock, race: aRace, log: aLog })[admTab])($('#admBody'));
 }
 const card = (t, v, s) => `<div class="admcard"><small>${t}</small><b>${v}</b>${s ? `<em>${s}</em>` : ''}</div>`;
 function aDash(r) {
