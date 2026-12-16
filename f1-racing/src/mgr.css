@@ -34,7 +34,7 @@
 .mg-card { background: linear-gradient(180deg, var(--panel), #0f1116); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; margin-bottom: 14px; min-width: 0; transition: border-color .2s; }
 .mg-card:hover { border-color: #363c4b; }
 .mg-card.wide { grid-column: 1 / -1; }
-.mg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 0 14px; align-items: start; }
+.mg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 0 14px; align-items: stretch; }
 .mg-grid > .mg-card { margin-bottom: 14px; }
 .mg-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
 .mg-split { display: grid; grid-template-columns: minmax(250px, 340px) minmax(0, 1fr); gap: 14px; align-items: start; margin-bottom: 14px; }
@@ -71,7 +71,7 @@
 .mgov .btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 0; }
 .mg-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
 .mg-tabb { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 8px 13px; font-size: 12px; font-weight: 600; transition: all .15s; display: inline-flex; align-items: center; }
-.mg-tabb:hover { border-color: var(--ta); } .mg-tabb.on { background: var(--tc); border-color: var(--tc); color: #fff; text-shadow: 0 1px 2px #0006; } .mg-tabb.sm { padding: 5px 9px; }
+.mg-tabb:hover { border-color: var(--ta); } .mg-tabb.on { background: var(--tc); border-color: var(--tc); color: var(--tct, #fff); } .mg-tabb.sm { padding: 5px 9px; }
 .mg-fl { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; font-size: 12px; color: #cdd2de; }
 .mgov input, .mgov select { background: #0c0e13; border: 1px solid #333949; border-radius: 4px; color: var(--text); padding: 8px 10px; font: 13px var(--mono); max-width: 100%; }
 .mgov input:focus, .mgov select:focus { outline: 2px solid var(--ta); outline-offset: 0; }
@@ -118,7 +118,7 @@
 .mg-neg { background: #0c0e13; border: 1px dashed #333949; border-radius: 6px; padding: 10px; margin: 10px 0; min-height: 44px; }
 .mg-wkhead { display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center; margin-bottom: 12px; } .mg-wkhead h3 { margin: 0; font-size: 24px; }
 .mg-steps { display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; } .mg-step { flex: 1; min-width: 96px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; display: flex; align-items: center; gap: 8px; transition: all .15s; position: relative; } .mg-step i { font-style: normal; font-size: 16px; } .mg-step b { font: 700 14px var(--display); text-transform: uppercase; }
-.mg-step.done { border-color: #1f6d45; } .mg-step.done i { color: #36d17a; } .mg-step.on { background: var(--tc); border-color: var(--tc); color: #fff; box-shadow: 0 6px 20px -8px var(--tc); } .mg-step:hover { border-color: var(--ta); }
+.mg-step.done { border-color: #1f6d45; } .mg-step.done i { color: #36d17a; } .mg-step.on { background: var(--tc); border-color: var(--tc); color: var(--tct, #fff); box-shadow: 0 6px 20px -8px var(--tc); } .mg-step:hover { border-color: var(--ta); }
 .mg-brief { display: grid; grid-template-columns: 220px 1fr; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #1a1d25; } .mg-brief > div:first-child small { display: block; }
 .mg-wkf { margin-top: 6px; } .mg-bar2 { margin: 0 0 14px; } .mg-tyre { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 3px solid #111; box-shadow: 0 0 0 1px #888; vertical-align: -2px; }
 .mg-fired { text-align: center; padding: 40px 20px; } .mg-fired h3 { font-size: 34px; } .mg-fired .btns { justify-content: center; }
@@ -160,3 +160,9 @@
 .mgov h3 { justify-content: flex-start; }
 .mg-splitc { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } .mg-cal .mg-tb td, .mg-cal .mg-tb th { white-space: nowrap; } .mg-cal { max-height: 78vh; overflow: auto; }
 @media (max-width: 800px) { .mg-splitc { grid-template-columns: 1fr; } .mg-cal { max-height: 60vh; } }
+.mg-opts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); } .mg-opts .btn { min-width: 0; white-space: normal; }
+.mg-main, .mg-card { overflow-wrap: anywhere; } .mg-tb td, .mg-tb th { overflow-wrap: normal; }
+@media (max-width: 800px) { .mg-wkhead .mg-trkcv { max-width: 200px; } .mg-opts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); } }
+.mg-wz .mg-wzbody { padding-bottom: 0; } .mg-wzf { padding: 12px 0 14px; margin-top: 4px; }
+
+.mgov .btn.pri, .mg-live button { --x: 0; } .mgov .btn.pri { color: #111; }
