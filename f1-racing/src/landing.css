@@ -1,0 +1,26 @@
+.lp { position: fixed; inset: 0; z-index: 900; overflow-y: auto; overflow-x: hidden; background: radial-gradient(1200px 700px at 70% -10%, #3a0a14 0%, #0a0b10 60%), #07080c; color: var(--text, #eef0f6); animation: lpIn .5s ease both; }
+@keyframes lpIn { from { opacity: 0; } to { opacity: 1; } }
+.lp-bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.lp-bg i { position: absolute; left: -40%; height: 2px; width: 60%; background: linear-gradient(90deg, transparent, #ff2b3f, transparent); opacity: .5; animation: lpLine 3.2s linear infinite; }
+.lp-bg i:nth-child(1) { top: 18%; animation-delay: 0s; } .lp-bg i:nth-child(2) { top: 34%; animation-delay: .8s; background: linear-gradient(90deg, transparent, #27f4d2, transparent); } .lp-bg i:nth-child(3) { top: 52%; animation-delay: 1.6s; } .lp-bg i:nth-child(4) { top: 66%; animation-delay: .4s; background: linear-gradient(90deg, transparent, #ffd60a, transparent); } .lp-bg i:nth-child(5) { top: 80%; animation-delay: 2.2s; } .lp-bg i:nth-child(6) { top: 8%; animation-delay: 1.2s; }
+@keyframes lpLine { from { transform: translateX(0); } to { transform: translateX(260%); } }
+.lp > header, .lp > section, .lp > footer { position: relative; max-width: 1100px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.lp-top { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; }
+.lp-lang { background: transparent; border: 1px solid var(--line, #2a2d38); color: inherit; border-radius: 20px; padding: 8px 16px; cursor: pointer; font: inherit; } .lp-lang:hover { border-color: #ffd60a; }
+.lp-hero { padding-top: 9vh; padding-bottom: 40px; text-align: center; }
+.lp-hero small { display: inline-block; letter-spacing: .18em; text-transform: uppercase; color: #ffd60a; font-size: 12px; }
+.lp-hero h1 { font-family: var(--display, 'Bebas Neue', sans-serif); font-size: clamp(44px, 8vw, 104px); line-height: .95; margin: 14px 0 18px; text-transform: uppercase; background: linear-gradient(180deg, #fff 30%, #ff5a6a); -webkit-background-clip: text; background-clip: text; color: transparent; animation: lpUp .8s .1s both; }
+.lp-hero p { max-width: 680px; margin: 0 auto 26px; color: var(--mute, #9aa0ae); font-size: clamp(15px, 2vw, 19px); line-height: 1.55; animation: lpUp .8s .25s both; }
+@keyframes lpUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.lp-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; animation: lpUp .8s .4s both; } .lp-cta .btn.big { font-size: 20px; padding: 14px 34px; box-shadow: 0 0 28px rgba(255, 214, 10, .35); }
+.lp-hero em { display: block; margin-top: 14px; font-style: normal; color: var(--mute, #9aa0ae); font-size: 12px; }
+.lp-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 46px; max-width: 720px; margin-left: auto; margin-right: auto; }
+.lp-stats div { background: rgba(255, 255, 255, .04); border: 1px solid var(--line, #2a2d38); border-radius: 10px; padding: 14px 8px; } .lp-stats b { display: block; font-family: var(--display, sans-serif); font-size: 40px; color: #ffd60a; line-height: 1; } .lp-stats span { color: var(--mute, #9aa0ae); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
+.lp-feat { padding-bottom: 30px; } .lp-feat h2 { text-align: center; font-family: var(--display, sans-serif); font-size: 36px; text-transform: uppercase; margin: 30px 0 22px; }
+.lp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.lp-grid article { background: rgba(18, 20, 27, .85); border: 1px solid var(--line, #2a2d38); border-radius: 12px; padding: 22px; transition: transform .2s, border-color .2s; animation: lpUp .7s var(--d, 0ms) both; } .lp-grid article:hover { transform: translateY(-4px); border-color: #ff2b3f; }
+.lp-grid i { font-style: normal; font-size: 30px; } .lp-grid h3 { margin: 10px 0 6px; font-family: var(--display, sans-serif); font-size: 22px; text-transform: uppercase; } .lp-grid p { margin: 0; color: var(--mute, #9aa0ae); font-size: 14px; line-height: 1.5; }
+.lp-cta.end { margin-top: 34px; }
+.lp-foot { text-align: center; color: var(--mute, #9aa0ae); font-size: 12px; padding-top: 24px; padding-bottom: 36px; }
+@media (max-width: 800px) { .lp-grid { grid-template-columns: 1fr; } .lp-stats { grid-template-columns: repeat(2, 1fr); } .lp-hero { padding-top: 5vh; } }
+.lp-lang { white-space: nowrap; } @media (max-width: 500px) { .lp-lang { padding: 6px 10px; font-size: 12px; } }

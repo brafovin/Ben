@@ -33,7 +33,7 @@ function renderLang() {
   r.innerHTML = `<div class="langbox"><div class="brand big">Grand<i>·</i>Prix</div><p>Sprache wählen · Choose language</p>
     <div class="langbtns">${LANGS.map(l => `<button class="lb" data-l="${l.c}" type="button"><b>${l.n}</b><span>${LANG_HINT[l.c]}</span></button>`).join('')}</div>
     ${gl3d ? '' : '<p class="err">WebGL wird von diesem Browser nicht unterstützt. / WebGL is not supported by this browser.</p>'}</div>`;
-  r.querySelectorAll('.lb').forEach(b => { b.onclick = () => { setLang(b.dataset.l); Aud.init(); gl3d ? startIntro() : renderMain(); }; });
+  r.querySelectorAll('.lb').forEach(b => { b.onclick = () => { setLang(b.dataset.l); Aud.init(); const nxt = () => { gl3d ? startIntro() : renderMain(); }; if (typeof showLanding === 'function') showLanding(nxt); else nxt(); }; });
   const pre = r.querySelector(`.lb[data-l="${LANG}"]`); if (pre) pre.focus();
 }
 
