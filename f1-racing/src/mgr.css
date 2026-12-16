@@ -62,7 +62,7 @@
 .mg-tb { width: 100%; border-collapse: collapse; font-size: 12px; }
 .mg-tb th { text-align: left; color: var(--mute); font-weight: 600; text-transform: uppercase; font-size: 10px; letter-spacing: .08em; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .mg-tb td { padding: 6px 8px; border-bottom: 1px solid #1a1d25; vertical-align: middle; }
-.mg-tb tbody tr:hover { background: #171a22; } .mg-tb tr.me { background: color-mix(in srgb, var(--tc) 18%, transparent); font-weight: 600; } .mg-tb tr.warn td:first-child { box-shadow: inset 3px 0 #ffd60a; } .mg-tb tr.done { opacity: .75; } .mg-tb tr.sel { background: #1d222d; } .mg-tb tr.nxt td { color: var(--ta); }
+.mg-tb tbody tr:hover { background: #171a22; } .mg-tb tr.me { background: color-mix(in srgb, var(--tc) 18%, transparent); font-weight: 600; } .mg-tb tr.warn td:first-child { box-shadow: inset 3px 0 #ffd60a; } .mg-tb tr.done { opacity: .75; } .mg-tb tr.mg-sel { background: #1d222d; } .mg-tb tr.nxt td { color: var(--ta); }
 .mg-tb a { cursor: pointer; text-decoration: none; color: inherit; } .mg-tb a:hover { color: var(--ta); }
 .mg-tb td .mg-bar { min-width: 70px; margin: 0; }
 .mg-tb .btn.sm, .btn.sm { padding: 5px 10px; font-size: 11px; }
@@ -154,3 +154,9 @@
 .mg-found { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
 .mg-logoed { grid-template-columns: minmax(0, 190px) minmax(0, 1fr); }
 .mg-lctl { min-width: 0; } .mg-lctl .btn { width: 100%; }
+.mgov .mg-h2 { font-size: 30px; justify-content: flex-start; margin: 0 0 12px; text-align: left; }
+.mgov p { max-width: none; color: var(--text); margin: 6px 0; } .mgov .mg-mute { color: var(--mute); margin: 4px 0 8px; }
+.mgov .btns { justify-content: flex-start; } .mgov .mg-fired .btns { justify-content: center; }
+.mgov h3 { justify-content: flex-start; }
+.mg-splitc { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } .mg-cal .mg-tb td, .mg-cal .mg-tb th { white-space: nowrap; } .mg-cal { max-height: 78vh; overflow: auto; }
+@media (max-width: 800px) { .mg-splitc { grid-template-columns: 1fr; } .mg-cal { max-height: 60vh; } }

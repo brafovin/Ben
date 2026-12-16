@@ -95,7 +95,7 @@ function mgrMkStaff(role, skill) {
   s.salary = mgrWantStaff(s); M.staff[id] = s; return s;
 }
 // ---- Strecken-Profil (Leistungsfaktoren) ---------------------------------------------------------------------------------------------------------
-const MGR_TRK = { monza: [1, 0.2, 0.3, 0.12], spa: [0.9, 0.4, 0.4, 0.4], baku: [0.9, 0.3, 0.3, 0.1], jeddah: [0.8, 0.4, 0.3, 0.05], bahrain: [0.5, 0.5, 0.7, 0.03], monaco: [0.1, 1, 0.3, 0.2], hungaroring: [0.2, 0.9, 0.6, 0.2], singapore: [0.3, 0.8, 0.5, 0.35], suzuka: [0.4, 0.8, 0.6, 0.3], silverstone: [0.5, 0.8, 0.6, 0.3], redbullring: [0.7, 0.4, 0.4, 0.25], montreal: [0.7, 0.4, 0.4, 0.3], mexico: [0.8, 0.5, 0.3, 0.1], cota: [0.5, 0.6, 0.5, 0.15], miami: [0.6, 0.5, 0.5, 0.2], shanghai: [0.5, 0.6, 0.5, 0.3], albertpark: [0.5, 0.5, 0.4, 0.25], istanbul: [0.5, 0.6, 0.7, 0.25], portimao: [0.5, 0.6, 0.5, 0.2], madring: [0.5, 0.6, 0.5, 0.1] };
+const MGR_TRK = { monza: [1, 0.2, 0.3, 0.12], spa: [0.9, 0.4, 0.4, 0.4], baku: [0.9, 0.3, 0.3, 0.1], jeddah: [0.8, 0.4, 0.3, 0.05], bahrain: [0.5, 0.5, 0.7, 0.03], monaco: [0.1, 1, 0.3, 0.2], hungaroring: [0.2, 0.9, 0.6, 0.2], singapore: [0.3, 0.8, 0.5, 0.35], suzuka: [0.4, 0.8, 0.6, 0.3], silverstone: [0.5, 0.8, 0.6, 0.3], redbullring: [0.7, 0.4, 0.4, 0.25], montreal: [0.7, 0.4, 0.4, 0.3], mexico: [0.8, 0.5, 0.3, 0.1], cota: [0.5, 0.6, 0.5, 0.15], miami: [0.6, 0.5, 0.5, 0.2], shanghai: [0.5, 0.6, 0.5, 0.3], albertpark: [0.5, 0.5, 0.4, 0.25], istanbul: [0.5, 0.6, 0.7, 0.25], portimao: [0.5, 0.6, 0.5, 0.2], madring: [0.5, 0.6, 0.5, 0.1], interlagos: [0.6, 0.5, 0.5, 0.35], lasvegas: [1, 0.2, 0.3, 0.02], lusail: [0.5, 0.7, 0.8, 0.02], yasmarina: [0.6, 0.5, 0.4, 0.02] };
 const mgrTrkP = ti => { const d = typeof TRACKS !== 'undefined' && TRACKS[ti]; const p = (d && MGR_TRK[d.id]) || [0.5, 0.5, 0.5, 0.2]; return { power: p[0], aero: p[1], tyre: p[2], rain: p[3] }; };
 const mgrTrkName = ti => { const d = typeof TRACKS !== 'undefined' && TRACKS[ti]; return d ? d.country : 'Strecke ' + ti; };
 // ---- Welt aufbauen ---------------------------------------------------------------------------------------------------------------------------------
@@ -157,12 +157,12 @@ function mgrFillMarket() {   // freie Fahrer, Talente, Personal
 }
 function mgrMkTalent() { const age = mgrRI(16, 19), ovr = mgrRI(22, 52), d = mgrMkDriver({ ovr, age, pot: Math.min(99, ovr + mgrRI(12, 42)), tal: 1, kind: 'rookie' }); d.contract = null; d.wants.salary = Math.round(d.wants.salary * 0.4 / 1e4) * 1e4 + 1e5; return d; }
 // ---- Sponsoren / Merchandise ---------------------------------------------------------------------------------------------------------------------
-const mgrTierPer = t => [0.4e6, 0.9e6, 1.7e6, 3.0e6][t - 1];
+const mgrTierPer = t => [0.09e6, 0.2e6, 0.36e6, 0.6e6][t - 1];
 const mgrSectorName = s => { const x = MGR_SECT.find(k => k[0] === s); return x ? mgrMZ(x[0], x[1]) : s; };
 function mgrMkOffer(T, tier) {
-  tier = mgrCl(tier, 1, 4); const sect = mgrPick(MGR_SECT), per = Math.round(mgrTierPer(tier) * mgrCS() * (0.85 + mgrR() * 0.35) * (1 + T.rep / 220 + T.fansT / 500) / 1e4) * 1e4;
+  tier = mgrCl(tier, 1, 4); const sect = mgrPick(MGR_SECT), per = Math.round(mgrTierPer(tier) * mgrCS() * (0.85 + mgrR() * 0.35) * (1 + T.rep / 400 + T.fansT / 800) / 1e4) * 1e4;
   const kind = mgrPick(['pos', 'win', 'pod', 'pts', 'champ']), thr = kind === 'pos' ? mgrRI(4, 10) : kind === 'champ' ? mgrRI(2, 5) : 1;
-  const val = Math.round(per * ({ pos: 1.6, win: 5, pod: 3, pts: 0.6, champ: 12 }[kind]) / 1e4) * 1e4;
+  const val = Math.round(per * ({ pos: 0.6, win: 2, pod: 1.2, pts: 0.3, champ: 6 }[kind]) / 1e4) * 1e4;
   return { id: mgrNID('o'), name: mgrPick(MGR_BRANDA) + ' ' + mgrMZ(sect[0], sect[1]), sector: sect[0], tier, perRace: per, bonus: { kind, val, thr }, years: mgrRI(1, 3) };
 }
 const mgrSponsorMax = T => 3 + (T.fac.hq >= 3 ? 1 : 0) + (T.fac.hq >= 5 ? 1 : 0);
@@ -213,7 +213,7 @@ const mgrPayroll = T => { const M = mgr(); let s = 0; const add = id => { const 
 const mgrDrvPay = T => { const M = mgr(); let s = 0; T.drivers.concat([T.reserve], T.academy).forEach(id => { const d = id && M.drivers[id]; if (d && d.contract) s += d.contract.salary; }); return s; };
 const mgrUpkeep = T => mgrSum(MGR_FACS, k => 0.55e6 * Math.pow(T.fac[k], 1.25)) * mgrCS();
 const mgrOps = T => 0.2 * mgrCap() * (T.bud.race / 0.35);
-const mgrPrize = pos => Math.round(0.75 * (0.5 + 5 * Math.pow(0.9, pos - 1)) * 1e6 * mgrCS() / 1e3) * 1e3;
+const mgrPrize = pos => Math.round(0.5 * (0.8 + 4.5 * Math.pow(0.9, pos - 1)) * 1e6 * mgrCS() / 1e3) * 1e3;
 const MGR_CPRIZE = [30, 24, 19, 15, 12, 9, 7, 5, 3, 2, 1];
 function mgrRunRate(T) {     // erwartete Einnahmen/Ausgaben je Rennen
   const N = mgrN(), pos = T.season.pos || Object.keys(mgr().teams).length / 2, ex = mgrPrize(Math.round(pos * 2 - 0.5)) * 2;
@@ -383,7 +383,7 @@ function mgrDevCalc(T, area, node) {
   const sb = mgrStaffBonus(T.id), B = MGR_TIER[node.t], cs = mgrCS(), f = T.fac;
   let dur = 1 - sb.dev - 0.03 * (f.rnd - 1) - (area === 'aero' ? 0.03 * (f.wind - 1) : area === 'chassis' || area === 'susp' ? 0.025 * (f.sim - 1) : 0);
   let gain = 1 + (area === 'aero' ? sb.aero : sb.dev * 0.5) + (area === 'aero' ? 0.04 * (f.wind - 1) : area === 'chassis' || area === 'susp' ? 0.035 * (f.sim - 1) : 0.02 * (f.rnd - 1));
-  const R = T.car[area], dim = mgrCl(1.3 - R / 110, 0.35, 1.3), risk = mgrCl(B.risk - 0.012 * f.rnd - sb.quality * 0.12 - (area === 'aero' ? 0.012 * (f.wind - 1) : 0), 0.01, 0.6);
+  const atr = 0.78 + 0.045 * ((T.lastPos || T.season.pos || 6) - 1), R = T.car[area], dim = mgrCl(1.3 - R / 110, 0.35, 1.3) * atr * (T.eff || 1), risk = mgrCl(B.risk - 0.012 * f.rnd - sb.quality * 0.12 - (area === 'aero' ? 0.012 * (f.wind - 1) : 0), 0.01, 0.6);
   return { cost: Math.round(B.cost * cs / 1e4) * 1e4, races: Math.max(2, Math.round(B.races * mgrCl(dur, 0.55, 1.3))), gain: Math.round(B.gain * gain * dim * 100) / 100, risk: Math.round(risk * 1000) / 1000, prod: B.prod, staffMul: Math.round(dur * 100) / 100 };
 }
 function mgrDevOptions(area, tid) {
@@ -551,7 +551,7 @@ function mgrQualiPlan(plan) {
 function mgrSimRace(sprint) {
   const M = mgr(), W = mgrWeekendRaw(), ti = W.ti, wet = W.wx === 'rain', cars = mgrCarList(ti, wet), tp = mgrTrkP(ti); const T0 = mgrTeam();
   let grid = W.quali && W.quali.done ? W.quali.grid : mgrDoQuali().map(c => c.did); const gi = {}; grid.forEach((id, i) => { gi[id] = i + 1; });
-  const ord = W.orders, mine = T0.drivers; const sigma = (sprint ? 0.0085 : 0.0115) * (wet ? 1.45 : 1) * (1 + tp.rain * 0.1);
+  const ord = W.orders, mine = T0.drivers; const sigma = (sprint ? 0.010 : 0.0135) * (wet ? 1.45 : 1) * (1 + tp.rain * 0.1);
   cars.forEach(c => {
     c.grid = gi[c.did] || 22; let s = c.perf + c.wetAdj + (23 - c.grid) * (0.0003 + (TRACKS[ti] && TRACKS[ti].id === 'monaco' ? 0.0007 : 0)) + c.sb.strategy * 0.004 + c.sb.pit * 0.003;
     let nz = sigma, dnfP = (sprint ? 0.4 : 1) * (0.012 + (1 - c.rel / 100) * 0.16 + (1 - c.d.attr.cons / 100) * 0.04 + (wet ? 0.025 : 0));
@@ -582,7 +582,7 @@ function mgrRaceDone(rk, info) {
   let sprintRows = null; if (W.sprint) { sprintRows = mgrSimRace(true); sprintRows.forEach(r => { const d = M.drivers[r.did]; if (!d || r.dnf) return; const p = MGR_SPTS[r.pos - 1] || 0; if (p) { d.stats.pts += p; M.teams[r.tid].season.pts += p; } if (r.pos === 1) { d.stats.w += 0; } }); mgrNote('race', 'Sprint ' + mgrTrkName(ti) + ': ' + M.drivers[sprintRows[0].did].last + ' (' + M.teams[sprintRows[0].tid].short + ') gewinnt.', 'Sprint ' + mgrTrkName(ti) + ': ' + M.drivers[sprintRows[0].did].last + ' (' + M.teams[sprintRows[0].tid].short + ') wins.'); }
   const my = M.teams[M.me], myRows = rows.filter(r => r.tid === M.me), N = mgrN();
   rows.forEach(r => {
-    const d = M.drivers[r.did], T = M.teams[r.tid]; r.pts = r.dnf ? 0 : (MGR_PTS[r.pos - 1] || 0); const s = d.stats; s.r++; s.pts += r.pts; T.season.pts += r.pts; if (r.dnf) s.dnf++;
+    const d = M.drivers[r.did], T = M.teams[r.tid]; if (r.dnf) mgrBook(T, 'exp', 'race', 0.8e6 * mgrCS()); r.pts = r.dnf ? 0 : (MGR_PTS[r.pos - 1] || 0); const s = d.stats; s.r++; s.pts += r.pts; T.season.pts += r.pts; if (r.dnf) s.dnf++;
     if (!r.dnf && r.pos === 1) { s.w++; T.season.w++; } if (!r.dnf && r.pos <= 3) { s.p++; T.season.p++; } if (r.pole) s.pl++; if (r.fl) s.fl++; d.form.push(r.dnf ? 0 : r.pos); if (d.form.length > 5) d.form.shift();
   });
   // Teamkollegen-Vergleich, Moral, Rivalitäten, Streit
@@ -634,7 +634,7 @@ function mgrTeamRaceFinance(T) {
   const N = mgrN(), M = mgr();
   mgrBook(T, 'exp', 'drivers', mgrDrvPay(T) / N); mgrBook(T, 'exp', 'staff', mgrPayroll(T) / N); mgrBook(T, 'exp', 'fac', mgrUpkeep(T) / N); mgrBook(T, 'exp', 'race', mgrOps(T) / N * (T.id === M.me ? 1 : 0.98));
   const intr = (T.debt * 0.08 + Math.max(0, -T.cash) * 0.12) / N; mgrBook(T, 'exp', 'debt', intr);
-  mgrBook(T, 'inc', 'sponsor', mgrSum(T.sponsors, s => s.perRace) * mgrSponsorMul(T) * (0.6 + s0(T) * 0.4)); T.merch.perRace = mgrMerchRace(T); mgrBook(T, 'inc', 'merch', T.merch.perRace);
+  mgrBook(T, 'inc', 'sponsor', mgrSum(T.sponsors, s => s.perRace) * mgrSponsorMul(T) * (0.6 + s0(T) * 0.4) * (M.econ || 1)); T.merch.perRace = mgrMerchRace(T); mgrBook(T, 'inc', 'merch', T.merch.perRace);
   function s0(T) { return mgrAvg(T.sponsors, s => s.sat) / 100 || 0.7; }
 }
 function mgrFansRep(T, rows) {
@@ -664,7 +664,7 @@ function mgrCrisisCheck() {
   const M = mgr(); Object.values(M.teams).forEach(T => {
     const lim = -(0.25 * M.rules.cap + T.rep * 0.002 * M.rules.cap); const was = T.crisis;
     T.crisis = T.cash < 0 ? (T.cash < lim * 0.5 ? 2 : 1) : 0; if (T.crisis && !was) mgrNote('fin', T.short + ' steckt in finanziellen Schwierigkeiten.', T.short + ' is in financial trouble.', T.id, T.id === M.me ? 2 : 1);
-    if (T.cash < lim) mgrInsolvent(T);
+    if (T.cash < lim || (T.debt > 1.15 * M.rules.cap && T.cash < 0)) mgrInsolvent(T);
   });
 }
 function mgrInsolvent(T) {
@@ -692,11 +692,10 @@ function mgrBoardRound() {
 }
 function mgrBoard() {
   const M = mgr(), B = M.board, T = M.teams[M.me], tk = [];
-  if (M.phase === 'offseason' || B.fired) Object.values(M.teams).filter(x => x.id !== M.me && (x.crisis || x.cash < 0.08 * M.rules.cap || B.fired)).sort((a, b) => a.cash - b.cash).slice(0, 6).forEach(x => tk.push({ tid: x.id, name: x.name, price: mgrTakeoverPrice(x), reason: x.crisis ? mgrMZ('Finanzkrise', 'Financial crisis') : mgrMZ('Schwache Lage', 'Weak position'), rating: Math.round(mgrTeamStrength(x)), cash: x.cash }));
+  if (M.phase === 'offseason' || B.fired) Object.values(M.teams).filter(x => x.id !== M.me && (x.crisis || x.cash < 0.08 * M.rules.cap || (B.fired && mgrExpPos(x.id) >= 5))).sort((a, b) => a.cash - b.cash).slice(0, 6).forEach(x => tk.push({ tid: x.id, name: x.name, price: B.fired ? 0 : mgrTakeoverPrice(x), reason: x.crisis ? mgrMZ('Finanzkrise', 'Financial crisis') : mgrMZ('Schwache Lage', 'Weak position'), rating: Math.round(mgrTeamStrength(x)), cash: x.cash }));
   return { trust: Math.round(B.trust), goals: B.goals, warn: B.warn, fired: B.fired, reason: B.reason || null, expect: B.exp, investors: T.investors, crisis: B.crisis, takeovers: tk };
 }
-const mgrTakeoverPrice = x => B0(x);
-function B0(x) { return Math.round((0.12 * mgrCap() + Math.max(0, -x.cash) * 0.4) / 1e6) * 1e6; }
+const mgrTakeoverPrice = x => Math.round((0.12 * mgrCap() + Math.max(0, -x.cash) * 0.4) / 1e6) * 1e6;
 function mgrTakeover(tid) {
   const M = mgr(), B = M.board, X = M.teams[tid], T = M.teams[M.me]; if (!X || tid === M.me) return mgrFail(mgrMZ('Ungültiges Team', 'Invalid team'));
   if (!(B.fired || (M.phase === 'offseason' && (X.crisis || X.cash < 0.08 * mgrCap())))) return mgrFail(mgrMZ('Übernahme nur in der Winterpause bei Teams in der Krise (oder nach Entlassung).', 'Takeovers only in the off-season for teams in crisis (or after dismissal).'));
@@ -709,7 +708,7 @@ function mgrAIRound(T) {
   const M = mgr(), cap = M.rules.cap, N = mgrN(), st = T.ai.style, round = M.round, left = N - round;
   if (T.cash < -0.12 * cap) { if (!mgrFund(T, 'loan') && T.debt > 0 && mgrSum(T.investors, i => i.stake) < 40) mgrFund(T, 'investor'); if (T.cash < -0.2 * cap) { const exp = mgrStaffOf(T, 'eng').concat(mgrStaffOf(T, 'aero'), T.staff.prin ? [T.staff.prin] : []).map(i => M.staff[i]).filter(Boolean).sort((a, b) => b.salary - a.salary)[0]; if (exp && mgrR() < 0.3) mgrFireStaff(exp.id, T.id); } }
   if (round % 2 === 0 && T.sponsors.length < mgrSponsorMax(T) && mgrR() < 0.55) { const of = mgrMkOffer(T, mgrCl(Math.round(T.rep / 26) + 1 + mgrRI(-1, 0), 1, 4)); if (!T.sponsors.some(s => s.sector === of.sector)) mgrAddSponsor(T, of); }
-  const reserve = (st === 'cons' ? 0.22 : st === 'bal' ? 0.1 : 0.03) * cap, plan = mgrPayroll(T);
+  const reserve = (st === 'cons' ? 0.22 : st === 'bal' ? 0.1 : 0) * cap, plan = mgrPayroll(T);
   if (T.proj.length < mgrProjSlots(T) && left > 2 && T.cash > reserve + 3e6 * mgrCS() && mgrR() < (st === 'aggr' ? 0.8 : 0.55)) {
     const areas = MGR_AREAS.slice().sort((a, b) => (T.car[a] + mgrRn() * 4) - (T.car[b] + mgrRn() * 4));
     for (const a of areas) { if (T.proj.some(p => p.area === a)) continue; const opts = mgrDevOptions(a, T.id).filter(o => o.cost <= T.cash - reserve && o.cost + T.ledger.exp.dev <= (cap - plan) * T.bud.dev * 1.1 && mgrCapUsed(T) + o.cost <= cap * 0.97 && o.races <= left + 6); if (!opts.length) continue; opts.sort((x, y) => y.gain * (1 - y.risk) / y.cost - x.gain * (1 - x.risk) / x.cost + (st === 'aggr' ? (y.tier - x.tier) * 0.02e-6 : 0)); mgrStartProject(a, opts[0].id, T.id); break; }
@@ -721,6 +720,8 @@ function mgrAIRound(T) {
   if (round === Math.floor(N / 3) || round === Math.floor(2 * N / 3)) mgrAIReview(T);
   // Budgetstil
   T.bud = st === 'aggr' ? { dev: 0.58, fac: 0.12, race: 0.3 } : st === 'cons' ? { dev: 0.4, fac: 0.2, race: 0.4 } : { dev: 0.5, fac: 0.15, race: 0.35 };
+  if (T.cash > 0.6 * cap) T.bud.dev = Math.min(0.68, T.bud.dev + 0.1);
+  if (T.debt > 0 && T.cash > 0.4 * cap) { const rp = Math.min(T.debt, T.cash - 0.3 * cap); T.debt -= rp; T.cash -= rp; }
   if (T.conflict && mgrR() < 0.25) T.conflict = null;
 }
 function mgrAIStaffUpgrade(T) {
@@ -735,7 +736,7 @@ function mgrAIReview(T) {   // Reaktion auf Saisonergebnis
   if (worst && mgrR() < 0.5) { const cand = mgrFreeAgents().find(d => d.age >= 18 && !d.tal && mgrOvr(d) > mgrOvr(worst) + 4 && d.wants.salary < mgrDrvBudget(T)); if (cand && T.cash > mgrSeverance(worst)) { mgrBook(T, 'exp', 'drivers', mgrSeverance(worst)); mgrRelease(T, worst, true); mgrAISignDriver(T, cand, T.drivers.indexOf(worst.id) < 0 ? (T.drivers[0] ? 1 : 0) : 0, true); mgrNote('driver', T.short + ' tauscht ' + worst.last + ' gegen ' + cand.last + ' aus.', T.short + ' replaces ' + worst.last + ' with ' + cand.last + '.', T.id); } }
   else if (mgrR() < 0.3 && T.staff.prin) { const old = M.staff[T.staff.prin], pool = mgrStaffPool('prin'); if (old && pool[0] && pool[0].skill > old.skill) { mgrFireStaff(old.id, T.id); mgrHire(pool[0].id, { salary: pool[0].salary, years: 2 }, T.id); } }
 }
-function mgrDrvBudget(T) { const rr = mgrRunRate(T); return Math.max(0.5e6 * mgrCS(), 0.30 * rr.inc * mgrN() - 0.3 * mgrDrvPay(T)); }
+function mgrDrvBudget(T) { const rr = mgrRunRate(T); return Math.max(0.5e6 * mgrCS(), (T.ai.style === 'aggr' ? 0.4 : 0.30) * rr.inc * mgrN() - 0.3 * mgrDrvPay(T)); }
 function mgrAISignDriver(T, d, slot, anyway) {
   let off = { salary: d.wants.salary, years: d.wants.years }; let r = mgrAskFor(T, d, off); if (!r.accept) { off = { salary: Math.round(r.ask.salary / 1e4) * 1e4, years: d.wants.years }; r = mgrAskFor(T, d, off); }
   if (!r.accept || off.salary > mgrDrvBudget(T) * (anyway ? 1.3 : 1)) return false;
@@ -762,7 +763,8 @@ function mgrAIOffseason(T) {   // Verträge: verlängern oder ziehen lassen
   T.drivers.concat([T.reserve]).forEach(id => {
     const d = id && M.drivers[id]; if (!d || !d.contract || d.contract.until > M.season) return; const ovr = mgrOvr(d), others = Object.values(M.drivers).filter(x => x.role === 'free' && x.age >= 18).map(mgrOvr).sort((a, b) => b - a)[2] || 40;
     const keep = ovr + d.pot * 0.1 + (d.age < 30 ? 4 : d.age > 35 ? -10 : 0) >= others * 0.95 + 2 && d.wants.salary < mgrDrvBudget(T) * 1.1 && !d.wantsOut;
-    if (keep && mgrR() < 0.9) { d.contract = { salary: d.wants.salary, until: M.season + d.wants.years, clause: {} }; } else { mgrRelease(T, d); if (ovr > 62) mgrNote('driver', d.first + ' ' + d.last + ' verlässt ' + T.short + '.', d.first + ' ' + d.last + ' leaves ' + T.short + '.', T.id, 1); }
+    const topD = ovr >= 78 && d.age < 36 && mgrR() < 0.3 + (d.morale < 50 ? 0.2 : 0);
+    if (keep && !topD && mgrR() < 0.9) { d.contract = { salary: d.wants.salary, until: M.season + d.wants.years, clause: {} }; } else { mgrRelease(T, d); if (ovr > 62) mgrNote('driver', d.first + ' ' + d.last + ' verlässt ' + T.short + '.', d.first + ' ' + d.last + ' leaves ' + T.short + '.', T.id, 1); }
   });
   T.academy.slice().forEach(id => { const d = M.drivers[id]; if (d && (d.age > 21 && mgrOvr(d) < 55 || d.contract && d.contract.until <= M.season && mgrR() < 0.5)) mgrRelease(T, d); });
   [T.staff.prin, T.staff.tech, T.staff.chief].concat(T.staff.eng, T.staff.mech, T.staff.aero).forEach(id => { const s = id && M.staff[id]; if (!s || s.until > M.season) return; if (mgrR() < 0.75 && s.team) { s.until = M.season + mgrRI(1, 3); s.salary = Math.max(s.salary, Math.round(mgrWantStaff(s) / 1e4) * 1e4); } else { if (Array.isArray(T.staff[s.role])) T.staff[s.role] = T.staff[s.role].filter(x => x !== id); else T.staff[s.role] = null; s.team = null; } });
@@ -783,7 +785,7 @@ function mgrHistAddDrv(d, y, pos, tid) {
   const s = d.stats; h.career.push({ y, tid, pts: s.pts, pos, w: s.w, p: s.p }); h.wins += s.w; h.pods += s.p; h.poles += s.pl; h.races += s.r; h.pts += s.pts; if (pos === 1) h.titles++; h.name = d.first + ' ' + d.last; h.last = d.last;
 }
 function mgrSeasonBonuses(T, pos) {
-  const M = mgr(), cs = mgrCS(); mgrBook(T, 'inc', 'prize', (MGR_CPRIZE[pos - 1] || 0) * 1e6 * cs);
+  const M = mgr(), cs = mgrCS(); mgrBook(T, 'inc', 'prize', (MGR_CPRIZE[pos - 1] || 0) * 0.7e6 * cs);
   T.sponsors.forEach(s => { if (s.bonus.kind === 'champ' && pos <= s.bonus.thr) mgrBook(T, 'inc', 'bonus', s.bonus.val); });
   const inc = T.ledger.inc, div = mgrSum(T.investors, i => i.stake) / 100 * 0.3 * (inc.prize + inc.sponsor + inc.merch); if (div > 0) mgrBook(T, 'exp', 'debt', div);
   const used = mgrCapUsed(T), over = used - M.rules.cap; if (over > 0) { const fine = Math.round(over * 1.3); mgrBook(T, 'exp', 'race', fine); T.rep = mgrCl(T.rep - 6, 0, 100); mgrNote('rules', T.short + ' überschreitet die Budgetobergrenze und zahlt ' + mgrMoney(fine) + ' Strafe.', T.short + ' breaches the budget cap and pays a ' + mgrMoney(fine) + ' fine.', T.id, 1); }
@@ -792,8 +794,8 @@ function mgrProgress(d, M) {
   d.age++; const a = d.attr, ovr = mgrOvrA(a), r = () => 0.5 + mgrR(), pot = d.pot;
   if (d.age <= 21) { a.speed += Math.max(0, Math.round((pot - ovr) * 0.28 * r() + 1)); a.exp += 4; a.cons += 2; a.iq += 2; }
   else if (d.age <= 27) { a.speed += Math.round((pot - ovr) * 0.12 * r() + (mgrR() < 0.5 ? 1 : 0)); a.exp += 3; a.cons += 1; a.iq += 1; }
-  else if (d.age <= 32) { a.speed += mgrRI(-1, 1); a.exp += 1; a.iq += mgrRI(0, 1); a.cons += mgrRI(0, 1); }
-  else { a.speed -= Math.round((d.age - 32) * 0.9 * r()); a.exp += 1; a.cons += mgrRI(-1, 0); a.iq += mgrRI(-1, 0); }
+  else if (d.age <= 30) { a.speed += mgrRI(-1, 1); a.exp += 1; a.iq += mgrRI(0, 1); a.cons += mgrRI(0, 1); }
+  else { a.speed -= Math.round((d.age - 30) * 0.75 * r()); a.exp += 1; a.cons += mgrRI(-1, 0); a.iq += mgrRI(-1, 0); }
   a.wet += mgrRI(-2, 2); Object.keys(a).forEach(k => { a[k] = mgrCl(Math.round(a[k]), 8, 99); }); d.wants = { salary: mgrWantSalary(d), years: mgrWantYears(d) };
 }
 function mgrRetire(d, why) {
@@ -852,10 +854,11 @@ function mgrNextSeason() {
   M.season = Y + 1; M.round = 0; M.phase = 'season'; M.res = []; M.pend = 0; M.rules.year = M.season;
   const decay = { aero: 0.14 + M.rules.aero.reset * 0.1, engine: 0.10 + M.rules.engine.reset * 0.1, chassis: 0.09, susp: 0.09, tyres: 0.11 };
   Object.values(M.teams).forEach(T => {
-    MGR_AREAS.forEach(a => { T.car[a] = mgrCl(T.car[a] - decay[a] * (T.car[a] - 52) + mgrRn() * 1.2, 5, 98); }); T.tree = {}; T.parts = []; T.partNew = []; T.prio = []; T.season = { pts: 0, w: 0, p: 0, pos: 0 }; T.ledger = mgrNewLedger(); T.conflict = null; T.conf = 0;
+    MGR_AREAS.forEach(a => { T.car[a] = mgrCl(T.car[a] - decay[a] * (T.car[a] - 52) + mgrRn() * 2.2, 5, 98); }); T.tree = {}; T.parts = []; T.partNew = []; T.prio = []; T.lastPos = T.season.pos; T.eff = mgrCl(0.6 * (T.eff || 1) + 0.4 * (1 + mgrRn() * 0.22), 0.65, 1.4); T.season = { pts: 0, w: 0, p: 0, pos: 0 }; T.ledger = mgrNewLedger(); T.conflict = null; T.conf = 0;
     if (T.fansT > 80) T.fansT -= 0.5; if (T.id !== M.me) T.cash = Math.max(T.cash, -M.rules.cap * 0.1 * 0 + T.cash);
   });
-  M.rules.engine.reset = 0; M.rules.aero.reset = 0;
+  M.rules.engine.reset = 0; M.rules.aero.reset = 0; M.econ = mgrR() < 0.14 ? 0.78 : 1; if (M.econ < 1) mgrNote('fin', 'Wirtschaftskrise: Sponsoren kürzen ihre Budgets.', 'Economic downturn: sponsors cut their budgets.', null, 2);
+  Object.values(M.teams).forEach(T => { if (mgrR() < 0.07 && T.sponsors.length) { const s = T.sponsors.sort((a, b) => b.perRace - a.perRace)[0]; T.sponsors = T.sponsors.filter(x => x !== s); mgrNote('sponsor', s.name + ' zieht sich als Hauptsponsor von ' + T.short + ' zurück.', s.name + ' withdraws as main sponsor of ' + T.short + '.', T.id, T.id === M.me ? 2 : 1); } });
   Object.values(M.drivers).forEach(d => { d.stats = { pts: 0, w: 0, p: 0, pl: 0, r: 0, dnf: 0, fl: 0 }; d.form = []; d.trained = null; if (mgrR() < 0.06) d.rival = null; });
   M.sprint = mgrSprintRounds(M.calendar.length, M.sprintN == null ? 6 : M.sprintN);
   M.board.exp = { pos: mgrExpPos(M.me), budget: M.rules.cap }; if (!M.board.fired) M.board.goals = mgrMkGoals(); M.market.sponsors = [];
@@ -980,3 +983,10 @@ function mgrLoad(slot) {
 function mgrDelSlot(id) { let l = []; try { l = JSON.parse(store.get('mgr.slots', '[]')); } catch (e) { l = []; } l = l.filter(x => x.id !== id); store.set('mgr.slots', JSON.stringify(l)); return { ok: true }; }
 const mgrExport = () => mgrZip(JSON.stringify(mgr()));
 function mgrImport(str) { try { const M = JSON.parse(mgrUnzip(str)); if (!M || !M.teams) throw 0; MGRX.M = M; mgrTakeSnap(); MGRX.on = true; mgrApplyToSim(); mgrSave(); return { ok: true }; } catch (e) { return mgrFail(mgrMZ('Ungültige Daten', 'Invalid data')); } }
+const mgrSetPlayerDriver = i => { const M = mgr(); M.cfg.drv = mgrCl(i | 0, 0, 1); mgrApplyToSim(); mgrSave(); return { ok: true }; };
+function mgrTeamInfo(tid) {   // Start-Assistent: Stärke/Budget/Ziel eines Teams (auch ohne laufende Karriere)
+  const M = mgr(), base = (MGRX.snap && MGRX.snap.teams) || TEAMS, i = base.findIndex(t => t.id === tid); if (i < 0) return null; const t = base[i];
+  const R0 = mgrCl(45 + (t.pace - 0.85) / 0.003, 25, 95), rank = base.filter(x => x.pace > t.pace).length + 1;
+  return { id: tid, strength: Math.round(mgrCl((R0 - 30) / 60 * 100, 0, 100)), rating: Math.round(R0), rank, budget: Math.round((30e6 + R0 * 0.55e6) / 1e6) * 1e6, cap: 140e6,
+    goal: mgrMZ(rank <= 2 ? 'Weltmeisterschaft' : rank <= 4 ? 'Podium in der WM' : rank <= 7 ? 'Top 6' : 'Top 10 / Punkte', rank <= 2 ? 'World championship' : rank <= 4 ? 'Championship podium' : rank <= 7 ? 'Top 6' : 'Top 10 / points'), drivers: t.drivers.map(d => ({ tla: d.tla, name: d.first + ' ' + d.last, skill: Math.round(d.skill * 100) })) };
+}

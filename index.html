@@ -931,7 +931,7 @@ body:not(.noanim) #pauseOv .pmnav > *:nth-child(2) { animation-delay: .04s; } bo
 .mg-tb { width: 100%; border-collapse: collapse; font-size: 12px; }
 .mg-tb th { text-align: left; color: var(--mute); font-weight: 600; text-transform: uppercase; font-size: 10px; letter-spacing: .08em; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .mg-tb td { padding: 6px 8px; border-bottom: 1px solid #1a1d25; vertical-align: middle; }
-.mg-tb tbody tr:hover { background: #171a22; } .mg-tb tr.me { background: color-mix(in srgb, var(--tc) 18%, transparent); font-weight: 600; } .mg-tb tr.warn td:first-child { box-shadow: inset 3px 0 #ffd60a; } .mg-tb tr.done { opacity: .75; } .mg-tb tr.sel { background: #1d222d; } .mg-tb tr.nxt td { color: var(--ta); }
+.mg-tb tbody tr:hover { background: #171a22; } .mg-tb tr.me { background: color-mix(in srgb, var(--tc) 18%, transparent); font-weight: 600; } .mg-tb tr.warn td:first-child { box-shadow: inset 3px 0 #ffd60a; } .mg-tb tr.done { opacity: .75; } .mg-tb tr.mg-sel { background: #1d222d; } .mg-tb tr.nxt td { color: var(--ta); }
 .mg-tb a { cursor: pointer; text-decoration: none; color: inherit; } .mg-tb a:hover { color: var(--ta); }
 .mg-tb td .mg-bar { min-width: 70px; margin: 0; }
 .mg-tb .btn.sm, .btn.sm { padding: 5px 10px; font-size: 11px; }
@@ -1023,6 +1023,12 @@ body:not(.noanim) #pauseOv .pmnav > *:nth-child(2) { animation-delay: .04s; } bo
 .mg-found { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
 .mg-logoed { grid-template-columns: minmax(0, 190px) minmax(0, 1fr); }
 .mg-lctl { min-width: 0; } .mg-lctl .btn { width: 100%; }
+.mgov .mg-h2 { font-size: 30px; justify-content: flex-start; margin: 0 0 12px; text-align: left; }
+.mgov p { max-width: none; color: var(--text); margin: 6px 0; } .mgov .mg-mute { color: var(--mute); margin: 4px 0 8px; }
+.mgov .btns { justify-content: flex-start; } .mgov .mg-fired .btns { justify-content: center; }
+.mgov h3 { justify-content: flex-start; }
+.mg-splitc { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } .mg-cal .mg-tb td, .mg-cal .mg-tb th { white-space: nowrap; } .mg-cal { max-height: 78vh; overflow: auto; }
+@media (max-width: 800px) { .mg-splitc { grid-template-columns: 1fr; } .mg-cal { max-height: 60vh; } }
 .lp { position: fixed; inset: 0; z-index: 900; overflow-y: auto; overflow-x: hidden; background: radial-gradient(1200px 700px at 70% -10%, #3a0a14 0%, #0a0b10 60%), #07080c; color: var(--text, #eef0f6); animation: lpIn .5s ease both; }
 @keyframes lpIn { from { opacity: 0; } to { opacity: 1; } }
 .lp-bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
@@ -1048,6 +1054,34 @@ body:not(.noanim) #pauseOv .pmnav > *:nth-child(2) { animation-delay: .04s; } bo
 .lp-cta.end { margin-top: 34px; }
 .lp-foot { text-align: center; color: var(--mute, #9aa0ae); font-size: 12px; padding-top: 24px; padding-bottom: 36px; }
 @media (max-width: 800px) { .lp-grid { grid-template-columns: 1fr; } .lp-stats { grid-template-columns: repeat(2, 1fr); } .lp-hero { padding-top: 5vh; } }
+.lp-lang { white-space: nowrap; } @media (max-width: 500px) { .lp-lang { padding: 6px 10px; font-size: 12px; } }
+
+/* --- Neues Hero-Design (Streifen, riesiger Titel, riesiger Play-Button) --- */
+.lp { background: #05060a; }
+.lp::before { content: ''; position: fixed; inset: -20% -10%; background: repeating-linear-gradient(115deg, transparent 0 60px, rgba(225, 6, 0, .10) 60px 64px), radial-gradient(900px 600px at 25% 40%, rgba(225, 6, 0, .55), transparent 70%), radial-gradient(700px 500px at 85% 90%, rgba(255, 90, 40, .35), transparent 70%); animation: lpDrift 14s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes lpDrift { from { transform: translateX(-2%) skewX(0deg); } to { transform: translateX(2%) skewX(-3deg); } }
+.lp-bg i { height: 5px; opacity: .65; filter: blur(.5px); transform: skewX(-30deg); }
+.lp-brand { font-size: 26px; }
+.lp-hero { min-height: calc(100vh - 80px); display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 10px 20px; text-align: left; padding-top: 3vh; padding-bottom: 20px; }
+.lp-copy small { display: block; color: #ff6a5e; letter-spacing: .2em; text-transform: uppercase; font-size: 12px; margin-bottom: 6px; }
+.lp-hero h1 { font-size: clamp(60px, 11.5vw, 170px); line-height: .88; margin: 0 0 12px; background: none; color: #fff; -webkit-text-fill-color: #fff; text-shadow: 0 6px 0 #a30400, 0 0 50px rgba(225, 6, 0, .55); font-style: italic; transform: skewX(-6deg); transform-origin: left bottom; letter-spacing: .01em; }
+.lp-hero h1 span { display: block; color: #ff2b1f; -webkit-text-fill-color: #ff2b1f; text-shadow: 0 6px 0 #5a0200, 0 0 50px rgba(255, 43, 31, .7); }
+.lp-slogan { font-size: clamp(18px, 2.6vw, 30px); color: #fff; margin: 0 0 30px; font-weight: 700; letter-spacing: .02em; max-width: 640px; animation: lpUp .8s .25s both; border-left: 6px solid #e10600; padding-left: 14px; }
+.lp-play { display: inline-flex; align-items: center; gap: 22px; background: linear-gradient(180deg, #ffe34d, #ffc400); color: #151100; border: 0; border-radius: 6px; clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%); padding: 26px 70px 26px 48px; font: 800 clamp(34px, 5.4vw, 64px)/1 var(--display, sans-serif); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; box-shadow: 0 0 60px rgba(255, 214, 10, .45); transition: transform .15s, filter .15s; animation: lpUp .8s .4s both, lpPulse 2s 1.2s ease-in-out infinite; }
+.lp-play b { font-size: .7em; } .lp-play:hover, .lp-play:focus-visible { transform: translateX(8px) scale(1.03); filter: brightness(1.08); outline: none; }
+.lp-play.sm { font-size: 28px; padding: 16px 44px 16px 30px; animation: none; }
+@keyframes lpPulse { 0%, 100% { box-shadow: 0 0 40px rgba(255, 214, 10, .35); } 50% { box-shadow: 0 0 90px rgba(255, 214, 10, .75); } }
+.lp-sub { margin-top: 18px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; } .lp-sub em { font-style: normal; color: var(--mute, #9aa0ae); font-size: 12px; }
+.lp-link { background: none; border: 0; color: #fff; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; font: inherit; opacity: .85; } .lp-link:hover { opacity: 1; color: #ffd60a; }
+.lp-carwrap { display: flex; align-items: center; justify-content: center; }
+.lp-car { width: 100%; max-width: 640px; filter: drop-shadow(0 22px 30px rgba(0, 0, 0, .7)) drop-shadow(0 0 40px rgba(225, 6, 0, .5)); transform: skewX(-4deg); animation: lpCar 3.6s ease-in-out infinite; }
+@keyframes lpCar { 0%, 100% { transform: skewX(-4deg) translateY(0); } 50% { transform: skewX(-4deg) translateY(-6px); } }
+.lp-car .wh { transform-origin: center; }
+.lp-stats { grid-column: 1 / -1; margin-top: 10px; max-width: none; display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-start; }
+.lp-stats div { background: rgba(0, 0, 0, .45); border-left: 4px solid #e10600; border-radius: 4px; min-width: 120px; text-align: left; padding: 8px 16px; } .lp-stats b { font-size: 30px; }
+@media (max-width: 800px) { .lp-hero { grid-template-columns: 1fr; min-height: auto; } .lp-carwrap { order: -1; } .lp-play { width: 100%; justify-content: center; padding: 22px 20px; } .lp-hero h1 { transform: none; } }
+.lp-hero p.lp-slogan { color: #fff; margin: 0 0 30px; } .lp-hero .lp-stats { margin: 10px 0 0; } .lp-car { max-width: 760px; width: 118%; }
+@media (max-width: 800px) { .lp-car { width: 100%; } }
 </style>
 </head>
 <body>
@@ -14152,7 +14186,7 @@ function mgrMkStaff(role, skill) {
   s.salary = mgrWantStaff(s); M.staff[id] = s; return s;
 }
 // ---- Strecken-Profil (Leistungsfaktoren) ---------------------------------------------------------------------------------------------------------
-const MGR_TRK = { monza: [1, 0.2, 0.3, 0.12], spa: [0.9, 0.4, 0.4, 0.4], baku: [0.9, 0.3, 0.3, 0.1], jeddah: [0.8, 0.4, 0.3, 0.05], bahrain: [0.5, 0.5, 0.7, 0.03], monaco: [0.1, 1, 0.3, 0.2], hungaroring: [0.2, 0.9, 0.6, 0.2], singapore: [0.3, 0.8, 0.5, 0.35], suzuka: [0.4, 0.8, 0.6, 0.3], silverstone: [0.5, 0.8, 0.6, 0.3], redbullring: [0.7, 0.4, 0.4, 0.25], montreal: [0.7, 0.4, 0.4, 0.3], mexico: [0.8, 0.5, 0.3, 0.1], cota: [0.5, 0.6, 0.5, 0.15], miami: [0.6, 0.5, 0.5, 0.2], shanghai: [0.5, 0.6, 0.5, 0.3], albertpark: [0.5, 0.5, 0.4, 0.25], istanbul: [0.5, 0.6, 0.7, 0.25], portimao: [0.5, 0.6, 0.5, 0.2], madring: [0.5, 0.6, 0.5, 0.1] };
+const MGR_TRK = { monza: [1, 0.2, 0.3, 0.12], spa: [0.9, 0.4, 0.4, 0.4], baku: [0.9, 0.3, 0.3, 0.1], jeddah: [0.8, 0.4, 0.3, 0.05], bahrain: [0.5, 0.5, 0.7, 0.03], monaco: [0.1, 1, 0.3, 0.2], hungaroring: [0.2, 0.9, 0.6, 0.2], singapore: [0.3, 0.8, 0.5, 0.35], suzuka: [0.4, 0.8, 0.6, 0.3], silverstone: [0.5, 0.8, 0.6, 0.3], redbullring: [0.7, 0.4, 0.4, 0.25], montreal: [0.7, 0.4, 0.4, 0.3], mexico: [0.8, 0.5, 0.3, 0.1], cota: [0.5, 0.6, 0.5, 0.15], miami: [0.6, 0.5, 0.5, 0.2], shanghai: [0.5, 0.6, 0.5, 0.3], albertpark: [0.5, 0.5, 0.4, 0.25], istanbul: [0.5, 0.6, 0.7, 0.25], portimao: [0.5, 0.6, 0.5, 0.2], madring: [0.5, 0.6, 0.5, 0.1], interlagos: [0.6, 0.5, 0.5, 0.35], lasvegas: [1, 0.2, 0.3, 0.02], lusail: [0.5, 0.7, 0.8, 0.02], yasmarina: [0.6, 0.5, 0.4, 0.02] };
 const mgrTrkP = ti => { const d = typeof TRACKS !== 'undefined' && TRACKS[ti]; const p = (d && MGR_TRK[d.id]) || [0.5, 0.5, 0.5, 0.2]; return { power: p[0], aero: p[1], tyre: p[2], rain: p[3] }; };
 const mgrTrkName = ti => { const d = typeof TRACKS !== 'undefined' && TRACKS[ti]; return d ? d.country : 'Strecke ' + ti; };
 // ---- Welt aufbauen ---------------------------------------------------------------------------------------------------------------------------------
@@ -14178,7 +14212,7 @@ function mgrStaffTeam(T, R0) {
 }
 function mgrSeatDriver(T, d, slot, years) {
   d.team = T.id; d.role = slot === 'reserve' ? 'reserve' : slot === 'academy' ? 'academy' : 'main';
-  d.contract = { salary: d.wants.salary, until: mgr().season + (years || d.wants.years) - 1, clause: {} };
+  d.contract = { salary: d.wants.salary, until: mgr().season + (mgr().phase === 'offseason' ? 1 : 0) + (years || d.wants.years) - 1, clause: {} };
   if (slot === 'reserve') T.reserve = d.id; else if (slot === 'academy') { if (!T.academy.includes(d.id)) T.academy.push(d.id); } else T.drivers[slot] = d.id;
 }
 function mgrInitWorld(o) {
@@ -14214,12 +14248,12 @@ function mgrFillMarket() {   // freie Fahrer, Talente, Personal
 }
 function mgrMkTalent() { const age = mgrRI(16, 19), ovr = mgrRI(22, 52), d = mgrMkDriver({ ovr, age, pot: Math.min(99, ovr + mgrRI(12, 42)), tal: 1, kind: 'rookie' }); d.contract = null; d.wants.salary = Math.round(d.wants.salary * 0.4 / 1e4) * 1e4 + 1e5; return d; }
 // ---- Sponsoren / Merchandise ---------------------------------------------------------------------------------------------------------------------
-const mgrTierPer = t => [0.4e6, 0.9e6, 1.7e6, 3.0e6][t - 1];
+const mgrTierPer = t => [0.09e6, 0.2e6, 0.36e6, 0.6e6][t - 1];
 const mgrSectorName = s => { const x = MGR_SECT.find(k => k[0] === s); return x ? mgrMZ(x[0], x[1]) : s; };
 function mgrMkOffer(T, tier) {
-  tier = mgrCl(tier, 1, 4); const sect = mgrPick(MGR_SECT), per = Math.round(mgrTierPer(tier) * mgrCS() * (0.85 + mgrR() * 0.35) * (1 + T.rep / 220 + T.fansT / 500) / 1e4) * 1e4;
+  tier = mgrCl(tier, 1, 4); const sect = mgrPick(MGR_SECT), per = Math.round(mgrTierPer(tier) * mgrCS() * (0.85 + mgrR() * 0.35) * (1 + T.rep / 400 + T.fansT / 800) / 1e4) * 1e4;
   const kind = mgrPick(['pos', 'win', 'pod', 'pts', 'champ']), thr = kind === 'pos' ? mgrRI(4, 10) : kind === 'champ' ? mgrRI(2, 5) : 1;
-  const val = Math.round(per * ({ pos: 1.6, win: 5, pod: 3, pts: 0.6, champ: 12 }[kind]) / 1e4) * 1e4;
+  const val = Math.round(per * ({ pos: 0.6, win: 2, pod: 1.2, pts: 0.3, champ: 6 }[kind]) / 1e4) * 1e4;
   return { id: mgrNID('o'), name: mgrPick(MGR_BRANDA) + ' ' + mgrMZ(sect[0], sect[1]), sector: sect[0], tier, perRace: per, bonus: { kind, val, thr }, years: mgrRI(1, 3) };
 }
 const mgrSponsorMax = T => 3 + (T.fac.hq >= 3 ? 1 : 0) + (T.fac.hq >= 5 ? 1 : 0);
@@ -14270,7 +14304,7 @@ const mgrPayroll = T => { const M = mgr(); let s = 0; const add = id => { const 
 const mgrDrvPay = T => { const M = mgr(); let s = 0; T.drivers.concat([T.reserve], T.academy).forEach(id => { const d = id && M.drivers[id]; if (d && d.contract) s += d.contract.salary; }); return s; };
 const mgrUpkeep = T => mgrSum(MGR_FACS, k => 0.55e6 * Math.pow(T.fac[k], 1.25)) * mgrCS();
 const mgrOps = T => 0.2 * mgrCap() * (T.bud.race / 0.35);
-const mgrPrize = pos => Math.round(0.75 * (0.5 + 5 * Math.pow(0.9, pos - 1)) * 1e6 * mgrCS() / 1e3) * 1e3;
+const mgrPrize = pos => Math.round(0.5 * (0.8 + 4.5 * Math.pow(0.9, pos - 1)) * 1e6 * mgrCS() / 1e3) * 1e3;
 const MGR_CPRIZE = [30, 24, 19, 15, 12, 9, 7, 5, 3, 2, 1];
 function mgrRunRate(T) {     // erwartete Einnahmen/Ausgaben je Rennen
   const N = mgrN(), pos = T.season.pos || Object.keys(mgr().teams).length / 2, ex = mgrPrize(Math.round(pos * 2 - 0.5)) * 2;
@@ -14440,7 +14474,7 @@ function mgrDevCalc(T, area, node) {
   const sb = mgrStaffBonus(T.id), B = MGR_TIER[node.t], cs = mgrCS(), f = T.fac;
   let dur = 1 - sb.dev - 0.03 * (f.rnd - 1) - (area === 'aero' ? 0.03 * (f.wind - 1) : area === 'chassis' || area === 'susp' ? 0.025 * (f.sim - 1) : 0);
   let gain = 1 + (area === 'aero' ? sb.aero : sb.dev * 0.5) + (area === 'aero' ? 0.04 * (f.wind - 1) : area === 'chassis' || area === 'susp' ? 0.035 * (f.sim - 1) : 0.02 * (f.rnd - 1));
-  const R = T.car[area], dim = mgrCl(1.3 - R / 110, 0.35, 1.3), risk = mgrCl(B.risk - 0.012 * f.rnd - sb.quality * 0.12 - (area === 'aero' ? 0.012 * (f.wind - 1) : 0), 0.01, 0.6);
+  const atr = 0.78 + 0.045 * ((T.lastPos || T.season.pos || 6) - 1), R = T.car[area], dim = mgrCl(1.3 - R / 110, 0.35, 1.3) * atr * (T.eff || 1), risk = mgrCl(B.risk - 0.012 * f.rnd - sb.quality * 0.12 - (area === 'aero' ? 0.012 * (f.wind - 1) : 0), 0.01, 0.6);
   return { cost: Math.round(B.cost * cs / 1e4) * 1e4, races: Math.max(2, Math.round(B.races * mgrCl(dur, 0.55, 1.3))), gain: Math.round(B.gain * gain * dim * 100) / 100, risk: Math.round(risk * 1000) / 1000, prod: B.prod, staffMul: Math.round(dur * 100) / 100 };
 }
 function mgrDevOptions(area, tid) {
@@ -14608,7 +14642,7 @@ function mgrQualiPlan(plan) {
 function mgrSimRace(sprint) {
   const M = mgr(), W = mgrWeekendRaw(), ti = W.ti, wet = W.wx === 'rain', cars = mgrCarList(ti, wet), tp = mgrTrkP(ti); const T0 = mgrTeam();
   let grid = W.quali && W.quali.done ? W.quali.grid : mgrDoQuali().map(c => c.did); const gi = {}; grid.forEach((id, i) => { gi[id] = i + 1; });
-  const ord = W.orders, mine = T0.drivers; const sigma = (sprint ? 0.0085 : 0.0115) * (wet ? 1.45 : 1) * (1 + tp.rain * 0.1);
+  const ord = W.orders, mine = T0.drivers; const sigma = (sprint ? 0.010 : 0.0135) * (wet ? 1.45 : 1) * (1 + tp.rain * 0.1);
   cars.forEach(c => {
     c.grid = gi[c.did] || 22; let s = c.perf + c.wetAdj + (23 - c.grid) * (0.0003 + (TRACKS[ti] && TRACKS[ti].id === 'monaco' ? 0.0007 : 0)) + c.sb.strategy * 0.004 + c.sb.pit * 0.003;
     let nz = sigma, dnfP = (sprint ? 0.4 : 1) * (0.012 + (1 - c.rel / 100) * 0.16 + (1 - c.d.attr.cons / 100) * 0.04 + (wet ? 0.025 : 0));
@@ -14639,7 +14673,7 @@ function mgrRaceDone(rk, info) {
   let sprintRows = null; if (W.sprint) { sprintRows = mgrSimRace(true); sprintRows.forEach(r => { const d = M.drivers[r.did]; if (!d || r.dnf) return; const p = MGR_SPTS[r.pos - 1] || 0; if (p) { d.stats.pts += p; M.teams[r.tid].season.pts += p; } if (r.pos === 1) { d.stats.w += 0; } }); mgrNote('race', 'Sprint ' + mgrTrkName(ti) + ': ' + M.drivers[sprintRows[0].did].last + ' (' + M.teams[sprintRows[0].tid].short + ') gewinnt.', 'Sprint ' + mgrTrkName(ti) + ': ' + M.drivers[sprintRows[0].did].last + ' (' + M.teams[sprintRows[0].tid].short + ') wins.'); }
   const my = M.teams[M.me], myRows = rows.filter(r => r.tid === M.me), N = mgrN();
   rows.forEach(r => {
-    const d = M.drivers[r.did], T = M.teams[r.tid]; r.pts = r.dnf ? 0 : (MGR_PTS[r.pos - 1] || 0); const s = d.stats; s.r++; s.pts += r.pts; T.season.pts += r.pts; if (r.dnf) s.dnf++;
+    const d = M.drivers[r.did], T = M.teams[r.tid]; if (r.dnf) mgrBook(T, 'exp', 'race', 0.8e6 * mgrCS()); r.pts = r.dnf ? 0 : (MGR_PTS[r.pos - 1] || 0); const s = d.stats; s.r++; s.pts += r.pts; T.season.pts += r.pts; if (r.dnf) s.dnf++;
     if (!r.dnf && r.pos === 1) { s.w++; T.season.w++; } if (!r.dnf && r.pos <= 3) { s.p++; T.season.p++; } if (r.pole) s.pl++; if (r.fl) s.fl++; d.form.push(r.dnf ? 0 : r.pos); if (d.form.length > 5) d.form.shift();
   });
   // Teamkollegen-Vergleich, Moral, Rivalitäten, Streit
@@ -14691,7 +14725,7 @@ function mgrTeamRaceFinance(T) {
   const N = mgrN(), M = mgr();
   mgrBook(T, 'exp', 'drivers', mgrDrvPay(T) / N); mgrBook(T, 'exp', 'staff', mgrPayroll(T) / N); mgrBook(T, 'exp', 'fac', mgrUpkeep(T) / N); mgrBook(T, 'exp', 'race', mgrOps(T) / N * (T.id === M.me ? 1 : 0.98));
   const intr = (T.debt * 0.08 + Math.max(0, -T.cash) * 0.12) / N; mgrBook(T, 'exp', 'debt', intr);
-  mgrBook(T, 'inc', 'sponsor', mgrSum(T.sponsors, s => s.perRace) * mgrSponsorMul(T) * (0.6 + s0(T) * 0.4)); T.merch.perRace = mgrMerchRace(T); mgrBook(T, 'inc', 'merch', T.merch.perRace);
+  mgrBook(T, 'inc', 'sponsor', mgrSum(T.sponsors, s => s.perRace) * mgrSponsorMul(T) * (0.6 + s0(T) * 0.4) * (M.econ || 1)); T.merch.perRace = mgrMerchRace(T); mgrBook(T, 'inc', 'merch', T.merch.perRace);
   function s0(T) { return mgrAvg(T.sponsors, s => s.sat) / 100 || 0.7; }
 }
 function mgrFansRep(T, rows) {
@@ -14721,7 +14755,7 @@ function mgrCrisisCheck() {
   const M = mgr(); Object.values(M.teams).forEach(T => {
     const lim = -(0.25 * M.rules.cap + T.rep * 0.002 * M.rules.cap); const was = T.crisis;
     T.crisis = T.cash < 0 ? (T.cash < lim * 0.5 ? 2 : 1) : 0; if (T.crisis && !was) mgrNote('fin', T.short + ' steckt in finanziellen Schwierigkeiten.', T.short + ' is in financial trouble.', T.id, T.id === M.me ? 2 : 1);
-    if (T.cash < lim) mgrInsolvent(T);
+    if (T.cash < lim || (T.debt > 1.15 * M.rules.cap && T.cash < 0)) mgrInsolvent(T);
   });
 }
 function mgrInsolvent(T) {
@@ -14749,11 +14783,10 @@ function mgrBoardRound() {
 }
 function mgrBoard() {
   const M = mgr(), B = M.board, T = M.teams[M.me], tk = [];
-  if (M.phase === 'offseason' || B.fired) Object.values(M.teams).filter(x => x.id !== M.me && (x.crisis || x.cash < 0.08 * M.rules.cap || B.fired)).sort((a, b) => a.cash - b.cash).slice(0, 6).forEach(x => tk.push({ tid: x.id, name: x.name, price: mgrTakeoverPrice(x), reason: x.crisis ? mgrMZ('Finanzkrise', 'Financial crisis') : mgrMZ('Schwache Lage', 'Weak position'), rating: Math.round(mgrTeamStrength(x)), cash: x.cash }));
+  if (M.phase === 'offseason' || B.fired) Object.values(M.teams).filter(x => x.id !== M.me && (x.crisis || x.cash < 0.08 * M.rules.cap || (B.fired && mgrExpPos(x.id) >= 5))).sort((a, b) => a.cash - b.cash).slice(0, 6).forEach(x => tk.push({ tid: x.id, name: x.name, price: B.fired ? 0 : mgrTakeoverPrice(x), reason: x.crisis ? mgrMZ('Finanzkrise', 'Financial crisis') : mgrMZ('Schwache Lage', 'Weak position'), rating: Math.round(mgrTeamStrength(x)), cash: x.cash }));
   return { trust: Math.round(B.trust), goals: B.goals, warn: B.warn, fired: B.fired, reason: B.reason || null, expect: B.exp, investors: T.investors, crisis: B.crisis, takeovers: tk };
 }
-const mgrTakeoverPrice = x => B0(x);
-function B0(x) { return Math.round((0.12 * mgrCap() + Math.max(0, -x.cash) * 0.4) / 1e6) * 1e6; }
+const mgrTakeoverPrice = x => Math.round((0.12 * mgrCap() + Math.max(0, -x.cash) * 0.4) / 1e6) * 1e6;
 function mgrTakeover(tid) {
   const M = mgr(), B = M.board, X = M.teams[tid], T = M.teams[M.me]; if (!X || tid === M.me) return mgrFail(mgrMZ('Ungültiges Team', 'Invalid team'));
   if (!(B.fired || (M.phase === 'offseason' && (X.crisis || X.cash < 0.08 * mgrCap())))) return mgrFail(mgrMZ('Übernahme nur in der Winterpause bei Teams in der Krise (oder nach Entlassung).', 'Takeovers only in the off-season for teams in crisis (or after dismissal).'));
@@ -14766,7 +14799,7 @@ function mgrAIRound(T) {
   const M = mgr(), cap = M.rules.cap, N = mgrN(), st = T.ai.style, round = M.round, left = N - round;
   if (T.cash < -0.12 * cap) { if (!mgrFund(T, 'loan') && T.debt > 0 && mgrSum(T.investors, i => i.stake) < 40) mgrFund(T, 'investor'); if (T.cash < -0.2 * cap) { const exp = mgrStaffOf(T, 'eng').concat(mgrStaffOf(T, 'aero'), T.staff.prin ? [T.staff.prin] : []).map(i => M.staff[i]).filter(Boolean).sort((a, b) => b.salary - a.salary)[0]; if (exp && mgrR() < 0.3) mgrFireStaff(exp.id, T.id); } }
   if (round % 2 === 0 && T.sponsors.length < mgrSponsorMax(T) && mgrR() < 0.55) { const of = mgrMkOffer(T, mgrCl(Math.round(T.rep / 26) + 1 + mgrRI(-1, 0), 1, 4)); if (!T.sponsors.some(s => s.sector === of.sector)) mgrAddSponsor(T, of); }
-  const reserve = (st === 'cons' ? 0.22 : st === 'bal' ? 0.1 : 0.03) * cap, plan = mgrPayroll(T);
+  const reserve = (st === 'cons' ? 0.22 : st === 'bal' ? 0.1 : 0) * cap, plan = mgrPayroll(T);
   if (T.proj.length < mgrProjSlots(T) && left > 2 && T.cash > reserve + 3e6 * mgrCS() && mgrR() < (st === 'aggr' ? 0.8 : 0.55)) {
     const areas = MGR_AREAS.slice().sort((a, b) => (T.car[a] + mgrRn() * 4) - (T.car[b] + mgrRn() * 4));
     for (const a of areas) { if (T.proj.some(p => p.area === a)) continue; const opts = mgrDevOptions(a, T.id).filter(o => o.cost <= T.cash - reserve && o.cost + T.ledger.exp.dev <= (cap - plan) * T.bud.dev * 1.1 && mgrCapUsed(T) + o.cost <= cap * 0.97 && o.races <= left + 6); if (!opts.length) continue; opts.sort((x, y) => y.gain * (1 - y.risk) / y.cost - x.gain * (1 - x.risk) / x.cost + (st === 'aggr' ? (y.tier - x.tier) * 0.02e-6 : 0)); mgrStartProject(a, opts[0].id, T.id); break; }
@@ -14778,6 +14811,8 @@ function mgrAIRound(T) {
   if (round === Math.floor(N / 3) || round === Math.floor(2 * N / 3)) mgrAIReview(T);
   // Budgetstil
   T.bud = st === 'aggr' ? { dev: 0.58, fac: 0.12, race: 0.3 } : st === 'cons' ? { dev: 0.4, fac: 0.2, race: 0.4 } : { dev: 0.5, fac: 0.15, race: 0.35 };
+  if (T.cash > 0.6 * cap) T.bud.dev = Math.min(0.68, T.bud.dev + 0.1);
+  if (T.debt > 0 && T.cash > 0.4 * cap) { const rp = Math.min(T.debt, T.cash - 0.3 * cap); T.debt -= rp; T.cash -= rp; }
   if (T.conflict && mgrR() < 0.25) T.conflict = null;
 }
 function mgrAIStaffUpgrade(T) {
@@ -14792,7 +14827,7 @@ function mgrAIReview(T) {   // Reaktion auf Saisonergebnis
   if (worst && mgrR() < 0.5) { const cand = mgrFreeAgents().find(d => d.age >= 18 && !d.tal && mgrOvr(d) > mgrOvr(worst) + 4 && d.wants.salary < mgrDrvBudget(T)); if (cand && T.cash > mgrSeverance(worst)) { mgrBook(T, 'exp', 'drivers', mgrSeverance(worst)); mgrRelease(T, worst, true); mgrAISignDriver(T, cand, T.drivers.indexOf(worst.id) < 0 ? (T.drivers[0] ? 1 : 0) : 0, true); mgrNote('driver', T.short + ' tauscht ' + worst.last + ' gegen ' + cand.last + ' aus.', T.short + ' replaces ' + worst.last + ' with ' + cand.last + '.', T.id); } }
   else if (mgrR() < 0.3 && T.staff.prin) { const old = M.staff[T.staff.prin], pool = mgrStaffPool('prin'); if (old && pool[0] && pool[0].skill > old.skill) { mgrFireStaff(old.id, T.id); mgrHire(pool[0].id, { salary: pool[0].salary, years: 2 }, T.id); } }
 }
-function mgrDrvBudget(T) { const rr = mgrRunRate(T); return Math.max(0.5e6 * mgrCS(), 0.30 * rr.inc * mgrN() - 0.3 * mgrDrvPay(T)); }
+function mgrDrvBudget(T) { const rr = mgrRunRate(T); return Math.max(0.5e6 * mgrCS(), (T.ai.style === 'aggr' ? 0.4 : 0.30) * rr.inc * mgrN() - 0.3 * mgrDrvPay(T)); }
 function mgrAISignDriver(T, d, slot, anyway) {
   let off = { salary: d.wants.salary, years: d.wants.years }; let r = mgrAskFor(T, d, off); if (!r.accept) { off = { salary: Math.round(r.ask.salary / 1e4) * 1e4, years: d.wants.years }; r = mgrAskFor(T, d, off); }
   if (!r.accept || off.salary > mgrDrvBudget(T) * (anyway ? 1.3 : 1)) return false;
@@ -14819,12 +14854,393 @@ function mgrAIOffseason(T) {   // Verträge: verlängern oder ziehen lassen
   T.drivers.concat([T.reserve]).forEach(id => {
     const d = id && M.drivers[id]; if (!d || !d.contract || d.contract.until > M.season) return; const ovr = mgrOvr(d), others = Object.values(M.drivers).filter(x => x.role === 'free' && x.age >= 18).map(mgrOvr).sort((a, b) => b - a)[2] || 40;
     const keep = ovr + d.pot * 0.1 + (d.age < 30 ? 4 : d.age > 35 ? -10 : 0) >= others * 0.95 + 2 && d.wants.salary < mgrDrvBudget(T) * 1.1 && !d.wantsOut;
-    if (keep && mgrR() < 0.9) { d.contract = { salary: d.wants.salary, until: M.season + d.wants.years, clause: {} }; } else { mgrRelease(T, d); if (ovr > 62) mgrNote('driver', d.first + ' ' + d.last + ' verlässt ' + T.short + '.', d.first + ' ' + d.last + ' leaves ' + T.short + '.', T.id, 1); }
+    const topD = ovr >= 78 && d.age < 36 && mgrR() < 0.3 + (d.morale < 50 ? 0.2 : 0);
+    if (keep && !topD && mgrR() < 0.9) { d.contract = { salary: d.wants.salary, until: M.season + d.wants.years, clause: {} }; } else { mgrRelease(T, d); if (ovr > 62) mgrNote('driver', d.first + ' ' + d.last + ' verlässt ' + T.short + '.', d.first + ' ' + d.last + ' leaves ' + T.short + '.', T.id, 1); }
   });
   T.academy.slice().forEach(id => { const d = M.drivers[id]; if (d && (d.age > 21 && mgrOvr(d) < 55 || d.contract && d.contract.until <= M.season && mgrR() < 0.5)) mgrRelease(T, d); });
   [T.staff.prin, T.staff.tech, T.staff.chief].concat(T.staff.eng, T.staff.mech, T.staff.aero).forEach(id => { const s = id && M.staff[id]; if (!s || s.until > M.season) return; if (mgrR() < 0.75 && s.team) { s.until = M.season + mgrRI(1, 3); s.salary = Math.max(s.salary, Math.round(mgrWantStaff(s) / 1e4) * 1e4); } else { if (Array.isArray(T.staff[s.role])) T.staff[s.role] = T.staff[s.role].filter(x => x !== id); else T.staff[s.role] = null; s.team = null; } });
 }
-// mgr2.js – wird vom Manager-Modus befüllt
+// ---- Saisonende / Winterpause -------------------------------------------------------------------------------------------------------------------
+function mgrStandings() {
+  const M = mgr(); const ds = Object.values(M.drivers).filter(d => d.stats.r > 0).sort((a, b) => b.stats.pts - a.stats.pts || b.stats.w - a.stats.w || b.stats.p - a.stats.p || b.stats.r - a.stats.r);
+  const ts = Object.values(M.teams).sort((a, b) => b.season.pts - a.season.pts || b.season.w - a.season.w || b.season.p - a.season.p);
+  return { drivers: ds.map((d, i) => ({ pos: i + 1, did: d.id, name: d.first + ' ' + d.last, tla: d.tla, nat: d.nat, tid: d.team, pts: d.stats.pts, w: d.stats.w, p: d.stats.p, pl: d.stats.pl, r: d.stats.r })), teams: ts.map((T, i) => ({ pos: i + 1, tid: T.id, name: T.name, short: T.short, color: T.color, pts: T.season.pts, w: T.season.w, p: T.season.p })) };
+}
+function mgrCalendar() {
+  const M = mgr(); return M.calendar.map((ti, r) => { const res = M.res.find(x => x.r === r), d = res && M.drivers[res.win]; const hd = res && (d || (M.hist.drv[res.win] || {}));
+    return { round: r, trk: ti, name: mgrTrkName(ti), country: mgrTrkName(ti), circuit: (TRACKS[ti] || {}).circuit, date: mgrMZ('KW ', 'Wk ') + (9 + Math.round(r * 33 / M.calendar.length)), sprint: M.sprint.includes(r), done: r < M.round, current: r === M.round, wx: res ? res.wx : null, result: res ? { win: res.win, winName: hd ? (hd.first ? hd.first + ' ' + hd.last : hd.name) : '?', team: res.wt, pole: res.pole, fl: res.fl, pod: res.pod } : null }; });
+}
+const mgrDate = () => { const M = mgr(); if (!M) return null; const N = mgrN(); return { season: M.season, round: M.round, label: M.phase === 'offseason' ? M.season + ' · ' + mgrMZ('Winterpause', 'Off-season') : M.round >= N ? M.season + ' · ' + mgrMZ('Saisonende', 'Season finished') : M.season + ' · ' + mgrMZ('Rennen ', 'Round ') + (M.round + 1) + '/' + N }; };
+function mgrHistAddDrv(d, y, pos, tid) {
+  const H = mgr().hist.drv; const h = H[d.id] = H[d.id] || { id: d.id, name: d.first + ' ' + d.last, first: d.first, last: d.last, tla: d.tla, nat: d.nat, career: [], wins: 0, pods: 0, poles: 0, titles: 0, races: 0, pts: 0 };
+  const s = d.stats; h.career.push({ y, tid, pts: s.pts, pos, w: s.w, p: s.p }); h.wins += s.w; h.pods += s.p; h.poles += s.pl; h.races += s.r; h.pts += s.pts; if (pos === 1) h.titles++; h.name = d.first + ' ' + d.last; h.last = d.last;
+}
+function mgrSeasonBonuses(T, pos) {
+  const M = mgr(), cs = mgrCS(); mgrBook(T, 'inc', 'prize', (MGR_CPRIZE[pos - 1] || 0) * 0.7e6 * cs);
+  T.sponsors.forEach(s => { if (s.bonus.kind === 'champ' && pos <= s.bonus.thr) mgrBook(T, 'inc', 'bonus', s.bonus.val); });
+  const inc = T.ledger.inc, div = mgrSum(T.investors, i => i.stake) / 100 * 0.3 * (inc.prize + inc.sponsor + inc.merch); if (div > 0) mgrBook(T, 'exp', 'debt', div);
+  const used = mgrCapUsed(T), over = used - M.rules.cap; if (over > 0) { const fine = Math.round(over * 1.3); mgrBook(T, 'exp', 'race', fine); T.rep = mgrCl(T.rep - 6, 0, 100); mgrNote('rules', T.short + ' überschreitet die Budgetobergrenze und zahlt ' + mgrMoney(fine) + ' Strafe.', T.short + ' breaches the budget cap and pays a ' + mgrMoney(fine) + ' fine.', T.id, 1); }
+}
+function mgrProgress(d, M) {
+  d.age++; const a = d.attr, ovr = mgrOvrA(a), r = () => 0.5 + mgrR(), pot = d.pot;
+  if (d.age <= 21) { a.speed += Math.max(0, Math.round((pot - ovr) * 0.28 * r() + 1)); a.exp += 4; a.cons += 2; a.iq += 2; }
+  else if (d.age <= 27) { a.speed += Math.round((pot - ovr) * 0.12 * r() + (mgrR() < 0.5 ? 1 : 0)); a.exp += 3; a.cons += 1; a.iq += 1; }
+  else if (d.age <= 30) { a.speed += mgrRI(-1, 1); a.exp += 1; a.iq += mgrRI(0, 1); a.cons += mgrRI(0, 1); }
+  else { a.speed -= Math.round((d.age - 30) * 0.75 * r()); a.exp += 1; a.cons += mgrRI(-1, 0); a.iq += mgrRI(-1, 0); }
+  a.wet += mgrRI(-2, 2); Object.keys(a).forEach(k => { a[k] = mgrCl(Math.round(a[k]), 8, 99); }); d.wants = { salary: mgrWantSalary(d), years: mgrWantYears(d) };
+}
+function mgrRetire(d, why) {
+  const M = mgr(), T = d.team && M.teams[d.team]; if (T) mgrRelease(T, d); if (mgrOvr(d) > 60 || (M.hist.drv[d.id] && M.hist.drv[d.id].wins > 0)) mgrNote('driver', d.first + ' ' + d.last + ' (' + d.age + ') tritt vom Rennsport zurück.', d.first + ' ' + d.last + ' (' + d.age + ') retires from racing.', T ? T.id : null, 1);
+  const h = M.hist.drv[d.id]; if (h) h.ret = M.season; delete M.drivers[d.id];
+}
+function mgrEndSeason() {
+  const M = mgr(); if (!M) return mgrFail('no state'); if (M.phase === 'offseason') return { ok: true, noop: true }; if (M.round < mgrN()) return mgrFail(mgrMZ('Die Saison läuft noch.', 'The season is still running.'));
+  Object.values(M.teams).forEach(T => { for (let i = 0; i < 16 && T.proj.length; i++) { T.proj.forEach(p => { p.left = 0; }); mgrProjectStep(T); } if (T.facBuild) { T.facBuild.left = 1; mgrFacStep(T); } });
+  const st = mgrStandings(), Y = M.season, champ = st.drivers[0], champT = st.teams[0];
+  st.teams.forEach(t => { const T = M.teams[t.tid]; T.season.pos = t.pos; });
+  // Preisgelder, Sponsoren, Bilanz
+  st.teams.forEach(t => { const T = M.teams[t.tid]; mgrSeasonBonuses(T, t.pos); const inc = mgrTot(T.ledger.inc), exp = mgrTot(T.ledger.exp); T.ledHist.push({ y: Y, inc: Math.round(inc), exp: Math.round(exp), net: Math.round(inc - exp), cash: Math.round(T.cash), pos: t.pos }); if (T.ledHist.length > 25) T.ledHist.shift(); });
+  // Historie
+  st.drivers.forEach(r => { const d = M.drivers[r.did]; if (d) mgrHistAddDrv(d, Y, r.pos, d.team); });
+  const H = M.hist; st.teams.forEach(t => { const th = H.teamsHist[t.tid] = H.teamsHist[t.tid] || { titles: 0, wins: 0, seasons: [] }; th.seasons.push([Y, t.pos, t.pts]); th.wins += t.w; if (t.pos === 1) th.titles++; if (th.seasons.length > 25) th.seasons.shift(); });
+  const nm = id => { const d = M.drivers[id] || H.drv[id]; return d ? (d.first || '') + ' ' + (d.last || '') : '?'; };
+  const mySt = st.teams.find(t => t.tid === M.me); H.seasons.push({ year: Y, champD: champ ? champ.did : null, champDn: champ ? champ.name : '', champT: champT.tid, drvTable: st.drivers.slice(0, 10).map(r => [r.did, r.name, r.tid, r.pts, r.w, r.p]), teamTable: st.teams.map(t => [t.tid, t.pts]),
+    results: M.res.map(r => ({ r: r.r, trk: r.trk, win: r.win, wn: nm(r.win), pole: r.pole, fl: r.fl })), me: { pos: mySt.pos, pts: mySt.pts, budget: Math.round(M.teams[M.me].cash) } });
+  if (H.seasons.length > 30) H.seasons.shift();
+  if (champ && M.drivers[champ.did] && M.drivers[champ.did].team === M.me) M.stats.titles++;
+  mgrNote('race', Y + ': ' + champ.name + ' wird Weltmeister, ' + champT.name + ' gewinnt die Konstrukteurswertung.', Y + ': ' + champ.name + ' is world champion, ' + champT.name + ' take the constructors\' title.', champT.tid, 2);
+  // Rep / Fans / Sponsoren-Zufriedenheit
+  st.teams.forEach(t => { const T = M.teams[t.tid]; T.rep = mgrCl(T.rep * 0.78 + 0.22 * (100 - (t.pos - 1) * 8.5) + (t.pos === 1 ? 4 : 0), 3, 99); T.fansT = mgrCl(T.fansT + (6 - t.pos) * 0.9 + mgrRn(), 2, 99); T.sponsors.forEach(s => { s.sat = mgrCl(s.sat + (mgrExpPos(t.tid) - t.pos) * 2, 0, 100); }); });
+  mgrBoardSeason(st);
+  // Fahrer: Entwicklung, Rücktritte, Verträge
+  Object.values(M.teams).forEach(T => { if (T.id !== M.me) mgrAIOffseason(T); });
+  Object.values(M.drivers).forEach(d => { mgrProgress(d, M); });
+  Object.values(M.drivers).forEach(d => { const o = mgrOvr(d), p = d.age >= 42 ? 1 : d.age >= 35 ? (d.age - 34) * 0.17 + (o < 48 ? 0.15 : 0) + (d.team ? 0 : 0.2) : 0; if (p && mgrR() < p) mgrRetire(d); else if (!d.team && d.role === 'free' && !d.tal && ((d.age > 30 && o < 40) || d.age > 38)) { delete M.drivers[d.id]; } });
+  mgrJuniorSeries(); Object.values(M.drivers).forEach(d => { if (d.tal && !d.team && d.age > 20) delete M.drivers[d.id]; });
+  const free = mgrFreeAgents().filter(d => !d.tal); if (free.length > 40) free.slice(40).forEach(d => { delete M.drivers[d.id]; });
+  // Personal altert
+  Object.values(M.staff).forEach(s => { s.age++; s.skill = mgrCl(s.skill + mgrRI(-2, 3) + (s.age < 40 ? 1 : 0), 10, 98); s.exp = mgrCl(s.exp + 3, 0, 100); s.salary = Math.max(s.salary * 0.98, mgrWantStaff(s) * (s.team ? 0.9 : 1)); if (s.age > 62 && mgrR() < 0.35) { const T = s.team && M.teams[s.team]; if (T) { if (Array.isArray(T.staff[s.role])) T.staff[s.role] = T.staff[s.role].filter(x => x !== s.id); else if (T.staff[s.role] === s.id) T.staff[s.role] = null; } delete M.staff[s.id]; } else if (!s.team && mgrR() < 0.15) delete M.staff[s.id]; });
+  mgrGenTalents(); mgrFillMarket(); mgrMkVotes();
+  Object.values(M.teams).forEach(T => { T.sponsors = T.sponsors.filter(s => { if (s.until > Y) return true; if (T.id === M.me) mgrNote('sponsor', 'Sponsorenvertrag mit ' + s.name + ' ausgelaufen.', 'Sponsor contract with ' + s.name + ' expired.', T.id); return false; }); });
+  M.phase = 'offseason'; M.weekend = { round: M.round, stage: 'review', brief: {}, setupQ: 0, orders: null, radioLog: [] }; mgrSave();
+  return { ok: true, year: Y, champ: { did: champ.did, name: champ.name, tid: champ.tid }, champT: champT.tid, myPos: mySt.pos, rows: st };
+}
+function mgrBoardSeason(st) {
+  const M = mgr(), B = M.board; if (B.fired) return; const T = M.teams[M.me], pos = st.teams.find(t => t.tid === M.me).pos;
+  B.goals.forEach(g => { if (g.kind === 'pos') g.done = pos <= g.target; else if (g.kind === 'cash') g.done = T.cash >= 0; g.failed = !g.done; });
+  const ok = B.goals.filter(g => g.done).length, bad = B.goals.length - ok; B.trust = mgrCl(B.trust + ok * 6 - bad * 7 + (pos <= B.exp.pos ? 3 : -4), 0, 100);
+  if (B.trust < 25) { B.warn++; mgrNote('board', 'Vorstand: Verwarnung (' + B.warn + ').', 'Board: warning (' + B.warn + ').', M.me, 2); } else if (B.trust > 55) B.warn = Math.max(0, B.warn - 1);
+  if (B.warn >= 3 || B.trust <= 4) { B.fired = true; B.reason = 'trust'; mgrNote('board', 'Der Vorstand entlässt dich.', 'The board dismisses you.', M.me, 2); }
+  mgrNote('board', 'Vorstand: ' + ok + ' von ' + B.goals.length + ' Zielen erreicht.', 'Board: ' + ok + ' of ' + B.goals.length + ' goals reached.', M.me);
+}
+function mgrNextSeason() {
+  const M = mgr(); if (!M) return mgrFail('no state'); if (M.phase !== 'offseason') { if (M.round >= mgrN()) { const r = mgrEndSeason(); if (!r.ok) return r; } else return mgrFail(mgrMZ('Die Saison läuft noch.', 'The season is still running.')); }
+  const Y = M.season; mgrResolveVotes();
+  const me = M.teams[M.me]; me.drivers.concat([me.reserve]).concat(me.academy).forEach(id => { const d = id && M.drivers[id]; if (d && d.contract && d.contract.until <= Y) { mgrRelease(me, d); mgrNote('driver', d.first + ' ' + d.last + ' verlässt dein Team (Vertrag ausgelaufen).', d.first + ' ' + d.last + ' leaves your team (contract expired).', M.me, 1); } });
+  [me.staff.prin, me.staff.tech, me.staff.chief].concat(me.staff.eng, me.staff.mech, me.staff.aero).forEach(id => { const s = id && M.staff[id]; if (s && s.until <= Y) { if (Array.isArray(me.staff[s.role])) me.staff[s.role] = me.staff[s.role].filter(x => x !== id); else me.staff[s.role] = null; s.team = null; mgrNote('team', s.name + ' (' + mgrRoleName(s.role) + ') verlässt dein Team.', s.name + ' (' + mgrRoleName(s.role) + ') leaves your team.', M.me, 1); } });
+  Object.values(M.teams).sort((a, b) => b.rep - a.rep).forEach(T => { if (T.id !== M.me) { mgrAIFill(T); } });
+  Object.values(M.teams).forEach(T => mgrEnsureLineup(T));
+  Object.values(M.teams).forEach(T => { if (T.id !== M.me) mgrAIStaffFill(T); });
+  // neue Saison
+  M.season = Y + 1; M.round = 0; M.phase = 'season'; M.res = []; M.pend = 0; M.rules.year = M.season;
+  const decay = { aero: 0.14 + M.rules.aero.reset * 0.1, engine: 0.10 + M.rules.engine.reset * 0.1, chassis: 0.09, susp: 0.09, tyres: 0.11 };
+  Object.values(M.teams).forEach(T => {
+    MGR_AREAS.forEach(a => { T.car[a] = mgrCl(T.car[a] - decay[a] * (T.car[a] - 52) + mgrRn() * 2.2, 5, 98); }); T.tree = {}; T.parts = []; T.partNew = []; T.prio = []; T.lastPos = T.season.pos; T.eff = mgrCl(0.6 * (T.eff || 1) + 0.4 * (1 + mgrRn() * 0.22), 0.65, 1.4); T.season = { pts: 0, w: 0, p: 0, pos: 0 }; T.ledger = mgrNewLedger(); T.conflict = null; T.conf = 0;
+    if (T.fansT > 80) T.fansT -= 0.5; if (T.id !== M.me) T.cash = Math.max(T.cash, -M.rules.cap * 0.1 * 0 + T.cash);
+  });
+  M.rules.engine.reset = 0; M.rules.aero.reset = 0; M.econ = mgrR() < 0.14 ? 0.78 : 1; if (M.econ < 1) mgrNote('fin', 'Wirtschaftskrise: Sponsoren kürzen ihre Budgets.', 'Economic downturn: sponsors cut their budgets.', null, 2);
+  Object.values(M.teams).forEach(T => { if (mgrR() < 0.07 && T.sponsors.length) { const s = T.sponsors.sort((a, b) => b.perRace - a.perRace)[0]; T.sponsors = T.sponsors.filter(x => x !== s); mgrNote('sponsor', s.name + ' zieht sich als Hauptsponsor von ' + T.short + ' zurück.', s.name + ' withdraws as main sponsor of ' + T.short + '.', T.id, T.id === M.me ? 2 : 1); } });
+  Object.values(M.drivers).forEach(d => { d.stats = { pts: 0, w: 0, p: 0, pl: 0, r: 0, dnf: 0, fl: 0 }; d.form = []; d.trained = null; if (mgrR() < 0.06) d.rival = null; });
+  M.sprint = mgrSprintRounds(M.calendar.length, M.sprintN == null ? 6 : M.sprintN);
+  M.board.exp = { pos: mgrExpPos(M.me), budget: M.rules.cap }; if (!M.board.fired) M.board.goals = mgrMkGoals(); M.market.sponsors = [];
+  mgrNote('race', 'Die Saison ' + M.season + ' beginnt.', 'The ' + M.season + ' season begins.', null, 2); mgrNewWeekend(); mgrApplyToSim(); mgrSave(); return { ok: true, season: M.season };
+}
+function mgrSimSeasonRest() {
+  const M = mgr(); if (!M) return mgrFail('no state'); const was = MGRX.nosave; MGRX.nosave = 1; let n = 0; try { while (M.phase === 'season' && M.round < mgrN()) { const r = mgrQuickSim(); if (!r.ok) break; n++; } } finally { MGRX.nosave = was; } mgrSave(); return { ok: true, races: n };
+}
+// ---- Öffentlichkeit, Interviews, Streit --------------------------------------------------------------------------------------------------------------
+const MGR_QUOTES = {
+  hot: [['„Ich fahre immer am Limit – wer das nicht mag, soll woanders zuschauen.“', '"I always drive on the limit – if you don\'t like that, look elsewhere."'], ['„Der Teamkollege? Soll schneller werden.“', '"My team-mate? He should get faster."']],
+  calm: [['„Wir arbeiten Schritt für Schritt. Das Auto wird kommen.“', '"We take it step by step. The car will come."'], ['„Ich bin zufrieden mit dem Team.“', '"I am happy with the team."']],
+  leader: [['„Ich will, dass das ganze Team an einem Strang zieht.“', '"I want the whole team pulling in one direction."'], ['„Titel sind das Ziel, nichts anderes.“', '"Titles are the goal, nothing else."']],
+  team: [['„Gemeinsam sind wir stärker – das Team hat Fortschritte gemacht.“', '"Together we are stronger – the team has made progress."']],
+  diva: [['„Ein Fahrer meiner Klasse verdient das beste Auto.“', '"A driver of my class deserves the best car."'], ['„Wenn nicht bald etwas passiert, überlege ich mir meine Optionen.“', '"If nothing happens soon, I will consider my options."']],
+  rookie: [['„Ich lerne jeden Tag dazu – es ist ein Traum.“', '"I learn every day – it is a dream."']],
+};
+function mgrDriverPublic(did, kind) {
+  const M = mgr(), d = M.drivers[did]; if (!d) return mgrFail(mgrMZ('Fahrer nicht gefunden', 'Driver not found'));
+  if (kind === 'praise' || kind === 'neutral' || kind === 'critic') return mgrInterview(did, kind);
+  const q = mgrPick(MGR_QUOTES[d.pers.kind] || MGR_QUOTES.team), form = d.form.length ? mgrAvg(d.form.filter(x => x), x => x) : 0;
+  return { ok: true, did, quote: mgrMZ(q[0], q[1]), mood: d.morale < 35 ? 'angry' : d.morale < 55 ? 'neutral' : 'happy', form: d.form, popularity: Math.round(mgrCl(30 + mgrOvr(d) * 0.5 + d.stats.w * 3 + (d.pers.kind === 'diva' ? 6 : 0), 0, 100)) };
+}
+function mgrInterview(did, kind) {
+  const M = mgr(), T = mgrTeam(), d = M.drivers[did]; if (!d || d.team !== T.id) return mgrFail(mgrMZ('Fahrer gehört nicht zu deinem Team', 'Driver is not in your team')); if (!['praise', 'neutral', 'critic'].includes(kind)) return mgrFail('kind');
+  const key = M.round + '.' + M.season + '.' + did; if (d.intv === key) return mgrFail(mgrMZ('Heute schon ein Interview gegeben', 'Interview already given today')); d.intv = key;
+  const sens = d.pers.kind === 'diva' ? 1.5 : d.pers.kind === 'hot' ? 1.2 : d.pers.kind === 'calm' ? 0.6 : 1; let dm = 0, fans = 0, spons = 0, msg = '';
+  if (kind === 'praise') { dm = 5 * sens; fans = 0.4; msg = mgrMZ(d.last + ' freut sich über das öffentliche Lob.', d.last + ' is pleased by the public praise.'); const mate = T.drivers.map(i => M.drivers[i]).find(x => x && x !== d); if (mate && mate.pers.ego > 60 && d.form.length && mgrAvg(d.form.filter(x => x), x => x) < 6) mate.morale = mgrCl(mate.morale - 2, 0, 100); }
+  else if (kind === 'critic') { dm = -7 * sens; fans = -0.2; spons = -2; msg = mgrMZ('Öffentliche Kritik trifft ' + d.last + ' hart.', 'Public criticism hits ' + d.last + ' hard.'); if (d.pers.kind === 'calm') dm += 3; if (mgrAvg(d.form.filter(x => x), x => x) > 10) dm += 3; }
+  else { dm = 1; fans = 0.1; msg = mgrMZ(d.last + ' gibt ein sachliches Interview.', d.last + ' gives a measured interview.'); }
+  d.morale = mgrCl(d.morale + dm, 0, 100); T.fansT = mgrCl(T.fansT + fans, 0, 100); T.sponsors.forEach(s => { s.sat = mgrCl(s.sat + spons, 0, 100); }); mgrSave();
+  return { ok: true, msg, morale: Math.round(d.morale), delta: Math.round(dm * 10) / 10, fans, quote: mgrDriverPublic(did, 'quote').quote };
+}
+function mgrDispute(a, b) {
+  const M = mgr(), T = mgrTeam(), A = M.drivers[a], B = M.drivers[b]; if (!A || !B || A.team !== T.id || B.team !== T.id) return mgrFail(mgrMZ('Beide Fahrer müssen im eigenen Team sein', 'Both drivers must be in your team'));
+  const sb = mgrStaffBonus(T.id), p = mgrCl(0.55 + sb.mgmt * 0.8 - (A.pers.ego + B.pers.ego - 100) / 400, 0.15, 0.92), ok = mgrR() < p;
+  if (ok) { A.morale = mgrCl(A.morale + 6, 0, 100); B.morale = mgrCl(B.morale + 6, 0, 100); T.conflict = null; T.conf = 0; } else { A.morale = mgrCl(A.morale - 3, 0, 100); B.morale = mgrCl(B.morale - 3, 0, 100); }
+  mgrSave(); return { ok: true, resolved: ok, msg: ok ? mgrMZ('Der Streit ist beigelegt.', 'The dispute is settled.') : mgrMZ('Das Gespräch hat die Lage nicht verbessert.', 'The talk did not improve things.') };
+}
+// ---- Historie / Rekorde ------------------------------------------------------------------------------------------------------------------------
+const mgrHistory = () => mgr().hist;
+const mgrDriverCareer = did => { const M = mgr(), h = M.hist.drv[did], d = M.drivers[did]; if (!h && !d) return null; const cur = d ? { y: M.season, tid: d.team, pts: d.stats.pts, pos: null, w: d.stats.w, p: d.stats.p, cur: 1 } : null; return Object.assign({}, h || { career: [], wins: 0, pods: 0, poles: 0, titles: 0, races: 0, name: d.first + ' ' + d.last }, { current: cur }); };
+function mgrRecords() {
+  const M = mgr(), H = M.hist, all = Object.values(H.drv), top = (k, f) => { const x = all.slice().sort((a, b) => (f ? f(b) : b[k]) - (f ? f(a) : a[k]))[0]; return x ? { did: x.id, name: x.name, n: f ? f(x) : x[k] } : null; };
+  let bestSeason = null; all.forEach(h => h.career.forEach(c => { if (!bestSeason || c.pts > bestSeason.pts) bestSeason = { did: h.id, name: h.name, y: c.y, pts: c.pts }; }));
+  const tt = Object.keys(H.teamsHist).map(t => ({ tid: t, name: (M.teams[t] || {}).name || t, titles: H.teamsHist[t].titles, wins: H.teamsHist[t].wins })).sort((a, b) => b.titles - a.titles || b.wins - a.wins);
+  return { wins: top('wins'), titles: top('titles'), poles: top('poles'), pods: top('pods'), races: top('races'), points: top('pts'), bestSeason, teams: tt, champs: H.seasons.map(s => ({ year: s.year, d: s.champDn, t: s.champT })) };
+}
+// ---- Neues Spiel / Betreten / Verlassen ------------------------------------------------------------------------------------------------------
+function mgrTakeSnap() {
+  if (MGRX.snap) return; const cl = o => JSON.parse(JSON.stringify(o));
+  MGRX.snap = { teams: cl(TEAMS), persona: cl(PERSONA), drvOrig: typeof DRV_ORIG !== 'undefined' ? cl(DRV_ORIG) : null, sel: { teamIdx: state.teamIdx, drvIdx: state.drvIdx } };
+}
+function mgrEnter() { if (!mgr()) return mgrFail('no career'); mgrTakeSnap(); MGRX.on = true; mgrApplyToSim(); return { ok: true }; }
+function mgrExit() {
+  const S = MGRX.snap; MGRX.on = false; if (!S) return { ok: true };
+  TEAMS.forEach((tm, i) => { const s = S.teams[i]; Object.keys(tm).forEach(k => { if (!(k in s)) delete tm[k]; }); Object.keys(s).forEach(k => { if (k === 'drivers') return; tm[k] = s[k]; });
+    tm.drivers.forEach((o, di) => { const sd = s.drivers[di]; Object.keys(o).forEach(k => delete o[k]); Object.assign(o, JSON.parse(JSON.stringify(sd))); }); });
+  Object.keys(PERSONA).forEach(k => { if (!(k in S.persona)) delete PERSONA[k]; }); Object.keys(S.persona).forEach(k => { PERSONA[k] = JSON.parse(JSON.stringify(S.persona[k])); });
+  if (S.drvOrig && typeof DRV_ORIG !== 'undefined') { Object.keys(DRV_ORIG).forEach(k => { if (!(k in S.drvOrig)) delete DRV_ORIG[k]; }); Object.keys(S.drvOrig).forEach(k => { DRV_ORIG[k] = JSON.parse(JSON.stringify(S.drvOrig[k])); }); }
+  state.teamIdx = S.sel.teamIdx; state.drvIdx = S.sel.drvIdx; MGRX.snap = null; MGRX.slotMap = null; return { ok: true };
+}
+function mgrReset() { try { store.set('mgr', 'null'); } catch (e) { /* */ } MGRX.M = null; mgrExit(); return { ok: true }; }
+function mgrMyTeamIdx() { const M = mgr(); const T = M && M.teams[M.me]; return T ? T.ix : -1; }
+function mgrPersona(d, base) {
+  const K = { hot: { agg: 0.85, defP: 0.7, style: 'late', tag: 'aggr' }, calm: { agg: 0.4, defP: 0.5, style: 'patient', tag: 'cau' }, leader: { agg: 0.62, defP: 0.8, style: 'late', tag: 'pace' }, team: { agg: 0.5, defP: 0.55, style: 'patient', tag: 'bal' }, diva: { agg: 0.8, defP: 0.6, style: 'dive', tag: 'aggr' }, rookie: { agg: 0.65, defP: 0.45, style: 'dive', tag: 'bal' } }[d.pers.kind] || {};
+  const b = base || K, m = d.morale, errF = m < 35 ? 1.3 : m > 70 ? 0.95 : 1;
+  return { tag: b.tag || K.tag, agg: b.agg != null ? b.agg : K.agg, defP: b.defP != null ? b.defP : K.defP, style: b.style || K.style, err: Math.max(0.35, (1.6 - d.attr.cons / 100) * errF), pace: Math.round(((d.attr.iq - 50) / 100 * 0.8 + (m - 60) / 100 * 0.4) * 100) / 100 };
+}
+function mgrApplyToSim(ti) {
+  const M = mgr(); if (!M || !MGRX.snap) return; const W = M.weekend && M.weekend.round === M.round ? M.weekend : null; if (ti == null && W && W.ti != null) ti = W.ti; MGRX.slotMap = {};
+  TEAMS.forEach((tm, tix) => {
+    const T = M.teams[tm.id]; if (!T) return; T.ix = tix; Object.assign(tm, { name: T.name, short: T.short, color: T.color, accent: T.accent, ui: T.ui || T.color }); mgrEnsureLineup(T);
+    tm.pace = mgrRatings(T.id, ti, T.id === M.me && W ? W.setupQ : null).pace;
+    T.drivers.forEach((did, di) => { const d = M.drivers[did], o = tm.drivers[di]; o.id = tix * 2 + di; o.slot = o.id; o.num = d.num; o.first = d.first; o.last = d.last; o.tla = d.tla; o.nat = d.nat; o.skill = mgrDrvEff(d); delete o.champion; MGRX.slotMap[o.id] = did;
+      if (typeof DRV_ORIG !== 'undefined') DRV_ORIG[tix + ':' + di] = { first: d.first, last: d.last, tla: d.tla, num: d.num, nat: d.nat }; const bp = MGRX.snap.persona[d.tla]; PERSONA[d.tla] = mgrPersona(d, bp); });
+  });
+  const mt = M.teams[M.me]; state.teamIdx = mt.ix; state.drvIdx = mgrCl(M.cfg && M.cfg.drv || 0, 0, 1);
+}
+function mgrNew(o) {
+  o = o || {}; mgrTakeSnap(); const diff = mgrCl(o.diff || 2, 1, 3), seed = (o.seed || (Date.now() & 0xffffff)) | 0;
+  const M = MGRX.M = { v: 1, name: o.name || mgrMZ('Karriere', 'Career'), season: 2026, round: 0, calendar: [], sprint: [], sprintN: 6, phase: 'season', me: null, founded: false, diff, rs: seed, nid: 1, teams: {}, drivers: {}, staff: {}, market: { sponsors: [], drivers: [], staff: [], sk: '' },
+    board: { trust: 60, exp: { pos: 0, budget: 140e6 }, goals: [], warn: 0, fired: false, investors: [], crisis: null }, rules: { year: 2026, cap: 140e6, engine: { gen: 1, reset: 0 }, aero: { gen: 1, reset: 0 }, votes: [], log: [] }, fans: 0, news: [], weekend: null,
+    hist: { seasons: [], drv: {}, teamsHist: {}, records: {} }, stats: { races: 0, wins: 0, pods: 0, poles: 0, titles: 0, spent: 0, earned: 0 }, res: [], last: null, cfg: { laps: 5, drv: 0 }, ver: 'mgr1', pend: 0 };
+  mgrInitWorld(); mgrNewCalendar();
+  if (o.mode === 'found') {
+    const rid = o.replaceId != null ? (typeof o.replaceId === 'number' ? TEAMS[o.replaceId].id : o.replaceId) : TEAMS[TEAMS.length - 1].id, old = M.teams[rid]; if (!old) return mgrFail('replaceId');
+    [old.drivers[0], old.drivers[1], old.reserve].concat(old.academy).forEach(id => { const d = id && M.drivers[id]; if (d) { d.team = null; d.role = 'free'; d.contract = null; } });
+    mgrStaffAll(old).forEach(s => { s.team = null; }); const cs = 1, col = o.color || '#27f4d2', acc = o.accent || '#ffffff';
+    const T = mgrMkTeam({ id: rid, name: (o.name || 'New Team').slice(0, 28), short: (o.short || o.name || 'NEW').slice(0, 14), color: col, accent: acc, ui: col, logo: o.logo, R0: 38, cash: Math.round(cs * (0.16 + 0.04 * (3 - diff)) * 140e6) });
+    T.ix = old.ix; T.rep = 12; T.fansT = 8; T.fac = { hq: 1, wind: 1, sim: 1, rnd: 1, prod: 1, qual: 1 }; T.merch.lvl = 0; M.teams[rid] = T; mgrStaffTeam(T, 38); M.me = rid; M.founded = true; M.foundId = rid;
+    for (let i = 0; i < 2; i++) { const d = mgrMkDriver({ ovr: mgrRI(34, 48), age: mgrRI(19, 24), pot: mgrRI(55, 70) }); d.morale = 75; mgrSeatDriver(T, d, i, 2); d.contract.salary = Math.round(d.wants.salary * 0.8 / 1e4) * 1e4; }
+    const of = mgrMkOffer(T, 1); mgrAddSponsor(T, of, true); T.sponsors.forEach(s => { s.sat = 75; });
+  } else { const tid = typeof o.teamId === 'number' ? TEAMS[o.teamId].id : (o.teamId || TEAMS[0].id); if (!M.teams[tid]) return mgrFail('teamId'); M.me = tid; const T = M.teams[tid]; T.cash = Math.round(T.cash * [1.35, 1, 0.8][diff - 1]); }
+  Object.values(M.teams).forEach(T => { T.ledger = mgrNewLedger(); }); M.board.exp = { pos: mgrExpPos(M.me), budget: M.rules.cap }; M.board.goals = mgrMkGoals(); M.board.trust = [68, 60, 52][diff - 1];
+  mgrNote('board', 'Willkommen bei ' + M.teams[M.me].name + '! Der Vorstand erwartet Platz ' + M.board.exp.pos + ' in der Konstrukteurswertung.', 'Welcome to ' + M.teams[M.me].name + '! The board expects P' + M.board.exp.pos + ' in the constructors\' standings.', M.me, 2);
+  M.fans = Math.round(mgrAvg(Object.values(M.teams), T => T.fansT)); mgrMkVotes(); M.rules.votes.forEach(v => { v.hold = 1; }); M.rules.votes = []; mgrNewWeekend(); MGRX.on = true; mgrApplyToSim(); mgrSave(); return { ok: true, me: M.me };
+}
+const mgrStaffAll = T => { const M = mgr(), a = [T.staff.prin, T.staff.tech, T.staff.chief].concat(T.staff.eng, T.staff.mech, T.staff.aero).map(i => M.staff[i]).filter(Boolean); return a; };
+// ---- Speicher / Slots -----------------------------------------------------------------------------------------------------------------------------
+function mgrZip(s) {
+  s = unescape(encodeURIComponent(s)); const MAXC = 55000; let d = new Map(), n = 256, w = '', out = [];
+  for (let i = 0; i < s.length; i++) { const c = s.charAt(i), wc = w + c; if (d.has(wc) || wc.length === 1) w = wc; else { out.push(w.length === 1 ? w.charCodeAt(0) : d.get(w)); if (n < MAXC) d.set(wc, n++); else { d = new Map(); n = 256; } w = c; } }
+  if (w) out.push(w.length === 1 ? w.charCodeAt(0) : d.get(w)); let r = ''; for (let i = 0; i < out.length; i += 4096) r += String.fromCharCode.apply(null, out.slice(i, i + 4096)); return r;
+}
+function mgrUnzip(z) {
+  const MAXC = 55000; let d = [], n = 256, out = [], w = ''; const dict = new Map();
+  const get = k => k < 256 ? String.fromCharCode(k) : dict.get(k);
+  for (let i = 0; i < z.length; i++) { const k = z.charCodeAt(i); let e; if (i === 0) { w = get(k); out.push(w); continue; } e = k < 256 || dict.has(k) ? get(k) : w + w.charAt(0); out.push(e); if (n < MAXC) dict.set(n++, w + e.charAt(0)); else { dict.clear(); n = 256; } w = e; }
+  return decodeURIComponent(escape(out.join('')));
+}
+function mgrSlots() { try { return JSON.parse(store.get('mgr.slots', '[]')).map(s => ({ id: s.id, name: s.name, t: s.t, desc: s.desc })); } catch (e) { return []; } }
+function mgrSaveSlot(name) {
+  const M = mgr(); if (!M) return mgrFail(mgrMZ('Keine Karriere', 'No career')); let l = []; try { l = JSON.parse(store.get('mgr.slots', '[]')); } catch (e) { l = []; }
+  const T = M.teams[M.me], z = mgrZip(JSON.stringify(M)), s = { id: Date.now() + '' + mgrRI(10, 99), name: (name || M.name || 'Slot').slice(0, 30), t: Date.now(), desc: T.short + ' · ' + M.season + ' ' + mgrMZ('R', 'R') + M.round + ' · ' + mgrMoney(T.cash), z };
+  l.push(s); if (l.length > 6) l.shift(); try { store.set('mgr.slots', JSON.stringify(l)); if (store.get('mgr.slots', '') === '') throw 0; } catch (e) { return mgrFail(mgrMZ('Speicher voll', 'Storage full')); } return { ok: true, id: s.id, size: z.length };
+}
+function mgrLoad(slot) {
+  let l = []; try { l = JSON.parse(store.get('mgr.slots', '[]')); } catch (e) { l = []; } const s = l.find(x => x.id === (slot && slot.id != null ? slot.id : slot)); if (!s) return mgrFail(mgrMZ('Slot nicht gefunden', 'Slot not found'));
+  try { const M = JSON.parse(mgrUnzip(s.z)); MGRX.M = M; mgrTakeSnap(); MGRX.on = true; mgrApplyToSim(); mgrSave(); return { ok: true }; } catch (e) { return mgrFail(mgrMZ('Slot beschädigt', 'Slot corrupted')); }
+}
+function mgrDelSlot(id) { let l = []; try { l = JSON.parse(store.get('mgr.slots', '[]')); } catch (e) { l = []; } l = l.filter(x => x.id !== id); store.set('mgr.slots', JSON.stringify(l)); return { ok: true }; }
+const mgrExport = () => mgrZip(JSON.stringify(mgr()));
+function mgrImport(str) { try { const M = JSON.parse(mgrUnzip(str)); if (!M || !M.teams) throw 0; MGRX.M = M; mgrTakeSnap(); MGRX.on = true; mgrApplyToSim(); mgrSave(); return { ok: true }; } catch (e) { return mgrFail(mgrMZ('Ungültige Daten', 'Invalid data')); } }
+const mgrSetPlayerDriver = i => { const M = mgr(); M.cfg.drv = mgrCl(i | 0, 0, 1); mgrApplyToSim(); mgrSave(); return { ok: true }; };
+// ---- Manager-Modus: Anbindung an Simulation, 3D-Rennen, Teamfunk, sichtbare Teile, Registrierung ---------------------------------------------------
+// Alles ueber Wrapper (Muster arena.js). Bestehende Dateien bleiben unveraendert.
+const MGRX2 = { timers: [], live: null };
+const mgrIn3D = () => !!(typeof session !== 'undefined' && session && session._mgr);
+function mgrOvEl() { return typeof document !== 'undefined' ? document.getElementById('mgrOv') : null; }
+function mgrHideUI() { const o = mgrOvEl(); if (o) o.hidden = true; }
+// Zurueck zum Manager (ohne die Original-Daten zurueckzuschreiben)
+function mgrBackToUI() {
+  MGRX.flow = 0; MGRX.keep = 1; try { if (typeof flow !== 'undefined') flow = 'none'; if (typeof Aud !== 'undefined') Aud.stop(); renderMain(); } finally { MGRX.keep = 0; }
+  try { mgrApplyToSim(); } catch (e) { /* */ } if (typeof mgrOpen === 'function') mgrOpen();
+}
+// ---- Zugriff auf Auto/Fahrer-ID im Rennen ---------------------------------------------------------------------------------------------------------
+const mgrCarDid = c => (MGRX.slotMap || {})[c.id];
+function mgrGridIds(dids) { const inv = {}; const sm = MGRX.slotMap || {}; Object.keys(sm).forEach(k => { inv[sm[k]] = +k; }); return dids.map(d => inv[d]).filter(x => x != null); }
+// ---- Rennstart -------------------------------------------------------------------------------------------------------------------------------------
+function mgrStartRace(opts) {
+  opts = opts || {}; const M = mgr(); if (!M) return mgrFail(mgrMZ('Keine Karriere', 'No career')); if (M.phase !== 'season' || M.round >= mgrN()) return mgrFail(mgrMZ('Keine weiteren Rennen in dieser Saison.', 'No more races this season.'));
+  if (typeof startSession !== 'function') return mgrFail('no sim'); mgrEnter(); const W = mgrWeekendRaw();
+  if (!W.quali || !W.quali.done) mgrDoQuali(W.quali && W.quali.plan); mgrApplyToSim(W.ti);
+  const ids = mgrGridIds(W.quali.grid); if (ids.length !== 22) return mgrFail('grid'); if (typeof W.fpDone === 'boolean' && !W.fpDone && !opts.skipFP) { /* Setup bleibt Standard */ }
+  W.stage = 'race'; MGRX.flow = 1; mgrHideUI(); mgrSave();
+  startSession({ type: 'race', trackIdx: W.ti, laps: opts.laps || (M.cfg && M.cfg.laps) || 5, weather: opts.weather || (W.wx === 'rain' ? 'rain' : 'dry'), grid: ids, mode: 'mgr', _ps: true });
+  return { ok: true };
+}
+function mgrStartPractice() {
+  const M = mgr(); if (typeof startSession !== 'function') return mgrFail('no sim'); mgrEnter(); const W = mgrWeekendRaw(); mgrApplyToSim(W.ti); MGRX.flow = 1; mgrHideUI();
+  startSession({ type: 'practice', trackIdx: W.ti, laps: 99, free: true, mode: 'free', weather: W.wx === 'rain' ? 'rain' : 'dry', _ps: true }); return { ok: true, started: true };
+}
+function mgrStartQuali() {
+  const M = mgr(); if (typeof startSession !== 'function') return mgrFail('no sim'); mgrEnter(); const W = mgrWeekendRaw(); mgrApplyToSim(W.ti); MGRX.flow = 1; mgrHideUI(); W.stage = 'quali';
+  startSession({ type: 'quali', trackIdx: W.ti, laps: 3, mode: 'mgr', _ps: true }); return { ok: true, started: true };
+}
+// ---- Wrapper: startSession ---------------------------------------------------------------------------------------------------------------------------
+(function () {
+  const ss = startSession;
+  startSession = function (o) {
+    if (!MGRX.flow || !MGRX.on || !mgr() || !o || o.type === 'demo') return ss(o);
+    const M = mgr(), W = mgrWeekendRaw(); o = Object.assign({}, o, { _ps: true, career: false, mgr: true });
+    mgrApplyToSim(o.trackIdx);
+    if (o.type === 'race') { if (!o.laps) o.laps = (M.cfg && M.cfg.laps) || 5; if (!o.weather) o.weather = W.wx === 'rain' ? 'rain' : 'dry'; if (!o.grid && W.quali && W.quali.done) o.grid = mgrGridIds(W.quali.grid); }
+    let kitWas = null; try { if (typeof kitGet === 'function') { const k = kitGet(); kitWas = k.on; k.on = 0; } } catch (e) { /* */ }
+    try { ss(o); } finally { try { if (kitWas != null) kitGet().on = kitWas; } catch (e) { /* */ } }
+    try { if (typeof session !== 'undefined' && session && session.opts === o) mgrAfterStart(o); } catch (e) { console.error('[mgr] start', e); }
+  };
+  if (typeof histAdd === 'function') {
+    const ha = histAdd; histAdd = function (rk, fl, myPos) {
+      ha(rk, fl, myPos);
+      try {
+        if (mgrIn3D() && session.type === 'race' && !session._mgrDone && mgr()) {
+          session._mgrDone = 1; const M = mgr(), W = mgrWeekendRaw(); if (M.round >= mgrN()) return; const wet = session.rainSeen || (typeof WX !== 'undefined' && WX.mode && WX.mode !== 'dry'); W.wx = wet ? 'rain' : 'dry';
+          MGRX.lastDid = fl ? mgrCarDid(fl) : null; const r = mgrRaceDone(rk, { source: '3d', fl: MGRX.lastDid, wx: W.wx }); MGRX.lastRes = r;
+        }
+      } catch (e) { console.error('[mgr] race done', e); }
+    };
+  }
+  if (typeof showSessionResults === 'function') {
+    const sr = showSessionResults; showSessionResults = function () {
+      const mg = mgrIn3D(); if (mg && session.type === 'practice') mgrAfterSession();
+      sr(); if (!mg) return;
+      try { mgrPatchResults(); } catch (e) { console.error('[mgr] results', e); }
+    };
+  }
+  const ls = leaveSession; leaveSession = function () { if (mgrIn3D()) { mgrAfterSession(); if (typeof flow !== 'undefined') flow = 'none'; try { if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel(); const p = document.getElementById('pauseOv'); if (p) p.hidden = true; } catch (e) { /* */ } return mgrBackToUI(); } return ls(); };
+  const rm = renderMain; renderMain = function () { if (MGRX.on && !MGRX.keep && MGRX.snap && !MGRX.holdUI) { try { mgrExit(); } catch (e) { /* */ } } MGRX.flow = MGRX.keep ? MGRX.flow : 0; return rm(); };
+})();
+function mgrAfterSession() {
+  const M = mgr(); if (!M || !session || session._mgrAfter) return; session._mgrAfter = 1;
+  if (session.type === 'practice' && player && typeof trk !== 'undefined') { const laps = Math.max(0, Math.floor(player.prog / trk.L)), W = mgrWeekendRaw(); const g = Math.min(26, laps * 5); W.setupQ = mgrCl(W.setupQ + 12 + g + 3 * (mgrTeam().fac.sim - 1), 0, 100); W.fpDone = true; W.stage = 'setup'; W.tyreKnow = mgrCl(30 + laps * 8, 0, 100); mgrSave(); }
+}
+function mgrPatchResults() {
+  const r = document.getElementById('results'); if (!r) return; const M = mgr(); const btns = r.querySelector('.btns'); if (!btns) return;
+  if (session.type === 'race') {
+    ['rAgain', 'rNext'].forEach(id => { const b = r.querySelector('#' + id); if (b) b.remove(); });
+    const L = M.last, my = L ? L.rows.filter(x => x.tid === M.me) : [], T = M.teams[M.me], pts = my.reduce((a, x) => a + (x.pts || 0), 0);
+    const box = el('div', 'reward', `<h3>📊 ${mgrMZ('Manager', 'Manager')} · ${T.short}</h3><div><span>${mgrMZ('Punkte für das Team', 'Team points')}</span><b>+${pts}</b></div><div><span>${mgrMZ('Preisgeld', 'Prize money')}</span><b>${mgrMoney(L ? L.prize : 0)}</b></div><div><span>${mgrMZ('Kasse', 'Cash')}</span><b>${mgrMoney(T.cash)}</b></div><div><span>${mgrMZ('Vertrauen des Vorstands', 'Board trust')}</span><b>${Math.round(M.board.trust)}</b></div>`);
+    const wrap = r.querySelector('.res'); if (wrap) wrap.insertBefore(box, btns);
+  }
+  const mb = r.querySelector('#rMenu') || btns.appendChild(el('button', 'btn', '')); mb.id = 'rMenu'; mb.className = 'btn pri'; mb.type = 'button'; mb.textContent = '📊 ' + mgrMZ('Zurück zum Manager', 'Back to manager'); mb.onclick = () => mgrBackToUI();
+}
+// ---- Nach dem Start: Zuordnung, Teilemarker, Orders, Funk -----------------------------------------------------------------------------------
+function mgrAfterStart(o) {
+  const M = mgr(), W = mgrWeekendRaw(); session._mgr = 1; MGRX2.timers = []; MGRX2.live = { used: 0 };
+  cars.forEach(c => { c.mgrDid = mgrCarDid(c); c._wf = 1; c._gf = 1; });
+  // Teamkollege nach Stallorder
+  const mate = cars.find(c => c !== player && c.team === player.team), ord = W.orders;
+  if (mate && ord && mate.ai) { const meIdx = M.teams[M.me].drivers.indexOf(player.mgrDid), fav = ord.kind === 'fav0' ? 0 : ord.kind === 'fav1' ? 1 : -1; if (fav === meIdx) { mate.ai.skill *= 0.985; mate.ai.agg *= 0.5; } else if (fav >= 0) mate.ai.skill *= 1.008; else if (ord.kind === 'hold') mate.ai.agg *= 0.4; }
+  // Briefing: aggressiv/konservativ wirkt auf die eigenen Fahrer (KI-Teamkollege)
+  cars.forEach(c => { if (c.team === player.team && c !== player && c.ai) { const b = W.brief[c.mgrDid]; if (b === 'att') { c.ai.skill *= 1.006; c.ai.agg = Math.min(1, c.ai.agg * 1.3); } else if (b === 'con') { c.ai.skill *= 0.996; c.ai.agg *= 0.7; } } });
+  // Neue Teile: Toast + Funk
+  const T = M.teams[M.me], fresh = T.parts.filter(p => !p.shown && p.ok);
+  if (fresh.length && typeof toast === 'function') { const p = fresh[fresh.length - 1]; try { toast('🔧 ' + mgrMZ('Update: ', 'Upgrade: ') + p.name, 'go', '+' + p.gain.toFixed(1) + ' ' + mgrAreaName(p.area)); } catch (e) { /* */ } }
+  T.parts.forEach(p => { p.shown = 1; });
+  if (typeof radioQ !== 'undefined' && session.type === 'race') mgrRadio(mgrMZ('Teamfunk: Setup-Qualität ' + Math.round(W.setupQ) + ' von 100. ' + (W.setupQ > 70 ? 'Das Auto fühlt sich gut an.' : W.setupQ > 45 ? 'Wir haben noch etwas Potenzial.' : 'Das Setup ist nicht ideal – fahr vorsichtig.'), 'Team radio: setup quality ' + Math.round(W.setupQ) + ' out of 100. ' + (W.setupQ > 70 ? 'The car feels good.' : W.setupQ > 45 ? 'There is still some potential.' : 'The setup is not ideal – careful out there.')), 1);
+}
+function mgrRadio(text, prio) {
+  try { if (typeof radioQ === 'undefined') return; if ((prio || 1) >= 2) radioQ.length = 0; radioQ.push({ text, prio: prio || 1 }); const W = mgr().weekend; if (W) { W.radioLog = W.radioLog || []; W.radioLog.push({ t: Math.round(typeof raceT !== 'undefined' ? raceT : 0), txt: text }); if (W.radioLog.length > 30) W.radioLog.shift(); } } catch (e) { /* */ }
+}
+function mgrTemp(c, key, f, dur, obj) { const o = obj || c.ai; if (!o || o[key] == null) return; o[key] *= f; MGRX2.timers.push({ o, key, f, until: raceT + dur }); }
+function mgrLiveOrder(kind) {
+  if (!mgrIn3D() || !player || typeof cars === 'undefined') return mgrFail(mgrMZ('Nur im laufenden Manager-Rennen möglich.', 'Only possible during a running manager race.'));
+  const M = mgr(), mate = cars.find(c => c !== player && c.team === player.team && !c.dnf); if (!mate) return mgrFail(mgrMZ('Kein Teamkollege im Rennen.', 'No team-mate in the race.'));
+  const md = M.drivers[mate.mgrDid], sx = md ? md.pers.ego : 50; let msg = '';
+  if (kind === 'swap') {
+    if (mate.prog <= player.prog) return mgrFail(mgrMZ('Dein Teamkollege liegt schon hinter dir.', 'Your team-mate is already behind you.'));
+    mgrTemp(mate, 'skill', 0.9, 30); msg = mgrMZ('Teamfunk an ' + mate.drv.last + ': „Lass ' + player.drv.last + ' bitte vorbei.“', 'Radio to ' + mate.drv.last + ': "Let ' + player.drv.last + ' through, please."'); if (md) md.morale = mgrCl(md.morale - 2 - sx / 50, 0, 100);
+  } else if (kind === 'hold') { mgrTemp(mate, 'agg', 0.35, 90); mgrTemp(mate, 'skill', 0.985, 90); msg = mgrMZ(mate.drv.last + ', Position halten und keine Zweikämpfe riskieren.', mate.drv.last + ', hold position and avoid risky fights.'); }
+  else if (kind === 'push') { mgrTemp(mate, 'skill', 1.012, 45); mgrTemp(mate, 'wearK', 1.25, 45, mate); msg = mgrMZ(mate.drv.last + ', Attacke! Gib alles, die Reifen sind egal.', mate.drv.last + ', attack! Give everything, forget the tyres.'); }
+  else if (kind === 'save') { mgrTemp(mate, 'skill', 0.985, 60); mgrTemp(mate, 'wearK', 0.8, 60, mate); msg = mgrMZ(mate.drv.last + ', Reifen schonen und Tempo kontrollieren.', mate.drv.last + ', look after the tyres and control the pace.'); }
+  else if (kind === 'pit') { if (mate.pit) return mgrFail(mgrMZ('Teamkollege ist bereits in der Box.', 'Team-mate is already pitting.')); mate.pitReq = true; mate.ai.pitAt = -1; msg = mgrMZ(mate.drv.last + ', Box, Box – Reifenwechsel.', mate.drv.last + ', box, box – tyre change.'); }
+  else return mgrFail(mgrMZ('Unbekannter Befehl', 'Unknown order'));
+  MGRX2.live.used++; mgrRadio(msg, 2); return { ok: true, msg };
+}
+// ---- Laufende Effekte (Regen-Fähigkeit, Timer) ----------------------------------------------------------------------------------------------------
+setInterval(() => {
+  try {
+    if (!mgrIn3D() || !cars || typeof WX === 'undefined' || (typeof flow !== 'undefined' && flow === 'paused')) return; const M = mgr(); if (!M) return;
+    const wet = WX.wet || 0;
+    cars.forEach(c => {
+      const d = c.mgrDid && M.drivers[c.mgrDid]; if (!d) return; const wf = 1 + (d.attr.wet - 60) / 40 * 0.014 * wet, gf = 1 + (d.attr.wet - 60) / 40 * 0.02 * wet;
+      if (c.ai && c !== player && wf !== c._wf) { c.ai.skill *= wf / (c._wf || 1); c._wf = wf; } if (gf !== c._gf) { c.G0 *= gf / (c._gf || 1); c._gf = gf; }
+    });
+    if (session.type === 'race' && flow === 'run' && typeof trk !== 'undefined') {   // Zuverlässigkeit: technische Ausfälle
+      const dur = Math.max(60, session.laps * 75);
+      cars.forEach(c => { if (c.dnf || c.finished || c.prog < 300 || !c.team) return; const T = M.teams[c.team.id]; if (!T) return; const rel = T.reliab, ptot = (1 - rel / 100) * 0.2 * (c === player ? 0.7 : 1);
+        if (Math.random() < ptot * 0.6 / dur) { c.dnf = true; c.dnfT = 0; c.vx *= 0.4; c.vy *= 0.4; c.pit = null; c.pitReq = false; c.mech = 1; if (c === player && typeof toast === 'function') { toast('🔧 ' + mgrMZ('Technischer Defekt!', 'Mechanical failure!'), 'warn', mgrMZ('Ausgefallen', 'Retired')); mgrRadio(mgrMZ('Wir haben ein Problem am Auto – bitte stoppen.', 'We have a problem with the car – please stop.'), 2); } } });
+    }
+    for (let i = MGRX2.timers.length - 1; i >= 0; i--) { const t = MGRX2.timers[i]; if (raceT >= t.until) { t.o[t.key] /= t.f; MGRX2.timers.splice(i, 1); } }
+  } catch (e) { /* */ }
+}, 600);
+// ---- Sichtbare Update-Teile am Auto (Nachlauf-Wrapper um makeCarModel) -------------------------------------------------------------------------------
+const MGR_VISD = {   // [w,h,d, x,y,z, mirror?, material(accent|team)]
+  fw: [[4.2, 0.45, 0.5, 24.5, 5.6, 10.6, 1], [2.4, 1.8, 0.3, 22.5, 4.9, 10.6, 1]], rw: [[5.2, 0.5, 0.6, -21.9, 11.8, 8.6, 1]], side: [[6, 2.0, 0.25, 6.5, 4.4, 7.5, 1]], floor: [[26, 0.35, 0.5, -2, 1.95, 8.7, 1]],
+  nose: [[8, 0.45, 1.5, 21, 5.4, 0, 0]], halo: [[2.6, 0.6, 0.5, 6.8, 10.3, 0, 0]], diff: [[5, 1.6, 0.25, -20.5, 3.2, 4.2, 1]],
+};
+(function () {
+  if (typeof makeCarModel !== 'function') return; const mm = makeCarModel;
+  makeCarModel = function (c, isPlayer, noAttach) {
+    let M = null; try { M = MGRX.on && session && session._mgr ? mgr() : (MGRX.flow && MGRX.on ? mgr() : null); } catch (e) { M = null; }
+    if (M && c && c.team) { try { const T = M.teams[c.team.id]; if (T && M.foundId === T.id && !c.livery && typeof livNorm === 'function') c.livery = livNorm({ main: T.color, sec: '#151515', acc: T.accent, pat: 'none' }); } catch (e) { /* */ } }
+    const g = mm(c, isPlayer, noAttach);
+    try {
+      if (M && g && c.team) {
+        const T = M.teams[c.team.id]; const parts = T ? T.parts.filter(p => p.ok).slice(-7) : []; if (parts.length) {
+          const acc = new THREE.MeshPhongMaterial({ color: new THREE.Color(c.accent || '#ffffff'), emissive: new THREE.Color(c.color || '#888888'), emissiveIntensity: 0.28, shininess: 70 }), seen = {}; let n = 0;
+          parts.forEach(p => { if (seen[p.visual]) return; seen[p.visual] = 1; (MGR_VISD[p.visual] || []).forEach(s => { [1, -1].slice(0, s[6] ? 2 : 1).forEach(sg => { const m = new THREE.Mesh(new THREE.BoxGeometry(s[0], s[1], s[2]), acc); m.position.set(s[3], s[4], s[5] * sg); m.userData.mgrPart = p.id; g.add(m); n++; }); }); });
+          g.userData.mgrParts = n;
+        }
+      }
+    } catch (e) { /* Marker sind optional */ }
+    return g;
+  };
+})();
+// ---- Registrierung (dünner Einstieg) --------------------------------------------------------------------------------------------------------------
+function mgrRegister() {
+  try {
+    if (typeof MODE_LIST === 'undefined' || typeof MODE_HANDLERS === 'undefined') return;
+    if (typeof I18N !== 'undefined') {
+      Object.assign(I18N.de, { m_mgr: 'Manager', m_mgr_d: 'Führe ein F1-Team: Fahrer, Personal, Entwicklung, Fabrik, Finanzen, Sponsoren, Vorstand und Rennwochenende. 20+ Saisons.' });
+      Object.assign(I18N.en, { m_mgr: 'Manager', m_mgr_d: 'Run an F1 team: drivers, staff, development, factory, finances, sponsors, board and race weekends. 20+ seasons.' });
+    }
+    if (MODE_LIST.indexOf('mgr') < 0) MODE_LIST.splice(Math.max(0, MODE_LIST.indexOf('tut')), 0, 'mgr'); MODE_ICON.mgr = '📊';
+    MODE_HANDLERS.mgr = () => { try { if (mgrActive() && !MGRX.on) mgrEnter(); } catch (e) { /* */ } if (typeof mgrOpen === 'function') mgrOpen(); else if (typeof toastShop === 'function') toastShop(mgrMZ('Manager-Oberfläche nicht geladen', 'Manager UI not loaded'), true); };
+    if (typeof scr !== 'undefined' && scr === 'main' && typeof renderMain === 'function') renderMain();
+  } catch (e) { console.error('[mgr] Registrierung fehlgeschlagen', e); }
+}
+setTimeout(mgrRegister, 0);
 // mgrui.js – Benutzeroberfläche des Manager-Modus ("F1 Empire"). Nur API-Aufrufe aus MGR_SPEC.md; alle Namen mgrui*/MGRUI_*.
 const MGRUI_TABS = [['dash', '📊', 'Dashboard', 'Dashboard'], ['wk', '🏁', 'Rennwochenende', 'Race weekend'], ['drv', '🧑‍✈️', 'Fahrer', 'Drivers'], ['staff', '👥', 'Personal', 'Staff'],
   ['dev', '🔧', 'Fahrzeugentwicklung', 'Car development'], ['fac', '🏭', 'Forschung & Fabrik', 'Research & factory'], ['fin', '💶', 'Finanzen', 'Finances'], ['spon', '🤝', 'Sponsoren & Marketing', 'Sponsors & marketing'],
@@ -14844,6 +15260,7 @@ function mgruiCall(n, ...a) { const f = mgruiFn(n); if (!f) return undefined; tr
 const mgruiM = () => { const f = mgruiFn('mgr'); try { return f ? f() : null; } catch (e) { return null; } };
 const mgruiMe = () => { const m = mgruiM(); return m && m.teams ? m.teams[m.me] : null; };
 const mgruiMoney = n => { const f = mgruiFn('mgrMoney'); if (f) { try { return f(n); } catch (e) { /* */ } } const a = Math.abs(n); return (n < 0 ? '-' : '') + (a >= 1e6 ? (a / 1e6).toFixed(1).replace('.', LANG === 'de' ? ',' : '.') + MZ(' Mio. €', 'M €') : fmtN(a) + ' €'); };
+const mgruiMC = v => { const a = Math.abs(v); return (v < 0 ? '-' : '') + (a >= 1e6 ? (a / 1e6).toFixed(a >= 1e8 ? 0 : 1).replace('.', LANG === 'de' ? ',' : '.') + 'M' : a >= 1e3 ? Math.round(a / 1e3) + 'k' : Math.round(a)); };
 const mgruiNum = (n, d) => Number(n || 0).toLocaleString(langInfo().loc, { maximumFractionDigits: d == null ? 0 : d, minimumFractionDigits: d || 0 });
 const mgruiRisk = r => Math.round(r <= 1 ? r * 100 : r);
 const mgruiClamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -15015,7 +15432,7 @@ function mgruiTrack(cv, ti) {
 }
 function mgruiRadarSvg(vals, labels, col, size) {
   const n = vals.length, R = size / 2 - 34, c = size / 2, pt = (i, r) => { const a = Math.PI * 2 * i / n - Math.PI / 2; return [c + Math.cos(a) * r, c + Math.sin(a) * r]; };
-  let s = `<svg class="mg-radar" viewBox="0 0 ${size} ${size}">`;
+  let s = `<svg class="mg-radar" viewBox="-40 0 ${size + 80} ${size}">`;
   [0.25, 0.5, 0.75, 1].forEach(k => { s += `<polygon points="${vals.map((_, i) => pt(i, R * k).join(',')).join(' ')}" fill="none" stroke="#2a2f3b"/>`; });
   vals.forEach((_, i) => { const p = pt(i, R); s += `<line x1="${c}" y1="${c}" x2="${p[0]}" y2="${p[1]}" stroke="#2a2f3b"/>`; const l = pt(i, R + 18); s += `<text x="${l[0]}" y="${l[1]}" text-anchor="middle" dominant-baseline="middle" class="rl">${labels[i]}</text>`; });
   s += `<polygon points="${vals.map((v, i) => pt(i, R * mgruiClamp(v, 0, 100) / 100).join(',')).join(' ')}" fill="${col}" fill-opacity=".28" stroke="${col}" stroke-width="2"/>`;
@@ -15118,12 +15535,12 @@ function mgruiWizard(o) {
   }
   $('#wzGo').onclick = () => {
     let opts;
-    if (W.mode === 'take') opts = { mode: 'take', teamId: TEAMS[W.ti].id, difficulty: W.diff };
+    if (W.mode === 'take') opts = { mode: 'take', teamId: TEAMS[W.ti].id, difficulty: W.diff, diff: W.diff };
     else {
       const nm = (W.name || '').trim(), sh = (W.short || '').trim().toUpperCase();
       if (nm.length < 3) { mgruiToast(MZ('Bitte einen Teamnamen mit mindestens 3 Zeichen eingeben.', 'Please enter a team name of at least 3 characters.'), true); return; }
       if (sh.length < 2) { mgruiToast(MZ('Bitte ein Kürzel mit 2–4 Zeichen eingeben.', 'Please enter a short name of 2–4 characters.'), true); return; }
-      opts = { mode: 'found', name: nm, short: sh, color: W.color, accent: W.accent, logo: { shape: W.logo.shape, glyph: (W.logo.glyph || nm[0]).toUpperCase(), c1: W.logo.c1, c2: W.logo.c2 }, replaceId: TEAMS[W.replace].id, difficulty: W.diff };
+      opts = { mode: 'found', name: nm, short: sh, color: W.color, accent: W.accent, logo: { shape: W.logo.shape, glyph: (W.logo.glyph || nm[0]).toUpperCase(), c1: W.logo.c1, c2: W.logo.c2 }, replaceId: TEAMS[W.replace].id, difficulty: W.diff, diff: W.diff };
     }
     const r = mgruiCall('mgrNew', opts);
     if (r === undefined) { mgruiToast(MZ('Der Manager-Kern ist noch nicht verfügbar.', 'The manager core is not available yet.'), true); return; }
@@ -15163,7 +15580,7 @@ MGRUI_R.dash = function (b) {
     ${mgruiCard('🏎 ' + MZ('Fahrzeug', 'Car'), `<canvas data-car="${vis.join(',')}" width="440" height="110" class="mg-carcv"></canvas>${MGRUI_AREAS.map(a => `<div class="mg-rw"><span>${a[1]} ${MZ(a[2], a[3])}</span>${mgruiBar(t.car[a[0]], '')}${mgruiCnt(t.car[a[0]], 'd', 'd.car.' + a[0])}</div>`).join('')}`)}
     ${mgruiCard('🎯 ' + MZ('Saisonziele', 'Season goals'), goals.length ? goals.map(g => `<div class="mg-goal${g.done ? ' ok' : ''}"><span>${g.done ? '✔' : '◎'} ${mgruiH(mgruiGoalT(g))}</span>${mgruiBar(mgruiGoalP(g), Math.round(mgruiGoalP(g)) + '%', g.done ? 'ok' : '')}</div>`).join('') : mgruiEmpty(MZ('Keine Ziele gesetzt.', 'No goals set.')))}
     ${mgruiCard('📰 ' + MZ('Kurznews', 'Headlines'), news.length ? `<ul class="mg-news">${news.slice(0, 6).map(n => `<li><small>${mgruiH(n.t || '')}</small>${mgruiH(n.txt)}</li>`).join('')}</ul><button class="btn" data-go="news" type="button">${MZ('Alle Nachrichten', 'All news')}</button>` : mgruiEmpty(MZ('Noch keine Nachrichten.', 'No news yet.')))}
-    ${mgruiCard('💶 ' + MZ('Kassenverlauf', 'Cash history'), mgruiLine([{ n: MZ('Kasse', 'Cash'), c: '#36d17a', d: hist.map(h => h.cash).concat([fin.cash]) }], { labels: hist.map(h => h.y).concat(['⟳']), fmt: v => mgruiMoney(v), h: 170 }))}
+    ${mgruiCard('💶 ' + MZ('Kassenverlauf', 'Cash history'), mgruiLine([{ n: MZ('Kasse', 'Cash'), c: '#36d17a', d: hist.map(h => h.cash).concat([fin.cash]) }], { labels: hist.map(h => h.y).concat(['⟳']), fmt: mgruiMC, h: 170 }))}
     ${mgruiCard('🏆 ' + MZ('Platzierungen (Saisons)', 'Finishing positions'), sH.length ? mgruiLine([{ n: MZ('Team-Platz', 'Team position'), c: '#ffd60a', d: sH.map(s => s.me && s.me.pos) }], { labels: sH.map(s => s.year), rev: true, min: 1, max: 11, fmt: v => Math.round(v), h: 170 }) : mgruiEmpty(MZ('Nach der ersten Saison siehst du hier deine Entwicklung.', 'After the first season your progress shows up here.')))}
     ${mgruiCard('📋 ' + MZ('Tabelle', 'Standings'), mgruiTable([MZ('Fahrer', 'Driver'), 'Team', 'Pkt'], std.drivers.slice(0, 5).map(x => ({ cls: x.tid === m.me ? 'me' : '', c: [mgruiH(x.name), mgruiH(mgruiTName(x.tid)), x.pts] }))) + mgruiTable([MZ('Konstrukteure', 'Constructors'), 'Pkt'], std.teams.slice(0, 5).map(x => ({ cls: x.tid === m.me ? 'me' : '', c: [mgruiH(mgruiTName(x.tid)), x.pts] }))))}
     ${mgruiCard('🔧 ' + MZ('Laufende Projekte', 'Running projects'), (t.proj || []).length ? t.proj.map(p => `<div class="mg-goal"><span>${mgruiH(p.name)} <small class="mg-mute">${MZ('noch', 'in')} ${p.left} ${MZ('Rennen', 'races')}${p.delayed ? ' ⚠' : ''}</small></span>${mgruiBar(100 * (p.total - p.left) / Math.max(1, p.total), p.left > 0 ? '' : '🏭')}</div>`).join('') : mgruiEmpty(MZ('Kein Entwicklungsprojekt aktiv.', 'No development project running.')) + `<button class="btn" data-go="dev" type="button">${MZ('Entwicklung öffnen', 'Open development')}</button>`)}
@@ -15238,7 +15655,7 @@ function mgruiStaffCard(s, act) { return `<div class="mg-sc"><div class="nm"><b>
 let mgruiRoleSel = 'prin';
 MGRUI_R.staff = function (b) {
   const m = mgruiM(), t = mgruiMe(), role = mgruiRoleSel, cur = [].concat(t.staff && t.staff[role] || []).map(id => m.staff[id]).filter(Boolean), pool = (mgruiCall('mgrStaffPool', role) || []).filter(s => !s.team || s.team !== m.me), bon = mgruiCall('mgrStaffBonus', m.me) || {};
-  const bl = { dev: ['Entwicklungstempo', 'Development speed'], aero: ['Aerodynamik', 'Aerodynamics'], eng: ['Technik', 'Engineering'], pit: ['Boxenstopps', 'Pit stops'], strategy: ['Strategie', 'Strategy'], quality: ['Setup/Qualität', 'Setup/quality'] };
+  const bl = { dev: ['Entwicklungstempo', 'Development speed'], aero: ['Aerodynamik', 'Aerodynamics'], eng: ['Technik', 'Engineering'], pit: ['Boxenstopps', 'Pit stops'], strategy: ['Strategie', 'Strategy'], quality: ['Setup/Qualität', 'Setup/quality'], mgmt: ['Management', 'Management'] };
   const bv = v => v * 100;
   b.innerHTML = `<div class="mg-tabs">${MGRUI_ROLES.map(r => `<button type="button" class="mg-tabb${role === r[0] ? ' on' : ''}" data-r="${r[0]}">${r[1]} ${MZ(r[2], r[3])} <em>${[].concat(t.staff && t.staff[r[0]] || []).length}</em></button>`).join('')}</div>
     <div class="mg-grid">${mgruiCard('👥 ' + MZ('Aktuell angestellt', 'Currently employed'), cur.length ? cur.map(s => mgruiStaffCard(s, `<button class="btn danger sm" data-fire="${s.id}" type="button">${MZ('Entlassen', 'Dismiss')}</button>`)).join('') : mgruiEmpty(MZ('Keine Mitarbeiter in dieser Rolle.', 'No staff in this role.')))}
@@ -15257,12 +15674,12 @@ function mgruiHireDlg(s) {
 function mgruiTreeSvg(tree, area) {
   const A = (tree && tree.areas || []).find(x => x.area === area); if (!A || !(A.nodes || []).length) return mgruiEmpty(MZ('Kein Entwicklungsbaum verfügbar.', 'No development tree available.'));
   const nodes = A.nodes, by = {}; nodes.forEach(n => by[n.id] = n); const dep = {}; const depth = n => { if (dep[n.id] != null) return dep[n.id]; dep[n.id] = 0; dep[n.id] = (n.needs || []).reduce((a, id) => Math.max(a, by[id] ? depth(by[id]) + 1 : 0), 0); return dep[n.id]; }; nodes.forEach(depth);
-  const cols = {}; nodes.forEach(n => (cols[dep[n.id]] = cols[dep[n.id]] || []).push(n)); const nc = Object.keys(cols).length, mr = Math.max(...Object.values(cols).map(c => c.length)), cw = 150, rh = 62, W = nc * cw + 30, H = mr * rh + 20, pos = {};
+  const cols = {}; nodes.forEach(n => (cols[dep[n.id]] = cols[dep[n.id]] || []).push(n)); const nc = Object.keys(cols).length, mr = Math.max(...Object.values(cols).map(c => c.length)), cw = 180, rh = 62, W = nc * cw + 30, H = mr * rh + 20, pos = {};
   Object.keys(cols).forEach(c => cols[c].forEach((n, i) => { pos[n.id] = [20 + c * cw, 10 + i * rh + (mr - cols[c].length) * rh / 2]; }));
   const col = { done: '#36d17a', active: '#ffd60a', open: '#ffffff', locked: '#4a5060' };
   let s = `<svg class="mg-tree" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
-  nodes.forEach(n => (n.needs || []).forEach(id => { if (pos[id]) s += `<path d="M${pos[id][0] + 120},${pos[id][1] + 22} C${pos[id][0] + 140},${pos[id][1] + 22} ${pos[n.id][0] - 20},${pos[n.id][1] + 22} ${pos[n.id][0]},${pos[n.id][1] + 22}" fill="none" stroke="${by[id].state === 'done' ? '#36d17a' : '#3a4050'}" stroke-width="2"/>`; }));
-  nodes.forEach(n => { const p = pos[n.id], c = col[n.state] || '#888'; s += `<g class="tn ${n.state}" data-n="${mgruiH(n.id)}"><rect x="${p[0]}" y="${p[1]}" width="120" height="44" rx="6" fill="#12141a" stroke="${c}" stroke-width="${n.state === 'active' ? 2.5 : 1.5}" opacity="${n.state === 'locked' ? .55 : 1}"/><text x="${p[0] + 8}" y="${p[1] + 18}" class="tnt">${mgruiH((n.name || '').slice(0, 17))}</text><text x="${p[0] + 8}" y="${p[1] + 34}" class="tng" fill="${c}">${n.state === 'done' ? '✔' : n.state === 'active' ? '⏳' : n.state === 'locked' ? '🔒' : '▶'} ${n.gain != null ? '+' + mgruiNum(n.gain, 1) : ''}</text><title>${mgruiH(n.name)} (${n.state})</title></g>`; });
+  nodes.forEach(n => (n.needs || []).forEach(id => { if (pos[id]) s += `<path d="M${pos[id][0] + 146},${pos[id][1] + 22} C${pos[id][0] + 166},${pos[id][1] + 22} ${pos[n.id][0] - 20},${pos[n.id][1] + 22} ${pos[n.id][0]},${pos[n.id][1] + 22}" fill="none" stroke="${by[id].state === 'done' ? '#36d17a' : '#3a4050'}" stroke-width="2"/>`; }));
+  nodes.forEach(n => { const p = pos[n.id], c = col[n.state] || '#888'; s += `<g class="tn ${n.state}" data-n="${mgruiH(n.id)}"><rect x="${p[0]}" y="${p[1]}" width="146" height="44" rx="6" fill="#12141a" stroke="${c}" stroke-width="${n.state === 'active' ? 2.5 : 1.5}" opacity="${n.state === 'locked' ? .55 : 1}"/><text x="${p[0] + 8}" y="${p[1] + 18}" class="tnt">${mgruiH((n.name || '').slice(0, 21))}</text><text x="${p[0] + 8}" y="${p[1] + 34}" class="tng" fill="${c}">${n.state === 'done' ? '✔' : n.state === 'active' ? '⏳' : n.state === 'locked' ? '🔒' : '▶'} ${n.gain != null ? '+' + mgruiNum(n.gain, 1) : ''}</text><title>${mgruiH(n.name)} (${n.state})</title></g>`; });
   return s + '</svg>';
 }
 MGRUI_R.dev = function (b) {
@@ -15288,8 +15705,8 @@ function mgruiFacList() {
   return MGRUI_FAC.map(f => { const i = arr.find(x => (x.k || x.id || x.kind) === f[0]) || {}; return { k: f[0], ic: f[1], name: MZ(f[2], f[3]), desc: i.effect || i.txt || i.desc || MZ(f[4], f[5]), lvl: i.lvl != null ? i.lvl : i.level != null ? i.level : (t.fac || {})[f[0]] || 1, cost: i.cost != null ? i.cost : i.next != null ? i.next : i.nextCost, time: i.races || i.time || i.left, now: i.now || i.cur }; });
 }
 MGRUI_R.fac = function (b) {
-  const t = mgruiMe(), list = mgruiFacList(), fb = t.facBuild, parts = (t.parts || []);
-  b.innerHTML = `<div class="mg-kpis">${mgruiKpi(MZ('Produktionskapazität', 'Production capacity'), mgruiPct(t.prodCap), 'p', 'f.cap', MZ('Teile pro Rennen', 'parts per race'))}${mgruiKpi(MZ('Zuverlässigkeit', 'Reliability'), mgruiPct(t.reliab), 'p', 'f.rel', MZ('Qualität bestimmt Ausfälle', 'quality drives DNFs'))}${mgruiKpi(MZ('Teile verbaut', 'Parts fitted'), parts.filter(p => p.ok !== false).length, 'n', 'f.pt', parts.filter(p => p.ok === false).length + ' ' + MZ('fehlerhaft', 'faulty'))}</div>
+  const t = mgruiMe(), list = mgruiFacList(), fi = mgruiCall('mgrFacInfo') || {}, fb = t.facBuild, parts = (t.parts || []);
+  b.innerHTML = `<div class="mg-kpis">${mgruiKpi(MZ('Produktionskapazität', 'Production capacity'), (fi.prodCap != null ? fi.prodCap : 0), 'd', 'f.cap', MZ('Einheiten pro Rennen · Projektplätze ', 'units per race · project slots ') + (fi.projSlots || '?') + ' · ' + MZ('Betrieb ', 'upkeep ') + mgruiMoney(fi.upkeep || 0) + '/' + MZ('Jahr', 'yr'))}${mgruiKpi(MZ('Zuverlässigkeit', 'Reliability'), mgruiPct(t.reliab), 'p', 'f.rel', MZ('Qualität bestimmt Ausfälle', 'quality drives DNFs'))}${mgruiKpi(MZ('Teile verbaut', 'Parts fitted'), parts.filter(p => p.ok !== false).length, 'n', 'f.pt', parts.filter(p => p.ok === false).length + ' ' + MZ('fehlerhaft', 'faulty'))}</div>
     ${fb ? mgruiCard('🏗 ' + MZ('Im Bau', 'Under construction'), `<div class="mg-proj"><div><b>${mgruiH((list.find(x => x.k === fb.k) || { name: fb.k }).name)}</b> <small class="mg-mute">${mgruiMoney(fb.cost)}</small></div>${mgruiBar(100 * (1 - fb.left / Math.max(1, fb.total || fb.left + 1)), MZ('noch ', '') + fb.left + MZ(' Rennen', ' races left'))}</div>`) : ''}
     <div class="mg-grid">${list.map(f => `<section class="mg-card mg-fc"><h3>${f.ic} ${f.name}</h3>${mgruiPips(f.lvl, 5)}<p class="mg-mute">${mgruiH(f.desc)}</p>
       <p>${MZ('Stufe', 'Level')} <b>${f.lvl}</b>/5${f.lvl < 5 ? ` · ${MZ('Ausbau', 'Upgrade')}: <b>${f.cost != null ? mgruiMoney(f.cost) : '–'}</b>${f.time ? ' · ' + f.time + ' ' + MZ('Rennen', 'races') : ''}` : ` · <span class="mg-tag gold">MAX</span>`}</p>
@@ -15307,8 +15724,8 @@ MGRUI_R.fin = function (b) {
   const capP = f.cap ? 100 * f.capUsed / f.cap : 0;
   b.innerHTML = `<div class="mg-kpis">${mgruiKpi(MZ('Kasse', 'Cash'), f.cash, 'm', 'f.cash', '', f.cash < 0 ? 'neg' : '')}${mgruiKpi(MZ('Schulden', 'Debt'), f.debt, 'm', 'f.debt', '', f.debt > 0 ? 'neg' : '')}${mgruiKpi(MZ('Einnahmen (Saison)', 'Income (season)'), f.inc, 'm', 'f.inc')}${mgruiKpi(MZ('Ausgaben (Saison)', 'Expenses (season)'), f.exp, 'm', 'f.exp')}${mgruiKpi(MZ('Ergebnis', 'Net'), f.net, 'm', 'f.net', MZ('Prognose ', 'Forecast ') + mgruiMoney(f.forecast != null ? f.forecast : f.net), f.net < 0 ? 'neg' : '')}</div>
     <div class="mg-grid">${mgruiCard('📉 ' + MZ('Kostenobergrenze', 'Cost cap'), f.cap ? `<p><b>${mgruiMoney(f.capUsed)}</b> / ${mgruiMoney(f.cap)}</p>${mgruiBar(capP, Math.round(capP) + '%', capP > 95 ? 'bad' : capP > 80 ? 'warn' : '')}<p class="mg-mute">${capP > 100 ? MZ('Obergrenze überschritten – Strafen drohen!', 'Cap exceeded – penalties loom!') : MZ('Entwicklung, Gehälter und Produktion zählen zur Grenze.', 'Development, salaries and production count towards the cap.')}</p>` : mgruiEmpty('–'))}
-    ${mgruiCard('💹 ' + MZ('Kassenverlauf', 'Cash history'), mgruiLine([{ n: MZ('Kasse', 'Cash'), c: '#36d17a', d: hh.map(h => h.cash).concat([f.cash]) }], { labels: hh.map(h => h.y).concat([MZ('jetzt', 'now')]), fmt: v => mgruiMoney(v), h: 190 }))}
-    ${mgruiCard('📊 ' + MZ('Einnahmen vs. Ausgaben', 'Income vs. expenses'), mgruiLine([{ n: MZ('Einnahmen', 'Income'), c: '#36d17a', d: hh.map(h => sumO(h.inc)).concat([f.inc]) }, { n: MZ('Ausgaben', 'Expenses'), c: '#ff5a4a', d: hh.map(h => sumO(h.exp)).concat([f.exp]) }], { labels: hh.map(h => h.y).concat([MZ('jetzt', 'now')]), fmt: v => mgruiMoney(v), h: 190, area: false }))}
+    ${mgruiCard('💹 ' + MZ('Kassenverlauf', 'Cash history'), mgruiLine([{ n: MZ('Kasse', 'Cash'), c: '#36d17a', d: hh.map(h => h.cash).concat([f.cash]) }], { labels: hh.map(h => h.y).concat([MZ('jetzt', 'now')]), fmt: mgruiMC, h: 190 }))}
+    ${mgruiCard('📊 ' + MZ('Einnahmen vs. Ausgaben', 'Income vs. expenses'), mgruiLine([{ n: MZ('Einnahmen', 'Income'), c: '#36d17a', d: hh.map(h => sumO(h.inc)).concat([f.inc]) }, { n: MZ('Ausgaben', 'Expenses'), c: '#ff5a4a', d: hh.map(h => sumO(h.exp)).concat([f.exp]) }], { labels: hh.map(h => h.y).concat([MZ('jetzt', 'now')]), fmt: mgruiMC, h: 190, area: false }))}
     ${mgruiCard('🧾 ' + MZ('Ausgabenstruktur', 'Expense structure'), mgruiDonut(ek.filter(k => expO[k] > 0).map((k, i) => ({ n: MZ(MGRUI_EXP[k][0], MGRUI_EXP[k][1]), v: expO[k], c: MGRUI_COLS[i % 7] })), { center: mgruiMoney(f.exp), fmt: v => mgruiMoney(v) }) || '')}
     ${mgruiCard('💰 ' + MZ('Einnahmen & Ausgaben (laufende Saison)', 'Income & expenses (current season)'), `<div class="mg-two"><div>${mgruiTable([MZ('Einnahmen', 'Income'), ''], ik.map(k => [MZ(MGRUI_INC[k][0], MGRUI_INC[k][1]), '<b class="pos">' + mgruiMoney(incO[k] || 0) + '</b>']))}</div><div>${mgruiTable([MZ('Ausgaben', 'Expenses'), ''], ek.map(k => [MZ(MGRUI_EXP[k][0], MGRUI_EXP[k][1]), '<b class="neg">' + mgruiMoney(expO[k] || 0) + '</b>']))}</div></div>`, 'wide')}
     ${mgruiCard('🎚 ' + MZ('Budgetverteilung', 'Budget allocation'), ['dev', 'fac', 'race'].map(k => `<label class="mg-fl">${{ dev: MZ('Entwicklung', 'Development'), fac: MZ('Fabrik & Ausbau', 'Factory & upgrades'), race: MZ('Rennbetrieb & Reserve', 'Race ops & reserve') }[k]}: <b id="bg_${k}">${Math.round(bgt[k])}%</b><input type="range" min="0" max="100" value="${bgt[k]}" data-bg="${k}"></label>`).join('') + `<p class="mg-mute">${MZ('Anteile werden automatisch auf 100 % normiert.', 'Shares are normalised to 100 % automatically.')}</p><button class="btn pri" id="bgSet" type="button">${MZ('Verteilung übernehmen', 'Apply allocation')}</button>`)}
@@ -15325,7 +15742,7 @@ MGRUI_R.spon = function (b) {
   const m = mgruiM(), t = mgruiMe(), offers = mgruiCall('mgrSponsorOffers') || [], sp = t.sponsors || [], mc = t.merch || { lvl: 0, perRace: 0 }, cp = t.campaign, tot = sp.reduce((a, s) => a + s.perRace, 0), fans = mgruiPct(t.fansT != null ? t.fansT : m.fans);
   b.innerHTML = `<div class="mg-kpis">${mgruiKpi(MZ('Sponsoren', 'Sponsors'), sp.length, 'n', 's.n', MZ('Einnahmen/Rennen ', 'Income/race ') + mgruiMoney(tot))}${mgruiKpi(MZ('Merchandise-Stufe', 'Merch level'), mc.lvl, 'n', 's.ml', mgruiMoney(mc.perRace) + ' / ' + MZ('Rennen', 'race'))}${mgruiKpi(MZ('Fanbasis', 'Fan base'), fans, 'p', 's.fan')}${mgruiKpi(MZ('Ansehen', 'Reputation'), mgruiPct(t.rep), 'p', 's.rep')}</div>
     <div class="mg-grid">${mgruiCard('📝 ' + MZ('Laufende Verträge', 'Active contracts'), sp.length ? mgruiTable([MZ('Sponsor', 'Sponsor'), MZ('Stufe', 'Tier'), MZ('Pro Rennen', 'Per race'), MZ('Bonus', 'Bonus'), MZ('Bis', 'Until'), MZ('Zufriedenheit', 'Satisfaction'), ''], sp.map(s => [mgruiH(s.name) + ` <small class="mg-mute">${mgruiH(s.sector || '')}</small>`, mgruiStars(s.tier), mgruiMoney(s.perRace), mgruiBonusTxt(s.bonus), s.until, mgruiBar(s.sat, Math.round(s.sat) + '%', s.sat < 35 ? 'bad' : s.sat > 70 ? 'ok' : ''), `<button class="btn danger sm" data-dr="${s.id}" type="button">${MZ('Kündigen', 'Drop')}</button>`])) : mgruiEmpty(MZ('Noch keine Sponsoren.', 'No sponsors yet.')), 'wide')}
-    ${mgruiCard('📨 ' + MZ('Neue Angebote', 'New offers'), offers.length ? `<div class="mg-cards">${offers.map(o => `<div class="mg-sc"><div class="nm"><b>${mgruiH(o.name)}</b><small>${mgruiStars(o.tier)} · ${mgruiH(o.sector || '')}</small></div><p><b>${mgruiMoney(o.perRace)}</b> / ${MZ('Rennen', 'race')}</p><small>${MZ('Bonus', 'Bonus')}: ${mgruiBonusTxt(o.bonus)}<br>${MZ('Laufzeit bis', 'Until')} ${o.until}</small><button class="btn pri sm" data-sg="${o.id}" type="button">${MZ('Unterschreiben', 'Sign')}</button></div>`).join('')}</div>` : mgruiEmpty(MZ('Zurzeit keine Angebote – mit besseren Ergebnissen und mehr Ansehen kommen neue.', 'No offers right now – better results and more reputation attract new ones.')), 'wide')}
+    ${mgruiCard('📨 ' + MZ('Neue Angebote', 'New offers'), offers.length ? `<div class="mg-cards">${offers.map(o => `<div class="mg-sc"><div class="nm"><b>${mgruiH(o.name)}</b><small>${mgruiStars(o.tier)} · ${mgruiH(o.sector || '')}</small></div><p><b>${mgruiMoney(o.perRace)}</b> / ${MZ('Rennen', 'race')}</p><small>${MZ('Bonus', 'Bonus')}: ${mgruiBonusTxt(o.bonus)}<br>${MZ('Laufzeit', 'Term')}: ${o.years} ${MZ(o.years === 1 ? 'Jahr' : 'Jahre', o.years === 1 ? 'year' : 'years')}</small><button class="btn pri sm" data-sg="${o.id}" type="button">${MZ('Unterschreiben', 'Sign')}</button></div>`).join('')}</div>` : mgruiEmpty(MZ('Zurzeit keine Angebote – mit besseren Ergebnissen und mehr Ansehen kommen neue.', 'No offers right now – better results and more reputation attract new ones.')), 'wide')}
     ${mgruiCard('👕 ' + MZ('Merchandise', 'Merchandise'), `<p class="mg-mute">${MZ('Höhere Stufen kosten mehr, bringen aber mehr Einnahmen pro Rennen (abhängig von der Fanbasis).', 'Higher levels cost more but yield more per race (depends on fan base).')}</p><div class="mg-lvls">${[0, 1, 2, 3, 4, 5].map(l => `<button type="button" class="btn${mc.lvl === l ? ' pri' : ''}" data-ml="${l}">${l === 0 ? MZ('Aus', 'Off') : l}</button>`).join('')}</div>`)}
     ${mgruiCard('📣 ' + MZ('Marketingkampagnen', 'Marketing campaigns'), (cp ? `<p>${MZ('Aktiv', 'Active')}: <b>${mgruiH(((mgruiCall('mgrCampaigns') || []).find(c => c.id === cp.k) || { name: cp.k }).name)}</b> · ${MZ('noch', 'left')} ${cp.left} ${MZ('Rennen', 'races')} · +${cp.fansGain} ${MZ('Fans', 'fans')}</p>${mgruiBar(100 * (cp.total - cp.left) / Math.max(1, cp.total), '')}` : '') + `<div class="mg-opts">${(mgruiCall('mgrCampaigns') || []).map(c => `<button class="btn" data-cp="${c.id}" type="button"${cp ? ' disabled' : ''}><b>${{ social: '📱', tv: '📺', youth: '🎒', sponsor: '🥂' }[c.id] || '📣'} ${mgruiH(c.name)}</b><small>${mgruiMoney(c.cost)} · ${c.races} ${MZ('Rennen', 'races')} · +${c.fans} ${MZ('Fans', 'fans')}</small></button>`).join('')}</div>`)}
     ${mgruiCard('❤️ ' + MZ('Fanbasis', 'Fan base'), mgruiGauge(fans, MZ('Fanbasis', 'Fan base')) + mgruiBar(fans, fans + '%'))}</div>`;
@@ -15337,14 +15754,15 @@ MGRUI_R.spon = function (b) {
 // ---------- Tab: Transfermarkt ----------
 const mgruiSorts = { pot: (a, b) => b.pot - a.pot, ovr: (a, b) => mgruiOvr(b) - mgruiOvr(a), age: (a, b) => a.age - b.age, sal: (a, b) => ((a.wants || {}).salary || 0) - ((b.wants || {}).salary || 0) };
 function mgruiTakeoverBox() {
-  const m = mgruiM(), cr = Object.values(m.teams).filter(x => x.id !== m.me && (x.cash < 0 || x.crisis));
-  return cr.length ? `<div class="mg-cards">${cr.map(x => `<div class="mg-sc"><div class="nm"><canvas class="mg-lg sm" data-t="${x.id}" width="64" height="64"></canvas><b>${mgruiH(x.name)}</b></div><small>${MZ('Kasse', 'Cash')} ${mgruiMoney(x.cash)} · ${MZ('Schulden', 'Debt')} ${mgruiMoney(x.debt)}</small><button class="btn pri sm" data-to="${x.id}" type="button">${MZ('Übernahme prüfen', 'Review takeover')}</button></div>`).join('')}</div>` : mgruiEmpty(MZ('Kein Team in finanzieller Schieflage – derzeit keine Übernahmechancen.', 'No team in financial trouble – no takeover chances right now.'));
+  const m = mgruiM(), bd = mgruiCall('mgrBoard') || {}; let tk = bd.takeovers || [];
+  if (!tk.length) tk = Object.values(m.teams).filter(x => x.id !== m.me && (x.cash < 0 || x.crisis)).map(x => ({ tid: x.id, name: x.name, cash: x.cash, reason: MZ('Finanzkrise', 'Financial crisis') }));
+  return tk.length ? `<div class="mg-cards">${tk.map(x => `<div class="mg-sc"><div class="nm"><canvas class="mg-lg sm" data-t="${x.tid}" width="64" height="64"></canvas><b>${mgruiH(x.name)}</b></div><small>${mgruiH(x.reason || '')} · ${MZ('Kasse', 'Cash')} ${mgruiMoney(x.cash)}${x.rating != null ? ' · ' + MZ('Stärke', 'Rating') + ' ' + x.rating : ''}</small>${x.price != null ? `<p>${MZ('Preis', 'Price')}: <b>${mgruiMoney(x.price)}</b></p>` : ''}<button class="btn pri sm" data-to="${x.tid}" type="button">${MZ('Übernahme prüfen', 'Review takeover')}</button></div>`).join('')}</div>` : mgruiEmpty(MZ('Kein Team zum Verkauf. Übernahmeangebote gibt es vor allem in der Winterpause oder wenn du entlassen wurdest.', 'No team for sale. Takeover offers mainly come in the off-season or after you are fired.'));
 }
 MGRUI_R.mkt = function (b) {
   const m = mgruiM(), t = mgruiMe(), tab = MGRUI_S.mkTab; let body = '';
   if (tab === 'drv') {
-    const fa = (mgruiCall('mgrFreeAgents') || []).slice().sort(mgruiSorts[MGRUI_S.mkSort] || mgruiSorts.pot);
-    body = `<div class="mg-tabs sm">${[['pot', MZ('Potenzial', 'Potential')], ['ovr', 'OVR'], ['age', MZ('Alter', 'Age')], ['sal', MZ('Gehalt', 'Salary')]].map(s => `<button type="button" class="mg-tabb${MGRUI_S.mkSort === s[0] ? ' on' : ''}" data-so="${s[0]}">${MZ('Sortieren: ', 'Sort: ')}${s[1]}</button>`).join('')}</div>` + (fa.length ? mgruiTable([MZ('Fahrer', 'Driver'), MZ('Alter', 'Age'), 'OVR', MZ('Pot.', 'Pot.'), MZ('Typ', 'Type'), MZ('Moral', 'Morale'), MZ('Wunsch', 'Wants'), ''], fa.map(d => [`<b>${mgruiH(mgruiDName(d))}</b> <small class="mg-mute">${mgruiH(d.nat || '')}</small>`, d.age, mgruiOvr(d), mgruiPct(d.pot), mgruiPersN((d.pers || {}).kind), mgruiPct(d.morale), mgruiMoney((d.wants || {}).salary || 0) + ' · ' + ((d.wants || {}).years || '?') + MZ(' J.', 'y'), `<button class="btn pri sm" data-sg="${d.id}" type="button">${MZ('Verhandeln', 'Negotiate')}</button>`])) : mgruiEmpty(MZ('Keine freien Fahrer.', 'No free drivers.')));
+    const fa = (mgruiCall('mgrFreeAgents') || []).filter(d => !d.tal).slice().sort(mgruiSorts[MGRUI_S.mkSort] || mgruiSorts.pot);
+    body = `<p class="mg-mute">${MZ('Nachwuchstalente findest du in der Akademie.', 'Young talents are found in the academy.')}</p><div class="mg-tabs sm">${[['pot', MZ('Potenzial', 'Potential')], ['ovr', 'OVR'], ['age', MZ('Alter', 'Age')], ['sal', MZ('Gehalt', 'Salary')]].map(s => `<button type="button" class="mg-tabb${MGRUI_S.mkSort === s[0] ? ' on' : ''}" data-so="${s[0]}">${MZ('Sortieren: ', 'Sort: ')}${s[1]}</button>`).join('')}</div>` + (fa.length ? mgruiTable([MZ('Fahrer', 'Driver'), MZ('Alter', 'Age'), 'OVR', MZ('Pot.', 'Pot.'), MZ('Typ', 'Type'), MZ('Moral', 'Morale'), MZ('Wunsch', 'Wants'), ''], fa.map(d => [`<b>${mgruiH(mgruiDName(d))}</b> <small class="mg-mute">${mgruiH(d.nat || '')}</small>`, d.age, mgruiOvr(d), mgruiPct(d.pot), mgruiPersN((d.pers || {}).kind), mgruiPct(d.morale), mgruiMoney((d.wants || {}).salary || 0) + ' · ' + ((d.wants || {}).years || '?') + MZ(' J.', 'y'), `<button class="btn pri sm" data-sg="${d.id}" type="button">${MZ('Verhandeln', 'Negotiate')}</button>`])) : mgruiEmpty(MZ('Keine freien Fahrer.', 'No free drivers.')));
   } else if (tab === 'staff') {
     const pool = (mgruiCall('mgrStaffPool') || []);
     body = pool.length ? mgruiTable([MZ('Name', 'Name'), MZ('Rolle', 'Role'), MZ('Können', 'Skill'), MZ('Erfahrung', 'Exp.'), MZ('Alter', 'Age'), MZ('Gehalt', 'Salary'), ''], pool.map(s => [mgruiH(s.name), mgruiRoleName(s.role), Math.round(s.skill), Math.round(s.exp), s.age, mgruiMoney(s.salary), `<button class="btn pri sm" data-hs="${s.id}" type="button">${MZ('Einstellen', 'Hire')}</button>`])) : mgruiEmpty(MZ('Kein freies Personal.', 'No free staff.'));
@@ -15383,7 +15801,7 @@ MGRUI_R.acad = function (b) {
 function mgruiGenericView(v, depth) {
   depth = depth || 0; if (v == null) return '–'; if (typeof v !== 'object') return mgruiH(v);
   if (Array.isArray(v)) { if (!v.length) return '–'; if (v.every(x => typeof x !== 'object')) return mgruiH(v.join(', ')); if (v.every(x => x && typeof x === 'object' && !Array.isArray(x))) { const ks = Object.keys(v[0]).filter(k => typeof v[0][k] !== 'object').slice(0, 7); return mgruiTable(ks.map(k => mgruiH(k)), v.slice(0, 40).map(x => ks.map(k => mgruiH(mgruiRes(k, x[k]))))); } return `<ul>${v.map(x => `<li>${mgruiGenericView(x, depth + 1)}</li>`).join('')}</ul>`; }
-  const ks = Object.keys(v).filter(k => k !== 'ok'); return `<dl class="mg-dl">${ks.map(k => `<dt>${mgruiH(k)}</dt><dd>${typeof v[k] === 'object' && depth < 2 ? mgruiGenericView(v[k], depth + 1) : mgruiH(mgruiRes(k, v[k]))}</dd>`).join('')}</dl>`;
+  const KL = { gen: ['Generation', 'Generation'], reset: ['Reset-Anteil', 'Reset share'], pos: ['Platz', 'Position'], gain: ['Zuwachs', 'Gain'], pts: ['Punkte', 'Points'], name: ['Name', 'Name'] }, kl = k => KL[k] ? MZ(KL[k][0], KL[k][1]) : k; const ks = Object.keys(v).filter(k => k !== 'ok'); return `<dl class="mg-dl">${ks.map(k => `<dt>${mgruiH(kl(k))}</dt><dd>${typeof v[k] === 'object' && depth < 2 ? mgruiGenericView(v[k], depth + 1) : mgruiH(mgruiRes(k, v[k]))}</dd>`).join('')}</dl>`;
 }
 function mgruiRes(k, v) { if (typeof v === 'number') { if (/cash|money|cost|salary|prize|€|bonus|inc|exp/i.test(k) && Math.abs(v) > 1000) return mgruiMoney(v); return Math.round(v * 100) / 100; } if (v && typeof v === 'object') { const d = v.first ? mgruiDName(v) : v.name; return d || JSON.stringify(v); } if (typeof v === 'string' && /^d\d|^dr/.test(v) && mgruiDrvOf(v)) return mgruiDName(mgruiDrvOf(v)); return v; }
 // ---------- Tab: Vorstand ----------
@@ -15401,9 +15819,9 @@ MGRUI_R.board = function (b) {
 let mgruiCalSel = -1;
 MGRUI_R.cal = function (b) {
   const m = mgruiM(), t = mgruiMe(), cal = mgruiCall('mgrCalendar') || [], nxt = cal.find(x => !x.done); if (mgruiCalSel < 0) mgruiCalSel = nxt ? nxt.round : 0; const sel = cal.find(x => x.round === mgruiCalSel) || cal[0];
-  const resTxt = r => { if (!r) return '–'; if (typeof r !== 'object') return mgruiH(mgruiRes('', r)); const w = r.win || r.winner, p = r.pole, me = r.me != null ? r.me : r.pos; return `🥇 ${mgruiH(mgruiRes('', typeof w === 'string' && mgruiDrvOf(w) ? mgruiDName(mgruiDrvOf(w)) : w) || '–')}${me != null ? ` · ${MZ('Du', 'You')}: P${me}` : ''}${p ? ` · Pole: ${mgruiH(typeof p === 'string' && mgruiDrvOf(p) ? mgruiDName(mgruiDrvOf(p)) : p)}` : ''}`; };
+  const resTxt = r => { if (!r) return '–'; if (typeof r !== 'object') return mgruiH(mgruiRes('', r)); const nm = id => { const d = mgruiDrvOf(id); return d ? mgruiDName(d) : (((mgruiM().hist || {}).drv || {})[id] || {}).name || id; }; return `🥇 ${mgruiH(r.winName || nm(r.win))}${r.team ? ' <small class="mg-mute">(' + mgruiH(mgruiTName(r.team)) + ')</small>' : ''}${r.pole ? ` · Pole: ${mgruiH(nm(r.pole))}` : ''}${r.wx === 'rain' ? ' 🌧' : ''}`; };
   const tk = sel ? mgruiTrk(sel.trk) : null;
-  b.innerHTML = `<div class="mg-split"><div class="mg-card mg-cal">${mgruiTable(['#', MZ('Strecke', 'Circuit'), MZ('Datum', 'Date'), MZ('Ergebnis', 'Result')], cal.map(c => { const k = mgruiTrk(c.trk); return { cls: (c.round === mgruiCalSel ? 'sel ' : '') + (nxt && c.round === nxt.round ? 'nxt ' : '') + (c.done ? 'done' : ''), c: [`<a data-r="${c.round}">${c.round + 1}</a>`, `<a data-r="${c.round}">${mgruiH(k.circuit || k.id)}</a> ${c.sprint ? '<span class="mg-tag warn">S</span>' : ''}<small class="mg-mute"> ${mgruiH(k.country || '')}</small>`, mgruiH(c.date || ''), c.done ? resTxt(c.result) : (nxt && c.round === nxt.round ? '<b>▶ ' + MZ('Nächstes', 'Next') + '</b>' : '')] }; }))}</div>
+  b.innerHTML = `<div class="mg-split mg-splitc"><div class="mg-card mg-cal">${mgruiTable(['#', MZ('Strecke', 'Circuit'), MZ('Datum', 'Date'), MZ('Ergebnis', 'Result')], cal.map(c => { const k = mgruiTrk(c.trk); return { cls: (c.round === mgruiCalSel ? 'mg-sel ' : '') + (nxt && c.round === nxt.round ? 'nxt ' : '') + (c.done ? 'done' : ''), c: [`<a data-r="${c.round}">${c.round + 1}</a>`, `<a data-r="${c.round}">${mgruiH(k.circuit || k.id)}</a> ${c.sprint ? '<span class="mg-tag warn">S</span>' : ''}<small class="mg-mute"> ${mgruiH(k.country || '')}</small>`, mgruiH(c.date || ''), c.done ? resTxt(c.result) : (nxt && c.round === nxt.round ? '<b>▶ ' + MZ('Nächstes', 'Next') + '</b>' : '')] }; }))}</div>
     <div class="mg-det mg-card">${tk ? `<h3>${mgruiH(tk.circuit || tk.id)}</h3><p class="mg-mute">${mgruiH(tk.city || '')}, ${mgruiH(tk.country || '')} · ${MZ('Lauf', 'Round')} ${sel.round + 1}</p><canvas data-trk="${sel.trk}" width="420" height="300" class="mg-trkcv big"></canvas>
       <div class="mg-chips2"><span class="mg-tag">${tk.km} km</span><span class="mg-tag">${tk.turns} ${MZ('Kurven', 'turns')}</span>${sel.sprint ? `<span class="mg-tag warn">Sprint</span>` : ''}${sel.done ? `<span class="mg-tag ok">${MZ('gefahren', 'done')}</span>` : ''}</div>${sel.done ? `<p>${resTxt(sel.result)}</p>` : ''}${nxt && sel.round === nxt.round ? `<button class="btn pri" data-go="wk" type="button">🏁 ${MZ('Zum Rennwochenende', 'To race weekend')}</button>` : ''}` : ''}</div></div>`;
   b.querySelectorAll('a[data-r]').forEach(x => x.onclick = () => { mgruiCalSel = +x.dataset.r; mgruiRender(); });
@@ -15436,7 +15854,7 @@ MGRUI_R.stat = function (b) {
     body = `<label class="mg-fl">${MZ('Fahrer', 'Driver')}<select id="stDrv">${ids.map(id => `<option value="${id}"${id === sel ? ' selected' : ''}>${mgruiH(dn(id))} (${H.drv[id].career.length} ${MZ('Saisons', 'seasons')})</option>`).join('')}</select></label>` + (cr.length ? `<div class="mg-two"><div>${mgruiLine([{ n: MZ('WM-Platz', 'Standing'), c: '#ffd60a', d: cr.map(c => c.pos) }], { labels: cr.map(c => c.y), rev: true, min: 1, fmt: v => Math.round(v), h: 180 })}</div><div>${mgruiLine([{ n: MZ('Punkte', 'Points'), c: '#4f7dff', d: cr.map(c => c.pts) }], { labels: cr.map(c => c.y), h: 180, zero: true })}</div></div>` + mgruiTable([MZ('Jahr', 'Year'), 'Team', MZ('Platz', 'Pos'), MZ('Punkte', 'Pts'), MZ('Siege', 'Wins'), MZ('Podien', 'Pod.')], cr.map(c => [c.y, mgruiH(mgruiTName(c.tid)), 'P' + c.pos, c.pts, c.w, c.p])) : mgruiEmpty(MZ('Noch keine Karrieredaten.', 'No career data yet.')));
   } else if (tab === 'multi') {
     const S = H.seasons || [], mine = S.map(s => s.me || {});
-    body = S.length ? `<div class="mg-grid">${mgruiCard('🏆 ' + MZ('Teamplatz', 'Team position'), mgruiLine([{ n: MZ('Platz', 'Pos'), c: '#ffd60a', d: mine.map(x => x.pos) }], { labels: S.map(s => s.year), rev: true, min: 1, max: 11, fmt: v => Math.round(v), h: 170 }))}${mgruiCard('⭐ ' + MZ('Punkte', 'Points'), mgruiLine([{ n: MZ('Punkte', 'Points'), c: '#4f7dff', d: mine.map(x => x.pts) }], { labels: S.map(s => s.year), h: 170, zero: true }))}${mgruiCard('💶 ' + MZ('Budget', 'Budget'), mgruiLine([{ n: MZ('Budget', 'Budget'), c: '#36d17a', d: mine.map(x => x.budget) }], { labels: S.map(s => s.year), fmt: v => mgruiMoney(v), h: 170 }))}
+    body = S.length ? `<div class="mg-grid">${mgruiCard('🏆 ' + MZ('Teamplatz', 'Team position'), mgruiLine([{ n: MZ('Platz', 'Pos'), c: '#ffd60a', d: mine.map(x => x.pos) }], { labels: S.map(s => s.year), rev: true, min: 1, max: 11, fmt: v => Math.round(v), h: 170 }))}${mgruiCard('⭐ ' + MZ('Punkte', 'Points'), mgruiLine([{ n: MZ('Punkte', 'Points'), c: '#4f7dff', d: mine.map(x => x.pts) }], { labels: S.map(s => s.year), h: 170, zero: true }))}${mgruiCard('💶 ' + MZ('Budget', 'Budget'), mgruiLine([{ n: MZ('Budget', 'Budget'), c: '#36d17a', d: mine.map(x => x.budget) }], { labels: S.map(s => s.year), fmt: mgruiMC, h: 170 }))}
       ${mgruiCard('🚗 ' + MZ('Leistungsentwicklung', 'Car development'), (t.ledHist || []).length ? mgruiStack((t.ledHist || []).map(h => ({ l: h.y, a: Object.values(h.exp || {}) })), { names: Object.keys((t.ledHist[0] || {}).exp || {}).map(k => MGRUI_EXP[k] ? MZ(MGRUI_EXP[k][0], MGRUI_EXP[k][1]) : k), h: 170 }) : mgruiEmpty('–'))}</div>` : mgruiEmpty(MZ('Mehrjahresdiagramme erscheinen nach der ersten Saison.', 'Multi-year charts appear after the first season.'));
   }
   b.innerHTML = `<div class="mg-tabs">${[['seasons', '📚', MZ('Saisonarchiv', 'Season archive')], ['drivers', '🧑‍✈️', MZ('Fahrertabelle', 'Driver table')], ['teams', '🏭', MZ('Teamtabelle', 'Team table')], ['records', '🏅', MZ('Rekorde', 'Records')], ['career', '📈', MZ('Karriereverläufe', 'Careers')], ['multi', '📊', MZ('Mehrjahresdiagramme', 'Multi-year charts')]].map(s => `<button type="button" class="mg-tabb${tab === s[0] ? ' on' : ''}" data-st="${s[0]}">${s[1]} ${s[2]}</button>`).join('')}</div>${tab === 'records' ? body : mgruiCard('', body)}`;
@@ -15455,17 +15873,17 @@ MGRUI_R.rules = function (b) {
 };
 // ---------- Tab: Spielstand ----------
 function mgruiExport() {
-  const f = mgruiFn('mgrExport'), st = f ? f() : mgruiM(); if (!st) return; const blob = new Blob([typeof st === 'string' ? st : JSON.stringify(st)], { type: 'application/json' }), a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = 'f1-empire-' + ((mgruiM() || {}).name || 'karriere').replace(/[^\w-]+/g, '_') + '-' + ((mgruiM() || {}).season || '') + '.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); mgruiToast(MZ('Export gestartet.', 'Export started.'));
+  const st = mgruiM(); if (!st) return; const mm = mgruiM(), blob = new Blob([JSON.stringify(st)], { type: 'application/json' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'f1-empire-' + (mm.name || 'karriere').replace(/[^\w-]+/g, '_') + '-' + mm.season + '.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); mgruiToast(MZ('Export gestartet.', 'Export started.'));
 }
 function mgruiImport() {
-  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json'; inp.onchange = () => {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json,text/plain'; inp.onchange = () => {
     const f = inp.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => {
-      let o; try { o = JSON.parse(rd.result); } catch (e) { mgruiToast(MZ('Ungültige JSON-Datei.', 'Invalid JSON file.'), true); return; }
-      if (!o || !o.teams || !o.drivers || o.me == null) { mgruiToast(MZ('Das ist kein Manager-Spielstand.', 'This is not a manager save.'), true); return; }
-      const fn = mgruiFn('mgrImport'); let r; if (fn) r = fn(o); else { store.set('mgr', o); r = mgruiHas('mgrLoad') ? undefined : { ok: true }; }
+      const txt = String(rd.result || ''); let z = txt;
+      if (txt.trim()[0] === '{') { let o; try { o = JSON.parse(txt); } catch (e) { mgruiToast(MZ('Ungültige JSON-Datei.', 'Invalid JSON file.'), true); return; } if (!o || !o.teams || !o.drivers || o.me == null) { mgruiToast(MZ('Das ist kein Manager-Spielstand.', 'This is not a manager save.'), true); return; } z = mgruiHas('mgrZip') ? mgrZip(txt) : txt; }
+      const r = mgruiCall('mgrImport', z); if (r === undefined) { mgruiToast(MZ('Import noch nicht verfügbar.', 'Import not available yet.'), true); return; }
       if (r && r.ok === false) { mgruiToast(r.err, true); return; }
-      MGRUI_S.wiz = null; MGRUI_S.prev = {}; mgruiToast(MZ('Spielstand importiert.', 'Save imported.')); if (!fn) { mgruiToast(MZ('Hinweis: Import ohne mgrImport – ggf. Seite neu laden.', 'Note: import without mgrImport – reload if needed.'), true); } mgruiRender();
+      MGRUI_S.wiz = null; MGRUI_S.prev = {}; mgruiToast(MZ('Spielstand importiert.', 'Save imported.')); mgruiRender();
     }; rd.readAsText(f);
   }; inp.click();
 }
@@ -15484,16 +15902,16 @@ MGRUI_R.save = function (b) {
 const MGRUI_STEPS = [['brief', '📋', 'Briefing', 'Briefing'], ['fp', '🛠', 'Training', 'Practice'], ['setup', '⚙️', 'Setup', 'Setup'], ['quali', '⏱', 'Qualifying', 'Qualifying'], ['race', '🏁', 'Rennen', 'Race'], ['review', '📊', 'Analyse', 'Analysis']];
 const MGRUI_BR = { att: ['⚔️', 'Angriff', 'Attack', 'Mehr Tempo, mehr Risiko für Fehler und Kollisionen.', 'More pace, more risk of errors and contact.'], bal: ['⚖️', 'Ausgewogen', 'Balanced', 'Solider Kompromiss aus Tempo und Sicherheit.', 'Solid trade-off between pace and safety.'], con: ['🛡', 'Konservativ', 'Conservative', 'Sicher ins Ziel, weniger Fehler, etwas langsamer.', 'Safe to the flag, fewer errors, a bit slower.'] };
 function mgruiAfterLaunch() { if (typeof scr !== 'undefined' && scr === 'race') { MGRUI_S.raceOn = true; mgruiHide(); return true; } return false; }
-function mgruiGoStep(s) { MGRUI_S.wkStep = s; mgruiRender(); }
+function mgruiGoStep(s) { MGRUI_S.wkStep = s; const w = mgruiCall('mgrWeekend') || {}, a = MGRUI_STEPS.findIndex(x => x[0] === s), b = MGRUI_STEPS.findIndex(x => x[0] === w.stage); if (a > b && s !== 'review' && mgruiHas('mgrWeekendStage')) mgruiCall('mgrWeekendStage', s); mgruiRender(); }
 function mgruiResultTable(rows) {
   return mgruiTable(['P', MZ('Fahrer', 'Driver'), 'Team', MZ('Zeit/Status', 'Time/Status'), MZ('Pkt', 'Pts')], rows.map((r, i) => { const o = Array.isArray(r) ? { did: r[0], tid: r[1], pts: r[2], st: r[3] } : r, d = mgruiDrvOf(o.did || o.id || o.d), tid = o.tid || (d && d.team), me = tid === mgruiM().me; return { cls: me ? 'me' : '', c: [o.pos || o.p || i + 1, mgruiH(d ? mgruiDName(d) : (o.name || o.did || '–')), mgruiH(mgruiTName(tid)), mgruiH(o.status || o.st || o.time || (o.dnf ? 'DNF' : '') || ''), o.pts != null ? o.pts : o.points != null ? o.points : ''] }; }));
 }
 function mgruiReviewView(r) {
-  if (!r || typeof r !== 'object') return mgruiEmpty(MZ('Noch keine Analyse – fahre oder simuliere zuerst das Rennen.', 'No analysis yet – race or simulate first.'));
-  const res = r.results || r.order || r.classification || r.result || (Array.isArray(r) ? r : null), rest = Object.assign({}, r); delete rest.ok; ['results', 'order', 'classification', 'result'].forEach(k => delete rest[k]);
-  let h = ''; if (Array.isArray(res) && res.length) h += mgruiCard('🏁 ' + MZ('Ergebnis', 'Classification'), mgruiResultTable(res), 'wide');
-  const keys = Object.keys(rest).filter(k => rest[k] != null && rest[k] !== ''); if (keys.length) h += mgruiCard('📊 ' + MZ('Analyse', 'Analysis'), mgruiGenericView(rest), 'wide');
-  return h || mgruiEmpty('–');
+  if (!r || typeof r !== 'object' || r.ok === false) return mgruiEmpty(MZ('Noch keine Analyse – fahre oder simuliere zuerst das Rennen.', 'No analysis yet – race or simulate first.'));
+  const m = mgruiM(); let h = '';
+  if (r.lines) h += mgruiCard('📊 ' + MZ('Analyse: ', 'Analysis: ') + mgruiH(r.track || '') + (r.wx === 'rain' ? ' 🌧' : ''), `<ul class="mg-news big">${r.lines.map(l => `<li><i>${{ pos: '🏎', mate: '🤝', setup: '⚙️', money: '💶', orders: '📻', wx: '🌦', tip: '💡' }[l.k] || '•'}</i><div>${mgruiH(l.txt)}${l.delta != null && l.delta !== 0 ? `<small class="${l.delta > 0 ? 'pos' : 'neg'}">${l.delta > 0 ? '▲' : '▼'} ${Math.abs(l.delta)} ${MZ('Plätze', 'places')}</small>` : ''}</div></li>`).join('')}</ul>`);
+  if (r.rows) h += mgruiCard('🏁 ' + MZ('Ergebnis', 'Classification'), mgruiTable(['P', MZ('Start', 'Grid'), MZ('Fahrer', 'Driver'), 'Team', ''], r.rows.map(x => ({ cls: x.tid === m.me ? 'me' : '', c: [x.dnf ? 'DNF' : x.pos, x.grid, mgruiH(x.name || mgruiDName(mgruiDrvOf(x.did))), mgruiH(x.team || mgruiTName(x.tid)), (x.pole ? '<span class="mg-tag">POLE</span>' : '') + (x.fl ? '<span class="mg-tag gold">⏱ FL</span>' : '') + (!x.dnf && x.grid - x.pos ? `<small class="${x.grid > x.pos ? 'pos' : 'neg'}">${x.grid > x.pos ? '▲' : '▼'}${Math.abs(x.grid - x.pos)}</small>` : '')] }))), 'wide');
+  return h || mgruiCard('', mgruiGenericView(r));
 }
 MGRUI_R.wk = function (b) {
   const m = mgruiM(), t = mgruiMe(), end = mgruiCall.bind(null);
@@ -15510,7 +15928,7 @@ MGRUI_R.wk = function (b) {
     $('#wkEnd').onclick = () => { MGRUI_S.wkStep = null; mgruiAct('mgrEndSeason', [], MZ('Saison abgeschlossen.', 'Season closed.')); }; return;
   }
   const w = mgruiCall('mgrWeekend') || m.weekend || {}, ix = MGRUI_STEPS.findIndex(s => s[0] === (w.stage || 'brief')), step = MGRUI_S.wkStep || MGRUI_STEPS[Math.max(0, ix)][0], si = MGRUI_STEPS.findIndex(s => s[0] === step), tk = mgruiTrk(nx.trk), rt = mgruiCall('mgrRatings', m.me) || {};
-  const head = `<div class="mg-wkhead"><canvas data-trk="${nx.trk}" width="200" height="130" class="mg-trkcv"></canvas><div><h3>${MZ('Lauf', 'Round')} ${nx.round + 1}: ${mgruiH(tk.circuit || tk.id)}</h3><p class="mg-mute">${mgruiH(tk.city || '')}, ${mgruiH(tk.country || '')} · ${tk.km} km · ${tk.turns} ${MZ('Kurven', 'turns')} ${nx.sprint ? '· <span class="mg-tag warn">Sprint</span>' : ''}</p>
+  const head = `<div class="mg-wkhead"><canvas data-trk="${nx.trk}" width="200" height="130" class="mg-trkcv"></canvas><div><h3>${MZ('Lauf', 'Round')} ${nx.round + 1}: ${mgruiH(tk.circuit || tk.id)}</h3><p class="mg-mute">${mgruiH(tk.city || '')}, ${mgruiH(tk.country || '')} · ${tk.km} km · ${tk.turns} ${MZ('Kurven', 'turns')} ${nx.sprint ? '· <span class="mg-tag warn">Sprint</span>' : ''} · ${w.wx === 'rain' ? '🌧 ' + MZ('Regen', 'Rain') : '☀️ ' + MZ('trocken', 'dry')}${w.rainP != null ? ' <small class="mg-mute">(' + MZ('Regenrisiko ', 'rain chance ') + Math.round(w.rainP * 100) + '%)</small>' : ''}</p>
       <div class="mg-rw"><span>${MZ('Setup-Wissen', 'Setup knowledge')}</span>${mgruiBar(w.setupQ || 0, Math.round(w.setupQ || 0) + '%')}</div></div></div>
     <div class="mg-steps">${MGRUI_STEPS.map((s, i) => `<button type="button" class="mg-step${i === si ? ' on' : ''}${i < ix ? ' done' : ''}" data-s="${s[0]}"><i>${i < ix ? '✔' : s[1]}</i><b>${MZ(s[2], s[3])}</b></button>`).join('')}</div>`;
   let body = '', nextBtn = si < 5 ? `<button class="btn pri" data-s="${MGRUI_STEPS[si + 1][0]}" type="button">${MZ('Weiter: ', 'Next: ')}${MZ(MGRUI_STEPS[si + 1][2], MGRUI_STEPS[si + 1][3])} ➜</button>` : '';
@@ -15523,13 +15941,14 @@ MGRUI_R.wk = function (b) {
   } else if (step === 'setup') {
     body = mgruiCard('⚙️ ' + MZ('Setup & Autowerte', 'Setup & car values'), `<p class="mg-mute">${MZ('Die Qualität deines Setups ergibt sich aus Training, Simulator und Personal.', 'Your setup quality comes from practice, simulator and staff.')}</p>${mgruiBar(w.setupQ || 0, MZ('Setup-Qualität ', 'Setup quality ') + Math.round(w.setupQ || 0) + '%', (w.setupQ || 0) > 70 ? 'ok' : '')}` + (rt.pace != null ? `<div class="mg-kpis">${mgruiKpi(MZ('Pace', 'Pace'), (rt.pace || 0) * 100, 'd', 'w.pace')}${['power', 'aero', 'chassis', 'susp', 'tyres', 'reliab'].filter(k => rt[k] != null).map(k => mgruiKpi(k, rt[k], 'd', 'w.' + k)).join('')}</div>` : '') + ((rt.drv || []).length ? mgruiTable([MZ('Fahrer', 'Driver'), 'Skill', MZ('Effektiv', 'Effective'), MZ('Moral', 'Morale')], rt.drv.map(d => [mgruiH(mgruiDName(mgruiDrvOf(d.did))), mgruiNum(d.skill, 3), mgruiNum(d.eff, 3), mgruiPct(d.morale)])) : ''));
   } else if (step === 'quali') {
-    const qp = w.qualiPlan || {}; MGRUI_S.qp = MGRUI_S.qp || { tyre: qp.tyre || 'S', runs: qp.runs || 2 };
+    const qp = w.qualiPlan || {}; MGRUI_S.qp = MGRUI_S.qp || { tyre: 'S', runs: 2 };
     body = mgruiCard('⏱ ' + MZ('Qualifying-Plan', 'Qualifying plan'), `<p class="mg-mute">${MZ('Weichere Reifen sind schneller, aber der Gummi hält kürzer. Mehr Versuche = bessere Rundenzeit, aber höheres Verschleiß- und Fehlerrisiko.', 'Softer tyres are faster but wear quicker. More runs = better lap but more wear and risk.')}</p>
-      <div class="mg-opts">${[['S', MZ('Weich', 'Soft'), '#ff3b3b'], ['M', MZ('Mittel', 'Medium'), '#ffd60a'], ['H', MZ('Hart', 'Hard'), '#e8e8e8']].map(x => `<button type="button" class="btn${MGRUI_S.qp.tyre === x[0] ? ' pri' : ''}" data-qt="${x[0]}"><b><i class="mg-tyre" style="background:${x[2]}"></i> ${x[1]}</b></button>`).join('')}</div>
+      <div class="mg-opts">${[['S', MZ('Weich', 'Soft'), '#ff3b3b'], ['M', MZ('Mittel', 'Medium'), '#ffd60a']].map(x => `<button type="button" class="btn${MGRUI_S.qp.tyre === x[0] ? ' pri' : ''}" data-qt="${x[0]}"><b><i class="mg-tyre" style="background:${x[2]}"></i> ${x[1]}</b></button>`).join('')}</div>
       <div class="mg-opts">${[1, 2, 3].map(n => `<button type="button" class="btn${MGRUI_S.qp.runs === n ? ' pri' : ''}" data-qr="${n}"><b>${n} ${MZ(n === 1 ? 'Versuch' : 'Versuche', n === 1 ? 'run' : 'runs')}</b></button>`).join('')}</div>
-      <div class="btns"><button class="btn pri" id="wkQp" type="button">✔ ${MZ('Plan festlegen', 'Set plan')}</button></div>` + (w.grid || w.qualiRes ? mgruiGenericView(w.grid || w.qualiRes) : ''));
+      <div class="btns"><button class="btn pri" id="wkQp" type="button">✔ ${MZ('Plan festlegen', 'Set plan')}</button></div>` + (MGRUI_S.qgrid && MGRUI_S.qgrid.round === m.round + '.' + m.season ? mgruiCard('🏁 ' + MZ('Startaufstellung', 'Starting grid'), mgruiTable(['P', MZ('Fahrer', 'Driver'), 'Team', MZ('Rückstand', 'Gap')], MGRUI_S.qgrid.grid.map(g => ({ cls: g.tid === m.me ? 'me' : '', c: [g.pos, mgruiH(g.name), mgruiH(mgruiTName(g.tid)), g.pos === 1 ? 'POLE' : '+' + mgruiNum(g.gap, 3) + ' s'] })))) : ''));
   } else if (step === 'race') {
     body = mgruiCard('🏁 ' + MZ('Rennen', 'Race'), `<p>${MZ('Starte das Rennen im 3D – du fährst selbst, dein Teamkollege wird von der KI gesteuert und über das Funk-Overlay dirigiert. Oder simuliere das Rennen auf Basis der gleichen Werte.', 'Start the race in 3D – you drive yourself, your team-mate is AI-controlled and directed via the live overlay. Or simulate the race using the same values.')}</p>
+      <h4>${MZ('Stallorder', 'Team orders')}</h4><div class="mg-opts">${[['free', '🕊', 'Freies Rennen', 'Free race', 'Beide Fahrer dürfen kämpfen.', 'Both drivers may fight.'], ['fav0', '1️⃣', 'Fahrer 1 bevorzugen', 'Favour driver 1', mgruiDName(mgruiDrvOf((t.drivers || [])[0])), mgruiDName(mgruiDrvOf((t.drivers || [])[0]))], ['fav1', '2️⃣', 'Fahrer 2 bevorzugen', 'Favour driver 2', mgruiDName(mgruiDrvOf((t.drivers || [])[1])), mgruiDName(mgruiDrvOf((t.drivers || [])[1]))], ['hold', '🧊', 'Positionen halten', 'Hold positions', 'Kein Risiko im Teamduell.', 'No risk in the team duel.']].map(o => `<button type="button" class="btn${((w.orders && w.orders.kind) || 'free') === o[0] ? ' pri' : ''}" data-to2="${o[0]}"><b>${o[1]} ${MZ(o[2], o[3])}</b><small>${mgruiH(MZ(o[4], o[5]))}</small></button>`).join('')}</div>
       <div class="btns"><button class="btn pri big" id="wkRace" type="button">🎮 ${MZ('Rennen im 3D starten', 'Start race in 3D')}</button><button class="btn big" id="wkSim" type="button">⚡ ${MZ('Rennen simulieren', 'Simulate race')}</button></div>`);
     nextBtn = '';
   } else {
@@ -15544,9 +15963,10 @@ MGRUI_R.wk = function (b) {
   on('wkFpS', () => { const r = mgruiAct('mgrFP', ['sim'], MZ('Training simuliert.', 'Practice simulated.')); });
   b.querySelectorAll('[data-qt]').forEach(x => x.onclick = () => { MGRUI_S.qp.tyre = x.dataset.qt; mgruiRender(); });
   b.querySelectorAll('[data-qr]').forEach(x => x.onclick = () => { MGRUI_S.qp.runs = +x.dataset.qr; mgruiRender(); });
-  on('wkQp', () => mgruiAct('mgrQualiPlan', [MGRUI_S.qp], MZ('Qualifying-Plan gespeichert.', 'Qualifying plan saved.')));
+  on('wkQp', () => { const r = mgruiCall('mgrQualiPlan', MGRUI_S.qp); if (r && r.ok === false) mgruiToast(r.err, true); else if (r && r.grid) { MGRUI_S.qgrid = { round: m.round + '.' + m.season, grid: r.grid }; const mine = r.grid.filter(g => g.tid === m.me).map(g => mgruiDName(mgruiDrvOf(g.did)) + ' P' + g.pos).join(' · '); mgruiToast('⏱ ' + mine); } mgruiRender(); });
+  b.querySelectorAll('[data-to2]').forEach(x => x.onclick = () => mgruiAct('mgrTeamOrder', [x.dataset.to2], false));
   on('wkRace', () => { const r = mgruiCall('mgrStartRace', {}); if (r === undefined) { mgruiToast(MZ('Noch nicht verfügbar.', 'Not available yet.'), true); return; } if (r && r.ok === false) { mgruiToast(r.err, true); return; } if (!mgruiAfterLaunch()) mgruiRender(); });
-  on('wkSim', () => { const r = mgruiCall('mgrQuickSim'); if (r === undefined) { mgruiToast(MZ('Noch nicht verfügbar.', 'Not available yet.'), true); return; } if (r && r.ok === false) { mgruiToast(r.err, true); return; } MGRUI_S.review = r && typeof r === 'object' ? r : null; MGRUI_S.wkStep = 'review'; mgruiRender(); });
+  on('wkSim', () => { const r = mgruiCall('mgrQuickSim'); if (r === undefined) { mgruiToast(MZ('Noch nicht verfügbar.', 'Not available yet.'), true); return; } if (r && r.ok === false) { mgruiToast(r.err, true); return; } MGRUI_S.review = mgruiHas('mgrRaceReview') ? mgruiCall('mgrRaceReview') : r; MGRUI_S.wkStep = 'review'; mgruiRender(); });
   on('wkAdv', () => { MGRUI_S.wkStep = null; MGRUI_S.review = null; mgruiRender(); });
   on('wkRest', () => mgruiConfirm(MZ('Alle verbleibenden Rennen der Saison automatisch simulieren? Du verpasst dabei alle Entscheidungen.', 'Automatically simulate all remaining races? You miss all decisions in between.'), () => { MGRUI_S.wkStep = null; mgruiAct('mgrSimSeasonRest', [], MZ('Saison simuliert.', 'Season simulated.')); }, MZ('Simulieren', 'Simulate')));
 };
@@ -15600,6 +16020,8 @@ const LP_TXT = {
     st: ['Circuitos', 'Pilotos', 'Equipes', 'Idiomas'], fh: 'O que espera por você',
     f: [['Corridas 3D e câmeras', 'Câmeras de cockpit, TV e perseguição, halo, volante com mãos e física de pilotagem real.'], ['Todos os circuitos, equipes e pilotos', '24 circuitos, 11 equipes, 22 pilotos com valores e personalidades próprios.'], ['Carreira e campeonato', 'Temporada completa, classificação Q1–Q3, sprint, DRS, punições e pit stops.'], ['Clima e estratégia', 'Clima dinâmico, desgaste dos pneus, safety car e um engenheiro no rádio.'], ['Arena e Chaos Racing', 'Dez modos de jogo, rankings, torneios e um modo de kart com itens.'], ['Garagem, loja e editor', 'Pinturas, editor de capacete, loja de raridades, missões, conquistas e recompensas diárias.']], foot: 'Projeto de fãs sem ligação com a Fórmula 1. Todos os valores dos pilotos são fictícios.' }
 };
+const LP_SLOGAN = { de: 'Brumm, Brumm, Autos machen Brumm', en: 'Vroom, vroom – cars go vroom', fr: 'Vroum, vroum, les voitures font vroum', es: 'Brum, brum, los coches hacen brum', it: 'Brum, brum, le macchine fanno brum', nl: 'Brom, brom, auto’s gaan brom', pt: 'Vrum, vrum, os carros fazem vrum', br: 'Vruum, vruum, carro faz vruum' };
+const LP_CAR = `<svg class="lp-car" viewBox="0 0 640 210" aria-hidden="true"><g class="cb"><path d="M40 128 L70 96 L150 92 L205 70 L290 66 L330 84 L470 112 L600 132 L604 146 L60 150 Z" fill="#e10600"/><path d="M205 70 L290 66 L330 84 L250 88 Z" fill="#ff5a4d"/><path d="M250 66 Q285 40 322 66" fill="none" stroke="#1b1d26" stroke-width="7" stroke-linecap="round"/><ellipse cx="275" cy="70" rx="20" ry="11" fill="#f4f6ff"/><rect x="26" y="46" width="54" height="10" rx="3" fill="#1b1d26"/><rect x="40" y="56" width="8" height="60" fill="#1b1d26"/><rect x="548" y="150" width="86" height="10" rx="3" fill="#1b1d26"/><rect x="620" y="132" width="8" height="30" fill="#1b1d26"/><rect x="90" y="146" width="430" height="8" fill="#15161d"/></g><g class="wh"><circle cx="130" cy="150" r="44" fill="#0b0c10"/><circle cx="130" cy="150" r="22" fill="#9aa0ae"/><circle cx="130" cy="150" r="7" fill="#0b0c10"/><circle cx="482" cy="156" r="38" fill="#0b0c10"/><circle cx="482" cy="156" r="19" fill="#9aa0ae"/><circle cx="482" cy="156" r="6" fill="#0b0c10"/></g></svg>`;
 const LP_ICON = ['🏎', '🌍', '🏆', '🌧', '🎮', '🎨'];
 let lpOpen = false, lpDone = null, lpKey = null;
 function lpClose() { const o = document.getElementById('landing'); if (o) o.remove(); lpOpen = false; if (lpKey) { document.removeEventListener('keydown', lpKey, true); lpKey = null; } }
@@ -15612,12 +16034,14 @@ function showLanding(next) {
   const o = document.createElement('div'); o.id = 'landing'; o.className = 'lp'; o.lang = LANG;
   const nums = [typeof TRACKS !== 'undefined' ? TRACKS.length : 24, typeof TEAMS !== 'undefined' ? TEAMS.reduce((a, t) => a + t.drivers.length, 0) : 22, typeof TEAMS !== 'undefined' ? TEAMS.length : 11, typeof LANGS !== 'undefined' ? LANGS.length : 8];
   o.innerHTML = `<div class="lp-bg"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <header class="lp-top"><div class="brand">Grand<i>·</i>Prix</div><button class="lp-lang" type="button" id="lpLang">🌐 ${L.lang}</button></header>
-    <section class="lp-hero"><small>${L.k}</small><h1>${L.t}</h1><p>${L.s}</p>
-      <div class="lp-cta"><button class="btn pri big" id="lpPlay" type="button">▶ ${L.cta}</button><button class="btn" id="lpSkip" type="button">${L.skip}</button></div><em>${L.hint}</em>
+    <header class="lp-top"><div class="brand lp-brand">Formel<i>·</i>Fritten</div><button class="lp-lang" type="button" id="lpLang">🌐 ${L.lang}</button></header>
+    <section class="lp-hero"><div class="lp-copy"><small>${L.k}</small><h1><span>Formel</span> Fritten</h1><p class="lp-slogan">${LP_SLOGAN[LANG] || LP_SLOGAN.en}</p>
+      <button class="lp-play" id="lpPlay" type="button"><b>▶</b> ${L.cta}</button>
+      <div class="lp-sub"><button class="lp-link" id="lpSkip" type="button">${L.skip} »</button><em>${L.hint}</em></div></div>
+      <div class="lp-carwrap">${LP_CAR}</div>
       <div class="lp-stats">${nums.map((n, i) => `<div><b data-n="${n}">0</b><span>${L.st[i]}</span></div>`).join('')}</div></section>
     <section class="lp-feat"><h2>${L.fh}</h2><div class="lp-grid">${L.f.map((f, i) => `<article style="--d:${i * 70}ms"><i>${LP_ICON[i]}</i><h3>${f[0]}</h3><p>${f[1]}</p></article>`).join('')}</div>
-      <div class="lp-cta end"><button class="btn pri big" id="lpPlay2" type="button">▶ ${L.cta}</button></div></section>
+      <div class="lp-cta end"><button class="lp-play sm" id="lpPlay2" type="button"><b>▶</b> ${L.cta}</button></div></section>
     <footer class="lp-foot">${L.foot}</footer>`;
   document.body.appendChild(o);
   o.querySelector('#lpPlay').onclick = o.querySelector('#lpPlay2').onclick = () => lpGo(false);
