@@ -1150,6 +1150,37 @@ body:not(.noanim) #pauseOv .pmnav > *:nth-child(2) { animation-delay: .04s; } bo
   .ch-main { grid-template-columns: 1fr; justify-items: center; } .ch-boardcol { --bs: min(94vw, 62vh); } .ch-side { width: min(94vw, 520px); }
   .ch-moves { max-height: 110px; } .ch-title b { font-size: 24px; } .ch-elo b { font-size: 48px; }
 }
+/* Open World */
+.owov { position: fixed; inset: 0; z-index: 9200; background: #000; overflow: hidden; color: var(--text); user-select: none; }
+.owov canvas#owCv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.ow-hud { position: absolute; inset: 0; pointer-events: none; } .ow-hud.hidden { display: none !important; } .ow-hud button { pointer-events: auto; }
+.ow-tl { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.ow-pill { background: rgba(10,13,18,.72); border: 1px solid #333a47; border-radius: 16px; padding: 4px 12px; font-size: 12px; backdrop-filter: blur(4px); } .ow-pill.gold { color: var(--flag); font-weight: 700; }
+.ow-mini { position: absolute; top: 12px; right: 12px; border-radius: 50%; box-shadow: 0 4px 18px #000a; }
+.ow-wp { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); background: rgba(10,13,18,.75); border: 1px solid #ffd60a66; border-radius: 18px; padding: 4px 14px; display: flex; gap: 10px; align-items: center; font-size: 12px; margin-top: 0; } .ow-wp i { font-style: normal; color: var(--flag); font-size: 18px; display: inline-block; }
+.ow-act { position: absolute; top: 52px; left: 50%; transform: translateX(-50%); background: rgba(10,13,18,.82); border: 1px solid var(--flag); border-radius: 8px; padding: 8px 40px 8px 16px; text-align: center; min-width: 220px; } .ow-act small { color: var(--flag); text-transform: uppercase; letter-spacing: .08em; } .ow-act div { font: 700 20px var(--display); } .ow-act b { font-size: 34px; } .ow-act .btn { position: absolute; right: 6px; top: 6px; padding: 2px 8px; font-size: 11px; }
+.ow-prompt { position: absolute; bottom: 120px; left: 50%; transform: translateX(-50%); background: rgba(10,13,18,.82); border: 1px solid #3a4050; border-radius: 6px; padding: 8px 16px; font-weight: 600; max-width: 90vw; text-align: center; } .ow-prompt kbd, .ow-keys2 kbd { background: var(--flag); color: #151100; border-radius: 3px; padding: 1px 7px; font-weight: 800; margin-right: 6px; }
+.ow-spd { position: absolute; bottom: 18px; right: 18px; background: rgba(10,13,18,.75); border: 1px solid #333a47; border-radius: 10px; padding: 10px 16px; min-width: 190px; text-align: right; } .ow-spd b { font: 800 56px/1 var(--display); color: var(--flag); } .ow-spd small { margin-left: 4px; color: var(--mute); } .ow-spd .bar, .ow-spd .dmg { height: 6px; background: #0007; border-radius: 3px; overflow: hidden; margin-top: 6px; } .ow-spd .bar i { display: block; height: 100%; background: linear-gradient(90deg, #4cd964, var(--flag), #ff3b30); } .ow-spd .dmg i { display: block; height: 100%; background: #ff5a4a; } .ow-spd span { display: block; font-size: 10px; color: var(--mute); margin-top: 4px; }
+.ow-keys { position: absolute; bottom: 18px; left: 18px; display: flex; gap: 6px; } .ow-keys .btn { padding: 6px 10px; font-size: 11px; background: rgba(10,13,18,.72); }
+.ow-toasts { position: absolute; top: 90px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 6px; align-items: center; pointer-events: none; z-index: 5; }
+.ow-toast { background: rgba(10,13,18,.9); border: 1px solid #3a4050; border-radius: 6px; padding: 7px 16px; font-weight: 600; transition: opacity .5s, transform .5s; animation: owIn .25s; } .ow-toast.bad { border-color: #ff5a4a; color: #ffb4aa; } .ow-toast.out { opacity: 0; transform: translateY(-8px); }
+@keyframes owIn { from { opacity: 0; transform: translateY(8px); } }
+.ow-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; transition: opacity .15s; } .ow-flash.on { opacity: .85; }
+.ow-modal { position: absolute; inset: 0; z-index: 10; background: rgba(0,0,0,.62); display: grid; place-items: center; padding: 14px; overflow-y: auto; animation: owIn .2s; }
+.ow-mbox { background: linear-gradient(180deg, #181b23, #12141a); border: 1px solid #3a4050; border-radius: 10px; padding: 20px 24px; width: min(560px, 100%); max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 60px #000c; } .ow-modal.wide .ow-mbox { width: min(620px, 100%); }
+.ow-mbox h3 { margin: 0 0 10px; font: 800 26px var(--display); text-transform: uppercase; letter-spacing: .04em; } .ow-mbox h4 { margin: 14px 0 6px; color: var(--mute); text-transform: uppercase; font-size: 11px; } .ow-mbox .mute { color: var(--mute); } .ow-mbox .small { font-size: 11px; }
+.ow-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 14px; } .ow-menu { display: grid; gap: 8px; } .ow-menu .btn { text-align: left; }
+.ow-list { display: grid; gap: 6px; } .ow-row { display: grid; grid-template-columns: 38px 1fr auto auto; gap: 10px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; } .ow-row > div:first-child:not(:only-child) { grid-column: auto; } .ow-row.on { border-color: var(--flag); } .ow-row.off { opacity: .55; } .ow-row i { font-style: normal; font-size: 24px; text-align: center; } .ow-row b { display: block; } .ow-row small { color: var(--mute); display: block; font-size: 11px; } .ow-row em { color: var(--flag); font-style: normal; }
+.ow-row:not(:has(i)) { grid-template-columns: 1fr auto; } .btn.gold { background: #3a2f0a; border-color: var(--flag); color: var(--flag); }
+.ow-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 10px 0; } .ow-stats > div { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px; text-align: center; } .ow-stats small { display: block; color: var(--mute); font-size: 10px; text-transform: uppercase; } .ow-stats b { font: 800 26px var(--display); color: var(--flag); }
+.ow-goal { display: grid; grid-template-columns: 1fr 120px 60px; gap: 8px; align-items: center; margin: 6px 0; } .ow-goal .bar { height: 8px; background: #0007; border-radius: 4px; overflow: hidden; } .ow-goal .bar i { display: block; height: 100%; background: var(--flag); } .ow-goal em { color: var(--mute); font-style: normal; text-align: right; }
+.ow-dlg b { font: 800 24px var(--display); display: block; } .ow-dlg small { color: var(--flag); text-transform: uppercase; } .ow-dlg p { font-size: 15px; font-style: italic; margin: 14px 0; line-height: 1.5; }
+.ow-sw { display: flex; gap: 8px; flex-wrap: wrap; } .ow-sw .sw { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fff6; cursor: pointer; }
+.ow-map { width: 100%; max-width: 560px; aspect-ratio: 1; border-radius: 8px; border: 1px solid #3a4050; cursor: crosshair; display: block; margin: 0 auto; } .ow-mapinfo { text-align: center; margin-top: 8px; }
+.ow-set { display: grid; gap: 10px; } .ow-set label { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; } .ow-set label em { color: var(--flag); font-style: normal; margin-left: 6px; } .ow-set input[type=range] { grid-column: 1 / -1; width: 100%; } .ow-set select { background: var(--panel2); color: var(--text); border: 1px solid #3a4050; border-radius: 4px; padding: 6px; }
+.ow-keys2 { width: 100%; border-collapse: collapse; } .ow-keys2 td { padding: 5px 4px; border-bottom: 1px solid var(--line); vertical-align: top; } .ow-keys2 td:first-child { white-space: nowrap; }
+.ow-pad { position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between; padding: 0 14px 90px; pointer-events: none; z-index: 4; } .ow-pad button { pointer-events: auto; width: 54px; height: 54px; border-radius: 50%; background: rgba(10,13,18,.6); border: 1px solid #fff4; color: #fff; font-size: 18px; margin: 3px; } .ow-dpad { display: grid; grid-template-columns: repeat(3, 58px); grid-template-areas: ". w ." "a s d"; } .ow-dpad button:nth-child(1) { grid-area: w; } .ow-dpad button:nth-child(2) { grid-area: a; } .ow-dpad button:nth-child(3) { grid-area: s; } .ow-dpad button:nth-child(4) { grid-area: d; } .ow-abtn { display: grid; grid-template-columns: repeat(2, 58px); align-self: end; }
+@media (max-width: 700px) { .ow-spd { bottom: 150px; right: 10px; min-width: 140px; } .ow-spd b { font-size: 40px; } .ow-keys { bottom: auto; top: 112px; left: 12px; } .ow-prompt { bottom: 235px; } .ow-row { grid-template-columns: 30px 1fr auto auto; } }
 </style>
 </head>
 <body>
@@ -16540,6 +16571,1100 @@ function chFinish(r) {
     I18N.de.eco_chess = 'Schach'; I18N.en.eco_chess = 'Chess';
     if (typeof MODE_LIST !== 'undefined' && MODE_LIST.indexOf('chess') < 0) { MODE_LIST.splice(Math.max(0, MODE_LIST.indexOf('tut')), 0, 'chess'); MODE_ICON.chess = '♞'; MODE_HANDLERS.chess = () => openChess(); }
   } catch (e) { /* Registrierung später */ }
+})();
+// ---- OPEN WORLD · Teil 1: Gelände, Straßen, Chunk-Streaming, Stadt, Wälder, Berge, Küste ------------------------------------
+// Eigenständiges Modul (eigener Renderer/Szene) – ersetzt keine bestehenden Systeme. Alle Maße in Metern. Alle Namen mit Präfix ow/OW.
+const OW = { CH: 160, FLAT: 4, SEA: 0, geoPool: [[], []], chunks: new Map(), queue: [], poiLive: new Map(), colliders: [], circles: [], inter: [], npcs: [], levels: [], tick: [], R: null, S: null, cfg: null, mats: null, season: 0, wet: 0 };
+function owHash(ix, iz, s) { let h = (Math.imul(ix, 374761393) + Math.imul(iz, 668265263) + Math.imul(s | 0, 1442695041)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; }
+function owSn(x, z, s) { const ix = Math.floor(x), iz = Math.floor(z), fx = x - ix, fz = z - iz, u = fx * fx * (3 - 2 * fx), v = fz * fz * (3 - 2 * fz); const a = owHash(ix, iz, s), b = owHash(ix + 1, iz, s), c = owHash(ix, iz + 1, s), d = owHash(ix + 1, iz + 1, s); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; }
+function owRng(seed) { let a = seed | 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const owSm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const owLerp = (a, b, t) => a + (b - a) * t;
+const owName = (de, en) => ({ de, en });
+const owT = n => (n && (n[LANG] || (LANG === 'de' ? n.de : n.en) || n.en || n.de)) || '';
+
+// ---- Orte (POIs) ---------------------------------------------------------------------------------------------------------
+// area:true -> flaches Gelände (y = 4), Straßen enden an der Kante
+OW.POIS = [
+  { id: 'plaza', x: 50, z: 50, r: 55, ic: '🏙️', n: owName('Stadtplatz', 'City Square'), kind: 'city' },
+  { id: 'hotel', x: -250, z: 250, r: 60, ic: '🏨', n: owName('Grand Hotel', 'Grand Hotel'), kind: 'city' },
+  { id: 'parking', x: 250, z: 250, r: 55, ic: '🅿️', n: owName('Parkhaus-Platz', 'Parking Lot'), kind: 'city' },
+  { id: 'shop', x: 350, z: -250, r: 55, ic: '🔧', n: owName('Werkstatt & Tuning', 'Workshop & Tuning'), kind: 'city' },
+  { id: 'hq', x: -1000, z: 600, r: 130, ic: '🏢', n: owName('Team-Zentrale', 'Team HQ'), area: true },
+  { id: 'fact', x: -1000, z: -600, r: 130, ic: '🏭', n: owName('Teamfabriken', 'Team Factories'), area: true },
+  { id: 'paddock', x: 1800, z: 0, r: 440, ic: '🏁', n: owName('F1-Paddock & Rennstrecke', 'F1 Paddock & Circuit'), area: true },
+  { id: 'airport', x: 0, z: 2700, r: 420, ic: '✈️', n: owName('Flughafen', 'Airport'), area: true },
+  { id: 'gas1', x: 440, z: 1180, r: 40, ic: '⛽', n: owName('Tankstelle Süd', 'Gas Station South'), kind: 'gas' },
+  { id: 'gas2', x: 1190, z: 440, r: 40, ic: '⛽', n: owName('Tankstelle Ost', 'Gas Station East'), kind: 'gas' },
+  { id: 'gas3', x: -440, z: -1190, r: 40, ic: '⛽', n: owName('Tankstelle Berg', 'Gas Station Mountain'), kind: 'gas' },
+  { id: 'light', x: -1830, z: 120, r: 40, ic: '🗼', n: owName('Leuchtturm', 'Lighthouse'), kind: 'light' },
+  { id: 'peak', x: 120, z: -1850, r: 30, ic: '🏔️', n: owName('Aussichtspunkt Gipfel', 'Summit Viewpoint'), kind: 'peak' }
+];
+OW.POIS.forEach(p => { p.r2 = p.r * p.r; });
+const owPoi = id => OW.POIS.find(p => p.id === id);
+function owAreaAt(x, z, pad) { for (const p of OW.POIS) { if (!p.area) continue; const dx = x - p.x, dz = z - p.z, rr = p.r + (pad || 0); if (dx * dx + dz * dz < rr * rr) return p; } return null; }
+
+// ---- Höhenfunktion ---------------------------------------------------------------------------------------------------------
+function owFlat(x, z) { let f = 1 - owSm(560, 760, Math.hypot(x, z)); for (const p of OW.POIS) { if (!p.area) continue; const d = Math.hypot(x - p.x, z - p.z); f = Math.max(f, 1 - owSm(p.r, p.r + 150, d)); } return f; }
+function owBase(x, z, F) { if (F === undefined) F = owFlat(x, z); let b = (owSn(x / 900, z / 900, 1) - 0.5) * 40 + (owSn(x / 260, z / 260, 2) - 0.5) * 10; b -= owSm(-1500, -1900, -x) * 44; return owLerp(b, OW.FLAT, F); }
+function owMtn(x, z) { return Math.max(owSm(-1300, -2100, -z), owSm(0.62, 0.82, owSn(x / 1500 + 30, z / 1500, 5)) * 0.9); }
+function owRoadEdge(x, z) { // <0 = auf der Straße
+  const m = 400, rx = ((x % m) + m) % m, rz = ((z % m) + m) % m; let e = Math.min(Math.min(rx, m - rx), Math.min(rz, m - rz)) - 7;
+  if (Math.abs(x) < 500 && Math.abs(z) < 500) { const q = 100, qx = ((x % q) + q) % q, qz = ((z % q) + q) % q; e = Math.min(e, Math.min(Math.min(qx, q - qx), Math.min(qz, q - qz)) - 4.5); }
+  return owAreaAt(x, z, 4) ? 99 : e;
+}
+function owH(x, z) {
+  const F = owFlat(x, z), b = owBase(x, z, F), m = owMtn(x, z); let t = b;
+  if (m > 0.01 && F < 0.99) { const r = 1 - Math.abs(2 * owSn(x / 330, z / 330, 6) - 1); t += (r * r * 150 + owSn(x / 70, z / 70, 7) * 14 + owSn(x / 25, z / 25, 8) * 3) * m * (1 - F); }
+  else if (F < 0.99) t += (owSn(x / 40, z / 40, 9) - 0.5) * 3 * (1 - F);
+  const e = owRoadEdge(x, z); if (e < 9) { const roadH = Math.max(b, 1.6), w = 1 - owSm(0, 9, e); t = owLerp(t, roadH, w); }
+  return t;
+}
+// Boden unter dem Spieler: Etagen (fl 1) berücksichtigen
+function owGround(x, z, fl) { if (fl === 1) { for (const L of OW.levels) if (x > L.x0 && x < L.x1 && z > L.z0 && z < L.z1) return L.y; } return owH(x, z); }
+function owLevelAt(x, z) { for (const L of OW.levels) if (x > L.x0 && x < L.x1 && z > L.z0 && z < L.z1) return L; return null; }
+
+// ---- Materialien (prozedural, bei Bedarf erzeugt = „Texture Streaming light“) ---------------------------------------------------
+function owCanvas(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; }
+function owMats() {
+  if (OW.mats) return OW.mats; const M = {};
+  M.terrain = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, metalness: 0 });
+  const asph = owCanvas(128, 256, (g, w, h) => { g.fillStyle = '#34363b'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { const v = 40 + Math.random() * 40 | 0; g.fillStyle = `rgba(${v},${v},${v + 4},.5)`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } g.fillStyle = '#e8e8e8'; g.fillRect(4, 0, 3, h); g.fillRect(w - 7, 0, 3, h); g.fillStyle = '#f2c230'; g.fillRect(w / 2 - 2, 0, 4, h * 0.5); });
+  M.road = new THREE.MeshStandardMaterial({ map: asph, roughness: 0.88, metalness: 0.02, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  M.trackAsph = new THREE.MeshStandardMaterial({ map: owCanvas(64, 64, (g, w, h) => { g.fillStyle = '#2c2d31'; g.fillRect(0, 0, w, h); for (let i = 0; i < 500; i++) { const v = 34 + Math.random() * 30 | 0; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } }), roughness: 0.82, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  M.kerb = new THREE.MeshStandardMaterial({ map: owCanvas(16, 64, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#f4f4f4' : '#d6221a'; g.fillRect(0, i * 8, w, 8); } }), roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
+  M.road.map.repeat.set(1, 1); M.trackAsph.map.repeat.set(1, 1);
+  // Gebäude: 6 Wandfarben, Fenster tagsüber dunkel-spiegelnd, nachts leuchtend
+  const wallCols = ['#9aa3ad', '#b9aa94', '#7e8794', '#c9ccd2', '#8c6f5f', '#6d7d8c'];
+  M.bld = wallCols.map((col, k) => {
+    const rnd = owRng(900 + k), lit = [];
+    for (let i = 0; i < 4; i++) lit.push(rnd() > 0.35);
+    const map = owCanvas(128, 128, (g, w, h) => { g.fillStyle = col; g.fillRect(0, 0, w, h); for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) { g.fillStyle = '#1c2733'; g.fillRect(a * 64 + 12, b * 64 + 12, 40, 36); g.fillStyle = 'rgba(160,200,235,.35)'; g.fillRect(a * 64 + 12, b * 64 + 12, 40, 12); } });
+    const em = owCanvas(128, 128, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) if (lit[a * 2 + b]) { g.fillStyle = '#ffe2a8'; g.fillRect(a * 64 + 12, b * 64 + 12, 40, 36); } });
+    return new THREE.MeshStandardMaterial({ map, emissiveMap: em, emissive: new THREE.Color(0xffffff), emissiveIntensity: 0, roughness: 0.55, metalness: 0.15 });
+  });
+  M.glass = new THREE.MeshStandardMaterial({ color: 0x223a52, roughness: 0.08, metalness: 0.7, transparent: true, opacity: 0.78 });
+  M.trunk = new THREE.MeshStandardMaterial({ color: 0x4a3322, roughness: 1 });
+  M.crown = new THREE.MeshStandardMaterial({ color: 0x2f6b34, roughness: 0.95 });
+  M.crown2 = new THREE.MeshStandardMaterial({ color: 0x3f7f3a, roughness: 0.95 });
+  M.rock = new THREE.MeshStandardMaterial({ color: 0x777a80, roughness: 1, flatShading: true });
+  M.pole = new THREE.MeshStandardMaterial({ color: 0x40444c, roughness: 0.5, metalness: 0.6 });
+  M.lamp = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: new THREE.Color(0xffe6b0), emissiveIntensity: 0, roughness: 0.3 });
+  M.water = new THREE.MeshStandardMaterial({ color: 0x1d5f86, roughness: 0.12, metalness: 0.55, transparent: true, opacity: 0.86 });
+  M.coin = new THREE.MeshStandardMaterial({ color: 0xffc928, emissive: new THREE.Color(0xaa7a00), emissiveIntensity: 0.7, roughness: 0.25, metalness: 0.8 });
+  M.concrete = new THREE.MeshStandardMaterial({ color: 0xb8bcc4, roughness: 0.85 });
+  M.dark = new THREE.MeshStandardMaterial({ color: 0x1a1c21, roughness: 0.5, metalness: 0.3 });
+  M.white = new THREE.MeshStandardMaterial({ color: 0xf1f3f6, roughness: 0.5 });
+  M.floor = new THREE.MeshStandardMaterial({ color: 0x2b2e35, roughness: 0.28, metalness: 0.25 });
+  M.floor2 = new THREE.MeshStandardMaterial({ color: 0x8c9099, roughness: 0.6 });
+  M.carpet = new THREE.MeshStandardMaterial({ color: 0x3a4658, roughness: 0.95 });
+  M.wood = new THREE.MeshStandardMaterial({ color: 0x7a5232, roughness: 0.7 });
+  M.screen = new THREE.MeshStandardMaterial({ color: 0x0b1620, emissive: new THREE.Color(0x2aa7ff), emissiveIntensity: 0.9, roughness: 0.2 });
+  M.colors = new Map();
+  M.col = (hex, o) => { const k = hex + (o ? JSON.stringify(o) : ''); let m = M.colors.get(k); if (!m) { m = new THREE.MeshStandardMaterial(Object.assign({ color: new THREE.Color(hex), roughness: 0.6, metalness: 0.1 }, o || {})); M.colors.set(k, m); } return m; };
+  return (OW.mats = M);
+}
+// ---- Hilfs-Bauteile -------------------------------------------------------------------------------------------------------
+function owUV(geo, w, h, d) { const uv = geo.attributes.uv, nr = geo.attributes.normal; for (let i = 0; i < uv.count; i++) { const nx = Math.abs(nr.getX(i)), ny = Math.abs(nr.getY(i)); let su, sv; if (ny > 0.5) { su = sv = 0; } else if (nx > 0.5) { su = d / 8; sv = h / 7; } else { su = w / 8; sv = h / 7; } uv.setXY(i, uv.getX(i) * su, uv.getY(i) * sv); } uv.needsUpdate = true; return geo; }
+function owMesh(geo, mat, x, y, z, parent, shadow) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); if (shadow !== false) { m.castShadow = true; m.receiveShadow = true; } if (parent) parent.add(m); return m; }
+function owBox(g, w, h, d, x, y, z, mat, solid, fl, tag) { const m = owMesh(new THREE.BoxGeometry(w, h, d), mat, x, y, z, g); if (solid) { const ox = g.userData.ox || 0, oz = g.userData.oz || 0, c = { x0: x - w / 2 + ox, x1: x + w / 2 + ox, z0: z - d / 2 + oz, z1: z + d / 2 + oz, y0: y - h / 2, y1: y + h / 2, f: fl === undefined ? 0 : fl, off: false, tag }; OW.colliders.push(c); (g.userData.cols = g.userData.cols || []).push(c); m.userData.col = c; } return m; }
+function owCyl(g, rt, rb, h, x, y, z, mat, seg) { return owMesh(new THREE.CylinderGeometry(rt, rb, h, seg || 12), mat, x, y, z, g); }
+function owBuildingBox(g, w, h, d, x, y0, z, mi, fl) { const M = owMats(), m = owMesh(owUV(new THREE.BoxGeometry(w, h, d), w, h, d), M.bld[mi % 6], x, y0 + h / 2, z, g); const ox = g.userData.ox || 0, oz = g.userData.oz || 0, c = { x0: x - w / 2 + ox, x1: x + w / 2 + ox, z0: z - d / 2 + oz, z1: z + d / 2 + oz, y0, y1: y0 + h, f: fl || 0, off: false }; OW.colliders.push(c); (g.userData.cols = g.userData.cols || []).push(c); return m; }
+function owLabelTex(txt, w, h, bg, fg, font) { return owCanvas(w, h, (g, W, H) => { g.fillStyle = bg; g.fillRect(0, 0, W, H); g.fillStyle = fg; g.font = font || ('800 ' + (H * 0.62 | 0) + 'px sans-serif'); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, W / 2, H / 2 + 2); }); }
+function owSign(g, txt, w, h, x, y, z, ry, bg, fg) { const t = owLabelTex(txt, 256, Math.round(256 * h / w), bg || '#111', fg || '#fff'); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t })); m.position.set(x, y, z); m.rotation.y = ry || 0; g.add(m); return m; }
+function owInter(o) { OW.inter.push(o); if (OW.curOwner) OW.curOwner.list.push(o); return o; }
+function owFreeGroup(g) { g.traverse(o => { if (o.isMesh && o.userData && !o.userData.shared) { if (o.geometry && !o.userData.keepGeo) o.geometry.dispose(); } }); }
+
+// ---- Chunks ---------------------------------------------------------------------------------------------------------------
+function owGeoGet(lod) { const pool = OW.geoPool[lod]; if (pool.length) return pool.pop(); const segs = lod === 0 ? 24 : 12, n = segs + 1, g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * n * 3), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(n * n * 3), 3)); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * n * 3), 3)); const idx = []; for (let j = 0; j < segs; j++) for (let i = 0; i < segs; i++) { const a = j * n + i, b = a + 1, c = a + n, d = c + 1; idx.push(a, c, b, b, c, d); } g.setIndex(idx); g.userData.segs = segs; return g; }
+function owTerrainColor(x, z, h, F, out) {
+  const nz = owSn(x / 18, z / 18, 11), nn = 0.9 + nz * 0.2, m = owMtn(x, z); let r, g, b;
+  if (F > 0.55 && !owAreaAt(x, z, 0) || F > 0.9) { const c = 0.17 + nz * 0.05; r = c; g = c; b = c + 0.015; }
+  else if (h < 0.5) { r = 0.78; g = 0.72; b = 0.52; if (h < -1) { r *= 0.6; g *= 0.7; b *= 0.75; } }
+  else if (h > 95 && m > 0.3) { r = g = b = 0.93; }
+  else if (h > 55 && m > 0.2) { const t = owSm(55, 95, h); r = owLerp(0.42, 0.9, t); g = owLerp(0.42, 0.9, t); b = owLerp(0.44, 0.92, t); }
+  else if (m > 0.25 && owSn(x / 60, z / 60, 12) > 0.55) { r = 0.4; g = 0.38; b = 0.36; }
+  else { const t = owSn(x / 120, z / 120, 13); r = owLerp(0.3, 0.5, t); g = owLerp(0.5, 0.66, t); b = owLerp(0.22, 0.3, t); }
+  out[0] = r * nn; out[1] = g * nn; out[2] = b * nn;
+}
+function owFillTerrain(ch, lod) {
+  const geo = ch.mesh.geometry, segs = geo.userData.segs, n = segs + 1, step = OW.CH / segs, P = geo.attributes.position.array, C = geo.attributes.color.array, col = [0, 0, 0], x0 = ch.cx * OW.CH, z0 = ch.cz * OW.CH;
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const wx = x0 + i * step, wz = z0 + j * step, h = owH(wx, wz), k = (j * n + i) * 3; P[k] = i * step; P[k + 1] = h; P[k + 2] = j * step; owTerrainColor(wx, wz, h, owFlat(wx, wz), col); C[k] = col[0]; C[k + 1] = col[1]; C[k + 2] = col[2]; }
+  geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true; geo.computeVertexNormals(); geo.computeBoundingSphere(); geo.computeBoundingBox();
+}
+function owRoadStrips(ch, M) {
+  const x0 = ch.cx * OW.CH, z0 = ch.cz * OW.CH, lines = []; const x1 = x0 + OW.CH, z1 = z0 + OW.CH;
+  const add = (step, hw, xs, ys) => { for (let a = Math.ceil((x0 - hw) / step); a <= Math.floor((x1 + hw) / step); a++) lines.push({ ax: 0, c: a * step, hw, off: ys }); for (let a = Math.ceil((z0 - hw) / step); a <= Math.floor((z1 + hw) / step); a++) lines.push({ ax: 1, c: a * step, hw, off: xs }); };
+  add(400, 7, 0.085, 0.07);
+  if (Math.abs(x0 + 80) < 520 && Math.abs(z0 + 80) < 520) { const minor = []; for (let a = Math.ceil((x0 - 5) / 100); a <= Math.floor((x1 + 5) / 100); a++) if (a % 4 !== 0 && Math.abs(a * 100) < 500) lines.push({ ax: 0, c: a * 100, hw: 4.5, off: 0.075 }); for (let a = Math.ceil((z0 - 5) / 100); a <= Math.floor((z1 + 5) / 100); a++) if (a % 4 !== 0 && Math.abs(a * 100) < 500) lines.push({ ax: 1, c: a * 100, hw: 4.5, off: 0.08 }); }
+  if (!lines.length) return null;
+  const pos = [], uv = [], idx = []; let vi = 0;
+  for (const L of lines) {
+    const a0 = L.ax === 0 ? z0 : x0, a1 = a0 + OW.CH, seg = 10; let prev = false;
+    for (let a = a0; a <= a1 + 0.01; a += seg) {
+      const cx = L.ax === 0 ? L.c : a, cz = L.ax === 0 ? a : L.c; if (owAreaAt(cx, cz, 2)) { prev = false; continue; }
+      const nx = L.ax === 0 ? 1 : 0, nz = L.ax === 0 ? 0 : 1, ax = cx - nx * L.hw, az = cz - nz * L.hw, bx = cx + nx * L.hw, bz = cz + nz * L.hw, y = Math.max(owBase(cx, cz), 1.6) + L.off;
+      pos.push(ax - x0, y, az - z0, bx - x0, y, bz - z0); uv.push(0, a / 8, 1, a / 8); if (prev) { idx.push(vi - 2, vi - 1, vi, vi - 1, vi + 1, vi); } vi += 2; prev = true;
+    }
+  }
+  if (!idx.length) return null;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, M.road); m.position.set(x0, 0, z0); m.receiveShadow = true; return m;
+}
+function owMergeBuildings(list, mat) { // list of BoxGeometry in Welt-Chunk-Koordinaten
+  if (!list.length) return null; return new THREE.Mesh(mergeGeoms(list), mat);
+}
+const OW_RESERVED = new Set(['0,0', '-3,2', '2,2', '2,-3']);
+function owBuildCity(ch, g, rnd, M, lodNear) {
+  const x0 = ch.cx * OW.CH, z0 = ch.cz * OW.CH, byMat = [[], [], [], [], [], []], cols = [];
+  for (let bx = Math.floor((x0 - 50) / 100); bx <= Math.floor((x0 + OW.CH) / 100); bx++) for (let bz = Math.floor((z0 - 50) / 100); bz <= Math.floor((z0 + OW.CH) / 100); bz++) {
+    const cx = bx * 100 + 50, cz = bz * 100 + 50; if (cx < x0 || cx >= x0 + OW.CH || cz < z0 || cz >= z0 + OW.CH) continue; if (Math.abs(cx) > 450 || Math.abs(cz) > 450 || OW_RESERVED.has(bx + ',' + bz)) continue;
+    const r = Math.hypot(cx, cz), br = owRng(bx * 7919 + bz * 104729 + 3), lots = 1 + (br() * 3 | 0), cells = lots === 1 ? [[0, 0, 76, 76]] : lots === 2 ? [[-19, 0, 36, 76], [19, 0, 36, 76]] : [[-19, -19, 36, 36], [19, -19, 36, 36], [0, 19, 76, 36]];
+    for (const c of cells) {
+      const w = c[2] - 4, d = c[3] - 4, hmax = 14 + 95 * Math.pow(Math.max(0, 1 - r / 560), 1.8) * (0.4 + br() * 0.8), h = Math.round(Math.max(10, hmax / 3.5) * 3.5), mi = br() * 6 | 0, X = cx + c[0], Z = cz + c[1], y0 = owH(X, Z);
+      const geo = owUV(new THREE.BoxGeometry(w, h, d), w, h, d); geo.translate(X - x0, y0 + h / 2 - 0.3, Z - z0); byMat[mi].push(geo);
+      cols.push({ x0: X - w / 2, x1: X + w / 2, z0: Z - d / 2, z1: Z + d / 2, y0: y0, y1: y0 + h, f: 0, off: false });
+      if (h > 40 && br() > 0.5) { const ant = new THREE.BoxGeometry(1, 12, 1); ant.translate(X - x0, y0 + h + 6, Z - z0); byMat[4].push(ant); }
+    }
+  }
+  byMat.forEach((list, i) => { if (list.length) { const m = owMergeBuildings(list, M.bld[i]); m.position.set(x0, 0, z0); m.castShadow = true; m.receiveShadow = true; g.add(m); } });
+  ch.cols = cols; cols.forEach(c => OW.colliders.push(c));
+  // Straßenlaternen (instanziert)
+  const poles = [], step = 50; for (let a = Math.ceil((x0) / 100); a <= Math.floor((x0 + OW.CH) / 100); a++) for (let t = z0; t < z0 + OW.CH; t += step) if (Math.abs(a * 100) <= 500 && Math.abs(t) <= 500 && !owAreaAt(a * 100, t, 0)) poles.push([a * 100 + 6.5, t + 12]);
+  for (let a = Math.ceil((z0) / 100); a <= Math.floor((z0 + OW.CH) / 100); a++) for (let t = x0; t < x0 + OW.CH; t += step) if (Math.abs(a * 100) <= 500 && Math.abs(t) <= 500 && !owAreaAt(t, a * 100, 0)) poles.push([t + 12, a * 100 - 6.5]);
+  if (poles.length) { const pm = new THREE.InstancedMesh(OW.poleGeo || (OW.poleGeo = new THREE.CylinderGeometry(0.12, 0.16, 8, 6)), M.pole, poles.length), lm = new THREE.InstancedMesh(OW.lampGeo || (OW.lampGeo = new THREE.SphereGeometry(0.5, 8, 6)), M.lamp, poles.length), mt = new THREE.Matrix4(); poles.forEach((p, i) => { const y = Math.max(owBase(p[0], p[1]), 1.6); mt.makeTranslation(p[0], y + 4, p[1]); pm.setMatrixAt(i, mt); mt.makeTranslation(p[0], y + 8.2, p[1]); lm.setMatrixAt(i, mt); }); pm.frustumCulled = lm.frustumCulled = false; g.add(pm); g.add(lm); }
+}
+function owBuildNature(ch, g, rnd, M, quality) {
+  const x0 = ch.cx * OW.CH, z0 = ch.cz * OW.CH, cx = x0 + OW.CH / 2, cz = z0 + OW.CH / 2, F = owFlat(cx, cz), m = owMtn(cx, cz), forest = owSn(cx / 420 + 11, cz / 420, 3);
+  if (F > 0.5) return;
+  const want = Math.round((forest > 0.5 ? 70 : forest > 0.4 ? 22 : 5) * (m > 0.5 ? 0.6 : 1) * quality), tr = [];
+  for (let i = 0; i < want; i++) { const x = x0 + rnd() * OW.CH, z = z0 + rnd() * OW.CH, h = owH(x, z); if (h < 2 || h > 70 || owRoadEdge(x, z) < 9 || owFlat(x, z) > 0.4 || owAreaAt(x, z, 30)) continue; tr.push([x, z, h, 0.8 + rnd() * 0.9, rnd() * 6.28]); }
+  if (tr.length) {
+    OW.trunkGeo = OW.trunkGeo || new THREE.CylinderGeometry(0.25, 0.4, 3, 6).translate(0, 1.5, 0); OW.crownGeo = OW.crownGeo || mergeGeoms([new THREE.ConeGeometry(2.6, 5, 7).translate(0, 5, 0), new THREE.ConeGeometry(1.9, 4, 7).translate(0, 8, 0)]);
+    const tm = new THREE.InstancedMesh(OW.trunkGeo, M.trunk, tr.length), cm = new THREE.InstancedMesh(OW.crownGeo, m > 0.4 ? M.crown : M.crown2, tr.length), mt = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
+    tr.forEach((t, i) => { q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), t[4]); s.set(t[3], t[3], t[3]); p.set(t[0], t[2], t[1]); mt.compose(p, q, s); tm.setMatrixAt(i, mt); cm.setMatrixAt(i, mt); (ch.circ = ch.circ || []).push({ x: t[0], z: t[1], r: 0.5 * t[3] }); });
+    tm.castShadow = cm.castShadow = true; g.add(tm); g.add(cm); ch.trees = [tm, cm]; (ch.circ || []).forEach(c => OW.circles.push(c));
+  }
+  if (m > 0.3) { const nr = Math.round(10 * quality), rk = []; for (let i = 0; i < nr; i++) { const x = x0 + rnd() * OW.CH, z = z0 + rnd() * OW.CH; if (owRoadEdge(x, z) < 12) continue; rk.push([x, owH(x, z), z, 1 + rnd() * 3.5]); } if (rk.length) { OW.rockGeo = OW.rockGeo || new THREE.IcosahedronGeometry(1, 0); const im = new THREE.InstancedMesh(OW.rockGeo, M.rock, rk.length), mt = new THREE.Matrix4(); rk.forEach((r, i) => { mt.makeScale(r[3], r[3] * 0.7, r[3]); mt.setPosition(r[0], r[1] + r[3] * 0.2, r[2]); im.setMatrixAt(i, mt); }); im.castShadow = true; g.add(im); } }
+  // vereinzelte Häuser im Umland
+  if (F < 0.2 && m < 0.3 && forest < 0.5 && rnd() < 0.35) { const x = x0 + 30 + rnd() * 100, z = z0 + 30 + rnd() * 100, h = owH(x, z); if (h > 2 && owRoadEdge(x, z) > 25 && !owAreaAt(x, z, 20)) { const w = 9 + rnd() * 6, d = 8 + rnd() * 5, hh = 6, hg = new THREE.Group(); hg.position.set(x, h, z); owMesh(new THREE.BoxGeometry(w, hh, d), M.col('#d8cfc0'), 0, hh / 2, 0, hg); const roof = owMesh(new THREE.ConeGeometry(Math.max(w, d) * 0.78, 3.2, 4), M.col('#8a3b2b'), 0, hh + 1.6, 0, hg); roof.rotation.y = Math.PI / 4; g.add(hg); const c = { x0: x - w / 2, x1: x + w / 2, z0: z - d / 2, z1: z + d / 2, y0: h, y1: h + hh, f: 0, off: false }; OW.colliders.push(c); (ch.cols = ch.cols || []).push(c); } }
+}
+function owBuildCoins(ch, g, M) {
+  const x0 = ch.cx * OW.CH, z0 = ch.cz * OW.CH, r = owRng(ch.cx * 31337 + ch.cz * 7777 + 5); if (r() > 0.55) return;
+  let x, z; if (r() < 0.5) { const xl = Math.round((x0 + 80) / 400) * 400; x = xl + (r() < 0.5 ? -3 : 3); z = z0 + 10 + r() * 140; if (xl < x0 - 7 || xl > x0 + OW.CH + 7) return; } else { const zl = Math.round((z0 + 80) / 400) * 400; z = zl + (r() < 0.5 ? -3 : 3); x = x0 + 10 + r() * 140; if (zl < z0 - 7 || zl > z0 + OW.CH + 7) return; }
+  if (owAreaAt(x, z, 10)) return; const id = ch.cx + ',' + ch.cz; if (OW.save && OW.save.col && OW.save.col[id]) return;
+  const m = new THREE.Mesh(OW.coinGeo || (OW.coinGeo = new THREE.TorusGeometry(1.2, 0.35, 8, 18)), M.coin); m.position.set(x, owH(x, z) + 1.6, z); g.add(m); ch.coin = { id, mesh: m, x, z };
+}
+function owChunkLod(ring) { return ring <= 1 ? 0 : 1; }
+function owMakeChunk(cx, cz) {
+  const M = owMats(), key = cx + ',' + cz, g = new THREE.Group(), ch = { cx, cz, key, g, lod: -1, ring: 99 }; g.position.set(0, 0, 0);
+  const lod = owChunkLod(ch.ring = Math.max(Math.abs(cx - OW.pcx), Math.abs(cz - OW.pcz))); ch.lod = lod;
+  ch.mesh = new THREE.Mesh(owGeoGet(lod), M.terrain); ch.mesh.position.set(cx * OW.CH, 0, cz * OW.CH); ch.mesh.receiveShadow = true; g.add(ch.mesh); owFillTerrain(ch, lod);
+  const rd = owRoadStrips(ch, M); if (rd) { g.add(rd); ch.road = rd; }
+  const rnd = owRng(cx * 92821 + cz * 68917 + 17), cmx = cx * OW.CH + 80, cmz = cz * OW.CH + 80;
+  ch.detail = new THREE.Group(); g.add(ch.detail);
+  if (Math.abs(cmx) < 560 && Math.abs(cmz) < 560) owBuildCity(ch, ch.detail, rnd, M, true); else owBuildNature(ch, ch.detail, rnd, M, OW.cfg.tree);
+  owBuildCoins(ch, ch.detail, M);
+  ch.detail.visible = ch.ring <= OW.cfg.detailRing; OW.S.add(g); OW.chunks.set(key, ch); return ch;
+}
+function owFreeChunk(ch) {
+  OW.S.remove(ch.g); OW.geoPool[ch.lod].push(ch.mesh.geometry); ch.mesh.geometry = null;
+  ch.g.traverse(o => { if (o.isMesh || o.isInstancedMesh) { if (o !== ch.mesh && o.geometry && o.geometry !== OW.trunkGeo && o.geometry !== OW.crownGeo && o.geometry !== OW.rockGeo && o.geometry !== OW.poleGeo && o.geometry !== OW.lampGeo && o.geometry !== OW.coinGeo) o.geometry.dispose(); if (o.dispose && o.isInstancedMesh) o.dispose(); } });
+  if (ch.cols) ch.cols.forEach(c => { const i = OW.colliders.indexOf(c); if (i >= 0) OW.colliders.splice(i, 1); });
+  if (ch.circ) ch.circ.forEach(c => { const i = OW.circles.indexOf(c); if (i >= 0) OW.circles.splice(i, 1); });
+  OW.chunks.delete(ch.key);
+}
+// Streaming: lädt/entlädt Chunks rund um den Spieler (max. 1 neuer Chunk pro Frame)
+function owStream(px, pz, force) {
+  const cx = Math.floor(px / OW.CH), cz = Math.floor(pz / OW.CH), R = OW.cfg.ring; OW.pcx = cx; OW.pcz = cz;
+  const need = []; for (let dz = -R; dz <= R; dz++) for (let dx = -R; dx <= R; dx++) { if (dx * dx + dz * dz > (R + 0.5) * (R + 0.5)) continue; need.push([cx + dx, cz + dz, Math.max(Math.abs(dx), Math.abs(dz))]); }
+  need.sort((a, b) => a[2] - b[2] || ((a[0] - cx) ** 2 + (a[1] - cz) ** 2) - ((b[0] - cx) ** 2 + (b[1] - cz) ** 2));
+  OW.queue = need.filter(n => !OW.chunks.has(n[0] + ',' + n[1]));
+  if (force) { OW.queue.forEach(n => owMakeChunk(n[0], n[1])); OW.queue = []; }
+  for (const ch of [...OW.chunks.values()]) { const ring = Math.max(Math.abs(ch.cx - cx), Math.abs(ch.cz - cz)); if (ring > R + 1) { owFreeChunk(ch); continue; } ch.ring = ring; const lod = owChunkLod(ring); if (lod !== ch.lod) { OW.geoPool[ch.lod].push(ch.mesh.geometry); ch.mesh.geometry = owGeoGet(lod); ch.lod = lod; owFillTerrain(ch, lod); } ch.detail.visible = ring <= OW.cfg.detailRing; }
+}
+function owStreamStep() { const n = OW.queue.shift(); if (n && !OW.chunks.has(n[0] + ',' + n[1])) owMakeChunk(n[0], n[1]); }
+// ---- OPEN WORLD · Teil 2: Orte (Team-Zentrale, Paddock, Flughafen, Hotel, Werkstatt, Tankstellen …) --------------------------------
+function owNpc(g, x, z, o) {
+  const M = owMats(), f = new THREE.Group(); const skin = M.col(o.skin || '#e0b090'), cloth = M.col(o.col || '#3a6ea5'), pants = M.col(o.pants || '#22262e');
+  owMesh(new THREE.BoxGeometry(0.2, 0.8, 0.22), pants, -0.12, 0.4, 0, f); owMesh(new THREE.BoxGeometry(0.2, 0.8, 0.22), pants, 0.12, 0.4, 0, f);
+  owMesh(new THREE.BoxGeometry(0.52, 0.66, 0.28), cloth, 0, 1.13, 0, f);
+  owMesh(new THREE.BoxGeometry(0.14, 0.62, 0.16), cloth, -0.34, 1.12, 0, f); owMesh(new THREE.BoxGeometry(0.14, 0.62, 0.16), cloth, 0.34, 1.12, 0, f);
+  const head = owMesh(new THREE.SphereGeometry(0.17, 10, 8), skin, 0, 1.64, 0, f);
+  if (o.helmet) owMesh(new THREE.SphereGeometry(0.2, 10, 8), M.col(o.helmet), 0, 1.68, 0, f); else if (o.cap) owMesh(new THREE.CylinderGeometry(0.19, 0.19, 0.08, 10), M.col(o.cap), 0, 1.78, 0, f);
+  f.position.set(x, owH(x + (g.userData.ox || 0), z + (g.userData.oz || 0)) - (g.position.y || 0) + (o.dy || 0), z); f.rotation.y = o.ry || 0; g.add(f);
+  const npc = { grp: f, g, name: o.name || '', role: o.role || '', lines: o.lines || [], x: x + (g.userData.ox || 0), z: z + (g.userData.oz || 0), ph: Math.random() * 6, fl: o.fl || 0, base: f.position.y, ry0: o.ry || 0, still: !!o.still };
+  OW.npcs.push(npc); if (OW.curOwner) OW.curOwner.npcs.push(npc);
+  if (o.name) owInter({ x: npc.x, z: npc.z, r: 2.4, fl: npc.fl, label: owName('Sprechen: ' + o.name, 'Talk: ' + o.name), act: () => owTalk(npc) });
+  return npc;
+}
+function owWallX(g, z, xa, xb, gaps, y0, h, mat, fl, th) { // Wand entlang x bei z
+  const pts = [xa]; (gaps || []).forEach(q => { pts.push(q[0], q[1]); }); pts.push(xb); for (let i = 0; i < pts.length; i += 2) { const a = pts[i], b = pts[i + 1]; if (b - a > 0.05) owBox(g, b - a, h, th || 0.6, (a + b) / 2, y0 + h / 2, z, mat, true, fl); }
+}
+function owWallZ(g, x, za, zb, gaps, y0, h, mat, fl, th) {
+  const pts = [za]; (gaps || []).forEach(q => { pts.push(q[0], q[1]); }); pts.push(zb); for (let i = 0; i < pts.length; i += 2) { const a = pts[i], b = pts[i + 1]; if (b - a > 0.05) owBox(g, th || 0.6, h, b - a, x, y0 + h / 2, (a + b) / 2, mat, true, fl); }
+}
+function owAddLight(ent, g, x, y, z, col, inten, dist) { const L = new THREE.PointLight(col || 0xfff0d8, inten || 0.9, dist || 34, 1.6); L.position.set(x, y, z); g.add(L); ent.lights.push(L); return L; }
+function owRibbon(pts, hw, y, mat, closed, vs) { // Band entlang einer Punktfolge
+  const pos = [], uv = [], idx = [], n = pts.length; let d = 0;
+  for (let i = 0; i < n; i++) { const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n], p = pts[i]; let dx = b[0] - a[0], dz = b[1] - a[1]; const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L; const nx = -dz, nz = dx; if (i > 0) d += Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]); pos.push(p[0] + nx * hw, y, p[1] + nz * hw, p[0] - nx * hw, y, p[1] - nz * hw); uv.push(0, d / (vs || 8), 1, d / (vs || 8)); }
+  const last = closed ? n : n - 1; for (let i = 0; i < last; i++) { const a = i * 2, b = ((i + 1) % n) * 2; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals(); const m = new THREE.Mesh(geo, mat); m.receiveShadow = true; return m;
+}
+function owBannerFor(T) { return T.name || T.short || ''; }
+
+// ---------------------------------------------------------------------------------------------------------------------------
+function owBuildHQ(P, ent) {
+  const g = new THREE.Group(), M = owMats(), T = TEAMS[state.teamIdx] || TEAMS[0], tc = T.color || '#e8002d', Y = OW.FLAT; g.position.set(P.x, Y, P.z); g.userData.ox = P.x; g.userData.oz = P.z;
+  const matE = M.bld[5], wall = M.col('#d9dde4'), accent = M.col(tc, { roughness: 0.4, metalness: 0.3 }), H0 = 5.6;
+  ent.lights = ent.lights || [];
+  // Boden, Decken
+  owBox(g, 64, 0.2, 36, 0, 0.0, 0, M.floor, false); owBox(g, 28, 0.04, 0.5, -18, 0.12, 0, accent, false); owBox(g, 28, 0.04, 0.5, -18, 0.12, -9, accent, false);
+  owBox(g, 28, 0.2, 36, -18, 5.8, 0, M.floor2, false); // wird unten durch Aufzugsloch ersetzt (siehe Teile)
+  g.children.pop(); // nur Aufzugsloch-sichere Teile verwenden
+  [[-18, 0, 28, 36], [-6, -10, 4, 16], [-6, 10, 4, 16], [18, 0, 28, 36]].forEach(q => owMesh(new THREE.BoxGeometry(q[2], 0.4, q[3]), M.floor2, q[0], 5.8, q[1], g));
+  owBox(g, 66, 0.5, 38, 0, 11.6, 0, M.col('#2a2f38'), false);
+  OW.levels.push({ x0: P.x - 32, x1: P.x + 32, z0: P.z - 18, z1: P.z + 18, y: Y + 6.05, owner: ent }); ent.hasLevel = true;
+  // Außenwände Erdgeschoss + Obergeschoss
+  const exG = [[-20, -14], [-30, -22]]; // Eingangstür, Rolltor
+  owWallX(g, 18, -32, 32, exG, 0, H0, matE, 0); owWallX(g, -18, -32, 32, [], 0, H0, matE, 0); owWallZ(g, -32, -18, 18, [], 0, H0, matE, 0); owWallZ(g, 32, -18, 18, [], 0, H0, matE, 0);
+  owWallX(g, 18, -32, 32, [], 6, 5.4, matE, 1); owWallX(g, -18, -32, 32, [], 6, 5.4, matE, 1); owWallZ(g, -32, -18, 18, [], 6, 5.4, matE, 1); owWallZ(g, 32, -18, 18, [], 6, 5.4, matE, 1);
+  owBox(g, 64.4, 0.6, 0.7, 0, 5.8, 18.1, accent, false); owBox(g, 64.4, 0.6, 0.7, 0, 5.8, -18.1, accent, false);
+  owBox(g, 30, 0.6, 0.7, -17, 5.0, 18.15, M.dark, false); owBox(g, 8, 0.7, 0.7, -17, 5.2, 18.2, M.dark, false);
+  owSign(g, owBannerFor(T).toUpperCase(), 14, 2.2, -17, 8.6, 18.4, 0, '#0c0e12', tc);
+  // Innenwände
+  owWallZ(g, 4, -18, 18, [[-12, -6], [6, 12]], 0, H0, wall, 0); owWallX(g, 0, 4, 32, [], 0, H0, wall, 0);
+  owWallX(g, -2, -32, 32, [[-22, -17], [-4, 2], [14, 20]], 6, 5.4, wall, 1); owWallX(g, 2, -32, 32, [[-22, -17], [-4, 2], [14, 20]], 6, 5.4, wall, 1);
+  [-8, 4].forEach(x => { owWallZ(g, x, -18, -2, [], 6, 5.4, wall, 1); owWallZ(g, x, 2, 18, [], 6, 5.4, wall, 1); });
+  // Automatische Tür + Rolltor
+  const dl = owBox(g, 3, 4.4, 0.25, -18.5, 2.2, 18, M.glass, true, 0), dr = owBox(g, 3, 4.4, 0.25, -15.5, 2.2, 18, M.glass, true, 0), roller = owBox(g, 8, 5.2, 0.3, -26, 2.7, 18, M.col('#b8bcc4', { metalness: 0.6, roughness: 0.4 }), true, 0);
+  ent.auto = { l: dl, r: dr, ox: P.x - 17, oz: P.z + 18, o: 0, rol: roller, rolOpen: false, ry: 0 };
+  owInter({ x: P.x - 26, z: P.z + 15.5, r: 3.2, fl: 0, label: owName('Garagentor öffnen / schließen', 'Open / close garage door'), act: () => { ent.auto.rolOpen = !ent.auto.rolOpen; } });
+  // --- Garagenhalle
+  const car = owF1Model(1.0, true); car.position.set(-20, 0.7, -3); car.rotation.y = 0.6; g.add(car); owBox(g, 1.4, 0.7, 5.5, -20, 0.35, -3, M.dark, false); ent.f1 = car; ent.f1ry = 0.6;
+  owInter({ x: P.x - 20, z: P.z - 3, r: 4.2, fl: 0, label: owName('Dein Formel-1-Auto – Lackierung & Garage', 'Your Formula 1 car – livery & garage'), act: () => owOpenGarageUI() });
+  owNpc(g, -24, 2, { col: tc, name: 'Marco', role: 'Mechaniker', cap: tc, lines: [owName('Das Auto ist startklar. Willst du eine neue Lackierung?', 'The car is ready. Fancy a new livery?'), owName('Komm später mal in die Boxengasse – da ist viel los!', 'Visit the pit lane later – lots going on there!')] });
+  owNpc(g, -15, -9, { col: tc, name: 'Jana', role: 'Mechanikerin', cap: '#ffffff', lines: [owName('Reifen sind frisch. Wenn du fährst, achte auf den Grip bei Regen.', 'Tyres are fresh. Watch the grip when it rains.')] });
+  for (let i = 0; i < 3; i++) { owCyl(g, 0.8, 0.8, 0.5, -29, 0.3 + i * 0.5, -9, M.col('#101114'), 14); } owBox(g, 5, 1.4, 1, -26, 0.7, -16.4, M.col('#c0392b'), true, 0); owBox(g, 5, 1.4, 1, -21, 0.7, -16.4, M.col('#a53125'), true, 0);
+  // Fahrzeugausstellung
+  const SH = [['sport', '#e8002d'], ['suv', '#2a6df4'], ['classic', '#2f6f3f'], ['hyper', '#ffb300']]; ent.turn = [];
+  SH.forEach((s, i) => { const x = -29 + i * 6.2; owCyl(g, 3, 3, 0.3, x, 0.2, 11.5, M.col('#1d2027', { metalness: 0.5 }), 24); owCyl(g, 3.1, 3.1, 0.05, x, 0.37, 11.5, M.col(tc, { emissive: new THREE.Color(tc), emissiveIntensity: 0.5 }), 24); const cm = owRoadModel(s[0], s[1], 0.9); cm.position.set(x, 0.4, 11.5); g.add(cm); ent.turn.push(cm); });
+  owSign(g, MZ('FAHRZEUGAUSSTELLUNG', 'VEHICLE SHOWROOM'), 12, 1.2, -19, 4.4, 17.55, Math.PI, '#101318', '#ffd60a');
+  owInter({ x: P.x - 19, z: P.z + 11, r: 9, fl: 0, label: owName('Fahrzeugausstellung – Fahrzeug wählen', 'Vehicle showroom – choose a car'), act: () => owOpenVehMenu() });
+  // Aufzug
+  owBox(g, 3.6, 0.15, 3.6, -6, 0.1, 0, M.col('#9aa0a8', { metalness: 0.7 }), false); [[-6, -1.8, 3.6, 0.1], [-7.8, 0, 0.1, 3.6]].forEach(q => owMesh(new THREE.BoxGeometry(q[2], 11.2, q[3]), M.glass, q[0], 5.6, q[1], g));
+  owInter({ x: P.x - 6, z: P.z, r: 2.3, fl: -1, label: owName('Aufzug benutzen', 'Use elevator'), act: () => owElevator(ent) });
+  // Simulator
+  owBox(g, 6, 0.2, 5, 18, 0.15, -9, M.col('#20242c'), false); owBox(g, 1.6, 0.5, 2.4, 18, 0.6, -8, M.col('#15171c'), false); owBox(g, 1.6, 0.9, 0.2, 18, 1.1, -6.9, M.col('#15171c'), false);
+  [[-1.6, 0.3], [0, 0], [1.6, -0.3]].forEach(s => { const m = owBox(g, 1.5, 0.9, 0.08, 18 + s[0], 1.5, -11.4 + Math.abs(s[0]) * 0.25, M.screen, false); m.rotation.y = s[1]; });
+  owSign(g, 'SIMULATOR', 8, 1, 18, 4.4, -17.55, 0, '#0d1118', '#2aa7ff');
+  owInter({ x: P.x + 18, z: P.z - 8, r: 3.6, fl: 0, label: owName('Rennsimulator – Freies Training starten', 'Race simulator – start free practice'), act: () => owExitTo(() => openSetup('free')) });
+  // Windkanal
+  const tun = owMesh(new THREE.CylinderGeometry(3, 3, 22, 20, 1, true), M.col('#8a929e', { metalness: 0.7, roughness: 0.35, side: THREE.DoubleSide }), 18, 3.2, 10, g); tun.rotation.z = Math.PI / 2;
+  const fan = new THREE.Group(); fan.position.set(7.5, 3.2, 10); for (let i = 0; i < 4; i++) { const bl = owMesh(new THREE.BoxGeometry(0.12, 5, 0.5), M.dark, 0, 0, 0, fan); bl.rotation.x = i * Math.PI / 2; bl.position.set(0, 0, 0); } g.add(fan); ent.fan = fan; owBox(g, 0.4, 5.6, 5.6, 7.3, 3.2, 10, M.col('#30343c'), false);
+  const wc = owF1Model(0.85, true); wc.position.set(18, 1.2, 10); wc.rotation.y = Math.PI / 2; g.add(wc); owBox(g, 12, 0.3, 3.2, 18, 0.7, 10, M.col('#16181d'), false); ent.wt = wc;
+  owSign(g, MZ('WINDKANAL', 'WIND TUNNEL'), 8, 1, 18, 4.9, 17.55, Math.PI, '#0d1118', '#9ad0ff');
+  owInter({ x: P.x + 18, z: P.z + 10, r: 5, fl: 0, label: owName('Windkanal – Aero-Messung & Upgrade', 'Wind tunnel – aero test & upgrade'), act: () => owOpenAero(ent) });
+  // --- Obergeschoss
+  const Z1 = 6.2;
+  for (let i = 0; i < 6; i++) { const x = -30 + (i % 3) * 7, z = -14 + Math.floor(i / 3) * 7; owBox(g, 4.2, 0.9, 1.6, x + 3, Z1 + 0.45, z, M.wood, true, 1); const s = owBox(g, 1.6, 0.9, 0.08, x + 3, Z1 + 1.5, z - 0.4, M.screen, false); }
+  owNpc(g, -22, -11, { col: '#2c4a6e', name: 'Lena', role: 'Renningenieurin', fl: 1, dy: 6, lines: [owName('Die Telemetrie zeigt: dein Fahrstil wird besser. Gute Bremspunkte!', 'Telemetry shows your driving is improving. Good braking points!')] });
+  owInter({ x: P.x - 24, z: P.z - 12, r: 6, fl: 1, label: owName('Ingenieursbüro – Telemetrie ansehen', 'Engineering office – view telemetry'), act: () => owOpenTelemetry() });
+  owBox(g, 5, 0.9, 2.4, -24, Z1 + 0.45, 9, M.wood, true, 1); owBox(g, 1.2, 1.1, 1.2, -24, Z1 + 0.6, 11.4, M.col('#1b1d22'), false); owBox(g, 4.5, 0.08, 1.6, -24, Z1 + 0.95, 8.6, M.col('#e8e8ea'), false);
+  owSign(g, MZ('TEAMCHEF', 'TEAM PRINCIPAL'), 6, 0.8, -20, Z1 + 3.8, 17.55, Math.PI, '#111', '#ffd60a');
+  owNpc(g, -27, 13, { col: '#1b2230', name: 'Der Teamchef', role: 'Teamchef', fl: 1, dy: 6, lines: [owName('Wir sind ein Team. Öffne den Manager-Modus – dort steuerst du Budget, Fahrer und Entwicklung.', 'We are one team. Open Manager mode – budget, drivers and development are yours to steer.')] });
+  owInter({ x: P.x - 24, z: P.z + 9, r: 3.6, fl: 1, label: owName('Teamchef-Büro – Manager-Modus öffnen', 'Principal’s office – open Manager mode'), act: () => owExitTo(() => { if (typeof MODE_HANDLERS.mgr === 'function') MODE_HANDLERS.mgr(); }) });
+  owBox(g, 14, 0.12, 3.6, 18, Z1 + 0.75, -10, M.wood, true, 1); for (let i = 0; i < 8; i++) { owBox(g, 0.7, 0.8, 0.7, 12 + i * 1.6, Z1 + 0.4, -12.4 + (i % 2) * 4.6, M.col('#222730'), false); }
+  owSign(g, MZ('KONFERENZRAUM', 'CONFERENCE ROOM'), 8, 0.9, 18, Z1 + 3.8, -17.55, 0, '#111', '#9ad0ff');
+  owInter({ x: P.x + 18, z: P.z - 10, r: 5.5, fl: 1, label: owName('Konferenzraum – Teamübersicht & Ziele', 'Conference room – team overview & goals'), act: () => owOpenBriefing() });
+  [[10, 9], [26, 9], [18, 14]].forEach(s => owBox(g, 4.5, 0.7, 1.6, s[0], Z1 + 0.35, s[1], M.col('#7b2d3a'), true, 1)); owBox(g, 3, 0.4, 1.6, 18, Z1 + 0.2, 9, M.wood, false);
+  T.drivers.forEach((d, i) => owNpc(g, 13 + i * 9, 6.5, { col: tc, name: d.first + ' ' + d.last, role: MZ('Fahrer', 'Driver'), fl: 1, dy: 6, ry: 0, helmet: null, lines: [owName('Startnummer ' + d.num + '. Heute Abend ist die Rennstrecke dran – kommst du mit ins Paddock?', 'Number ' + d.num + '. The track is next – coming to the paddock?'), owName('Ich spiele in der Pause gern Schach – schlag mich, wenn du kannst!', 'I like chess on my break – beat me if you can!')] }));
+  owSign(g, MZ('FAHRERZIMMER', 'DRIVERS’ ROOM'), 8, 0.9, 18, Z1 + 3.8, 17.55, Math.PI, '#111', '#ffd60a');
+  [-4, 2].forEach((z, i) => { owBox(g, 5, 0.9, 1.6, -2, Z1 + 0.45, i ? 14 : -14, M.wood, true, 1); }); owBox(g, 1.2, 1.3, 1.2, 0, Z1 + 0.65, -9, M.col('#c9ccd2', { metalness: 0.7 }), false);
+  [0.6, 1.2, 1.8].forEach((o, i) => { const w = owF1Model(0.12 + i * 0.01, true); w.position.set(-6 + i * 3, Z1 + 1.1, -9); g.add(w); });
+  owInter({ x: P.x - 2, z: P.z - 10, r: 5, fl: 1, label: owName('Entwicklungsabteilung (R&D) – Manager-Modus', 'R&D department – Manager mode'), act: () => owExitTo(() => { if (typeof MODE_HANDLERS.mgr === 'function') MODE_HANDLERS.mgr(); }) });
+  owNpc(g, -2, 12, { col: '#3b3b4a', name: 'Petra', role: 'Personal', fl: 1, dy: 6, lines: [owName('Personal & Verträge laufen über den Manager-Modus. Wir haben 140 Mitarbeiter.', 'Staff and contracts run through Manager mode. We have 140 employees.')] });
+  owAddLight(ent, g, -18, 4.6, 0, 0xfff1da, 0.8, 40); owAddLight(ent, g, 18, 4.6, 0, 0xe8f2ff, 0.7, 36); owAddLight(ent, g, -12, 10.4, 0, 0xfff1da, 0.7, 40); owAddLight(ent, g, 16, 10.4, 0, 0xfff1da, 0.6, 40);
+  return g;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+function owBuildPaddock(P, ent) {
+  const g = new THREE.Group(), M = owMats(), Y = OW.FLAT; g.position.set(P.x, Y, P.z); g.userData.ox = P.x; g.userData.oz = P.z;
+  const N = 220, pts = []; for (let i = 0; i < N; i++) { const t = Math.PI / 2 + 6.2831853 * i / N, c = Math.cos(t), s = Math.sin(t); pts.push([330 * Math.sign(c) * Math.pow(Math.abs(c), 0.5), 190 * Math.sign(s) * Math.pow(Math.abs(s), 0.5) + (Math.sin(t * 3) * 14)]); }
+  OW.track = { pts: pts.map(p => [p[0] + P.x, p[1] + P.z]), N, ox: P.x, oz: P.z }; ent.track = OW.track;
+  g.add(owRibbon(pts, 8, 0.06, M.trackAsph, true, 8));
+  // Randsteine in Kurven
+  const kp = [], kidx = []; let kv = 0; for (let i = 0; i < N; i++) { const a = pts[i], b = pts[(i + 1) % N], c = pts[(i + N - 1) % N]; const a1 = Math.atan2(b[1] - a[1], b[0] - a[0]), a0 = Math.atan2(a[1] - c[1], a[0] - c[0]); let da = a1 - a0; while (da > Math.PI) da -= 6.2831853; while (da < -Math.PI) da += 6.2831853; if (Math.abs(da) > 0.03) { const side = da > 0 ? -1 : 1, nx = -(b[1] - a[1]), nz = b[0] - a[0], L = Math.hypot(nx, nz) || 1, ux = nx / L * side, uz = nz / L * side; const mk = (p) => { const ex = p[0] + ux * 8, ez = p[1] + uz * 8; return [[ex, ez], [ex + ux * 1.6, ez + uz * 1.6]]; }; const A = mk(a), B = mk(b); kp.push(A[0][0], 0.1, A[0][1], A[1][0], 0.1, A[1][1], B[0][0], 0.1, B[0][1], B[1][0], 0.1, B[1][1]); kidx.push(kv, kv + 2, kv + 1, kv + 1, kv + 2, kv + 3); kv += 4; } }
+  if (kv) { const kg = new THREE.BufferGeometry(); kg.setAttribute('position', new THREE.Float32BufferAttribute(kp, 3)); const kuv = []; for (let i = 0; i < kv; i += 4) kuv.push(0, 0, 1, 0, 0, 1, 1, 1); kg.setAttribute('uv', new THREE.Float32BufferAttribute(kuv, 2)); kg.setIndex(kidx); kg.computeVertexNormals(); g.add(new THREE.Mesh(kg, M.kerb)); }
+  // Start/Ziel
+  owBox(g, 16, 0.05, 2, 0, 0.1, 190, M.col('#f4f4f4'), false); for (let i = 0; i < 8; i++) owBox(g, 2, 0.06, 1, -7 + i * 2, 0.12, 190 + (i % 2 ? 0.5 : -0.5), M.col('#111'), false);
+  owBox(g, 20, 1, 1, 0, 8.5, 190, M.dark, false); owBox(g, 0.8, 8, 0.8, -10, 4, 190, M.dark, false); owBox(g, 0.8, 8, 0.8, 10, 4, 190, M.dark, false); owSign(g, 'START / ZIEL', 18, 1.4, 0, 9.6, 190, 0, '#111', '#fff');
+  // Boxengasse
+  g.add(owRibbon([[-210, 166], [210, 166]], 5, 0.07, M.trackAsph, false, 8)); owBox(g, 420, 0.04, 0.3, 0, 0.11, 160.5, M.col('#ffd60a'), false);
+  owBox(g, 4, 0.05, 28, -214, 0.07, 180, M.trackAsph, false); owBox(g, 4, 0.05, 28, 214, 0.07, 180, M.trackAsph, false);
+  // 11 Teamgaragen
+  const gar = new THREE.Group(); g.add(gar); ent.cars = [];
+  TEAMS.forEach((T, i) => {
+    const x = -170 + i * 34, col = T.color || '#e8002d';
+    owBox(g, 22, 6.4, 12, x, 3.2, 148, M.col('#cfd3da', { roughness: 0.5 }), true, 0); owBox(g, 22.2, 1.2, 0.5, x, 6.6, 142, M.col(col, { roughness: 0.35 }), false); owBox(g, 18, 4.3, 0.2, x, 2.4, 142.2, M.col('#14161a'), false);
+    owSign(g, T.short ? T.short.toUpperCase() : T.name, 11, 1.2, x, 5.4, 141.9, Math.PI, col, '#ffffff');
+    owBox(g, 22, 0.4, 5, x, 6.9, 160, M.col('#e9ebef'), false); // Vordach
+    owBox(g, 22, 7, 14, x, 3.5, 118, M.col('#e7e9ee'), true, 0); owBox(g, 22.2, 1.5, 14.2, x, 7.7, 118, M.col(col), false); owBox(g, 22.2, 3, 14.2, x, 8.9, 118, M.glass, false); // Hospitality
+    owBox(g, 12, 3.3, 2.8, x, 1.65, 92, M.col(col, { roughness: 0.5 }), true, 0); owBox(g, 3.4, 2.6, 2.7, x + 7.5, 1.4, 92, M.col('#eceff3'), true, 0);
+    try { const lv = null, c = makeCarModel({ team: T, color: T.color, accent: T.accent, tyre: 'M', livery: null, helmet: null, num: T.drivers[0].num, id: 0 }, false, true), cm = owFitCar(c, 5.6, false); cm.position.set(x, 0.1, 150.5 - 0); cm.position.z = 152; cm.rotation.y = Math.PI; gar.add(cm); } catch (e) { /* ohne Auto */ }
+    T.drivers.forEach((d, k) => {
+      owNpc(g, x - 5 + k * 10, 163, { col: col, name: d.first + ' ' + d.last, role: MZ('Fahrer · ' + T.name, 'Driver · ' + T.name), helmet: k ? T.accent || '#ffffff' : '#f2f2f2', ry: Math.PI, lines: [owName('Hallo! Ich bin die #' + d.num + ' – ' + T.name + '. Die Strecke ist heute schnell.', 'Hi! I am #' + d.num + ' – ' + T.name + '. The track is fast today.'), owName('Elo? Im Schach habe ich ' + (typeof chEloOf === 'function' ? chEloOf(d) : '1500') + '. Fordere mich im Schach-Modus heraus!', 'Elo? In chess I am ' + (typeof chEloOf === 'function' ? chEloOf(d) : '1500') + '. Challenge me in Chess mode!'), owName('Wetter wird später unbeständig – Reifenwahl wird knifflig.', 'Weather turns changeable later – tyre choice will be tricky.')] });
+    });
+    owNpc(g, x + 3, 156, { col: col, name: '', cap: col, ry: Math.PI }); owNpc(g, x - 8, 156, { col: col, name: '', cap: '#ffffff', ry: Math.PI + 0.4 });
+    owNpc(g, x, 108, { col: '#e8e8ee', name: MZ('Ingenieur ', 'Engineer ') + T.short, role: MZ('Ingenieur', 'Engineer'), lines: [owName('Daten sehen gut aus. Ohne Setup-Feinschliff wird’s aber knapp.', 'Data looks good. Without setup fine-tuning it gets tight.')] });
+  });
+  // Pressezentrum
+  owBox(g, 56, 10, 22, 0, 5, 44, M.col('#cfd4dc'), true, 0); owBox(g, 56.2, 4.4, 22.2, 0, 7.6, 44, M.glass, false); owSign(g, MZ('PRESSEZENTRUM', 'PRESS CENTRE'), 24, 2.2, 0, 11.6, 32.8, Math.PI, '#101318', '#ffd60a');
+  for (let i = 0; i < 4; i++) owNpc(g, -18 + i * 12, 58 + (i % 2) * 3, { col: ['#b5651d', '#4a6fa5', '#6b8e23', '#8e44ad'][i], name: MZ('Reporter ' + (i + 1), 'Reporter ' + (i + 1)), role: MZ('Journalist', 'Journalist'), ry: Math.PI, lines: [owName('Wie ist die Stimmung im Team? Gibt es Neuigkeiten zum Fahrermarkt?', 'How is the mood in the team? Any news on the driver market?'), owName('Meine Quellen sagen: der Titelkampf wird eng!', 'My sources say the title fight will be tight!')] });
+  owInter({ x: P.x, z: P.z + 62, r: 6, fl: 0, label: owName('Pressezentrum – F1-Welt & Nachrichten', 'Press centre – F1 world & news'), act: () => owExitTo(() => openWorld('teams')) });
+  // Tribüne + Publikum
+  const spec = []; for (let r = 0; r < 7; r++) { owBox(g, 400, 0.9, 3.2, 0, 0.5 + r * 1.2, 205 + r * 3.2, M.col(r % 2 ? '#9aa3ae' : '#8a93a0'), false); for (let x = -195; x <= 195; x += 3.2) if (Math.random() < 0.8) spec.push([x + Math.random(), 1.4 + r * 1.2, 205 + r * 3.2 + Math.random() * 0.4]); }
+  owBox(g, 400, 11, 1, 0, 8, 227, M.col('#7a828f'), true, 0); owBox(g, 404, 0.6, 14, 0, 14.2, 218, M.col('#d8dce2'), false);
+  const sg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.9, 0.5), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 }), spec.length), mt = new THREE.Matrix4(), cc = new THREE.Color(); const flagCols = TEAMS.map(t => t.color || '#ffffff');
+  spec.forEach((s, i) => { mt.makeTranslation(s[0], s[1], s[2]); sg.setMatrixAt(i, mt); cc.set(flagCols[(Math.random() * flagCols.length) | 0]); sg.setColorAt(i, cc.offsetHSL(0, 0, (Math.random() - 0.5) * 0.15)); }); sg.instanceColor.needsUpdate = true; g.add(sg); ent.crowd = sg; ent.crowdPos = spec;
+  owInter({ x: P.x, z: P.z + 190, r: 14, fl: 0, label: owName('Start/Ziel – Grand Prix starten', 'Start/finish – start a Grand Prix'), act: () => owExitTo(() => openSetup('gp')) });
+  // Zaun/Atmosphäre: Fahnen
+  for (let i = 0; i < 10; i++) { const x = -180 + i * 40, pole = owCyl(g, 0.08, 0.08, 9, x, 4.5, 235, M.pole, 5), fl = owBox(g, 3, 1.6, 0.05, x + 1.6, 8, 235, M.col(TEAMS[i % TEAMS.length].color || '#fff'), false); }
+  // Streckenaktivitäten: Rundenzeit-Marker
+  owInter({ x: P.x - 6, z: P.z + 174, r: 6, fl: 0, label: owName('Rundenzeit-Challenge (Zeitfahren) starten', 'Start lap time challenge'), act: () => owStartAct('lap') });
+  return g;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+function owBuildAirport(P, ent) {
+  const g = new THREE.Group(), M = owMats(); g.position.set(P.x, OW.FLAT, P.z); g.userData.ox = P.x; g.userData.oz = P.z;
+  owBox(g, 640, 0.1, 46, 0, 0.1, 0, M.col('#303236', { roughness: 0.85 }), false); for (let i = -30; i < 30; i++) owBox(g, 14, 0.04, 0.9, i * 10.4, 0.18, 0, M.col('#f0f0f0'), false); for (let i = 0; i < 8; i++) { owBox(g, 9, 0.04, 1.2, -300 + 0, 0.18, -15 + i * 4, M.col('#f0f0f0'), false); owBox(g, 9, 0.04, 1.2, 300, 0.18, -15 + i * 4, M.col('#f0f0f0'), false); }
+  owBox(g, 640, 0.08, 60, 0, 0.05, -60, M.col('#44474c'), false); // Vorfeld
+  const TW = M.col('#dfe4ea');
+  owWallX(g, -90, -65, 45, [[-14, -6]], 0, 12, TW, 0); owWallX(g, -120, -65, 45, [], 0, 12, TW, 0); owWallZ(g, -65, -120, -90, [], 0, 12, TW, 0); owWallZ(g, 45, -120, -90, [], 0, 12, TW, 0); owBox(g, 111, 0.6, 31, -10, 12.3, -105, M.col('#c3c9d1'), false); owBox(g, 111, 0.15, 31, -10, 0.12, -105, M.col('#9aa0a8'), false);
+  owBox(g, 110.4, 3.6, 0.3, -10, 8.4, -90.2, M.glass, false); owSign(g, MZ('FLUGHAFEN', 'AIRPORT'), 26, 2.6, -10, 15.4, -89.6, 0, '#0d1118', '#7fd0ff');
+  for (let i = 0; i < 5; i++) owBox(g, 5, 1.1, 1.4, -48 + i * 12, 0.65, -110, M.col('#2a6df4'), true, 0);
+  owNpc(g, -30, -100, { col: '#d4ac0d', name: MZ('Check-in Tom', 'Check-in Tom'), role: 'Check-in', ry: Math.PI, lines: [owName('Alle Flüge sind heute gestrichen – wir haben nur Rennautos!', 'All flights cancelled today – we only have race cars!')] }); owNpc(g, 15, -100, { col: '#6c3483', name: MZ('Reisender', 'Traveller'), role: MZ('Reisender', 'Traveller'), lines: [owName('Auf der Piste draußen darfst du Gas geben – ohne Strafe!', 'You can floor it on the runway outside – no penalty!')] });
+  owBox(g, 12, 38, 12, 60, 19, -118, M.col('#c9ced6'), true, 0); owBox(g, 18, 5, 18, 60, 40.5, -118, M.glass, false); owBox(g, 20, 1, 20, 60, 43.5, -118, M.dark, false);
+  [[-200, -110], [-250, -110], [180, -110]].forEach((h, i) => { owBox(g, 42, 14, 34, h[0], 7, h[1], M.col(i % 2 ? '#aab1bb' : '#9aa3ae'), true, 0); owBox(g, 28, 10, 0.4, h[0], 5, h[1] + 17.1, M.dark, false); });
+  const plane = (x, z, ry, c) => { const p = new THREE.Group(); owMesh(new THREE.CylinderGeometry(2.1, 2.1, 22, 12), M.col('#f4f6f8'), 0, 3, 0, p).rotation.z = Math.PI / 2; owMesh(new THREE.ConeGeometry(2.1, 5, 12), M.col('#f4f6f8'), 13.5, 3, 0, p).rotation.z = -Math.PI / 2; owMesh(new THREE.BoxGeometry(5, 0.4, 30), M.col('#e3e7ec'), 0, 2.6, 0, p); owMesh(new THREE.BoxGeometry(3, 5, 0.4), M.col(c), -9.5, 6, 0, p); owMesh(new THREE.BoxGeometry(2, 0.3, 9), M.col('#e3e7ec'), -10, 3.5, 0, p); p.position.set(x, 0.1, z); p.rotation.y = ry; g.add(p); const cl = { x0: x - 14 + P.x, x1: x + 14 + P.x, z0: z - 5 + P.z, z1: z + 5 + P.z, y0: 0, y1: 8, f: 0, off: false }; OW.colliders.push(cl); (g.userData.cols = g.userData.cols || []).push(cl); };
+  plane(-80, -55, 0.4, '#e8002d'); plane(20, -60, -0.3, '#1f6feb'); plane(120, -56, 0.1, '#ffb300');
+  owCyl(g, 0.15, 0.15, 8, 250, 4, 28, M.pole, 6); owBox(g, 3, 1.2, 0.05, 251.5, 7.2, 28, M.col('#ff6a00'), false);
+  ent.auto = { l: owBox(g, 3.5, 4.4, 0.2, -11.8, 2.2, -90, M.glass, true, 0), r: owBox(g, 3.5, 4.4, 0.2, -8.2, 2.2, -90, M.glass, true, 0), ox: P.x - 10, oz: P.z - 90, o: 0, ry: 0 };
+  owNpc(g, 6, -80, { col: '#223a5e', name: MZ('Pilotin Eva', 'Pilot Eva'), role: MZ('Pilotin', 'Pilot'), cap: '#223a5e', ry: Math.PI, lines: [owName('Die Piste ist 600 Meter frei – perfekt für einen Beschleunigungstest.', 'The runway is clear – perfect for an acceleration test.')] });
+  owInter({ x: P.x - 285, z: P.z, r: 14, fl: 0, label: owName('Fahrzeugtest: 0–100 km/h, Topspeed, Bremsen', 'Vehicle test: 0–100 km/h, top speed, braking'), act: () => owStartAct('test') });
+  return g;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+function owBuildFactories(P, ent) {
+  const g = new THREE.Group(), M = owMats(); g.position.set(P.x, OW.FLAT, P.z); g.userData.ox = P.x; g.userData.oz = P.z; ent.lights = [];
+  const picks = [TEAMS[0], TEAMS[1], TEAMS[3]].filter(Boolean);
+  picks.forEach((T, i) => { const x = -70 + i * 70, z = i === 1 ? 20 : -20, col = T.color || '#e8002d'; owBox(g, 56, 14, 40, x, 7, z, M.col('#c9ced6'), true, 0); owBox(g, 56.4, 2, 40.4, x, 13.2, z, M.col(col), false); owBox(g, 40, 1, 0.3, x, 9, z + 20.1, M.glass, false); owCyl(g, 2.4, 2.4, 26, x + 20, 13, z - 12, M.col('#8a8f98'), 12); owSign(g, T.name.toUpperCase(), 32, 2.4, x, 11, z + 20.3, 0, col, '#fff'); owBox(g, 8, 6, 0.4, x, 3, z + 20.2, M.dark, false); owInter({ x: P.x + x, z: P.z + z + 24, r: 6, fl: 0, label: owName(T.name + ' – Fabrik & Entwicklung', T.name + ' – factory & development'), act: () => owExitTo(() => { if (typeof MODE_HANDLERS.mgr === 'function') MODE_HANDLERS.mgr(); }) }); owNpc(g, x - 4, z + 25, { col: col, name: T.short + MZ(' Pförtner', ' Gatekeeper'), role: MZ('Pförtner', 'Gatekeeper'), cap: col, ry: Math.PI * 0, lines: [owName('Hier entstehen die Autos. Entwicklung, Fertigung, Qualitätskontrolle – alles im Manager-Modus.', 'This is where the cars are made. Development, production, quality – all in Manager mode.')] }); });
+  return g;
+}
+function owBuildCityPoi(P, ent) {
+  const g = new THREE.Group(), M = owMats(), Y = owH(P.x, P.z); g.position.set(P.x, 0, P.z); g.userData.ox = P.x; g.userData.oz = P.z; ent.lights = [];
+  if (P.id === 'plaza') {
+    owCyl(g, 7, 7.4, 0.8, 0, Y + 0.4, 0, M.concrete, 24); const w = owCyl(g, 5.4, 5.4, 0.9, 0, Y + 0.7, 0, M.water, 24); owCyl(g, 0.5, 0.7, 4, 0, Y + 2.4, 0, M.concrete, 10);
+    for (let i = 0; i < 6; i++) { const a = i / 6 * 6.28, b = owBox(g, 3, 0.5, 1, Math.cos(a) * 12, Y + 0.5, Math.sin(a) * 12, M.wood, true, 0); b.rotation.y = a; }
+    owBox(g, 90, 0.08, 90, 0, Y + 0.04, 0, M.col('#5a5d64', { roughness: 0.9 }), false);
+    owSign(g, 'F1 · FORMEL FRITTEN', 16, 1.6, 0, Y + 6, -28, 0, '#c4281c', '#fff'); owCyl(g, 0.15, 0.15, 6, -7, Y + 3, -28, M.pole, 6); owCyl(g, 0.15, 0.15, 6, 7, Y + 3, -28, M.pole, 6);
+    owInter({ x: P.x - 14, z: P.z - 14, r: 3.5, fl: 0, label: owName('Straßenrennen starten (Checkpoint-Rennen)', 'Start street race (checkpoints)'), act: () => owStartAct('race') });
+    owInter({ x: P.x + 14, z: P.z - 14, r: 3.5, fl: 0, label: owName('Drift-Event starten', 'Start drift event'), act: () => owStartAct('drift') });
+    owInter({ x: P.x, z: P.z + 14, r: 3.5, fl: 0, label: owName('Foto-Challenge starten', 'Start photo challenge'), act: () => owStartAct('photo') });
+    [[-14, -14, 0x2a6df4], [14, -14, 0xffb300], [0, 14, 0x7f5af0]].forEach(m => { const b = owMesh(new THREE.CylinderGeometry(0.9, 0.9, 7, 10, 1, true), new THREE.MeshBasicMaterial({ color: m[2], transparent: true, opacity: 0.4, side: THREE.DoubleSide }), m[0], Y + 3.5, m[1], g, false); b.userData.beacon = 1; });
+    owNpc(g, 3, 6, { col: '#d35400', name: MZ('Passantin Mia', 'Passer-by Mia'), role: MZ('Passantin', 'Passer-by'), lines: [owName('Hast du die Münzen entlang der Straßen gesehen? Sie liegen überall!', 'Seen the coins along the roads? They are everywhere!'), owName('In der Stadt gibt es Straßenrennen und ein Drift-Event.', 'The city has street races and a drift event.')] });
+    owNpc(g, -6, 9, { col: '#2c3e50', name: MZ('Händler Ali', 'Vendor Ali'), role: MZ('Händler', 'Vendor'), lines: [owName('Tipp: Bei Regen wird’s rutschig – früher bremsen!', 'Tip: it gets slippery in the rain – brake earlier!')] });
+  } else if (P.id === 'hotel') {
+    const GW = M.col('#cfd5dd', { roughness: 0.3 });
+    owWallX(g, 19, -19, 19, [[-4, 4]], Y, 8, M.glass, 0); owWallX(g, -19, -19, 19, [], Y, 8, GW, 0); owWallZ(g, -19, -19, 19, [], Y, 8, GW, 0); owWallZ(g, 19, -19, 19, [], Y, 8, GW, 0);
+    owMesh(owUV(new THREE.BoxGeometry(38, 88, 38), 38, 88, 38), M.bld[2], 0, Y + 8 + 44, 0, g); owBox(g, 38.4, 0.6, 38.4, 0, Y + 8, 0, M.col('#2c3340'), false); owBox(g, 38, 0.15, 38, 0, Y + 0.1, 0, M.col('#b8a98a', { roughness: 0.3 }), false);
+    owBox(g, 36, 0.3, 36, 0, Y + 96.3, 0, M.floor2, false); owSign(g, 'GRAND HOTEL', 22, 3, 0, Y + 12, 19.8, 0, '#10131a', '#ffd60a');
+    ent.auto = { l: owBox(g, 3.5, 4, 0.2, -2, Y + 2, 19, M.glass, true, 0), r: owBox(g, 3.5, 4, 0.2, 2, Y + 2, 19, M.glass, true, 0), ox: P.x, oz: P.z + 19, o: 0, ry: 0 };
+    owBox(g, 7, 1.1, 1.6, -8, Y + 0.65, -6, M.wood, true, 0); owNpc(g, -8, -8, { col: '#7b241c', name: MZ('Rezeption', 'Reception'), role: MZ('Rezeption', 'Reception'), cap: '#7b241c', lines: [owName('Willkommen im Grand Hotel! Der Aufzug zur Dachterrasse ist hinten rechts – tolle Aussicht!', 'Welcome to the Grand Hotel! The rooftop lift is back right – great view!')] });
+    [[8, 6], [12, 6]].forEach(s2 => owBox(g, 3.6, 1.0, 1.6, s2[0] - 8, Y + 0.5, s2[1] + 2, M.col('#7b2d3a'), true, 0));
+    OW.levels.push({ x0: P.x - 18, x1: P.x + 18, z0: P.z - 18, z1: P.z + 18, y: Y + 96.6, owner: ent }); ent.hasLevel = true;
+    owBox(g, 36, 1.2, 0.3, 0, Y + 97.3, 18, M.glass, true, 1); owBox(g, 36, 1.2, 0.3, 0, Y + 97.3, -18, M.glass, true, 1); owBox(g, 0.3, 1.2, 36, 18, Y + 97.3, 0, M.glass, true, 1); owBox(g, 0.3, 1.2, 36, -18, Y + 97.3, 0, M.glass, true, 1);
+    owBox(g, 3.6, 0.1, 3.6, 12, Y + 0.12, -12, M.col('#9aa0a8', { metalness: 0.7 }), false); owBox(g, 3.6, 0.1, 3.6, 12, Y + 96.4, -12, M.col('#9aa0a8', { metalness: 0.7 }), false);
+    owInter({ x: P.x + 12, z: P.z - 12, r: 2.6, fl: 0, label: owName('Aufzug zur Dachterrasse (Aussichtspunkt)', 'Lift to rooftop terrace (viewpoint)'), act: () => owElevatorTo(ent, Y + 96.6, 1, P.x + 12, P.z - 12) });
+    owInter({ x: P.x + 12, z: P.z - 12, r: 2.6, fl: 1, label: owName('Aufzug nach unten', 'Lift down'), act: () => owElevatorTo(ent, Y, 0, P.x + 12, P.z - 12) });
+  } else if (P.id === 'parking') {
+    owBox(g, 80, 0.08, 70, 0, Y + 0.05, 0, M.col('#3a3c42'), false); const rnd = owRng(55); const sp = [];
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 9; i++) { if (rnd() < 0.3) continue; const c = ['#c0392b', '#2c3e50', '#d4ac0d', '#7f8c8d', '#1f6feb', '#ecf0f1'][rnd() * 6 | 0], x = -34 + i * 8.4, z = -24 + r * 22, m = owRoadModel(rnd() < 0.3 ? 'suv' : 'sport', c, 1); m.position.set(x, Y + 0.1, z); m.rotation.y = r % 2 ? 0 : Math.PI; g.add(m); const cl = { x0: x - 1.2 + P.x, x1: x + 1.2 + P.x, z0: z - 2.4 + P.z, z1: z + 2.4 + P.z, y0: 0, y1: 2, f: 0, off: false }; OW.colliders.push(cl); (g.userData.cols = g.userData.cols || []).push(cl); }
+    owSign(g, 'P', 5, 5, 0, Y + 7, -34, 0, '#1f4fb4', '#fff'); owCyl(g, 0.15, 0.15, 5.2, 0, Y + 2.6, -34.1, M.pole, 6);
+  } else if (P.id === 'shop') {
+    owBox(g, 40, 9, 26, 0, Y + 4.5, -6, M.col('#d6dbe2'), true, 0); owBox(g, 40.2, 1.6, 26.2, 0, Y + 8.4, -6, M.col('#c4281c'), false); owBox(g, 30, 6, 0.3, 0, Y + 3.2, 7.1, M.col('#1a1c22'), false);
+    owSign(g, MZ('WERKSTATT & TUNING', 'WORKSHOP & TUNING'), 24, 2.4, 0, Y + 8.3, 7.3, 0, '#c4281c', '#fff');
+    owInter({ x: P.x, z: P.z + 14, r: 8, fl: 0, label: owName('Werkstatt: Reparatur, Tuning, Lackierung', 'Workshop: repair, tuning, paint'), act: () => owOpenShop() });
+    owNpc(g, 6, 12, { col: '#c4281c', name: MZ('Meister Jörg', 'Master Jörg'), role: MZ('Werkstattmeister', 'Workshop master'), cap: '#c4281c', ry: Math.PI, lines: [owName('Motor, Reifen, Bremsen, Aero – ich baue alles. Kostet nur Münzen!', 'Engine, tyres, brakes, aero – I tune it all. Only costs coins!')] });
+  }
+  return g;
+}
+function owBuildGas(P, ent) {
+  const g = new THREE.Group(), M = owMats(), Y = owH(P.x, P.z); g.position.set(P.x, Y, P.z); g.userData.ox = P.x; g.userData.oz = P.z;
+  owBox(g, 34, 0.1, 26, 0, 0.05, 0, M.col('#4a4d54'), false); owBox(g, 22, 0.5, 12, 0, 5.2, 0, M.col('#e8e8ec'), false); owBox(g, 22.2, 0.6, 12.2, 0, 4.7, 0, M.col('#d6221a'), false);
+  [-8, 8].forEach(x => [-3.5, 3.5].forEach(z => owCyl(g, 0.3, 0.3, 5, x, 2.5, z, M.pole, 8)));
+  for (let i = 0; i < 4; i++) owBox(g, 0.9, 1.7, 0.7, -6 + i * 4, 0.9, 0, M.col('#d6221a'), true, 0);
+  owBox(g, 12, 4.4, 8, 0, 2.2, -16, M.col('#ecedf0'), true, 0); owSign(g, MZ('TANKSTELLE', 'GAS STATION'), 11, 1.3, 0, 5.2, -11.9, 0, '#d6221a', '#fff');
+  owInter({ x: P.x, z: P.z + 6, r: 9, fl: 0, label: owName('Tankstelle: Schnellreparatur (−30 % Schaden)', 'Gas station: quick repair (−30 % damage)'), act: () => owQuickRepair() });
+  return g;
+}
+function owBuildLight(P, ent) {
+  const g = new THREE.Group(), M = owMats(), Y = Math.max(owH(P.x, P.z), 0.5); g.position.set(P.x, Y, P.z); g.userData.ox = P.x; g.userData.oz = P.z;
+  owCyl(g, 3.2, 4.6, 34, 0, 17, 0, M.col('#f2f2f4'), 16); for (let i = 0; i < 4; i++) owCyl(g, 3.3, 3.3, 3, 0, 6 + i * 8, 0, M.col('#d6221a'), 16); owCyl(g, 4.6, 4.6, 1, 0, 34.5, 0, M.dark, 16); owCyl(g, 2, 2, 3, 0, 36.5, 0, M.lamp, 12); owCyl(g, 2.6, 0.2, 2.2, 0, 39.1, 0, M.dark, 12);
+  const cl = { x0: P.x - 4.6, x1: P.x + 4.6, z0: P.z - 4.6, z1: P.z + 4.6, y0: 0, y1: 34, f: 0, off: false }; OW.colliders.push(cl); g.userData.cols = [cl]; ent.beacon = g;
+  const L = new THREE.PointLight(0xfff0c0, 0, 120, 1.5); L.position.set(0, 36.5, 0); g.add(L); ent.lights = [L]; ent.lamp = L;
+  return g;
+}
+function owBuildPeak(P, ent) {
+  const g = new THREE.Group(), M = owMats(), Y = owH(P.x, P.z); g.position.set(P.x, Y, P.z); g.userData.ox = P.x; g.userData.oz = P.z; owCyl(g, 0.2, 0.2, 7, 0, 3.5, 0, M.pole, 6); owBox(g, 2.2, 1.4, 0.1, 1.1, 6, 0, M.col('#d6221a'), false);
+  owInter({ x: P.x, z: P.z, r: 6, fl: 0, label: owName('Gipfelbuch – Aussicht genießen (+Münzen, einmalig)', 'Summit log – enjoy the view (+coins, once)'), act: () => owSummit() });
+  return g;
+}
+function owPoiBuilder(id) { return { hq: owBuildHQ, paddock: owBuildPaddock, airport: owBuildAirport, fact: owBuildFactories, plaza: owBuildCityPoi, hotel: owBuildCityPoi, parking: owBuildCityPoi, shop: owBuildCityPoi, gas1: owBuildGas, gas2: owBuildGas, gas3: owBuildGas, light: owBuildLight, peak: owBuildPeak }[id]; }
+function owPoiLoad(P) { const f = owPoiBuilder(P.id); if (!f) return; const ent = { P, list: [], npcs: [], lights: [], g: null }; OW.curOwner = ent; try { ent.g = f(P, ent); } catch (e) { console.warn('POI', P.id, e); ent.g = ent.g || new THREE.Group(); } OW.curOwner = null; OW.S.add(ent.g); OW.poiLive.set(P.id, ent); }
+function owPoiFree(P) {
+  const ent = OW.poiLive.get(P.id); if (!ent) return; OW.S.remove(ent.g);
+  (ent.g.userData.cols || []).forEach(c => { const i = OW.colliders.indexOf(c); if (i >= 0) OW.colliders.splice(i, 1); });
+  ent.list.forEach(o => { const i = OW.inter.indexOf(o); if (i >= 0) OW.inter.splice(i, 1); }); ent.npcs.forEach(n => { const i = OW.npcs.indexOf(n); if (i >= 0) OW.npcs.splice(i, 1); });
+  OW.levels = OW.levels.filter(L => L.owner !== ent); if (OW.track && ent.track === OW.track) OW.track = null;
+  ent.g.traverse(o => { if (o.isMesh && o.geometry) o.geometry.dispose(); }); OW.poiLive.delete(P.id);
+}
+// ---- OPEN WORLD · Teil 3: Fahrzeuge (Modelle + Physik), Verkehr, Fußgänger, Himmel, Wetter, Partikel ---------------------------------
+OW.VEH = {
+  f1: { n: owName('Formel-1-Wagen', 'Formula 1 car'), top: 92, acc: 31, brk: 50, grip: 11, steer: 1.95, len: 5.6, wid: 2.0, price: 0, df: 1, ic: '🏎️' },
+  sport: { n: owName('Sportwagen', 'Sports car'), top: 68, acc: 21, brk: 34, grip: 8.5, steer: 1.75, len: 4.4, wid: 1.9, price: 0, df: 0.2, ic: '🚗' },
+  suv: { n: owName('SUV', 'SUV'), top: 56, acc: 14, brk: 28, grip: 6.5, steer: 1.4, len: 4.9, wid: 2.0, price: 60000, df: 0, ic: '🚙' },
+  classic: { n: owName('Klassischer Rennwagen', 'Classic race car'), top: 60, acc: 16, brk: 26, grip: 6.8, steer: 1.5, len: 4.4, wid: 1.8, price: 120000, df: 0, ic: '🏁' },
+  hyper: { n: owName('Supercar', 'Supercar'), top: 82, acc: 27, brk: 40, grip: 9.6, steer: 1.85, len: 4.7, wid: 2.0, price: 600000, df: 0.55, ic: '⚡' }
+};
+OW.VKEYS = ['f1', 'sport', 'suv', 'classic', 'hyper'];
+OW.PAL = ['#e8002d', '#ff6a00', '#ffb300', '#2fbf4a', '#00b3a4', '#1f6feb', '#7f5af0', '#e84393', '#f2f2f2', '#2b2b30', '#8a8f98', '#a0522d'];
+function owFitCar(src, length, flip) { // normiert ein Auto-Modell: Länge entlang z, Mittelpunkt am Boden, Nase nach +z (flip dreht)
+  const box = new THREE.Box3().setFromObject(src), size = new THREE.Vector3(), ctr = new THREE.Vector3(); box.getSize(size); box.getCenter(ctr);
+  const w = new THREE.Group(), inner = new THREE.Group(); inner.add(src); let rot = 0; if (size.x > size.z) rot = Math.PI / 2; inner.rotation.y = rot + (flip ? Math.PI : 0);
+  const L = Math.max(size.x, size.z), s = length / L; src.position.set(-ctr.x, -box.min.y, -ctr.z); inner.scale.setScalar(s); w.add(inner); w.userData.s = s; return w;
+}
+function owF1Model(scale, display) {
+  let c; try { const n = loadoutNow(); c = makeCarModel({ team: n.team, color: n.team.color, accent: n.team.accent, tyre: 'M', livery: n.liv, helmet: n.helm, rim: n.rim, num: n.drv.num, id: 0 }, true, true); } catch (e) { c = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(2, 0.6, 5.6), new THREE.MeshStandardMaterial({ color: 0xe8002d })); b.position.y = 0.4; c.add(b); }
+  const m = owFitCar(c, 5.6 * (scale || 1), OW.F1_FLIP); m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); return m;
+}
+function owRoadModel(type, color, scale) {
+  const M = owMats(), g = new THREE.Group(), s = scale || 1, V = OW.VEH[type] || OW.VEH.sport, paint = new THREE.MeshStandardMaterial({ color: new THREE.Color(color || '#c0392b'), roughness: 0.28, metalness: 0.55 }), glass = new THREE.MeshStandardMaterial({ color: 0x0c141c, roughness: 0.05, metalness: 0.9 }), dark = M.dark, tyre = new THREE.MeshStandardMaterial({ color: 0x0f0f11, roughness: 0.9 });
+  const add = (geo, mat, x, y, z, rx, ry, rz) => { const m2 = new THREE.Mesh(geo, mat); m2.position.set(x, y, z); if (rx || ry || rz) m2.rotation.set(rx || 0, ry || 0, rz || 0); m2.castShadow = true; g.add(m2); return m2; };
+  const L = V.len, W = V.wid, wr = type === 'suv' ? 0.42 : 0.34, wy = wr;
+  const cfg = { sport: { bh: 0.55, by: 0.55, ch: 0.5, cl: 0.45, cz: -0.2 }, suv: { bh: 0.85, by: 0.85, ch: 0.7, cl: 0.62, cz: -0.1 }, classic: { bh: 0.5, by: 0.55, ch: 0.38, cl: 0.3, cz: -0.28 }, hyper: { bh: 0.42, by: 0.48, ch: 0.38, cl: 0.4, cz: -0.15 } }[type] || { bh: 0.55, by: 0.55, ch: 0.5, cl: 0.45, cz: -0.2 };
+  add(new THREE.BoxGeometry(W * 0.94, cfg.bh, L * 0.92), paint, 0, wy + cfg.by * 0.55, 0);
+  if (type === 'classic') { add(new THREE.BoxGeometry(W * 0.5, 0.5, L * 0.36), paint, 0, wy + 0.65, L * 0.3); add(new THREE.CylinderGeometry(0.42, 0.42, 0.36, 14), glass, 0, wy + 0.84, -0.25, 0, 0, 0); [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(f => add(new THREE.BoxGeometry(0.4, 0.12, 1.1), paint, f[0] * (W / 2 + 0.05), wy + 0.55, f[1] * (L / 2 - 0.9))); add(new THREE.CylinderGeometry(0.28, 0.28, 0.06, 12), M.col('#f2f2f2'), 0, wy + 0.86, L * 0.34, Math.PI / 2, 0, 0); }
+  else { add(new THREE.BoxGeometry(W * 0.84, cfg.ch, L * cfg.cl), glass, 0, wy + cfg.by + cfg.ch * 0.55, L * cfg.cz * 0.5); add(new THREE.BoxGeometry(W * 0.86, 0.06, L * (cfg.cl + 0.04)), paint, 0, wy + cfg.by + cfg.ch + 0.05, L * cfg.cz * 0.5); }
+  if (type === 'hyper') { add(new THREE.BoxGeometry(W * 0.9, 0.06, 0.55), dark, 0, wy + 1.05, -L / 2 + 0.2); add(new THREE.BoxGeometry(0.08, 0.3, 0.3), dark, W * 0.35, wy + 0.9, -L / 2 + 0.2); add(new THREE.BoxGeometry(0.08, 0.3, 0.3), dark, -W * 0.35, wy + 0.9, -L / 2 + 0.2); add(new THREE.BoxGeometry(W * 0.96, 0.08, 0.5), dark, 0, wy + 0.16, L / 2 - 0.1); }
+  if (type === 'suv') add(new THREE.BoxGeometry(W * 0.7, 0.07, L * 0.5), dark, 0, wy + 1.62, -0.2);
+  const hl = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: new THREE.Color(0xfff3c4), emissiveIntensity: 0.4 }), tl = new THREE.MeshStandardMaterial({ color: 0x440000, emissive: new THREE.Color(0xff1a1a), emissiveIntensity: 0.6 });
+  add(new THREE.BoxGeometry(W * 0.22, 0.12, 0.06), hl, W * 0.32, wy + cfg.by * 0.7, L * 0.46); add(new THREE.BoxGeometry(W * 0.22, 0.12, 0.06), hl, -W * 0.32, wy + cfg.by * 0.7, L * 0.46);
+  const t1 = add(new THREE.BoxGeometry(W * 0.3, 0.1, 0.06), tl, W * 0.3, wy + cfg.by * 0.75, -L * 0.46), t2 = add(new THREE.BoxGeometry(W * 0.3, 0.1, 0.06), tl, -W * 0.3, wy + cfg.by * 0.75, -L * 0.46); g.userData.tail = [t1, t2]; g.userData.head = [{ material: hl }];
+  const wh = []; [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(f => { const w = add(new THREE.CylinderGeometry(wr, wr, 0.3, 16), tyre, f[0] * (W / 2 - 0.12), wy, f[1] * (L / 2 - 0.85), 0, 0, Math.PI / 2); wh.push(w); add(new THREE.CylinderGeometry(wr * 0.62, wr * 0.62, 0.32, 10), M.col('#b8bcc4', { metalness: 0.8, roughness: 0.3 }), f[0] * (W / 2 - 0.12), wy, f[1] * (L / 2 - 0.85), 0, 0, Math.PI / 2); });
+  g.userData.wheels = wh; g.scale.setScalar(s); return g;
+}
+// Fahrzeug-Instanz (Spieler oder KI)
+function owVehMesh(type, color) { return type === 'f1' ? owF1Model(1, false) : owRoadModel(type, color, 1); }
+function owVStats(key) {
+  const V = OW.VEH[key], sv = OW.save.veh[key] || { tune: [0, 0, 0, 0], dmg: 0 }, t = sv.tune || [0, 0, 0, 0], dmg = sv.dmg || 0;
+  return { top: V.top * (1 + 0.05 * t[0]) * (1 - 0.003 * dmg), acc: V.acc * (1 + 0.07 * t[0]) * (1 - 0.002 * dmg), brk: V.brk * (1 + 0.09 * t[2]), grip: V.grip * (1 + 0.07 * t[1]) * (1 - 0.0015 * dmg), steer: V.steer, df: V.df * (1 + 0.22 * t[3]), dmg, wid: V.wid, len: V.len };
+}
+function owSurface(x, z, h) { if (h < 0.2) return 'water'; if (owRoadEdge(x, z) < 1.5 || owAreaAt(x, z, 0)) return 'road'; return h > 50 && owSn(x / 60, z / 60, 12) > 0.4 ? 'rock' : 'grass'; }
+// Fahrphysik (Arcade, mit Schlupf, Handbremse, Nässe, Abtrieb, Wind). inp: t,b,s(+links),hb
+function owDrive(v, inp, dt) {
+  const S = v.stats, fx = Math.sin(v.h), fz = Math.cos(v.h), rx = -fz, rz = fx, h0 = owH(v.x, v.z), surf = owSurface(v.x, v.z, h0);
+  let vf = v.vx * fx + v.vz * fz, vr = v.vx * rx + v.vz * rz, grip = S.grip, top = S.top, brk = S.brk;
+  const wet = OW.wet, sp = Math.abs(vf);
+  grip *= 1 - 0.34 * wet; if (surf === 'grass') { grip *= 0.72; top *= 0.7; } else if (surf === 'rock') { grip *= 0.8; top *= 0.8; } else if (surf === 'water') { grip *= 0.35; top *= 0.25; }
+  if (OW.season === 3 && surf !== 'road') grip *= 0.85; if (OW.season === 3) grip *= 0.93;
+  grip += S.df * Math.pow(Math.min(1, sp / top), 2) * 9;
+  if (inp.hb) { grip *= 0.22; vf *= Math.exp(-0.6 * dt); }
+  if (inp.t > 0) { if (vf < -0.5) vf += brk * dt; else vf += S.acc * Math.max(0, 1 - Math.pow(Math.max(0, vf) / top, 2.2)) * inp.t * dt * (surf === 'grass' ? 0.7 : 1) * (1 - 0.22 * wet * Math.max(0, 1 - sp / 22)); }
+  if (inp.b > 0) { if (vf > 0.6) vf -= brk * inp.b * dt * (1 - 0.3 * wet); else vf -= S.acc * 0.55 * inp.b * dt; if (vf < -14) vf = -14; }
+  vf -= vf * Math.abs(vf) * (0.0011 - S.df * 0.00018) * dt * 10; vf -= Math.sign(vf) * Math.min(Math.abs(vf), 1.4 * dt);
+  if (surf === 'water') vf *= Math.exp(-1.6 * dt);
+  // Wind (Seitenwind schiebt, Gegen-/Rückenwind ändert Topspeed leicht)
+  const wx = Math.sin(OW.windDir) * OW.windSpd, wz = Math.cos(OW.windDir) * OW.windSpd; v.vx += wx * 0.012 * dt * (0.3 + sp / 40); v.vz += wz * 0.012 * dt * (0.3 + sp / 40);
+  v.vx = vf * fx + vr * rx + (v.vx - (v.vx * fx + v.vz * fz) * fx - (v.vx * rx + v.vz * rz) * rx) * 0; v.vz = vf * fz + vr * rz;
+  // seitlichen Schlupf abbauen (Drift bei wenig Grip)
+  vr = v.vx * rx + v.vz * rz; const kill = vr * (1 - Math.exp(-grip * dt)); v.vx -= kill * rx; v.vz -= kill * rz; v.slip = Math.abs(vr);
+  // Lenken
+  const sf = Math.min(1, sp / 6) * (vf < 0 ? -1 : 1), steerAmt = inp.s * S.steer * sf / (1 + Math.pow(sp / (top * 0.55), 1.5)) * (1 + (inp.hb ? 0.7 : 0)) * (1 + (v.dmgPull || 0));
+  v.h += steerAmt * dt; v.steerVis = owLerp(v.steerVis || 0, inp.s, Math.min(1, dt * 10));
+  v.x += v.vx * dt; v.z += v.vz * dt; v.speed = vf; v.surf = surf;
+}
+// Kollision Kreis (Spieler/Fahrzeug) gegen Gebäude/Bäume. Gibt Aufprallstärke zurück
+function owCollide(o, R, fl, v) {
+  let hit = 0;
+  for (const c of OW.colliders) {
+    if (c.off || (c.f !== -1 && c.f !== fl)) continue; if (o.x < c.x0 - R || o.x > c.x1 + R || o.z < c.z0 - R || o.z > c.z1 + R) continue;
+    const cx = Math.max(c.x0, Math.min(o.x, c.x1)), cz = Math.max(c.z0, Math.min(o.z, c.z1)); let dx = o.x - cx, dz = o.z - cz, d2 = dx * dx + dz * dz;
+    if (d2 > R * R) continue; let d = Math.sqrt(d2), nx, nz;
+    if (d < 1e-4) { const l = o.x - c.x0, r2 = c.x1 - o.x, t = o.z - c.z0, b = c.z1 - o.z, m = Math.min(l, r2, t, b); if (m === l) { nx = -1; nz = 0; } else if (m === r2) { nx = 1; nz = 0; } else if (m === t) { nx = 0; nz = -1; } else { nx = 0; nz = 1; } d = 0; } else { nx = dx / d; nz = dz / d; }
+    o.x += nx * (R - d); o.z += nz * (R - d);
+    if (v) { const vn = v.vx * nx + v.vz * nz; if (vn < 0) { v.vx -= (1.25) * vn * nx; v.vz -= (1.25) * vn * nz; hit = Math.max(hit, -vn); } }
+  }
+  if (v) for (const c of OW.circles) { const dx = o.x - c.x, dz = o.z - c.z; if (Math.abs(dx) > 4 || Math.abs(dz) > 4) continue; const d = Math.hypot(dx, dz), rr = R + c.r; if (d < rr && d > 1e-4) { const nx = dx / d, nz = dz / d; o.x += nx * (rr - d); o.z += nz * (rr - d); const vn = v.vx * nx + v.vz * nz; if (vn < 0) { v.vx -= 1.2 * vn * nx; v.vz -= 1.2 * vn * nz; hit = Math.max(hit, -vn); } } }
+  else for (const c of OW.circles) { const dx = o.x - c.x, dz = o.z - c.z; if (Math.abs(dx) > 3 || Math.abs(dz) > 3) continue; const d = Math.hypot(dx, dz), rr = R + c.r; if (d < rr && d > 1e-4) { o.x += dx / d * (rr - d); o.z += dz / d * (rr - d); } }
+  return hit;
+}
+// ---- Verkehr (gepoolt, nur in Spielernähe) -----------------------------------------------------------------------------------------
+OW.traffic = [];
+function owTrafficInit(n) {
+  while (OW.traffic.length > n) { const t = OW.traffic.pop(); OW.S.remove(t.mesh); }
+  const cols = ['#c0392b', '#2c3e50', '#d4ac0d', '#7f8c8d', '#1f6feb', '#ecf0f1', '#27ae60', '#8e44ad'], types = ['sport', 'suv', 'sport', 'classic'];
+  while (OW.traffic.length < n) { const m = owRoadModel(types[OW.traffic.length % 4], cols[OW.traffic.length % 8], 1); m.visible = false; OW.S.add(m); OW.traffic.push({ mesh: m, on: false, x: 0, z: 0, h: 0, ax: 0, dir: 1, line: 0, spd: 12, tgt: 12, w: 0 }); }
+}
+function owRoadLineNear(x, z, axis) { const city = Math.abs(x) < 500 && Math.abs(z) < 500, q = city ? 100 : 400, c = axis === 0 ? x : z; return Math.round(c / q) * q; }
+function owTrafficSpawn(t, px, pz, yaw) {
+  const rnd = Math.random, axis = rnd() < 0.5 ? 0 : 1, ahead = 90 + rnd() * 110, ang = yaw + (rnd() - 0.5) * 2.2, sx = px + Math.sin(ang) * ahead, sz = pz + Math.cos(ang) * ahead;
+  const line = owRoadLineNear(sx, sz, axis); if (owAreaAt(axis === 0 ? line : sx, axis === 0 ? sz : line, 10)) return false;
+  t.ax = axis; t.line = line; t.dir = rnd() < 0.5 ? 1 : -1; const along = axis === 0 ? sz : sx; t.s = along; t.on = true; t.mesh.visible = true; t.tgt = (Math.abs(line) < 500 && Math.abs(along) < 500) ? 11 + rnd() * 6 : 22 + rnd() * 12; t.spd = t.tgt; t.dmg = 0; return true;
+}
+function owTrafficUpdate(dt, px, pz, yaw, pv) {
+  for (const t of OW.traffic) {
+    if (!t.on) { if (Math.random() < dt * 2) owTrafficSpawn(t, px, pz, yaw); continue; }
+    const prevS = t.s; t.s += t.dir * t.spd * dt;
+    const city = Math.abs(t.line) < 500 && Math.abs(t.s) < 500, q = city ? 100 : 400, a = Math.floor(prevS / q), b = Math.floor(t.s / q);
+    if (a !== b) { const cross = Math.max(a, b) * q; if (Math.random() < 0.3) { const nl = cross, na = 1 - t.ax; const check = na === 0 ? [nl, t.line] : [t.line, nl]; if (!owAreaAt(check[0], check[1], 6)) { t.ax = na; const old = t.line; t.line = nl; t.s = old; t.dir = Math.random() < 0.5 ? 1 : -1; } } }
+    const lane = 3.2 * (t.dir > 0 ? -1 : 1) * (t.ax === 0 ? 1 : -1); // rechts fahren
+    const x = t.ax === 0 ? t.line + lane * (t.dir > 0 ? 1 : 1) : t.s, z = t.ax === 0 ? t.s : t.line + lane;
+    // Vorausfahrender / Spieler bremst
+    let slow = 1; if (pv) { const dx = pv.x - x, dz = pv.z - z, fx = t.ax === 0 ? 0 : t.dir, fz = t.ax === 0 ? t.dir : 0, along = dx * fx + dz * fz, side = Math.abs(dx * (t.ax === 0 ? 1 : 0) + dz * (t.ax === 0 ? 0 : 1)); if (along > 0 && along < 14 && side < 3) slow = 0.2; }
+    t.spd += ((t.tgt * slow) - t.spd) * Math.min(1, dt * 2.5);
+    t.x = x; t.z = z; t.h = t.ax === 0 ? (t.dir > 0 ? 0 : Math.PI) : (t.dir > 0 ? Math.PI / 2 : -Math.PI / 2); const y = Math.max(owBase(x, z), 1.6) + 0.07;
+    t.mesh.position.set(x, y, z); t.mesh.rotation.y = t.h; t.mesh.userData.wheels && t.mesh.userData.wheels.forEach(w => { w.rotation.x += t.spd * dt / 0.34; });
+    if (Math.hypot(x - px, z - pz) > 260 || !OW.chunks.has(Math.floor(x / OW.CH) + ',' + Math.floor(z / OW.CH))) { t.on = false; t.mesh.visible = false; }
+  }
+}
+// ---- Fußgänger (instanziert) ----------------------------------------------------------------------------------------------------
+OW.peds = [];
+function owPedsInit(n) {
+  if (OW.pedBody) { OW.S.remove(OW.pedBody); OW.S.remove(OW.pedHead); }
+  const body = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.24, 0.24, 1.35, 7).translate(0, 0.68, 0), new THREE.MeshStandardMaterial({ roughness: 0.9 }), n), head = new THREE.InstancedMesh(new THREE.SphereGeometry(0.17, 8, 6).translate(0, 1.55, 0), new THREE.MeshStandardMaterial({ color: 0xe0b090, roughness: 0.9 }), n), cc = new THREE.Color();
+  OW.peds = []; const cols = ['#c0392b', '#2c3e50', '#d4ac0d', '#7f8c8d', '#1f6feb', '#ecf0f1', '#27ae60', '#8e44ad', '#d35400'];
+  for (let i = 0; i < n; i++) { cc.set(cols[i % cols.length]); body.setColorAt(i, cc); OW.peds.push({ on: false, x: 0, z: 0, ax: 0, dir: 1, line: 0, off: 6.4, spd: 1.2 + Math.random() * 0.6, ph: Math.random() * 6, home: Math.random() }); }
+  body.instanceColor.needsUpdate = true; body.frustumCulled = false; head.frustumCulled = false; body.castShadow = true; OW.pedBody = body; OW.pedHead = head; OW.S.add(body); OW.S.add(head);
+}
+function owPedsUpdate(dt, px, pz, hour) {
+  const mt = new THREE.Matrix4(), act = hour < 5.5 || hour > 23 ? 0.12 : hour < 7.5 || hour > 21 ? 0.5 : 1, nAct = Math.round(OW.peds.length * act); let k = 0;
+  OW.peds.forEach((p, i) => {
+    const want = i < nAct; if (!want) { p.on = false; } else if (!p.on && Math.abs(px) < 600 && Math.abs(pz) < 600) { const ax = Math.random() < 0.5 ? 0 : 1, ang = Math.random() * 6.28, d = 20 + Math.random() * 90, sx = px + Math.sin(ang) * d, sz = pz + Math.cos(ang) * d; if (Math.abs(sx) < 480 && Math.abs(sz) < 480) { p.ax = ax; p.line = Math.round((ax === 0 ? sx : sz) / 100) * 100; p.s = ax === 0 ? sz : sx; p.dir = Math.random() < 0.5 ? 1 : -1; p.side = Math.random() < 0.5 ? 1 : -1; p.on = !owAreaAt(ax === 0 ? p.line : sx, ax === 0 ? sz : p.line, 5); } }
+    if (p.on) { p.s += p.dir * p.spd * dt; if (Math.abs(p.s) > 480) p.dir *= -1; const q = 100, c = Math.floor((p.s - p.dir * p.spd * dt) / q), c2 = Math.floor(p.s / q); if (c !== c2 && Math.random() < 0.3) { const cross = Math.max(c, c2) * q; const old = p.line; p.line = cross; p.s = old; p.ax = 1 - p.ax; } p.x = p.ax === 0 ? p.line + p.side * 6.2 : p.s; p.z = p.ax === 0 ? p.s : p.line + p.side * 6.2; if (Math.hypot(p.x - px, p.z - pz) > 170) p.on = false; }
+    if (p.on) { const y = Math.max(owBase(p.x, p.z), 1.6) + 0.1, bob = 1 + Math.sin(OW.clock * 6 + p.ph) * 0.03; mt.makeScale(1, bob, 1); mt.setPosition(p.x, y, p.z); OW.pedBody.setMatrixAt(i, mt); OW.pedHead.setMatrixAt(i, mt); }
+    else { mt.makeScale(0.0001, 0.0001, 0.0001); mt.setPosition(0, -500, 0); OW.pedBody.setMatrixAt(i, mt); OW.pedHead.setMatrixAt(i, mt); }
+  });
+  OW.pedBody.instanceMatrix.needsUpdate = true; OW.pedHead.instanceMatrix.needsUpdate = true;
+}
+// ---- Himmel, Licht, Wetter ----------------------------------------------------------------------------------------------------------
+function owSkyInit() {
+  const S = OW.S, sky = new THREE.Mesh(new THREE.SphereGeometry(900, 24, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { top: { value: new THREE.Color() }, bot: { value: new THREE.Color() }, sun: { value: new THREE.Vector3(0, 1, 0) }, sunC: { value: new THREE.Color(1, 0.9, 0.7) }, sunI: { value: 1 } },
+    vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'uniform vec3 top; uniform vec3 bot; uniform vec3 sun; uniform vec3 sunC; uniform float sunI; varying vec3 vP; void main(){ float h = clamp(vP.y*1.6+0.12,0.0,1.0); vec3 c = mix(bot, top, pow(h,0.7)); float d = max(dot(normalize(vP), normalize(sun)),0.0); c += sunC * (pow(d,900.0)*3.0 + pow(d,12.0)*0.25) * sunI; gl_FragColor = vec4(c,1.0); }' }));
+  sky.frustumCulled = false; sky.renderOrder = -10; S.add(sky); OW.sky = sky;
+  const sp = []; for (let i = 0; i < 700; i++) { const a = Math.random() * 6.283, e = Math.acos(Math.random() * 0.96 + 0.04) * 0.5 * Math.PI / 1.1, r = 860; sp.push(Math.sin(e) * Math.cos(a) * r, Math.cos(e) * r * 0.98, Math.sin(e) * Math.sin(a) * r); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3)); OW.stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 2.4, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false })); OW.stars.frustumCulled = false; S.add(OW.stars);
+  OW.hemi = new THREE.HemisphereLight(0xbfd8ff, 0x5a5f4a, 0.7); S.add(OW.hemi);
+  OW.sun = new THREE.DirectionalLight(0xfff2d8, 1.2); OW.sun.castShadow = true; S.add(OW.sun); S.add(OW.sun.target);
+  OW.fog = new THREE.Fog(0xaec6dc, 200, 900); S.fog = OW.fog;
+  // Wolken
+  OW.clouds = []; const cm = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, fog: false, depthWrite: false }); OW.cloudMat = cm;
+  for (let i = 0; i < 26; i++) { const c = new THREE.Group(); for (let k = 0; k < 4; k++) { const s = new THREE.Mesh(new THREE.SphereGeometry(1, 8, 6), cm); s.position.set((k - 1.5) * 38 + Math.random() * 14, Math.random() * 8, Math.random() * 28); s.scale.set(48 + Math.random() * 26, 16 + Math.random() * 8, 36 + Math.random() * 14); c.add(s); } c.position.set((Math.random() - 0.5) * 1800, 230 + Math.random() * 120, (Math.random() - 0.5) * 1800); S.add(c); OW.clouds.push(c); }
+  // Regen
+  const N = 2200, rp = new Float32Array(N * 6); OW.rainN = N; OW.rainV = []; for (let i = 0; i < N; i++) OW.rainV.push([(Math.random() - 0.5) * 90, Math.random() * 50, (Math.random() - 0.5) * 90]);
+  const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.BufferAttribute(rp, 3)); OW.rain = new THREE.LineSegments(rg, new THREE.LineBasicMaterial({ color: 0xbfd4e8, transparent: true, opacity: 0.4, fog: false, depthWrite: false })); OW.rain.frustumCulled = false; OW.rain.visible = false; S.add(OW.rain);
+  // Pfützen (gepoolt)
+  const pm = new THREE.MeshStandardMaterial({ color: 0x0b1118, roughness: 0.03, metalness: 0.95, transparent: true, opacity: 0.85, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }); OW.puddles = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 14).rotateX(-Math.PI / 2), pm, 70); OW.puddles.frustumCulled = false; OW.puddles.visible = false; S.add(OW.puddles); OW.pud = []; for (let i = 0; i < 70; i++) OW.pud.push({ x: 1e5, z: 1e5, r: 1 });
+  // Wasser
+  OW.water = new THREE.Mesh(new THREE.PlaneGeometry(3600, 3600).rotateX(-Math.PI / 2), owMats().water); OW.water.position.y = -0.25; OW.water.frustumCulled = false; S.add(OW.water);
+  // Reifenspuren + Rauch
+  const tm = new THREE.MeshBasicMaterial({ color: 0x0a0a0a, transparent: true, opacity: 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }); OW.marks = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.3, 1.1).rotateX(-Math.PI / 2), tm, 420); OW.marks.frustumCulled = false; OW.markI = 0; const z0 = new THREE.Matrix4().makeScale(0.0001, 0.0001, 0.0001); for (let i = 0; i < 420; i++) OW.marks.setMatrixAt(i, z0); S.add(OW.marks);
+  OW.smoke = []; const smat = new THREE.SpriteMaterial({ map: owCanvas(64, 64, (g, w, h) => { const gr = g.createRadialGradient(32, 32, 2, 32, 32, 30); gr.addColorStop(0, 'rgba(235,235,235,.9)'); gr.addColorStop(1, 'rgba(235,235,235,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false, opacity: 0.55 }); for (let i = 0; i < 50; i++) { const s = new THREE.Sprite(smat.clone()); s.visible = false; s.userData.t = 0; S.add(s); OW.smoke.push(s); } OW.smokeI = 0;
+  // Umgebungs-Reflexion (Himmel) – Tag/Nacht
+  try { const pm2 = new THREE.PMREMGenerator(OW.R); const mk = (top, mid, bot) => { const t = owCanvas(256, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, top); gr.addColorStop(0.5, mid); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); t.mapping = THREE.EquirectangularReflectionMapping; const r = pm2.fromEquirectangular(t).texture; t.dispose(); return r; }; OW.envDay = mk('#4a82d8', '#c9dcee', '#6a6e5c'); OW.envNight = mk('#06080f', '#10151f', '#0a0c0e'); pm2.dispose(); S.environment = OW.envDay; } catch (e) { console.warn('env', e); }
+}
+const owSeasonCol = [['#4f9a3a', 1, 1.04, 1, 'Frühling', 'Spring'], ['#2f6b34', 1.05, 1, 0.88, 'Sommer', 'Summer'], ['#b0612a', 1.32, 0.92, 0.6, 'Herbst', 'Autumn'], ['#dbe6ec', 1.28, 1.34, 1.42, 'Winter', 'Winter']];
+OW.WEATHERS = ['clear', 'cloud', 'rain', 'storm', 'fog'];
+OW.WX = { clear: { cover: 0.15, rain: 0, fog: 1, n: owName('Klar', 'Clear'), ic: '☀️' }, cloud: { cover: 0.65, rain: 0, fog: 0.9, n: owName('Bewölkt', 'Cloudy'), ic: '⛅' }, rain: { cover: 0.9, rain: 0.55, fog: 0.55, n: owName('Regen', 'Rain'), ic: '🌧️' }, storm: { cover: 1, rain: 1, fog: 0.4, n: owName('Gewitter', 'Thunderstorm'), ic: '⛈️' }, fog: { cover: 0.7, rain: 0, fog: 0.16, n: owName('Nebel', 'Fog'), ic: '🌫️' } };
+function owWeatherNext() { const w = OW.save.cfg.wx; if (w && w !== 'auto') return w; const r = Math.random(), cur = OW.wx; if (cur === 'clear') return r < 0.5 ? 'cloud' : r < 0.6 ? 'fog' : 'clear'; if (cur === 'cloud') return r < 0.35 ? 'clear' : r < 0.7 ? 'rain' : r < 0.8 ? 'fog' : 'cloud'; if (cur === 'rain') return r < 0.3 ? 'storm' : r < 0.7 ? 'cloud' : 'rain'; if (cur === 'storm') return r < 0.7 ? 'rain' : 'cloud'; return r < 0.6 ? 'clear' : 'cloud'; }
+function owSkyUpdate(dt, px, py, pz, cam) {
+  const sv = OW.save, hour = sv.time, a = (hour - 6) / 24 * 6.2831853, sinA = Math.sin(a), cosA = Math.cos(a), day = owSm(-0.12, 0.22, sinA);
+  // Wetter-Übergang
+  if (!(sv.cfg.wx && sv.cfg.wx !== 'auto')) { OW.wxT -= dt; if (OW.wxT <= 0) { OW.wx = owWeatherNext(); OW.wxT = 90 + Math.random() * 160; if (OW.onWx) OW.onWx(OW.wx); } } else if (OW.wx !== sv.cfg.wx) { OW.wx = sv.cfg.wx; if (OW.onWx) OW.onWx(OW.wx); }
+  const W = OW.WX[OW.wx] || OW.WX.clear, k = Math.min(1, dt * 0.25);
+  OW.cover = owLerp(OW.cover, W.cover, k); OW.rainAmt = owLerp(OW.rainAmt, W.rain, Math.min(1, dt * 0.35)); OW.fogW = owLerp(OW.fogW, W.fog, k);
+  OW.wet = Math.max(OW.wet + (OW.rainAmt > 0.05 ? OW.rainAmt * dt * 0.1 : -dt * 0.012), 0); OW.wet = Math.min(1, OW.wet);
+  OW.windSpd = owLerp(OW.windSpd, 2 + (OW.wx === 'storm' ? 14 : OW.wx === 'rain' ? 7 : OW.wx === 'cloud' ? 4 : 2) + Math.sin(OW.clock * 0.05) * 2, k); OW.windDir += Math.sin(OW.clock * 0.013) * dt * 0.05;
+  const oc = OW.cover, grey = new THREE.Color(0.52, 0.55, 0.6), top = new THREE.Color(0.02, 0.03, 0.08).lerp(new THREE.Color(0.22, 0.46, 0.88), day), bot = new THREE.Color(0.03, 0.04, 0.09).lerp(new THREE.Color(0.66, 0.8, 0.94), day);
+  const sunset = Math.max(0, 1 - Math.abs(sinA) / 0.28) * (cosA !== 0 ? 1 : 0); bot.lerp(new THREE.Color(1, 0.5, 0.25), sunset * 0.8 * (1 - oc * 0.6)); top.lerp(new THREE.Color(0.45, 0.35, 0.55), sunset * 0.35);
+  const overcast = new THREE.Color().copy(grey).multiplyScalar(0.12 + 0.88 * day); top.lerp(overcast, oc * 0.8); bot.lerp(overcast.clone().multiplyScalar(1.15), oc * 0.85);
+  if (OW.flash > 0) { top.lerp(new THREE.Color(1, 1, 1), OW.flash * 0.6); bot.lerp(new THREE.Color(1, 1, 1), OW.flash * 0.6); }
+  const u = OW.sky.material.uniforms; u.top.value.copy(top); u.bot.value.copy(bot); const sd = new THREE.Vector3(cosA * 0.8, sinA, 0.35).normalize(); u.sun.value.copy(sd); u.sunC.value.set(1, 0.75 + 0.2 * day, 0.5 + 0.4 * day); u.sunI.value = Math.max(0, sinA + 0.05) * (1 - oc * 0.92);
+  OW.sky.position.set(px, py, pz); OW.stars.position.set(px, py, pz); OW.stars.material.opacity = (1 - day) * (1 - oc * 0.9);
+  const fogCol = bot.clone().lerp(top, 0.15); OW.fog.color.copy(fogCol); const vd = OW.cfg.view; OW.fog.near = vd * 0.25 * OW.fogW; OW.fog.far = vd * (0.55 + 0.45 * OW.fogW) * (OW.fogW < 0.3 ? 0.6 : 1) + (OW.fogW < 0.3 ? 40 : 0);
+  OW.R.setClearColor(fogCol, 1);
+  const warm = new THREE.Color(1, 0.96, 0.9).lerp(new THREE.Color(1, 0.6, 0.35), sunset * 0.8), moon = new THREE.Color(0.55, 0.65, 0.95);
+  const dayI = Math.max(0, sinA) * 1.05 * (1 - oc * 0.72), moonI = (1 - day) * 0.32 * (1 - oc * 0.6); OW.sun.color.copy(dayI > moonI ? warm : moon); OW.sun.intensity = Math.max(dayI, moonI) * (OW.cfg.shadow ? 1 : 0.9) + OW.flash * 1.5;
+  const ld = dayI > moonI ? sd : new THREE.Vector3(-sd.x, Math.abs(sd.y) * 0.6 + 0.4, -sd.z).normalize(); OW.sun.position.set(px + ld.x * 120, py + ld.y * 120 + 20, pz + ld.z * 120); OW.sun.target.position.set(px, py, pz);
+  OW.hemi.color.copy(top).lerp(new THREE.Color(1, 1, 1), 0.35); OW.hemi.groundColor.set(0x4a4f3e); OW.hemi.intensity = 0.16 + 0.42 * day * (1 - oc * 0.35) + OW.flash * 1.2 + (OW.interior ? 0.35 : 0);
+  OW.R.toneMappingExposure = owLerp(0.7, 0.85, day) * (OW.interior ? 1.15 : 1);
+  if (OW.envDay) { const e = day > 0.35 ? OW.envDay : OW.envNight; if (OW.S.environment !== e) OW.S.environment = e; }
+  // Materialien: Nacht-Fenster, Straßenlampen, Nässe, Jahreszeit
+  const M = OW.mats, night = 1 - owSm(0.0, 0.3, sinA); M.bld.forEach(m => m.emissiveIntensity = night * 0.95); M.lamp.emissiveIntensity = night * 1.6;
+  const wet = OW.wet; M.road.roughness = owLerp(0.88, 0.2, wet); M.road.metalness = owLerp(0.02, 0.35, wet); M.road.color.setScalar(1 - 0.42 * wet); M.trackAsph.roughness = owLerp(0.82, 0.18, wet); M.trackAsph.metalness = owLerp(0, 0.3, wet); M.trackAsph.color.setScalar(1 - 0.4 * wet); M.terrain.roughness = owLerp(0.96, 0.7, wet); M.terrain.color.setScalar(1 - 0.22 * wet).multiply(OW.seasonTint || new THREE.Color(1, 1, 1));
+  // Wolken
+  const wmul = OW.windSpd * 0.8 * dt; const cx = Math.sin(OW.windDir) * wmul, cz = Math.cos(OW.windDir) * wmul, nShow = Math.round(OW.clouds.length * Math.min(1, oc * 1.1 + 0.05)); OW.cloudMat.color.copy(new THREE.Color(1, 1, 1).lerp(new THREE.Color(0.35, 0.37, 0.42), Math.max(0, oc - 0.5) * 1.5)).multiplyScalar(0.25 + 0.75 * day); OW.cloudMat.opacity = 0.5 + 0.5 * oc;
+  OW.clouds.forEach((c, i) => { c.visible = i < nShow; c.position.x += cx; c.position.z += cz; if (c.position.x - px > 950) c.position.x -= 1900; if (c.position.x - px < -950) c.position.x += 1900; if (c.position.z - pz > 950) c.position.z -= 1900; if (c.position.z - pz < -950) c.position.z += 1900; c.position.y = 230 + (i % 5) * 24 - (oc > 0.8 ? 40 : 0); });
+  // Wasser folgt dem Spieler (gerastert)
+  OW.water.position.x = Math.round(px / 100) * 100; OW.water.position.z = Math.round(pz / 100) * 100; OW.water.material.color.setRGB(0.1, 0.36, 0.52).multiplyScalar(0.25 + 0.75 * day);
+  // Regen
+  const ra = OW.rainAmt, vis = ra > 0.03; OW.rain.visible = vis; if (vis) { const P = OW.rain.geometry.attributes.position.array, cnt = Math.round(OW.rainN * Math.min(1, ra * 1.1)), wx = Math.sin(OW.windDir) * OW.windSpd * 0.25, wz = Math.cos(OW.windDir) * OW.windSpd * 0.25; for (let i = 0; i < OW.rainN; i++) { const r = OW.rainV[i]; r[1] -= (28 + (i % 7)) * dt; r[0] += wx * dt; r[2] += wz * dt; if (r[1] < 0) { r[1] += 50; r[0] = (Math.random() - 0.5) * 90; r[2] = (Math.random() - 0.5) * 90; } const j = i * 6, vis2 = i < cnt, x = px + r[0], y = py - 8 + r[1], z = pz + r[2]; P[j] = x; P[j + 1] = y; P[j + 2] = z; P[j + 3] = vis2 ? x - wx * 0.05 : x; P[j + 4] = vis2 ? y + 0.9 : y; P[j + 5] = vis2 ? z - wz * 0.05 : z; } OW.rain.geometry.attributes.position.needsUpdate = true; OW.rain.material.opacity = 0.18 + 0.28 * ra; }
+  // Pfützen
+  OW.puddles.visible = wet > 0.35; if (OW.puddles.visible) { const mt = new THREE.Matrix4(); OW.pud.forEach((p, i) => { if (Math.hypot(p.x - px, p.z - pz) > 130) { const ax = Math.random() < 0.5, ang = Math.random() * 6.28, d = 10 + Math.random() * 110, sx = px + Math.sin(ang) * d, sz = pz + Math.cos(ang) * d, q = (Math.abs(sx) < 500 && Math.abs(sz) < 500) ? 100 : 400; p.x = ax ? Math.round(sx / q) * q + (Math.random() - 0.5) * 6 : sx; p.z = ax ? sz : Math.round(sz / q) * q + (Math.random() - 0.5) * 6; p.r = 0.8 + Math.random() * 1.8; if (owAreaAt(p.x, p.z, 0)) { const t = OW.track; } p.y = Math.max(owBase(p.x, p.z), 1.6) + 0.1; } const s = p.r * Math.min(1, (wet - 0.35) * 2.2); mt.makeScale(s, 1, s * 0.7); mt.setPosition(p.x, p.y || 0, p.z); OW.puddles.setMatrixAt(i, mt); }); OW.puddles.instanceMatrix.needsUpdate = true; }
+  // Gewitter
+  if (OW.wx === 'storm') { OW.stormT -= dt; if (OW.stormT <= 0) { OW.flash = 1; OW.stormT = 5 + Math.random() * 13; OW.thunderT = 0.4 + Math.random() * 2.5; } } if (OW.flash > 0) OW.flash = Math.max(0, OW.flash - dt * 3.5); if (OW.thunderT > 0) { OW.thunderT -= dt; if (OW.thunderT <= 0) OWAud.thunder(); }
+  OW.day = day; OW.night = night; OW.sinA = sinA;
+}
+function owSetSeason(i) { if (OW.season === i && OW.seasonTint) return; OW.season = i; const S = owSeasonCol[i]; OW.seasonTint = new THREE.Color(S[1], S[2], S[3]); const M = owMats(); M.crown.color.set(S[0]); M.crown2.color.set(S[0]).offsetHSL(0.01, 0, 0.04); }
+// ---- Reifenspuren, Rauch ----------------------------------------------------------------------------------------------------------------
+function owMark(x, z, h, y) { const m = new THREE.Matrix4(), q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), h); m.compose(new THREE.Vector3(x, y + 0.12, z), q, new THREE.Vector3(1, 1, 1)); OW.marks.setMatrixAt(OW.markI, m); OW.markI = (OW.markI + 1) % 420; OW.marks.instanceMatrix.needsUpdate = true; }
+function owSmoke(x, y, z, amt) { const s = OW.smoke[OW.smokeI]; OW.smokeI = (OW.smokeI + 1) % OW.smoke.length; s.position.set(x, y + 0.3, z); s.userData.t = 1; s.userData.v = [(Math.random() - 0.5) * 1.2, 0.8 + Math.random() * 0.8, (Math.random() - 0.5) * 1.2]; s.scale.setScalar(1.2); s.visible = true; s.material.opacity = 0.45 * amt; }
+function owSmokeUpdate(dt) { for (const s of OW.smoke) { if (!s.visible) continue; s.userData.t -= dt * 0.8; if (s.userData.t <= 0) { s.visible = false; continue; } const v = s.userData.v; s.position.x += v[0] * dt; s.position.y += v[1] * dt; s.position.z += v[2] * dt; s.scale.addScalar(dt * 3); s.material.opacity = Math.min(0.5, s.userData.t * 0.55); } }
+// ---- Audio (Motor, Regen, Donner – WebAudio) ----------------------------------------------------------------------------------------------
+const OWAud = {
+  ctx: null, on: false,
+  start() { if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; } try { const C = window.AudioContext || window.webkitAudioContext, c = new C(); this.ctx = c; this.master = c.createGain(); this.master.gain.value = 0.5; this.master.connect(c.destination); this.o1 = c.createOscillator(); this.o2 = c.createOscillator(); this.o1.type = 'sawtooth'; this.o2.type = 'square'; this.eg = c.createGain(); this.eg.gain.value = 0; this.f = c.createBiquadFilter(); this.f.type = 'lowpass'; this.f.frequency.value = 500; this.o1.connect(this.f); this.o2.connect(this.f); this.f.connect(this.eg); this.eg.connect(this.master); this.o1.start(); this.o2.start(); const buf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; this.noise = buf; this.rs = c.createBufferSource(); this.rs.buffer = buf; this.rs.loop = true; this.rf = c.createBiquadFilter(); this.rf.type = 'highpass'; this.rf.frequency.value = 1500; this.rg = c.createGain(); this.rg.gain.value = 0; this.rs.connect(this.rf); this.rf.connect(this.rg); this.rg.connect(this.master); this.rs.start(); this.on = true; } catch (e) { this.ctx = null; } },
+  set(speed, top, thr, inCar, rain) { if (!this.ctx) return; const t = this.ctx.currentTime, r = Math.max(0.06, Math.min(1, Math.abs(speed) / top)), gear = Math.min(6, 1 + Math.floor(r * 6.4)), rpm = (r * 6.4 % 1) * 0.6 + 0.35 + thr * 0.1, fr = 55 + rpm * 190; this.o1.frequency.setTargetAtTime(fr, t, 0.05); this.o2.frequency.setTargetAtTime(fr * 0.5, t, 0.05); this.f.frequency.setTargetAtTime(380 + rpm * 900 + thr * 400, t, 0.1); this.eg.gain.setTargetAtTime(inCar ? 0.05 + thr * 0.05 : 0, t, 0.08); this.rg.gain.setTargetAtTime(rain * 0.12, t, 0.5); },
+  thunder() { if (!this.ctx) return; const c = this.ctx, s = c.createBufferSource(); s.buffer = this.noise; const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 220; const g = c.createGain(); g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(0.9, c.currentTime + 0.15); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 2.6); s.connect(f); f.connect(g); g.connect(this.master); s.start(); s.stop(c.currentTime + 2.8); },
+  blip(fq) { if (!this.ctx) return; const c = this.ctx, o = c.createOscillator(), g = c.createGain(); o.frequency.value = fq || 660; o.type = 'sine'; g.gain.setValueAtTime(0.12, c.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.18); o.connect(g); g.connect(this.master); o.start(); o.stop(c.currentTime + 0.2); },
+  stop() { if (!this.ctx) return; try { this.o1.stop(); this.o2.stop(); this.rs.stop(); this.ctx.close(); } catch (e) { /* */ } this.ctx = null; this.on = false; }
+};
+// ---- OPEN WORLD · Teil 4: Spielschleife, Steuerung, Kameras, Interaktion, Aktivitäten, Menüs, Speichern ------------------------------------
+OW.Q = {
+  low: { ring: 2, detailRing: 1, view: 380, tree: 0.5, traffic: 5, peds: 14, shadow: false, smap: 1024, pr: 0.75, poiLoad: 300 },
+  med: { ring: 3, detailRing: 2, view: 560, tree: 0.8, traffic: 9, peds: 24, shadow: true, smap: 1024, pr: 1, poiLoad: 380 },
+  high: { ring: 4, detailRing: 3, view: 760, tree: 1, traffic: 14, peds: 36, shadow: true, smap: 2048, pr: 1.5, poiLoad: 480 },
+  ultra: { ring: 5, detailRing: 4, view: 950, tree: 1.2, traffic: 20, peds: 48, shadow: true, smap: 2048, pr: 2, poiLoad: 560 }
+};
+const OW_ORDER = ['low', 'med', 'high', 'ultra'];
+function owDefSave() { return { v: 1, x: 60, z: 96, yaw: 0, fl: 0, time: 14, day: 0, cur: 'sport', owned: { f1: 1, sport: 1 }, veh: { f1: { col: null, tune: [0, 0, 0, 0], dmg: 0 }, sport: { col: '#e8002d', tune: [0, 0, 0, 0], dmg: 0 } }, carPos: null, col: {}, visited: {}, nv: 0, st: { km: 0, top: 0, coins: 0, races: 0, wins: 0, drift: 0, photos: 0, tests: 0, summit: 0 }, rec: {}, ph: { done: {}, shots: [] }, cfg: { q: 'auto', shadow: true, viewK: 1, traffic: 1, wx: 'auto', lock: false, season: 'auto', tspeed: 1, snd: true, hud: true } }; }
+function owLoadSave() { let s = null; try { s = JSON.parse(store.get('ow', 'null')); } catch (e) { s = null; } const d = owDefSave(); if (!s || typeof s !== 'object') return d; for (const k in d) if (s[k] === undefined) s[k] = d[k]; ['st', 'cfg'].forEach(k => { for (const j in d[k]) if (s[k][j] === undefined) s[k][j] = d[k][j]; }); for (const k of OW.VKEYS) if (s.owned[k] && !s.veh[k]) s.veh[k] = { col: null, tune: [0, 0, 0, 0], dmg: 0 }; return s; }
+function owSaveNow() { if (!OW.save) return; const p = OW.pl; OW.save.x = p.x; OW.save.z = p.z; OW.save.yaw = p.yaw; OW.save.fl = p.fl; if (OW.veh) OW.save.carPos = { x: OW.veh.x, z: OW.veh.z, h: OW.veh.h }; try { store.set('ow', JSON.stringify(OW.save)); } catch (e) { /* voll */ } }
+function owApplyCfg() {
+  const sv = OW.save, qk = sv.cfg.q === 'auto' ? (OW.autoQ || 'med') : sv.cfg.q, q = OW.Q[qk] || OW.Q.med; OW.qk = qk;
+  OW.cfg = { ring: q.ring, detailRing: q.detailRing, view: q.view * sv.cfg.viewK, tree: q.tree, traffic: Math.round(q.traffic * sv.cfg.traffic), peds: Math.round(q.peds * Math.min(1, sv.cfg.traffic + 0.2)), shadow: q.shadow && sv.cfg.shadow, smap: q.smap, pr: q.pr, poiLoad: q.poiLoad };
+  if (OW.R) { OW.R.setPixelRatio(Math.min(window.devicePixelRatio || 1, q.pr)); OW.R.shadowMap.enabled = OW.cfg.shadow; if (OW.sun) { OW.sun.castShadow = OW.cfg.shadow; if (OW.sun.shadow.mapSize.x !== q.smap) { OW.sun.shadow.mapSize.set(q.smap, q.smap); if (OW.sun.shadow.map) { OW.sun.shadow.map.dispose(); OW.sun.shadow.map = null; } } const c = OW.sun.shadow.camera, e = qk === 'low' ? 50 : 70; c.left = -e; c.right = e; c.top = e; c.bottom = -e; c.near = 1; c.far = 320; c.updateProjectionMatrix(); OW.sun.shadow.bias = -0.0006; OW.sun.shadow.normalBias = 0.4; } OW.S.traverse(o => { if (o.material) o.material.needsUpdate = true; }); OW.camFar = Math.max(400, OW.cfg.view * 1.25); if (OW.cam) { OW.cam.far = OW.camFar; OW.cam.updateProjectionMatrix(); } }
+  if (OW.S && OW.traffic) { owTrafficInit(OW.cfg.traffic); owPedsInit(OW.cfg.peds); }
+}
+const owBal = () => eco().bal;
+function owPay(n, label) { if (owBal() < n) { owToast(MZ('Nicht genug Münzen', 'Not enough coins'), true); return false; } ecoAdd(-n, 'eco_ow', label || ''); owHudCoins(); return true; }
+function owGain(n, label, xp) { if (n) { ecoAdd(n, 'eco_ow', label || ''); OW.save.st.coins += n; } if (xp) { try { metaXP(xp, 'ow'); } catch (e) { /* */ } } owHudCoins(); }
+function owToast(t, bad) { const h = $('#owToasts'); if (!h) return; const d = el('div', 'ow-toast' + (bad ? ' bad' : ''), t); h.appendChild(d); setTimeout(() => d.classList.add('out'), 2600); setTimeout(() => d.remove(), 3200); while (h.children.length > 4) h.firstChild.remove(); }
+function owHudCoins() { const e = $('#owCoins'); if (e) e.textContent = '🪙 ' + fmtN(owBal()); }
+
+// ---- Öffnen / Schließen --------------------------------------------------------------------------------------------------------------------
+function openOW() {
+  if (typeof has3D === 'function' && !has3D()) { alert(MZ('Open World braucht WebGL (3D).', 'Open World needs WebGL (3D).')); return; }
+  if (OW.on) return; OW.on = true; OW.save = owLoadSave(); OW.clock = 0; OW.paused = false; OW.wx = OW.save.cfg.wx !== 'auto' ? OW.save.cfg.wx : 'clear'; OW.wxT = 120; OW.cover = 0.15; OW.rainAmt = 0; OW.fogW = 1; OW.wet = 0; OW.windDir = 1; OW.windSpd = 3; OW.flash = 0; OW.stormT = 6; OW.thunderT = 0; OW.F1_FLIP = OW.F1_FLIP || 0; OW.interior = false; OW.camMode = 0; OW.photo = false; OW.filt = 0; OW.act = null; OW.wp = null; OW.lift = null; OW.keys = {}; OW.fps = 60; OW.ema = 16; OW.lowT = 0; OW.hiT = 0; OW.autoQ = 'med';
+  const ov = document.createElement('div'); ov.id = 'owOv'; ov.className = 'owov'; ov.innerHTML = `<canvas id="owCv"></canvas><div id="owHud" class="ow-hud"></div><div id="owToasts" class="ow-toasts"></div>`; document.body.appendChild(ov);
+  try { owInitGL(); } catch (e) { console.warn('OW GL', e); ov.remove(); OW.on = false; alert(MZ('3D konnte nicht gestartet werden.', '3D could not start.')); return; }
+  owBuildHud(); owBindInput(); owStart(); OW.raf = requestAnimationFrame(owFrame);
+}
+function owClose() {
+  if (!OW.on) return; OW.on = false; cancelAnimationFrame(OW.raf); owSaveNow(); clearInterval(OW.saveT); window.removeEventListener('keydown', OW.kd, true); window.removeEventListener('keyup', OW.ku, true); window.removeEventListener('resize', OW.rs); OWAud.stop();
+  for (const ch of [...OW.chunks.values()]) owFreeChunk(ch); for (const P of OW.POIS) owPoiFree(P);
+  OW.colliders.length = 0; OW.circles.length = 0; OW.inter.length = 0; OW.npcs.length = 0; OW.levels.length = 0; OW.chunks.clear(); OW.geoPool = [[], []]; OW.poiLive.clear();
+  try { OW.S.traverse(o => { if (o.geometry) o.geometry.dispose(); }); OW.R.dispose(); OW.R.forceContextLoss(); } catch (e) { /* */ }
+  OW.S = null; OW.R = null; OW.mats = null; OW.trunkGeo = OW.crownGeo = OW.rockGeo = OW.poleGeo = OW.lampGeo = OW.coinGeo = null; OW.traffic = []; OW.veh = null; OW.envDay = OW.envNight = null;
+  const ov = $('#owOv'); if (ov) ov.remove(); if (typeof renderMain === 'function') renderMain();
+}
+function owExitTo(fn) { owClose(); setTimeout(() => { try { fn(); } catch (e) { console.warn(e); } }, 30); }
+function owInitGL() {
+  const cv = $('#owCv'); OW.R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); OW.R.outputEncoding = THREE.sRGBEncoding; OW.R.toneMapping = THREE.ACESFilmicToneMapping; OW.R.shadowMap.type = THREE.PCFSoftShadowMap;
+  OW.S = new THREE.Scene(); OW.cam = new THREE.PerspectiveCamera(65, 1, 0.3, 1200); OW.S.add(OW.cam); OW.cam.position.set(0, 10, 0);
+  owMats(); owApplyCfg(); owSkyInit(); owApplyCfg(); OW.R.setClearColor(0xaec6dc, 1);
+  OW.rs = () => { const w = innerWidth, h = innerHeight; OW.R.setSize(w, h, false); cv.style.width = w + 'px'; cv.style.height = h + 'px'; OW.cam.aspect = w / h; OW.cam.updateProjectionMatrix(); const mm = $('#owMini'); if (mm) { const s = Math.min(200, Math.max(120, Math.round(w * 0.22))); mm.width = mm.height = s * 1; mm.style.width = mm.style.height = s + 'px'; } }; window.addEventListener('resize', OW.rs); OW.rs();
+}
+function owStart() {
+  const sv = OW.save; OW.pl = { x: sv.x, z: sv.z, y: 0, yaw: sv.yaw, pitch: 0.12, fl: sv.fl || 0, mode: 'foot', speed: 0, walk: 0, fig: null }; OW.pl.y = owGround(OW.pl.x, OW.pl.z, 0);
+  owSetSeason(sv.cfg.season === 'auto' ? Math.floor(sv.day / 3) % 4 : +sv.cfg.season);
+  OW.pcx = Math.floor(OW.pl.x / OW.CH); OW.pcz = Math.floor(OW.pl.z / OW.CH); owStream(OW.pl.x, OW.pl.z, true); for (const P of OW.POIS) if (Math.hypot(P.x - OW.pl.x, P.z - OW.pl.z) < P.r + OW.cfg.poiLoad) owPoiLoad(P);
+  OW.pl.y = owGround(OW.pl.x, OW.pl.z, OW.pl.fl); if (OW.pl.fl === 1 && !owLevelAt(OW.pl.x, OW.pl.z)) OW.pl.fl = 0;
+  // Spielerfigur
+  const fig = new THREE.Group(), M = owMats(); const T = TEAMS[state.teamIdx] || TEAMS[0], col = M.col(T.color || '#e8002d');
+  owMesh(new THREE.BoxGeometry(0.22, 0.85, 0.24), M.col('#1b1d22'), -0.13, 0.43, 0, fig); owMesh(new THREE.BoxGeometry(0.22, 0.85, 0.24), M.col('#1b1d22'), 0.13, 0.43, 0, fig); owMesh(new THREE.BoxGeometry(0.56, 0.7, 0.3), col, 0, 1.2, 0, fig); owMesh(new THREE.BoxGeometry(0.15, 0.66, 0.17), col, -0.37, 1.18, 0, fig); owMesh(new THREE.BoxGeometry(0.15, 0.66, 0.17), col, 0.37, 1.18, 0, fig); owMesh(new THREE.SphereGeometry(0.19, 10, 8), M.col('#e0b090'), 0, 1.74, 0, fig); owMesh(new THREE.SphereGeometry(0.22, 10, 8), M.col(T.accent || '#f2f2f2'), 0, 1.78, 0, fig);
+  OW.S.add(fig); OW.pl.fig = fig; fig.userData.legs = [fig.children[0], fig.children[1]];
+  // Fahrzeug parken
+  owSpawnVeh(sv.cur, sv.carPos ? sv.carPos.x : sv.x + 4, sv.carPos ? sv.carPos.z : sv.z + 2, sv.carPos ? sv.carPos.h : sv.yaw);
+  OW.pl.mode = 'foot'; owTrafficInit(OW.cfg.traffic); owPedsInit(OW.cfg.peds); owHudCoins(); OW.saveT = setInterval(owSaveNow, 6000); OW.poiT = 0; OW.lastStreamC = ''; owSkyUpdate(0.01, OW.pl.x, 5, OW.pl.z, OW.cam);
+  setTimeout(() => owToast(MZ('Willkommen in der Open World! [H] zeigt die Steuerung.', 'Welcome to the Open World! [H] shows the controls.')), 600);
+}
+function owSpawnVeh(type, x, z, h) {
+  if (OW.veh) { OW.S.remove(OW.veh.mesh); OW.veh = null; } const sv = OW.save, d = sv.veh[type] || (sv.veh[type] = { col: null, tune: [0, 0, 0, 0], dmg: 0 }), col = d.col || OW.PAL[(OW.VKEYS.indexOf(type) * 3 + 1) % OW.PAL.length]; const mesh = owVehMesh(type, col); OW.S.add(mesh); mesh.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  OW.veh = { type, mesh, x, z, h: h || 0, vx: 0, vz: 0, y: owH(x, z), stats: owVStats(type), speed: 0, slip: 0, steerVis: 0, pitch: 0, roll: 0, brake: 0, dist: 0 }; sv.cur = type; mesh.position.set(x, OW.veh.y, z); mesh.rotation.y = h || 0;
+}
+// ---- Eingabe ------------------------------------------------------------------------------------------------------------------------------------
+function owBindInput() {
+  const K = OW.keys, cv = $('#owCv');
+  OW.kd = e => {
+    if (!OW.on) return; const c = e.code;
+    if (document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) && c !== 'Escape') return;
+    e.stopImmediatePropagation(); if (/^(Arrow|Space|Tab)/.test(c) || c === 'KeyE') e.preventDefault();
+    if (e.repeat && c !== 'ArrowLeft' && c !== 'ArrowRight') { return; } K[c] = true; OWAud.start();
+    if (c === 'Escape') { if (OW.modals.length) owModalClose(); else if (OW.photo) owPhotoToggle(false); else owPause(); return; }
+    if (OW.modals.length) { if (c === 'KeyE' && OW.dlg) owTalkNext(); return; }
+    if (c === 'KeyE') owInteract(); else if (c === 'KeyV') { OW.camMode = (OW.camMode + 1) % 3; owToast([MZ('Kamera: Verfolger', 'Camera: chase'), MZ('Kamera: Cockpit', 'Camera: cockpit'), MZ('Kamera: weit', 'Camera: far')][OW.camMode]); }
+    else if (c === 'KeyM') owOpenMap(); else if (c === 'KeyJ') owOpenActs(); else if (c === 'KeyF') owPhotoToggle(); else if (c === 'KeyH') owToggleHelp(); else if (c === 'KeyG' && OW.photo) { OW.filt = (OW.filt + 1) % 5; owApplyFilter(); } else if ((c === 'KeyP' || c === 'Enter') && OW.photo) OW.snap = true; else if (c === 'KeyC') owCallCar(); else if (c === 'KeyT') { OW.save.cfg.lock = !OW.save.cfg.lock; owToast(OW.save.cfg.lock ? MZ('Uhrzeit angehalten', 'Time frozen') : MZ('Uhrzeit läuft', 'Time running')); }
+  };
+  OW.ku = e => { if (!OW.on) return; K[e.code] = false; };
+  window.addEventListener('keydown', OW.kd, true); window.addEventListener('keyup', OW.ku, true);
+  let drag = null; cv.onpointerdown = e => { drag = { x: e.clientX, y: e.clientY }; try { cv.setPointerCapture(e.pointerId); } catch (_) { /* */ } }; cv.onpointermove = e => { if (!drag || OW.modals.length) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; OW.pl.yaw -= dx * 0.005; OW.pl.pitch = Math.max(-0.5, Math.min(1.2, OW.pl.pitch + dy * 0.004)); OW.look = OW.clock; }; cv.onpointerup = () => { drag = null; };
+  cv.onwheel = e => { e.preventDefault(); if (OW.photo) OW.fov = Math.max(18, Math.min(85, (OW.fov || 65) + e.deltaY * 0.03)); else OW.camDist = Math.max(3, Math.min(16, (OW.camDist || 7) + e.deltaY * 0.01)); };
+  OW.modals = []; OW.camDist = 7; OW.fov = 65;
+  // Touch: einfache Bildschirmtasten
+  if (matchMedia('(pointer:coarse)').matches) owTouchPad();
+}
+function owTouchPad() {
+  const h = $('#owOv'), pad = el('div', 'ow-pad', `<div class="ow-dpad"><button data-k="KeyW">▲</button><button data-k="KeyA">◀</button><button data-k="KeyS">▼</button><button data-k="KeyD">▶</button></div><div class="ow-abtn"><button data-k="KeyE">E</button><button data-k="Space">⏹</button><button data-k="ShiftLeft">⇧</button><button data-k="KeyV">V</button></div>`); h.appendChild(pad);
+  pad.querySelectorAll('button').forEach(b => { const k = b.dataset.k; const dn = e => { e.preventDefault(); if (k === 'KeyE' || k === 'KeyV') { OW.kd({ code: k, preventDefault() { }, stopImmediatePropagation() { } }); } OW.keys[k] = true; }; const up = e => { e.preventDefault(); OW.keys[k] = false; }; b.addEventListener('pointerdown', dn); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up); });
+}
+const owK = (...c) => c.some(k => OW.keys[k]);
+
+// ---- Hauptschleife -----------------------------------------------------------------------------------------------------------------------------
+function owFrame(now) {
+  if (!OW.on) return; OW.raf = requestAnimationFrame(owFrame); const dt = Math.min(0.05, (now - (OW.last || now)) / 1000); OW.last = now; if (dt <= 0) return;
+  OW.ema = OW.ema * 0.95 + dt * 1000 * 0.05;
+  if (!OW.paused) { try { owUpdate(dt); } catch (e) { if (!OW.errShown) { console.error('OW update', e); OW.errShown = 1; } } }
+  const p = OW.pl; owCamera(dt); owSkyUpdate(OW.paused ? 0 : dt, OW.cam.position.x, OW.cam.position.y, OW.cam.position.z, OW.cam);
+  if (OW.rain) OW.rain.visible = OW.rain.visible && !OW.interior;
+  OW.R.render(OW.S, OW.cam);
+  if (OW.snap) { OW.snap = false; owTakePhoto(); }
+  owHud(dt); owAutoQuality(dt);
+}
+function owAutoQuality(dt) {
+  if (OW.save.cfg.q !== 'auto' || OW.paused) return; if (OW.ema > 27) { OW.lowT += dt; OW.hiT = 0; } else if (OW.ema < 13) { OW.hiT += dt; OW.lowT = 0; } else { OW.lowT = OW.hiT = 0; }
+  const i = OW_ORDER.indexOf(OW.autoQ); if (OW.lowT > 3.5 && i > 0) { OW.autoQ = OW_ORDER[i - 1]; OW.lowT = 0; owApplyCfg(); owStream(OW.pl.x, OW.pl.z, false); owToast(MZ('Grafik angepasst: ', 'Graphics adjusted: ') + OW.autoQ); } else if (OW.hiT > 18 && i < 2) { OW.autoQ = OW_ORDER[i + 1]; OW.hiT = 0; owApplyCfg(); owStream(OW.pl.x, OW.pl.z, false); }
+}
+function owUpdate(dt) {
+  OW.clock += dt; const sv = OW.save, p = OW.pl;
+  if (!sv.cfg.lock) { sv.time += dt * 24 / 480 * sv.cfg.tspeed; if (sv.time >= 24) { sv.time -= 24; sv.day++; if (sv.cfg.season === 'auto') owSetSeason(Math.floor(sv.day / 3) % 4); } } else if (sv.cfg.season !== 'auto') owSetSeason(+sv.cfg.season);
+  if (sv.cfg.season !== 'auto' && OW.season !== +sv.cfg.season) owSetSeason(+sv.cfg.season);
+  // Streaming
+  const cx = Math.floor(p.x / OW.CH), cz = Math.floor(p.z / OW.CH), cs = cx + ',' + cz; if (cs !== OW.lastStreamC) { OW.lastStreamC = cs; owStream(p.x, p.z, false); if (!sv.visited[cs]) { sv.visited[cs] = 1; sv.nv++; } } owStreamStep();
+  OW.poiT -= dt; if (OW.poiT <= 0) { OW.poiT = 0.5; let did = 0; for (const P of OW.POIS) { const d = Math.hypot(P.x - p.x, P.z - p.z), live = OW.poiLive.has(P.id); if (!live && d < P.r + OW.cfg.poiLoad && did < 1 && owPoiBuilder(P.id)) { owPoiLoad(P); did++; } else if (live && d > P.r + OW.cfg.poiLoad + 350) owPoiFree(P); } }
+  // Eingabe → Spieler/Fahrzeug
+  const inCar = p.mode === 'car', v = OW.veh;
+  if (OW.lift) owLiftUpdate(dt);
+  else if (inCar) owUpdateCar(dt); else owUpdateFoot(dt);
+  if (v && !inCar) { v.vx *= Math.exp(-3 * dt); v.vz *= Math.exp(-3 * dt); v.x += v.vx * dt; v.z += v.vz * dt; }
+  owVehVisual(dt);
+  OW.interior = !!(p.fl === 1 || OW.poiLive.has('hq') && (() => { const P = OW.poiLive.get('hq').P; return Math.abs(p.x - P.x) < 32 && Math.abs(p.z - P.z) < 18; })() || (OW.poiLive.has('airport') && (() => { const P = OW.poiLive.get('airport').P; return p.x > P.x - 65 && p.x < P.x + 45 && p.z > P.z - 120 && p.z < P.z - 90; })()));
+  // Verkehr, Passanten, Welt-Objekte
+  owTrafficUpdate(dt, p.x, p.z, inCar && v ? v.h : p.yaw, inCar ? v : null); owPedsUpdate(dt, p.x, p.z, sv.time); owSmokeUpdate(dt); owWorldAnim(dt); owCoins(dt); owActUpdate(dt); owInteractScan();
+  const sp = inCar && v ? Math.abs(v.speed) : 0; OWAud.set(sp, v ? v.stats.top : 80, inCar ? (owK('KeyW', 'ArrowUp') ? 1 : 0) : 0, inCar, OW.rainAmt);
+}
+function owUpdateFoot(dt) {
+  const p = OW.pl, sp = owK('ShiftLeft', 'ShiftRight') ? 8.4 : 4.2; let mx = 0, mz = 0;
+  if (owK('KeyW', 'ArrowUp')) mz += 1; if (owK('KeyS', 'ArrowDown')) mz -= 1; if (owK('KeyA')) mx -= 1; if (owK('KeyD')) mx += 1;
+  if (owK('ArrowLeft')) p.yaw += 1.9 * dt; if (owK('ArrowRight')) p.yaw -= 1.9 * dt;
+  const fx = Math.sin(p.yaw), fz = Math.cos(p.yaw), rx = -fz, rz = fx; let vx = fx * mz + rx * -mx * -1, vz = fz * mz + rz * -mx * -1; vx = fx * mz + (-fz) * (-mx); vz = fz * mz + fx * (-mx);
+  const L = Math.hypot(vx, vz); let moving = false; const ox = p.x, oz = p.z;
+  if (L > 0.01) { vx /= L; vz /= L; moving = true; p.x += vx * sp * dt; p.z += vz * sp * dt; p.face = Math.atan2(vx, vz); }
+  owCollide(p, 0.42, p.fl, null); const h = owH(p.x, p.z); if (p.fl === 0 && h < -0.8) { p.x = ox; p.z = oz; }
+  if (p.fl === 1 && !owLevelAt(p.x, p.z)) { p.x = ox; p.z = oz; }
+  const g = owGround(p.x, p.z, p.fl); p.y += (g - p.y) * Math.min(1, dt * 16); p.speed = moving ? sp : 0; p.walk += (moving ? sp : 0) * dt * 1.7;
+  if (p.fig) { p.fig.position.set(p.x, p.y, p.z); const fa = p.face === undefined ? p.yaw : p.face; let da = fa - p.fig.rotation.y; while (da > Math.PI) da -= 6.2832; while (da < -Math.PI) da += 6.2832; p.fig.rotation.y += da * Math.min(1, dt * 12); const l = p.fig.userData.legs; l[0].rotation.x = Math.sin(p.walk) * 0.7 * (moving ? 1 : 0); l[1].rotation.x = -Math.sin(p.walk) * 0.7 * (moving ? 1 : 0); p.fig.visible = true; }
+}
+function owUpdateCar(dt) {
+  const p = OW.pl, v = OW.veh; if (!v) return; const sv = OW.save, d = sv.veh[v.type]; v.stats = owVStats(v.type);
+  const inp = { t: owK('KeyW', 'ArrowUp') ? 1 : 0, b: owK('KeyS', 'ArrowDown') ? 1 : 0, s: (owK('KeyA', 'ArrowLeft') ? 1 : 0) - (owK('KeyD', 'ArrowRight') ? 1 : 0), hb: owK('Space') };
+  if (OW.act && OW.act.id === 'test' && OW.act.lock) { inp.t = 0; inp.b = 1; }
+  v.dmgPull = d.dmg > 45 ? (d.dmg - 45) * 0.0025 * Math.sin(OW.clock * 0.7) : 0; v.brake = inp.b > 0 && v.speed > 1 || inp.hb ? 1 : 0;
+  owDrive(v, inp, dt); const hit = owCollide(v, v.stats.wid * 0.62, 0, v);
+  if (hit > 4) { d.dmg = Math.min(100, d.dmg + hit * 0.9); if (hit > 9) owToast(MZ('Aufprall! Schaden ', 'Crash! Damage ') + Math.round(d.dmg) + '%', true); }
+  const hh = owH(v.x, v.z); v.y += (hh - v.y) * Math.min(1, dt * 18);
+  // Verkehr-Kollision
+  for (const t of OW.traffic) { if (!t.on) continue; const dx = v.x - t.x, dz = v.z - t.z; if (Math.abs(dx) > 4 || Math.abs(dz) > 4) continue; const dd = Math.hypot(dx, dz); if (dd < 2.6 && dd > 0.01) { const rel = Math.abs(v.speed - t.spd); v.x += dx / dd * (2.6 - dd); v.z += dz / dd * (2.6 - dd); v.vx *= 0.7; v.vz *= 0.7; t.spd *= 0.4; if (rel > 4) { d.dmg = Math.min(100, d.dmg + rel * 0.5); OWAud.blip(160); } } }
+  p.x = v.x; p.z = v.z; p.y = v.y; v.dist = (v.dist || 0) + Math.abs(v.speed) * dt; sv.st.km += Math.abs(v.speed) * dt / 1000; sv.st.top = Math.max(sv.st.top, Math.abs(v.speed) * 3.6);
+  // Reifenspuren + Rauch
+  if ((v.slip > 3.2 || (inp.hb && Math.abs(v.speed) > 10) || (inp.b && v.speed > 25)) && v.surf !== 'water') { v.markT = (v.markT || 0) - dt; if (v.markT <= 0) { v.markT = 0.03; const fx = Math.sin(v.h), fz = Math.cos(v.h), rx = -fz, rz = fx, bk = -v.stats.len * 0.3, hw = v.stats.wid * 0.38; [-1, 1].forEach(s => { const mx = v.x + fx * bk + rx * hw * s, mz = v.z + fz * bk + rz * hw * s; if (v.surf === 'road') owMark(mx, mz, v.h, owH(mx, mz)); if (Math.random() < 0.55) owSmoke(mx, owH(mx, mz), mz, v.surf === 'road' ? 1 : 0.6); }); } }
+  if (d.dmg > 60 && Math.random() < dt * 8) owSmoke(v.x + Math.sin(v.h) * 1.6, v.y + 0.9, v.z + Math.cos(v.h) * 1.6, 0.8);
+  if (OW.wet > 0.3 && Math.abs(v.speed) > 18 && Math.random() < dt * 14 * OW.wet) { const fx = Math.sin(v.h), fz = Math.cos(v.h); owSmoke(v.x - fx * 2, v.y, v.z - fz * 2, 0.5); }
+  if (p.fig) p.fig.visible = false;
+}
+function owVehVisual(dt) {
+  const v = OW.veh; if (!v) return; const m = v.mesh, fx = Math.sin(v.h), fz = Math.cos(v.h), hw = v.stats.wid * 0.5, L = v.stats.len * 0.4;
+  const hf = owH(v.x + fx * L, v.z + fz * L), hb = owH(v.x - fx * L, v.z - fz * L), hl = owH(v.x - fz * hw, v.z + fx * hw), hr = owH(v.x + fz * hw, v.z - fx * hw), y = (hf + hb) / 2;
+  v.pitch += (Math.atan2(hf - hb, L * 2) - v.pitch) * Math.min(1, dt * 12); v.roll += (Math.atan2(hl - hr, hw * 2) - v.roll) * Math.min(1, dt * 12);
+  m.position.set(v.x, Math.max(v.y, y) + 0.02, v.z); m.rotation.set(-v.pitch * 0.9, v.h, v.roll * 0.9, 'YXZ'); m.visible = !(OW.pl.mode === 'car' && OW.camMode === 1 && v.type !== 'f1'); if (OW.pl.mode === 'car' && OW.camMode === 1) m.visible = false;
+  const wh = m.userData.wheels; if (wh) wh.forEach(w => { w.rotation.x += v.speed * dt / 0.34; }); // Räder drehen
+  const tl = m.userData.tail; if (tl) tl.forEach(t => { t.material.emissiveIntensity = v.brake ? 2.2 : 0.5; }); const hd = m.userData.head; if (hd) hd.forEach(t => { t.material.emissiveIntensity = OW.night > 0.4 ? 2.2 : 0.3; });
+  if (OW.night > 0.4 && OW.pl.mode === 'car') { if (!OW.hl) { OW.hl = new THREE.SpotLight(0xfff0cc, 2.2, 90, 0.5, 0.6, 1.2); OW.S.add(OW.hl); OW.S.add(OW.hl.target); } OW.hl.visible = true; OW.hl.position.set(v.x + fx * 2, v.y + 1, v.z + fz * 2); OW.hl.target.position.set(v.x + fx * 30, v.y, v.z + fz * 30); } else if (OW.hl) OW.hl.visible = false;
+}
+// ---- Kamera -------------------------------------------------------------------------------------------------------------------------------------
+function owCamera(dt) {
+  const p = OW.pl, cam = OW.cam, v = OW.veh; let tx, ty, tz, lx, ly, lz, fov = OW.fov;
+  if (OW.photo) { fov = OW.fov; } else fov = 65 + (p.mode === 'car' && v ? Math.min(14, Math.abs(v.speed) * 0.1) : 0);
+  if (p.mode === 'car' && v) {
+    const f = OW.camMode, vel = Math.hypot(v.vx, v.vz), dir = vel > 4 ? Math.atan2(v.vx, v.vz) : v.h; let da = dir - v.h; while (da > Math.PI) da -= 6.2832; while (da < -Math.PI) da += 6.2832; if (Math.abs(v.speed) < 0) da = 0; const target = v.h + da * 0.45 + (OW.clock - (OW.look || -9) < 1.5 ? 0 : 0);
+    OW.camH = OW.camH === undefined ? target : OW.camH; let dd = target - OW.camH; while (dd > Math.PI) dd -= 6.2832; while (dd < -Math.PI) dd += 6.2832; OW.camH += dd * Math.min(1, dt * 4);
+    const ch = OW.look && OW.clock - OW.look < 2 ? p.yaw : OW.camH; if (!(OW.look && OW.clock - OW.look < 2)) p.yaw = OW.camH;
+    if (f === 1) { const hf = v.type === 'f1' ? 1.0 : 1.25, fwd = v.type === 'f1' ? 0.2 : 0.1; tx = v.x + Math.sin(v.h) * fwd; ty = v.y + hf; tz = v.z + Math.cos(v.h) * fwd; lx = tx + Math.sin(v.h + OW.steerLook * 0) * 20; ly = ty - 0.1; lz = tz + Math.cos(v.h) * 20; }
+    else { const dist = (f === 2 ? 12 : OW.camDist) + Math.min(4, Math.abs(v.speed) * 0.03), hgt = 2.4 + (OW.camDist - 7) * 0.2 + p.pitch * 3; tx = v.x - Math.sin(ch) * dist; tz = v.z - Math.cos(ch) * dist; ty = v.y + hgt; lx = v.x + Math.sin(ch) * 4; ly = v.y + 1.0; lz = v.z + Math.cos(ch) * 4; }
+  } else {
+    const dist = OW.photo ? OW.camDist * 0.8 : Math.min(OW.camDist, 8), cp = Math.cos(p.pitch), sy = Math.sin(p.yaw), cy = Math.cos(p.yaw); const ex = p.x - sy * dist * cp, ez = p.z - cy * dist * cp, ey = p.y + 1.7 + Math.sin(p.pitch) * dist; tx = ex; ty = ey; tz = ez; lx = p.x; ly = p.y + 1.4; lz = p.z;
+  }
+  // Kamera nicht unter dem Gelände / in Gebäuden: einfache Bodenprüfung
+  const g = owGround(tx, tz, p.fl) + 0.6; if (p.mode !== 'car' || OW.camMode !== 1) ty = Math.max(ty, g);
+  if (OW.cx === undefined) { OW.cx = tx; OW.cy = ty; OW.cz = tz; } const k = p.mode === 'car' && OW.camMode === 1 ? 1 : Math.min(1, dt * 14); OW.cx += (tx - OW.cx) * k; OW.cy += (ty - OW.cy) * k; OW.cz += (tz - OW.cz) * k;
+  cam.position.set(OW.cx, OW.cy, OW.cz); cam.lookAt(lx, ly, lz); if (OW.shake > 0) { OW.shake -= dt; cam.position.y += (Math.random() - 0.5) * 0.1; }
+  if (Math.abs(cam.fov - fov) > 0.05) { cam.fov += (fov - cam.fov) * Math.min(1, dt * 6); cam.updateProjectionMatrix(); }
+}
+OW.steerLook = 0;
+
+// ---- Weltanimation (Türen, Aufzug, Ventilator, NPCs, Publikum) ---------------------------------------------------------------------------------------
+function owWorldAnim(dt) {
+  const p = OW.pl, hour = OW.save.time;
+  OW.poiLive.forEach(ent => {
+    const a = ent.auto; if (a) {
+      const d = Math.hypot(p.x - a.ox, p.z - a.oz), want = d < 5.2 && p.fl === 0 ? 1 : 0; a.o += (want - a.o) * Math.min(1, dt * 4); [a.l, a.r].forEach((m, i) => { if (m.userData.bx === undefined) m.userData.bx = m.position.x; m.position.x = m.userData.bx + (i ? 1 : -1) * a.o * 1.7; if (m.userData.col) m.userData.col.off = a.o > 0.55; });
+      if (a.rol) { const r = a.rol; if (r.userData.by === undefined) r.userData.by = r.position.y; r.userData.o = (r.userData.o || 0) + ((a.rolOpen ? 1 : 0) - (r.userData.o || 0)) * Math.min(1, dt * 2); r.position.y = r.userData.by + r.userData.o * 5.1; if (r.userData.col) r.userData.col.off = r.userData.o > 0.8; }
+    }
+    if (ent.turn) ent.turn.forEach((m, i) => { m.rotation.y += dt * 0.4; }); if (ent.fan) ent.fan.rotation.x += dt * (ent.fanOn ? 22 : 1.2); if (ent.wt && ent.fanOn) ent.wt.position.y = 1.2 + Math.sin(OW.clock * 40) * 0.01;
+    if (ent.crowd) { ent.cT = (ent.cT || 0) - dt; if (ent.cT <= 0) { ent.cT = 0.07; const mt = new THREE.Matrix4(), s = ent.crowdPos, hype = 0.6 + (OW.act && OW.act.id === 'lap' ? 0.8 : 0) + (OW.wx === 'rain' ? -0.3 : 0); for (let i = 0; i < s.length; i += 1) { mt.makeTranslation(s[i][0], s[i][1] + Math.max(0, Math.sin(OW.clock * 5 + s[i][0] * 0.35 + (i % 7))) * 0.28 * hype, s[i][2]); ent.crowd.setMatrixAt(i, mt); } ent.crowd.instanceMatrix.needsUpdate = true; } }
+    if (ent.lamp) ent.lamp.intensity = OW.night > 0.35 ? 2.4 : 0; if (ent.beacon && ent.lamp) { ent.g.rotation.y = 0; }
+    if (ent.lights) ent.lights.forEach(L => { if (L !== ent.lamp) L.visible = OW.interior; });
+  });
+  OW.npcs.forEach(n => { const away = hour < 5.5 || hour > 23.5; if (n.sched !== 0) n.grp.visible = !away || n.still; if (!n.grp.visible) return; const d = Math.hypot(p.x - n.x, p.z - n.z); if (d < 9) { let da = Math.atan2(p.x - n.x, p.z - n.z) - n.grp.rotation.y; while (da > Math.PI) da -= 6.2832; while (da < -Math.PI) da += 6.2832; n.grp.rotation.y += da * Math.min(1, dt * 5); } else { let da = n.ry0 - n.grp.rotation.y; while (da > Math.PI) da -= 6.2832; while (da < -Math.PI) da += 6.2832; n.grp.rotation.y += da * Math.min(1, dt * 2); } n.grp.rotation.z = Math.sin(OW.clock * 1.5 + n.ph) * 0.015; });
+  // Wegpunkt-Beacon
+  if (OW.wp) { if (!OW.wpM) { OW.wpM = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 120, 12, 1, true), new THREE.MeshBasicMaterial({ color: 0xffd60a, transparent: true, opacity: 0.35, side: THREE.DoubleSide, fog: false, depthWrite: false })); OW.S.add(OW.wpM); } OW.wpM.visible = true; OW.wpM.position.set(OW.wp.x, owH(OW.wp.x, OW.wp.z) + 60, OW.wp.z); } else if (OW.wpM) OW.wpM.visible = false;
+}
+function owCoins(dt) {
+  const p = OW.pl, rng = 4.2; OW.chunks.forEach(ch => { const c = ch.coin; if (!c || !c.mesh.parent) return; c.mesh.rotation.y += dt * 2.5; c.mesh.position.y = owH(c.x, c.z) + 1.7 + Math.sin(OW.clock * 3 + c.x) * 0.2; if (Math.abs(p.x - c.x) < rng && Math.abs(p.z - c.z) < rng && Math.hypot(p.x - c.x, p.z - c.z) < rng) { c.mesh.parent.remove(c.mesh); OW.save.col[c.id] = 1; ch.coin = null; owGain(300, MZ('Münze gesammelt', 'Coin collected'), 4); owToast('🪙 +300'); OWAud.blip(880); } });
+}
+// ---- Interaktion --------------------------------------------------------------------------------------------------------------------------------
+function owInteractScan() {
+  const p = OW.pl; let best = null, bd = 1e9; if (p.mode === 'foot' && !OW.lift) { for (const o of OW.inter) { if (o.fl !== undefined && o.fl !== -1 && o.fl !== p.fl) continue; const d = Math.hypot(p.x - o.x, p.z - o.z); if (d < o.r && d < bd) { bd = d; best = o; } } const v = OW.veh; if (v && Math.hypot(p.x - v.x, p.z - v.z) < 6.5 && (!best || Math.hypot(p.x - v.x, p.z - v.z) < bd)) best = { car: true, label: owName('Einsteigen (' + owT(OW.VEH[v.type].n) + ')', 'Enter (' + owT(OW.VEH[v.type].n) + ')') }; }
+  else if (p.mode === 'car' && OW.veh && Math.abs(OW.veh.speed) < 6) best = { exit: true, label: owName('Aussteigen', 'Get out') };
+  OW.target = best;
+}
+function owInteract() {
+  const p = OW.pl, t = OW.target; if (!t || OW.lift) return;
+  if (t.car) { owEnterCar(); return; } if (t.exit) { owExitCar(); return; } try { t.act(); } catch (e) { console.warn(e); }
+}
+function owEnterCar() { const p = OW.pl, v = OW.veh; if (!v) return; p.mode = 'car'; p.fl = 0; OW.camH = v.h; OW.look = null; owToast(MZ('Los geht’s! V = Kamera, Leertaste = Handbremse', 'Let’s go! V = camera, Space = handbrake')); }
+function owExitCar() { const p = OW.pl, v = OW.veh; p.mode = 'foot'; v.vx = v.vz = 0; v.speed = 0; const fx = Math.sin(v.h), fz = Math.cos(v.h), rx = -fz, rz = fx; p.x = v.x + rx * (v.stats.wid * 0.5 + 1.1); p.z = v.z + rz * (v.stats.wid * 0.5 + 1.1); p.yaw = v.h; p.face = undefined; p.y = owH(p.x, p.z); owCollide(p, 0.42, 0, null); }
+function owCallCar() { const p = OW.pl, v = OW.veh; if (!v || p.mode === 'car') return; if (Math.hypot(p.x - v.x, p.z - v.z) < 4) { owEnterCar(); return; } v.x = p.x + Math.sin(p.yaw) * 6; v.z = p.z + Math.cos(p.yaw) * 6; v.h = p.yaw + Math.PI / 2; v.vx = v.vz = 0; owToast(MZ('Fahrzeug gerufen', 'Vehicle called')); }
+function owElevator(ent) { const p = OW.pl, P = ent.P, L = OW.levels.find(l => l.owner === ent); if (!L) return; const to = p.fl ? 0 : 1; owElevatorTo(ent, to ? L.y : owH(P.x - 6, P.z), to, P.x - 6, P.z); }
+function owElevatorTo(ent, y, fl, tx, tz) { const p = OW.pl; OW.lift = { t: 0, d: 2.4, y0: p.y, y1: y, fl, tx, tz, sw: false }; OWAud.blip(520); }
+function owLiftUpdate(dt) { const l = OW.lift, p = OW.pl; l.t += dt; const k = Math.min(1, l.t / l.d), e = k * k * (3 - 2 * k); p.y = owLerp(l.y0, l.y1, e); if (!l.sw && k > 0.1) { l.sw = true; p.x = l.tx; p.z = l.tz; } if (p.fig) { p.fig.position.set(p.x, p.y, p.z); } if (k >= 1) { p.fl = l.fl; OW.lift = null; OWAud.blip(740); } }
+// ---- Dialoge, Panels ---------------------------------------------------------------------------------------------------------------------------
+function owModal(html, cls) { const o = $('#owOv'), m = el('div', 'ow-modal ' + (cls || ''), `<div class="ow-mbox">${html}</div>`); o.appendChild(m); OW.modals.push(m); OW.paused = true; return m; }
+function owModalClose() { const m = OW.modals.pop(); if (m) m.remove(); if (!OW.modals.length) { OW.paused = false; OW.dlg = null; } }
+function owTalk(npc) { if (!npc.lines.length) return; OW.dlg = npc; owTalkNext(true); }
+function owTalkNext(first) { const n = OW.dlg; if (!n) return; if (!first) owModalClose(); n.li = n.li === undefined ? 0 : n.li; const line = owT(n.lines[n.li % n.lines.length]); n.li++; OW.dlg = n; const m = owModal(`<div class="ow-dlg"><b>${n.name}</b><small>${n.role}</small><p>“${line}”</p><div class="ow-btns"><button class="btn" id="dN" type="button">${MZ('Weiter [E]', 'Next [E]')}</button><button class="btn pri" id="dC" type="button">${MZ('Schließen [Esc]', 'Close [Esc]')}</button></div></div>`, 'dlg'); m.querySelector('#dN').onclick = () => owTalkNext(); m.querySelector('#dC').onclick = () => { OW.dlg = null; owModalClose(); }; OW.dlg = n; }
+function owInfo(title, body, btns) { const m = owModal(`<h3>${title}</h3><div class="ow-body">${body}</div><div class="ow-btns" id="ibtns"></div>`); const bh = m.querySelector('#ibtns'); (btns || []).concat([[MZ('Schließen', 'Close'), null, 1]]).forEach(b => { const x = el('button', 'btn' + (b[2] ? ' pri' : ''), b[0]); x.type = 'button'; x.onclick = () => { if (b[1]) b[1](); else owModalClose(); }; bh.appendChild(x); }); return m; }
+function owOpenGarageUI() { owExitTo(() => { try { openEco('garage'); } catch (e) { renderMain(); } }); }
+function owOpenVehMenu() {
+  const sv = OW.save, rows = OW.VKEYS.map(k => { const V = OW.VEH[k], own = !!sv.owned[k], cur = sv.cur === k, S = owVStats(k); return `<div class="ow-row${cur ? ' on' : ''}"><i>${V.ic}</i><div><b>${owT(V.n)}</b><small>${Math.round(S.top * 3.6)} km/h · ${S.acc.toFixed(0)} acc · ${S.grip.toFixed(1)} grip${S.dmg ? ' · ' + MZ('Schaden', 'dmg') + ' ' + Math.round(S.dmg) + '%' : ''}</small></div><button class="btn ${own ? (cur ? '' : 'pri') : 'gold'}" data-k="${k}" type="button">${cur ? MZ('Aktiv', 'Active') : own ? MZ('Wählen', 'Select') : '🪙 ' + fmtN(V.price)}</button></div>`; }).join('');
+  const m = owModal(`<h3>${MZ('Fahrzeugauswahl', 'Vehicle selection')}</h3><p class="mute">${MZ('Dein Guthaben', 'Your balance')}: 🪙 ${fmtN(owBal())}</p><div class="ow-list">${rows}</div><div class="ow-btns"><button class="btn pri" id="vC" type="button">${MZ('Schließen', 'Close')}</button></div>`);
+  m.querySelector('#vC').onclick = owModalClose; m.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; if (!sv.owned[k]) { if (!owPay(OW.VEH[k].price, owT(OW.VEH[k].n))) return; sv.owned[k] = 1; sv.veh[k] = sv.veh[k] || { col: null, tune: [0, 0, 0, 0], dmg: 0 }; owToast(MZ('Gekauft: ', 'Bought: ') + owT(OW.VEH[k].n)); } if (sv.cur !== k || true) { const p = OW.pl; const wasCar = p.mode === 'car'; const x = wasCar ? OW.veh.x : p.x + Math.sin(p.yaw) * 5, z = wasCar ? OW.veh.z : p.z + Math.cos(p.yaw) * 5, h = wasCar ? OW.veh.h : p.yaw + Math.PI / 2; owSpawnVeh(k, x, z, h); if (wasCar) { OW.pl.mode = 'car'; } else if (owLevelAt(p.x, p.z) || p.fl) { OW.veh.x = p.x; } } owModalClose(); owOpenVehMenu(); });
+}
+function owOpenShop() {
+  const sv = OW.save, k = sv.cur, d = sv.veh[k], V = OW.VEH[k], S = owVStats(k), names = [MZ('Motor', 'Engine'), MZ('Reifen', 'Tyres'), MZ('Bremsen', 'Brakes'), MZ('Aero', 'Aero')];
+  const tune = d.tune.map((l, i) => `<div class="ow-row"><div><b>${names[i]}</b><small>${MZ('Stufe', 'Level')} ${l}/3</small></div>${l >= 3 ? `<span class="mute">MAX</span>` : `<button class="btn pri" data-t="${i}" type="button">🪙 ${fmtN(15000 * (l + 1) * (l + 1))}</button>`}</div>`).join('');
+  const rep = d.dmg > 0 ? `<button class="btn pri" id="rp" type="button">${MZ('Komplett reparieren', 'Full repair')} · 🪙 ${fmtN(Math.round(d.dmg * 400))}</button>` : `<span class="mute">${MZ('Kein Schaden', 'No damage')}</span>`;
+  const sw = k === 'f1' ? `<p class="mute">${MZ('Die F1-Lackierung wählst du in der Garage.', 'Pick the F1 livery in the garage.')} <button class="btn" id="gl" type="button">${MZ('Garage öffnen', 'Open garage')}</button></p>` : `<div class="ow-sw">${OW.PAL.map(c => `<button class="sw" data-c="${c}" style="background:${c}" type="button"></button>`).join('')}</div>`;
+  const m = owModal(`<h3>${MZ('Werkstatt', 'Workshop')} – ${owT(V.n)}</h3><p class="mute">🪙 ${fmtN(owBal())} · ${Math.round(S.top * 3.6)} km/h · ${MZ('Schaden', 'Damage')} ${Math.round(d.dmg)}%</p><div class="ow-list">${tune}</div><div class="ow-btns">${rep}</div><h4>${MZ('Lackierung', 'Paint')}</h4>${sw}<div class="ow-btns"><button class="btn pri" id="sC" type="button">${MZ('Schließen', 'Close')}</button></div>`);
+  m.querySelector('#sC').onclick = owModalClose; m.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const i = +b.dataset.t, l = d.tune[i]; if (!owPay(15000 * (l + 1) * (l + 1), names[i] + ' ' + (l + 1))) return; d.tune[i]++; owToast(MZ('Tuning eingebaut: ', 'Upgrade fitted: ') + names[i]); owModalClose(); owOpenShop(); });
+  const rpb = m.querySelector('#rp'); if (rpb) rpb.onclick = () => { if (!owPay(Math.round(d.dmg * 400), MZ('Reparatur', 'Repair'))) return; d.dmg = 0; owToast(MZ('Repariert', 'Repaired')); owModalClose(); owOpenShop(); };
+  m.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { d.col = b.dataset.c; const v = OW.veh; owSpawnVeh(k, v.x, v.z, v.h); if (OW.pl.mode === 'car') OW.pl.mode = 'car'; owModalClose(); owOpenShop(); }); const gl = m.querySelector('#gl'); if (gl) gl.onclick = () => { owModalClose(); owOpenGarageUI(); };
+}
+function owQuickRepair() { const sv = OW.save, d = sv.veh[sv.cur]; if (d.dmg < 1) { owToast(MZ('Dein Fahrzeug hat keinen Schaden.', 'Your vehicle has no damage.')); return; } if (!owPay(2000, MZ('Schnellreparatur', 'Quick repair'))) return; d.dmg = Math.max(0, d.dmg - 30); owToast(MZ('Schaden −30 %', 'Damage −30 %')); }
+function owOpenAero(ent) {
+  const sv = OW.save, k = sv.cur, S = owVStats(k), d = sv.veh[k], on = ent.fanOn; const v250 = 250 / 3.6, df = Math.round((0.35 + S.df * 1.4) * 0.5 * 1.2 * v250 * v250 * 0.9 / 9.81), cd = (0.62 - S.df * 0.12).toFixed(2);
+  const m = owModal(`<h3>${MZ('Windkanal', 'Wind tunnel')}</h3><p class="mute">${owT(OW.VEH[k].n)} · ${MZ('Messung bei 250 km/h', 'Measured at 250 km/h')}</p><div class="ow-stats"><div><small>${MZ('Abtrieb', 'Downforce')}</small><b>${df} kg</b></div><div><small>Cd</small><b>${cd}</b></div><div><small>${MZ('Aero-Stufe', 'Aero level')}</small><b>${d.tune[3]}/3</b></div></div><div class="ow-btns"><button class="btn" id="fn" type="button">${on ? MZ('Ventilator aus', 'Fan off') : MZ('Ventilator an', 'Fan on')}</button>${d.tune[3] < 3 ? `<button class="btn pri" id="ua" type="button">${MZ('Aero-Upgrade', 'Aero upgrade')} · 🪙 ${fmtN(15000 * (d.tune[3] + 1) * (d.tune[3] + 1))}</button>` : ''}<button class="btn" id="aC" type="button">${MZ('Schließen', 'Close')}</button></div><p class="mute small">${MZ('Mehr Abtrieb = mehr Grip in schnellen Kurven. Gilt für die Open-World-Fahrphysik.', 'More downforce = more grip in fast corners. Applies to the open-world driving model.')}</p>`);
+  m.querySelector('#aC').onclick = owModalClose; m.querySelector('#fn').onclick = () => { ent.fanOn = !ent.fanOn; owModalClose(); owOpenAero(ent); }; const ua = m.querySelector('#ua'); if (ua) ua.onclick = () => { const l = d.tune[3]; if (!owPay(15000 * (l + 1) * (l + 1), 'Aero ' + (l + 1))) return; d.tune[3]++; owModalClose(); owOpenAero(ent); };
+}
+function owOpenTelemetry() { const s = OW.save.st, r = OW.save.rec; owInfo(MZ('Telemetrie', 'Telemetry'), `<div class="ow-stats"><div><small>${MZ('Strecke gesamt', 'Total distance')}</small><b>${s.km.toFixed(1)} km</b></div><div><small>${MZ('Topspeed', 'Top speed')}</small><b>${Math.round(s.top)} km/h</b></div><div><small>${MZ('Beste Runde', 'Best lap')}</small><b>${r.lap ? owFmtT(r.lap) : '–'}</b></div><div><small>${MZ('Drift-Rekord', 'Drift record')}</small><b>${Math.round(s.drift)}</b></div><div><small>${MZ('Münzen gesammelt', 'Coins collected')}</small><b>${Object.keys(OW.save.col).length}</b></div><div><small>${MZ('Entdeckte Gebiete', 'Areas discovered')}</small><b>${OW.save.nv}</b></div></div>`); }
+function owOpenBriefing() {
+  const sv = OW.save, s = sv.st, T = TEAMS[state.teamIdx] || TEAMS[0], g = [[MZ('20 km fahren', 'Drive 20 km'), s.km, 20], [MZ('10 Münzen sammeln', 'Collect 10 coins'), Object.keys(sv.col).length, 10], [MZ('1 Straßenrennen gewinnen', 'Win 1 street race'), s.wins, 1], [MZ('Drift-Score 2000', 'Drift score 2000'), s.drift, 2000], [MZ('3 Fotos schießen', 'Take 3 photos'), s.photos, 3], [MZ('Bestzeit auf der Rennstrecke', 'Set a lap time on the circuit'), sv.rec.lap ? 1 : 0, 1]];
+  owInfo(MZ('Teamübersicht & Ziele', 'Team overview & goals'), `<p><b>${T.name}</b> · ${T.drivers.map(d => '#' + d.num + ' ' + d.last).join(' · ')}</p>` + g.map(x => `<div class="ow-goal"><span>${x[0]}</span><div class="bar"><i style="width:${Math.min(100, x[1] / x[2] * 100)}%"></i></div><em>${Math.min(x[2], Math.round(x[1] * 10) / 10)}/${x[2]}</em></div>`).join(''), [[MZ('Manager-Modus öffnen', 'Open Manager mode'), () => owExitTo(() => { if (typeof MODE_HANDLERS.mgr === 'function') MODE_HANDLERS.mgr(); }), 0]]);
+}
+function owSummit() { const s = OW.save.st; if (s.summit) { owToast(MZ('Du warst schon hier – tolle Aussicht!', 'You have been here – great view!')); return; } s.summit = 1; owGain(5000, MZ('Gipfel erreicht', 'Summit reached'), 60); owToast(MZ('Gipfel erreicht! +5.000 Münzen', 'Summit reached! +5,000 coins')); }
+const owFmtT = t => { const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2); };
+
+// ---- Aktivitäten ----------------------------------------------------------------------------------------------------------------------------------
+OW.ACTS = [
+  { id: 'race', ic: '🏁', n: owName('Straßenrennen', 'Street race'), d: owName('8 Checkpoints durch die Stadt gegen 3 Rivalen.', '8 checkpoints through the city against 3 rivals.'), at: [50, 50] },
+  { id: 'lap', ic: '⏱️', n: owName('Zeitfahren Rennstrecke', 'Circuit time trial'), d: owName('Fahre 3 Runden auf der Rennstrecke im Paddock.', 'Drive 3 laps on the paddock circuit.'), at: [1800, 174] },
+  { id: 'drift', ic: '💨', n: owName('Drift-Event', 'Drift event'), d: owName('60 Sekunden: Sammle so viele Driftpunkte wie möglich (Leertaste).', '60 seconds: rack up drift points (Space).'), at: [50, 50] },
+  { id: 'scout', ic: '🧭', n: owName('Streckenerkundung', 'Track recon'), d: owName('Besuche 6 Kurven der Rennstrecke zu Fuß oder im Auto.', 'Visit 6 corners of the circuit on foot or by car.'), at: [1800, 0] },
+  { id: 'test', ic: '📈', n: owName('Fahrzeugtest', 'Vehicle test'), d: owName('0–100, 0–200, Topspeed und Bremsweg auf der Flughafen-Piste.', '0–100, 0–200, top speed and braking on the runway.'), at: [-285, 2700] },
+  { id: 'photo', ic: '📷', n: owName('Foto-Challenge', 'Photo challenge'), d: owName('Fotografiere 5 Wahrzeichen (F = Fotomodus, P = Foto).', 'Photograph 5 landmarks (F = photo mode, P = shoot).'), at: [50, 50] },
+  { id: 'event', ic: '🏆', n: owName('Grand Prix (Motorsportveranstaltung)', 'Grand Prix (motorsport event)'), d: owName('Starte am Start/Ziel-Tor einen echten Grand Prix mit voller Rennsimulation.', 'Start a full Grand Prix at the start/finish gate.'), at: [1800, 190] },
+  { id: 'mp', ic: '🌐', n: owName('Multiplayer-Erkundung', 'Multiplayer exploration'), d: owName('Nicht verfügbar: dafür braucht das Spiel einen Server.', 'Unavailable: this needs a game server.'), at: null, off: true }
+];
+Object.defineProperty(OW, 'PH', { get() { return OW._ph || (OW._ph = [['hotel', MZ('Dachterrasse des Grand Hotels', 'Rooftop of the Grand Hotel'), 160, -250, 250], ['light', MZ('Leuchtturm', 'Lighthouse'), 200, -1830, 120], ['peak', MZ('Gipfelkreuz', 'Summit flag'), 140, 120, -1850], ['airport', MZ('Flughafen-Tower', 'Airport tower'), 260, 60, 2582], ['paddock', MZ('Tribüne am Start/Ziel', 'Main grandstand'), 260, 1800, 205]]); } });
+function owStartAct(id) {
+  const A = OW.ACTS.find(a => a.id === id), p = OW.pl, v = OW.veh; if (!A) return; if (OW.act) { owToast(MZ('Beende zuerst die laufende Aktivität.', 'Finish the current activity first.'), true); return; }
+  if (id === 'event') { owExitTo(() => openSetup('gp')); return; }
+  if (id === 'mp') { owInfo(MZ('Multiplayer', 'Multiplayer'), MZ('Multiplayer-Erkundung ist nicht eingebaut: Dafür wäre ein Server nötig, den dieses lokale Spiel nicht hat.', 'Multiplayer exploration is not built in: it would need a game server, which this local game does not have.')); return; }
+  if (id === 'photo') { owPhotoStart(); return; }
+  if (id === 'scout') { const T = OW.track; if (!T) { owToast(MZ('Fahre zuerst zur Rennstrecke im Paddock (Karte M).', 'Go to the paddock circuit first (map M).'), true); return; } const names = ['1', '3', '5', '7', '9', '11'], cps = names.map((n, i) => { const q = T.pts[Math.floor(T.N * (i + 0.5) / 6)]; return { x: q[0], z: q[1], r: 22, label: MZ('Kurve ', 'Turn ') + n }; }); OW.act = { id, cps, i: 0, t0: OW.clock, T: 0 }; owToast(MZ('Streckenerkundung gestartet!', 'Track recon started!')); owActWp(); return; }
+  if (!v || p.mode !== 'car') { owToast(MZ('Steige in ein Fahrzeug, um zu starten.', 'Get into a vehicle to start.'), true); return; }
+  if (id === 'race') { const pts = [[400, 400], [800, 400], [800, 0], [400, -400], [0, -400], [-400, -400], [-400, 0], [0, 0]], cps = pts.map((q, i) => ({ x: q[0], z: q[1], r: 24, label: (i + 1) + '/8' })); const rivals = [0, 1, 2].map(k => { const m = owRoadModel(['sport', 'hyper', 'classic'][k], ['#2a6df4', '#ffb300', '#2fbf4a'][k], 1); OW.S.add(m); return { m, s: -12 - k * 6, v: 0, spd: v.stats.top * (0.5 + k * 0.03 + Math.random() * 0.04), lane: (k - 1) * 3.2, path: [[50, 50]].concat(pts) }; }); OW.act = { id, cps, i: 0, t0: OW.clock, rivals, place: 4, started: false, cd: 3.4 }; v.x = 40; v.z = 70; v.h = 0; v.vx = v.vz = 0; owToast(MZ('Straßenrennen: Start in 3 …', 'Street race: starting in 3 …')); owActWp(); return; }
+  if (id === 'drift') { OW.act = { id, t: 60, score: 0, combo: 1, best: 0 }; owToast(MZ('Drift-Event! 60 Sekunden.', 'Drift event! 60 seconds.')); return; }
+  if (id === 'lap') { const T = OW.track; if (!T) { owToast(MZ('Fahre zur Rennstrecke im Paddock (Karte M).', 'Go to the paddock circuit (map M).'), true); return; } const cps = [0, 0.25, 0.5, 0.75].map((f, i) => { const q = T.pts[Math.floor(T.N * f) % T.N]; return { x: q[0], z: q[1], r: 20, label: i ? MZ('Sektor ', 'Sector ') + i : MZ('Start/Ziel', 'Start/finish') }; }); OW.act = { id, cps, i: 1, lap: 0, t0: -1, lt: OW.clock, laps: [], T: 0, armed: false, T0: T }; owToast(MZ('Fahre über die Start/Ziel-Linie und starte die erste Runde!', 'Cross the start/finish line to start your first lap!')); owActWp(true); return; }
+  if (id === 'test') { OW.act = { id, t: 0, phase: 0, t100: 0, t200: 0, top: 0, brakeD: 0, lock: false, started: false, res: [] }; owToast(MZ('Fahrzeugtest: Gas geben! (Vollgas auf der Piste)', 'Vehicle test: floor it! (full throttle on the runway)')); return; }
+}
+function owActWp(first) { const a = OW.act; if (!a || !a.cps) return; const c = a.cps[a.i % a.cps.length]; OW.wp = { x: c.x, z: c.z, label: c.label }; }
+function owActEnd(res) {
+  const a = OW.act; if (a && a.rivals) a.rivals.forEach(r => OW.S.remove(r.m)); OW.act = null; OW.wp = null;
+  if (res) owInfo(res.title, res.body);
+}
+function owActUpdate(dt) {
+  const a = OW.act; if (!a) return; const p = OW.pl, v = OW.veh, sv = OW.save, inCar = p.mode === 'car' && v;
+  if (a.id === 'race') {
+    if (a.cd > 0) { a.cd -= dt; if (inCar) { v.vx = v.vz = 0; } if (a.cd <= 0) { a.started = true; a.t0 = OW.clock; owToast(MZ('LOS!', 'GO!')); } else if (Math.ceil(a.cd) !== a.lastC) { a.lastC = Math.ceil(a.cd); OWAud.blip(440 + a.lastC * 0); } return; }
+    // Rivalen fahren den Pfad kinematisch
+    a.rivals.forEach(r => { if (r.done) return; r.s += r.spd * dt; let rem = r.s, k = 0; const path = r.path; let segs = []; for (let i = 0; i < path.length - 1; i++) { const L = Math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]); segs.push(L); } for (; k < segs.length && rem > segs[k]; k++) rem -= segs[k]; if (k >= segs.length) { r.done = true; r.m.visible = false; if (!r.fin) r.fin = OW.clock - a.t0; return; } const A = path[k], B = path[k + 1], f = rem / segs[k], dx = B[0] - A[0], dz = B[1] - A[1], L = Math.hypot(dx, dz), x = A[0] + dx * f + (-dz / L) * r.lane * -1, z = A[1] + dz * f + (dx / L) * r.lane * -1; r.m.position.set(x, Math.max(owBase(x, z), 1.6) + 0.07, z); r.m.rotation.y = Math.atan2(dx, dz); });
+    if (!inCar) return; const c = a.cps[a.i]; if (Math.hypot(v.x - c.x, v.z - c.z) < c.r) { a.i++; OWAud.blip(900); if (a.i >= a.cps.length) { const t = OW.clock - a.t0, ahead = a.rivals.filter(r => r.fin !== undefined && r.fin < t).length, place = 1 + ahead + a.rivals.filter(r => !r.done && r.s / r.spd < t).length * 0; const pos = 1 + a.rivals.filter(r => r.fin !== undefined || r.s > 1.0 * (t * r.spd * 0 + a.rivals.length ? 0 : 0)).length * 0 + ahead; const prize = [0, 12000, 6000, 3000, 1000][pos] || 1000; sv.st.races++; if (pos === 1) sv.st.wins++; owGain(prize, MZ('Straßenrennen P', 'Street race P') + pos, 40 + (5 - pos) * 20); sv.rec.race = Math.min(sv.rec.race || 1e9, t); owActEnd({ title: MZ('Straßenrennen beendet', 'Street race finished'), body: `<div class="ow-stats"><div><small>${MZ('Platz', 'Place')}</small><b>P${pos}</b></div><div><small>${MZ('Zeit', 'Time')}</small><b>${owFmtT(t)}</b></div><div><small>${MZ('Prämie', 'Reward')}</small><b>🪙 ${fmtN(prize)}</b></div></div>` }); return; } owActWp(); }
+  } else if (a.id === 'drift') {
+    a.t -= dt; if (inCar && v.slip > 3.5 && Math.abs(v.speed) > 12 && v.surf !== 'water') { a.combo = Math.min(8, a.combo + dt * 0.8); a.score += v.slip * Math.abs(v.speed) * dt * 0.06 * a.combo; a.on = true; } else { a.combo = Math.max(1, a.combo - dt * 2); a.on = false; }
+    if (a.t <= 0) { const sc = Math.round(a.score), prize = Math.min(30000, sc * 3), nb = sc > (sv.st.drift || 0); if (nb) sv.st.drift = sc; owGain(prize, 'Drift ' + sc, Math.min(120, 20 + sc / 80)); owActEnd({ title: MZ('Drift-Event beendet', 'Drift event finished'), body: `<div class="ow-stats"><div><small>${MZ('Punkte', 'Score')}</small><b>${sc}</b></div><div><small>${MZ('Prämie', 'Reward')}</small><b>🪙 ${fmtN(prize)}</b></div>${nb ? `<div><small>${MZ('Neuer Rekord!', 'New record!')}</small><b>★</b></div>` : ''}</div>` }); }
+  } else if (a.id === 'scout') {
+    const c = a.cps[a.i], x = inCar ? v.x : p.x, z = inCar ? v.z : p.z; if (Math.hypot(x - c.x, z - c.z) < c.r) { a.i++; OWAud.blip(900); owToast('✓ ' + c.label); if (a.i >= a.cps.length) { owGain(7000, MZ('Streckenerkundung', 'Track recon'), 60); owActEnd({ title: MZ('Streckenerkundung abgeschlossen', 'Track recon complete'), body: `<p>🪙 +7.000</p>` }); return; } owActWp(); }
+  } else if (a.id === 'lap') {
+    if (!inCar) return; const c = a.cps[a.i % 4]; if (Math.hypot(v.x - c.x, v.z - c.z) < c.r) { if (a.i % 4 === 0) { const now = OW.clock; if (a.t0 >= 0) { const lt = now - a.t0; a.laps.push(lt); owToast(MZ('Runde ', 'Lap ') + a.laps.length + ': ' + owFmtT(lt)); if (!sv.rec.lap || lt < sv.rec.lap) { sv.rec.lap = lt; owToast('★ ' + MZ('Neue Bestzeit!', 'New best lap!')); } } a.t0 = now; if (a.laps.length >= 3) { const best = Math.min(...a.laps), tgt = 2 * Math.PI * 250 / (v.stats.top * 0.5), prize = best < tgt ? 9000 : 3500; owGain(prize, MZ('Zeitfahren', 'Time trial'), 70); owActEnd({ title: MZ('Zeitfahren beendet', 'Time trial finished'), body: `<div class="ow-stats">${a.laps.map((t, i) => `<div><small>${MZ('Runde', 'Lap')} ${i + 1}</small><b>${owFmtT(t)}</b></div>`).join('')}<div><small>${MZ('Prämie', 'Reward')}</small><b>🪙 ${fmtN(prize)}</b></div></div>` }); return; } } a.i++; OWAud.blip(900); owActWp(); }
+  } else if (a.id === 'test') {
+    if (!inCar) return; const kmh = Math.abs(v.speed) * 3.6; if (!a.started) { if (kmh < 2 && owK('KeyW', 'ArrowUp')) { a.started = true; a.t0 = OW.clock; } else if (kmh > 2) { a.started = true; a.t0 = OW.clock; } return; } const t = OW.clock - a.t0; a.top = Math.max(a.top, kmh);
+    if (!a.t100 && kmh >= 100) { a.t100 = t; owToast('0–100: ' + t.toFixed(2) + ' s'); } if (!a.t200 && kmh >= 200) { a.t200 = t; owToast('0–200: ' + t.toFixed(2) + ' s'); }
+    if (a.phase === 0 && (t > 22 || (kmh > 20 && kmh < a.top - 12 && t > 8))) { a.phase = 1; a.lock = true; a.bx = v.x; a.bz = v.z; a.bs = kmh; owToast(MZ('Bremstest! Voll abbremsen …', 'Braking test! Full brakes …')); }
+    else if (a.phase === 1 && kmh < 1) { a.brakeD = Math.hypot(v.x - a.bx, v.z - a.bz); sv.st.tests++; owGain(2500, MZ('Fahrzeugtest', 'Vehicle test'), 30); owActEnd({ title: MZ('Fahrzeugtest', 'Vehicle test') + ' – ' + owT(OW.VEH[v.type].n), body: `<div class="ow-stats"><div><small>0–100 km/h</small><b>${a.t100 ? a.t100.toFixed(2) + ' s' : '–'}</b></div><div><small>0–200 km/h</small><b>${a.t200 ? a.t200.toFixed(2) + ' s' : '–'}</b></div><div><small>${MZ('Topspeed', 'Top speed')}</small><b>${Math.round(a.top)} km/h</b></div><div><small>${MZ('Bremsweg aus', 'Braking from')} ${Math.round(a.bs)}</small><b>${a.brakeD.toFixed(0)} m</b></div></div><p class="mute">${MZ('Teste nach einem Tuning erneut und vergleiche!', 'Test again after tuning and compare!')}</p>` }); sv.rec.accel = sv.rec.accel || {}; if (a.t100) sv.rec.accel[v.type] = Math.min(sv.rec.accel[v.type] || 99, a.t100); }
+  }
+}
+// Foto-Challenge
+function owPhotoStart() { OW.act = { id: 'photo', i: OW.PH.findIndex(t => !OW.save.ph.done[t[0]]) }; if (OW.act.i < 0) { OW.act = null; owInfo(MZ('Foto-Challenge', 'Photo challenge'), MZ('Alle Wahrzeichen sind fotografiert!', 'All landmarks photographed!')); return; } owPhotoWp(); owToast(MZ('Foto-Challenge: Drücke F (Fotomodus) und fotografiere das Ziel.', 'Photo challenge: press F (photo mode) and shoot the target.')); }
+function owPhotoWp() { const a = OW.act; if (!a || a.id !== 'photo') return; const t = OW.PH[a.i]; OW.wp = { x: t[3], z: t[4], label: t[1] }; }
+function owPhotoToggle(on) { OW.photo = on === undefined ? !OW.photo : on; const h = $('#owHud'); if (h) h.classList.toggle('hidden', OW.photo); if (OW.photo) { owToast(MZ('Fotomodus: Maus = drehen, Rad = Zoom, G = Filter, P = Foto, Esc = zurück', 'Photo mode: mouse = look, wheel = zoom, G = filter, P = shoot, Esc = back')); } else OW.fov = 65; if (!OW.photo) { const cv = $('#owCv'); cv.style.filter = ''; } else owApplyFilter(); }
+function owApplyFilter() { const cv = $('#owCv'); cv.style.filter = ['', 'sepia(.55) contrast(1.1)', 'grayscale(1) contrast(1.15)', 'saturate(1.6) contrast(1.08)', 'hue-rotate(-12deg) saturate(1.2) brightness(1.05)'][OW.filt]; }
+function owTakePhoto() {
+  let thumb = ''; try { const src = OW.R.domElement, c = document.createElement('canvas'); c.width = 192; c.height = 108; c.getContext('2d').drawImage(src, 0, 0, 192, 108); thumb = c.toDataURL('image/jpeg', 0.6); } catch (e) { /* */ }
+  const sv = OW.save; sv.st.photos++; sv.ph.shots.unshift({ t: Date.now(), img: thumb }); if (sv.ph.shots.length > 6) sv.ph.shots.length = 6; const f = $('#owFlash'); if (f) { f.classList.add('on'); setTimeout(() => f.classList.remove('on'), 160); } OWAud.blip(1200);
+  const a = OW.act; if (a && a.id === 'photo') { const t = OW.PH[a.i], cam = OW.cam, dx = t[3] - cam.position.x, dz = t[4] - cam.position.z, d = Math.hypot(dx, dz), dir = new THREE.Vector3(); cam.getWorldDirection(dir); const cosA = (dx * dir.x + dz * dir.z) / (d * Math.hypot(dir.x, dir.z) || 1); if (d < t[2] && cosA > 0.9) { sv.ph.done[t[0]] = 1; owGain(4000, MZ('Foto: ', 'Photo: ') + t[1], 40); owToast('✓ ' + t[1] + ' +4.000 🪙'); const nx = OW.PH.findIndex(q => !sv.ph.done[q[0]]); if (nx < 0) { OW.act = null; OW.wp = null; owToast(MZ('Foto-Challenge geschafft!', 'Photo challenge complete!')); } else { a.i = nx; owPhotoWp(); } } else owToast(MZ('Ziel nicht im Bild oder zu weit weg: ', 'Target not in frame or too far: ') + t[1], true); } else owToast(MZ('Foto gespeichert', 'Photo saved'));
+}
+// ---- OPEN WORLD · Teil 5: HUD, Minikarte, Weltkarte, Menüs, Einstellungen, Registrierung ----------------------------------------------------
+function owBuildHud() {
+  const h = $('#owHud'); h.innerHTML = `
+  <div class="ow-tl"><div id="owClock" class="ow-pill"></div><div id="owCoins" class="ow-pill gold"></div><div id="owWx" class="ow-pill"></div></div>
+  <canvas id="owMini" class="ow-mini" width="180" height="180"></canvas>
+  <div id="owWp" class="ow-wp" hidden></div>
+  <div id="owAct" class="ow-act" hidden></div>
+  <div id="owPrompt" class="ow-prompt" hidden></div>
+  <div id="owSpd" class="ow-spd" hidden><b id="owKmh">0</b><small>km/h</small><div class="bar"><i id="owRpm"></i></div><div class="dmg"><i id="owDmg"></i></div><span id="owVn"></span></div>
+  <div class="ow-keys"><button class="btn" id="owBM" type="button">🗺 M</button><button class="btn" id="owBJ" type="button">📋 J</button><button class="btn" id="owBP" type="button">⏸ Esc</button></div>`;
+  $('#owOv').insertAdjacentHTML('beforeend', '<div id="owFlash" class="ow-flash"></div>');
+  $('#owBM').onclick = owOpenMap; $('#owBJ').onclick = owOpenActs; $('#owBP').onclick = owPause; OW.rs();
+}
+const owWeatherName = () => { const W = OW.WX[OW.wx]; return W ? W.ic + ' ' + owT(W.n) : ''; };
+function owHud(dt) {
+  OW.hT = (OW.hT || 0) - dt; const h = $('#owHud'); if (!h) return; h.style.display = OW.save.cfg.hud ? '' : 'none';
+  if (OW.hT > 0) { owMini(); return; } OW.hT = 0.1;
+  const sv = OW.save, p = OW.pl, v = OW.veh, t = sv.time, hh = Math.floor(t), mm = Math.floor((t - hh) * 60), S = owSeasonCol[OW.season];
+  $('#owClock').textContent = '🕒 ' + String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0') + ' · ' + MZ(S[4], S[5]); $('#owWx').textContent = owWeatherName() + ' · ' + Math.round(OW.windSpd * 3.6) + ' km/h ' + MZ('Wind', 'wind');
+  const pr = $('#owPrompt'), tg = OW.target; if (tg && !OW.modals.length && !OW.lift) { pr.hidden = false; pr.innerHTML = `<kbd>E</kbd> ${owT(tg.label)}`; } else pr.hidden = true;
+  const sp = $('#owSpd'); if (p.mode === 'car' && v) { sp.hidden = false; $('#owKmh').textContent = Math.round(Math.abs(v.speed) * 3.6); $('#owRpm').style.width = Math.min(100, Math.abs(v.speed) / v.stats.top * 100) + '%'; $('#owDmg').style.width = sv.veh[v.type].dmg + '%'; $('#owVn').textContent = owT(OW.VEH[v.type].n) + ' · ' + MZ('Schaden', 'Dmg') + ' ' + Math.round(sv.veh[v.type].dmg) + '%'; } else sp.hidden = true;
+  // Wegpunkt
+  const wp = $('#owWp'); if (OW.wp) { const d = Math.hypot(OW.wp.x - p.x, OW.wp.z - p.z); let a = Math.atan2(OW.wp.x - p.x, OW.wp.z - p.z) - (p.mode === 'car' && v ? v.h : p.yaw); wp.hidden = false; wp.innerHTML = `<i style="transform:rotate(${(-a * 180 / Math.PI).toFixed(0)}deg)">➤</i><span>${OW.wp.label || ''} · ${d > 1000 ? (d / 1000).toFixed(1) + ' km' : Math.round(d) + ' m'}</span>`; wp.firstChild.style.transform = `rotate(${(-a * 180 / Math.PI - 90).toFixed(0)}deg)`; } else wp.hidden = true;
+  // Aktivität
+  const ac = $('#owAct'), a = OW.act; if (a) {
+    ac.hidden = false; let s = ''; const A = OW.ACTS.find(x => x.id === a.id);
+    if (a.id === 'race') s = a.cd > 0 ? `<b>${Math.ceil(a.cd)}</b>` : `${MZ('Checkpoint', 'Checkpoint')} ${a.i + 1}/${a.cps.length} · ${owFmtT(OW.clock - a.t0)}<br>${a.rivals.map((r, i) => `<span>${['🔵', '🟡', '🟢'][i]} ${r.done ? '✓' : Math.round(r.s / r.spd * 0 + (1 - Math.max(0, r.s) / 5000) * 100) + '%'}</span>`).join(' ')}`;
+    else if (a.id === 'drift') s = `${MZ('Zeit', 'Time')} ${Math.ceil(a.t)} s · <b>${Math.round(a.score)}</b> ${a.on ? '🔥 ×' + a.combo.toFixed(1) : ''}`;
+    else if (a.id === 'lap') s = `${MZ('Runde', 'Lap')} ${Math.min(3, a.laps.length + 1)}/3 · ${a.t0 >= 0 ? owFmtT(OW.clock - a.t0) : MZ('Start-Linie queren', 'Cross the line')} ${a.laps.length ? '· ' + MZ('Beste', 'Best') + ' ' + owFmtT(Math.min(...a.laps)) : ''}`;
+    else if (a.id === 'scout') s = `${MZ('Kurve', 'Corner')} ${a.i + 1}/${a.cps.length}`;
+    else if (a.id === 'test') s = a.phase === 0 ? `${a.started ? owFmtT(OW.clock - a.t0) : MZ('Gas geben!', 'Floor it!')} · ${a.t100 ? '0–100: ' + a.t100.toFixed(2) + ' s' : ''}` : MZ('Bremsen!', 'Brake!');
+    else if (a.id === 'photo') s = MZ('Ziel: ', 'Target: ') + OW.PH[a.i][1] + ' (' + (OW.save.st.photos) + ' 📷)';
+    ac.innerHTML = `<small>${A ? A.ic + ' ' + owT(A.n) : ''}</small><div>${s}</div><button class="btn" id="owAbort" type="button">✕</button>`; const ab = $('#owAbort'); if (ab) ab.onclick = () => { const x = OW.act; if (x && x.rivals) x.rivals.forEach(r => OW.S.remove(r.m)); OW.act = null; OW.wp = null; owToast(MZ('Aktivität abgebrochen', 'Activity cancelled')); };
+  } else ac.hidden = true;
+  owMini();
+}
+function owMini() {
+  const c = $('#owMini'); if (!c) return; OW.mT = (OW.mT || 0) - 0.016; const g = c.getContext('2d'), W = c.width, p = OW.pl, v = OW.veh, S = 520, k = W / S, hd = p.mode === 'car' && v ? v.h : p.yaw;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, W); g.fillStyle = 'rgba(10,13,18,.78)'; g.beginPath(); g.arc(W / 2, W / 2, W / 2, 0, 6.3); g.fill(); g.save(); g.beginPath(); g.arc(W / 2, W / 2, W / 2 - 2, 0, 6.3); g.clip(); g.translate(W / 2, W / 2); g.rotate(hd); g.scale(1, -1); // Karte dreht mit Blickrichtung (vorne = oben)
+  const sx = x => (x - p.x) * k, sz = z => (z - p.z) * k; // x → rechts? (Spiegelung durch Rotation)
+  g.strokeStyle = '#4a5160'; g.lineWidth = 3; const x0 = p.x - S, x1 = p.x + S, z0 = p.z - S, z1 = p.z + S;
+  for (let a = Math.ceil(x0 / 400) * 400; a <= x1; a += 400) { g.beginPath(); g.moveTo(-sx(a), sz(z0)); g.lineTo(-sx(a), sz(z1)); g.stroke(); } for (let a = Math.ceil(z0 / 400) * 400; a <= z1; a += 400) { g.beginPath(); g.moveTo(-sx(x0), sz(a)); g.lineTo(-sx(x1), sz(a)); g.stroke(); }
+  g.lineWidth = 1.5; if (Math.abs(p.x) < 800 && Math.abs(p.z) < 800) { for (let a = -500; a <= 500; a += 100) { g.beginPath(); g.moveTo(-sx(a), sz(-500)); g.lineTo(-sx(a), sz(500)); g.stroke(); g.beginPath(); g.moveTo(-sx(-500), sz(a)); g.lineTo(-sx(500), sz(a)); g.stroke(); } }
+  if (OW.track) { g.strokeStyle = '#8a93a0'; g.lineWidth = 3; g.beginPath(); OW.track.pts.forEach((q, i) => { const X = -sx(q[0]), Z = sz(q[1]); i ? g.lineTo(X, Z) : g.moveTo(X, Z); }); g.closePath(); g.stroke(); }
+  g.font = '15px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (const P of OW.POIS) { const X = -sx(P.x), Z = sz(P.z); if (Math.abs(X) < W && Math.abs(Z) < W) g.fillText(P.ic, X, Z); }
+  if (OW.wp) { g.fillStyle = '#ffd60a'; g.beginPath(); g.arc(-sx(OW.wp.x), sz(OW.wp.z), 5, 0, 6.3); g.fill(); }
+  g.fillStyle = '#e8002d'; OW.traffic.forEach(t => { if (t.on) g.fillRect(-sx(t.x) - 1.5, sz(t.z) - 1.5, 3, 3); });
+  g.restore(); g.fillStyle = '#ffd60a'; g.beginPath(); g.moveTo(W / 2, W / 2 - 9); g.lineTo(W / 2 + 6, W / 2 + 7); g.lineTo(W / 2, W / 2 + 3); g.lineTo(W / 2 - 6, W / 2 + 7); g.closePath(); g.fill(); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 2; g.beginPath(); g.arc(W / 2, W / 2, W / 2 - 1, 0, 6.3); g.stroke();
+}
+// ---- Weltkarte / Schnellreise ---------------------------------------------------------------------------------------------------------------
+function owSpawnAt(P) { const o = { plaza: [60, 96], hotel: [0, 32], parking: [0, 40], shop: [0, 20], hq: [-17, 30], fact: [0, 44], paddock: [0, 170], airport: [0, -68], gas1: [0, 18], gas2: [0, 18], gas3: [0, 18], light: [12, 12], peak: [0, 8] }[P.id] || [0, 20]; return P.id === 'plaza' ? [o[0], o[1]] : [P.x + o[0], P.z + o[1]]; }
+function owTeleport(x, z, fx, fz) { const p = OW.pl, v = OW.veh; if (fx !== undefined) p.yaw = Math.atan2(fx - x, fz - z); p.fl = 0; p.x = x; p.z = z; p.y = owH(x, z); OW.cx = undefined; if (p.mode === 'car' && v) { v.x = x; v.z = z; v.vx = v.vz = 0; v.speed = 0; v.y = p.y; } else if (v) { v.x = x + 3; v.z = z + 2; v.vx = v.vz = 0; v.y = owH(v.x, v.z); } OW.lastStreamC = ''; owStream(x, z, true); for (const P of OW.POIS) if (Math.hypot(P.x - x, P.z - z) < P.r + OW.cfg.poiLoad && !OW.poiLive.has(P.id) && owPoiBuilder(P.id)) owPoiLoad(P); owCollide(p, 0.45, 0, null); }
+function owOpenMap() {
+  if (OW.modals.length) return; const sel = { id: null }; const m = owModal(`<h3>${MZ('Weltkarte', 'World map')}</h3><canvas id="owMap" width="560" height="560" class="ow-map"></canvas><div id="owMapInfo" class="ow-mapinfo mute">${MZ('Tippe auf einen Ort.', 'Tap a place.')}</div><div class="ow-btns" id="owMapBtns"></div>`, 'wide'), cv = m.querySelector('#owMap'), g = cv.getContext('2d'), R = 3100, W = 560, k = W / (2 * R);
+  const X = x => (x + R) * k, Z = z => (z + R) * k;
+  const draw = () => {
+    g.clearRect(0, 0, W, W); g.fillStyle = '#516a3d'; g.fillRect(0, 0, W, W); g.fillStyle = '#1d5f86'; g.fillRect(0, 0, X(-1700), W); g.fillStyle = '#6d6f76'; g.fillRect(0, 0, W, Z(-1500)); g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(0, 0, W, Z(-2300)); g.fillStyle = '#505359'; g.fillRect(X(-560), Z(-560), 1120 * k, 1120 * k);
+    g.strokeStyle = '#9aa0ab'; g.lineWidth = 1; for (let a = -3200; a <= 3200; a += 400) { g.beginPath(); g.moveTo(X(a), 0); g.lineTo(X(a), W); g.stroke(); g.beginPath(); g.moveTo(0, Z(a)); g.lineTo(W, Z(a)); g.stroke(); }
+    g.font = '18px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (const P of OW.POIS) { if (sel.id === P.id) { g.fillStyle = '#ffd60a'; g.beginPath(); g.arc(X(P.x), Z(P.z), 15, 0, 6.3); g.fill(); } g.fillStyle = '#fff'; g.fillText(P.ic, X(OW.POIS.length ? P.x : 0), Z(P.z)); }
+    for (const a of OW.ACTS) if (a.at) { g.font = '11px sans-serif'; g.fillText(a.ic, X(a.at[0]) + 12, Z(a.at[1]) - 12); g.font = '18px sans-serif'; }
+    if (OW.wp) { g.fillStyle = '#ffd60a'; g.beginPath(); g.arc(X(OW.wp.x), Z(OW.wp.z), 6, 0, 6.3); g.fill(); } g.fillStyle = '#e8002d'; g.beginPath(); g.arc(X(OW.pl.x), Z(OW.pl.z), 6, 0, 6.3); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.75)'; g.font = '12px sans-serif'; g.fillText(MZ('Küste', 'Coast'), X(-2400), Z(2000)); g.fillText(MZ('Berge', 'Mountains'), X(0), Z(-2600)); g.fillText(MZ('Stadt', 'City'), X(0), Z(-470));
+  };
+  draw(); const info = m.querySelector('#owMapInfo'), bt = m.querySelector('#owMapBtns');
+  const pick = P => { sel.id = P.id; draw(); const d = Math.hypot(P.x - OW.pl.x, P.z - OW.pl.z); info.innerHTML = `<b>${P.ic} ${owT(P.n)}</b> · ${d > 1000 ? (d / 1000).toFixed(1) + ' km' : Math.round(d) + ' m'}`; bt.innerHTML = ''; const b1 = el('button', 'btn', MZ('Wegpunkt', 'Waypoint')), b2 = el('button', 'btn pri', MZ('Schnellreise', 'Fast travel')), b3 = el('button', 'btn', MZ('Schließen', 'Close')); b1.type = b2.type = b3.type = 'button'; b1.onclick = () => { OW.wp = { x: P.x, z: P.z, label: owT(P.n) }; owModalClose(); owToast(MZ('Wegpunkt gesetzt', 'Waypoint set')); }; b2.onclick = () => { const s = owSpawnAt(P); owModalClose(); owTeleport(s[0], s[1], P.x, P.z); owToast(MZ('Angekommen: ', 'Arrived: ') + owT(P.n)); }; b3.onclick = owModalClose; bt.append(b1, b2, b3); };
+  cv.onclick = e => { const r = cv.getBoundingClientRect(), mx = (e.clientX - r.left) * W / r.width, mz = (e.clientY - r.top) * W / r.height; let best = null, bd = 28; for (const P of OW.POIS) { const d = Math.hypot(X(P.x) - mx, Z(P.z) - mz); if (d < bd) { bd = d; best = P; } } if (best) pick(best); else { OW.wp = { x: mx / k - R, z: mz / k - R, label: MZ('Eigener Wegpunkt', 'Custom waypoint') }; draw(); info.textContent = MZ('Eigener Wegpunkt gesetzt.', 'Custom waypoint set.'); } };
+  const b3 = el('button', 'btn pri', MZ('Schließen', 'Close')); b3.type = 'button'; b3.onclick = owModalClose; bt.appendChild(b3);
+}
+function owOpenActs() {
+  if (OW.modals.length) return; const sv = OW.save, rec = sv.rec;
+  const rows = OW.ACTS.map(a => { const best = a.id === 'lap' && rec.lap ? MZ('Bestzeit ', 'Best ') + owFmtT(rec.lap) : a.id === 'drift' && sv.st.drift ? MZ('Rekord ', 'Record ') + Math.round(sv.st.drift) : a.id === 'race' && rec.race ? MZ('Bestzeit ', 'Best ') + owFmtT(rec.race) : a.id === 'photo' ? Object.keys(sv.ph.done).length + '/5' : a.id === 'test' && rec.accel && rec.accel[sv.cur] ? '0–100: ' + rec.accel[sv.cur].toFixed(2) + ' s' : ''; return `<div class="ow-row${a.off ? ' off' : ''}"><i>${a.ic}</i><div><b>${owT(a.n)}</b><small>${owT(a.d)} ${best ? '· <em>' + best + '</em>' : ''}</small></div>${a.off ? '<span class="mute">—</span>' : `<button class="btn" data-w="${a.id}" type="button">📍</button><button class="btn pri" data-s="${a.id}" type="button">▶</button>`}</div>`; }).join('');
+  const m = owModal(`<h3>${MZ('Aktivitäten', 'Activities')}</h3><div class="ow-list">${rows}</div><p class="mute small">📍 = ${MZ('Wegpunkt zum Startort', 'waypoint to the start')} · ▶ = ${MZ('jetzt starten (Auto nötig bei Rennen/Zeitfahren/Test)', 'start now (car needed for race/time trial/test)')}</p><div class="ow-btns"><button class="btn pri" id="aC" type="button">${MZ('Schließen', 'Close')}</button></div>`);
+  m.querySelector('#aC').onclick = owModalClose; m.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const a = OW.ACTS.find(x => x.id === b.dataset.w); if (a.at) { OW.wp = { x: a.at[0], z: a.at[1], label: owT(a.n) }; owModalClose(); owToast(MZ('Wegpunkt gesetzt', 'Waypoint set')); } });
+  m.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const id = b.dataset.s; owModalClose(); owStartAct(id); });
+}
+function owToggleHelp() { if (OW.modals.length) { owModalClose(); return; } owInfo(MZ('Steuerung', 'Controls'), `<table class="ow-keys2"><tr><td><kbd>W A S D</kbd> / <kbd>↑ ↓ ← →</kbd></td><td>${MZ('Gehen / Fahren (Pfeile ←→ drehen zu Fuß die Kamera)', 'Walk / drive (←→ rotate the camera on foot)')}</td></tr><tr><td><kbd>Shift</kbd></td><td>${MZ('Sprinten', 'Sprint')}</td></tr><tr><td><kbd>Leertaste</kbd></td><td>${MZ('Handbremse (Drift)', 'Handbrake (drift)')}</td></tr><tr><td><kbd>E</kbd></td><td>${MZ('Interagieren, Ein-/Aussteigen, Türen, Aufzüge', 'Interact, enter/exit, doors, lifts')}</td></tr><tr><td><kbd>C</kbd></td><td>${MZ('Fahrzeug herrufen', 'Call vehicle')}</td></tr><tr><td><kbd>V</kbd></td><td>${MZ('Kamera wechseln (Verfolger / Cockpit / weit)', 'Switch camera (chase / cockpit / far)')}</td></tr><tr><td>${MZ('Maus ziehen / Rad', 'Drag mouse / wheel')}</td><td>${MZ('Kamera drehen / Abstand', 'Look / distance')}</td></tr><tr><td><kbd>M</kbd> <kbd>J</kbd></td><td>${MZ('Weltkarte (Schnellreise) / Aktivitäten', 'World map (fast travel) / activities')}</td></tr><tr><td><kbd>F</kbd></td><td>${MZ('Fotomodus (G Filter, P Foto)', 'Photo mode (G filter, P shoot)')}</td></tr><tr><td><kbd>T</kbd></td><td>${MZ('Uhrzeit anhalten', 'Freeze time')}</td></tr><tr><td><kbd>Esc</kbd></td><td>${MZ('Pause & Einstellungen', 'Pause & settings')}</td></tr></table><p class="mute small">${MZ('Tipp: Sammle goldene Münzen entlang der Straßen, tanke an Tankstellen und besuche Team-Zentrale, Paddock, Flughafen und Hotel.', 'Tip: collect gold coins along the roads, visit gas stations and the team HQ, paddock, airport and hotel.')}</p>`); }
+function owPause() {
+  if (OW.modals.length) return; const m = owModal(`<h3>${MZ('Pause', 'Paused')}</h3><div class="ow-menu"><button class="btn pri" id="pR" type="button">▶ ${MZ('Weiter', 'Resume')}</button><button class="btn" id="pV" type="button">🚗 ${MZ('Fahrzeugauswahl', 'Vehicle selection')}</button><button class="btn" id="pM" type="button">🗺 ${MZ('Karte & Schnellreise', 'Map & fast travel')}</button><button class="btn" id="pA" type="button">📋 ${MZ('Aktivitäten', 'Activities')}</button><button class="btn" id="pS" type="button">⚙ ${MZ('Einstellungen & Grafik', 'Settings & graphics')}</button><button class="btn" id="pH" type="button">🎮 ${MZ('Steuerung', 'Controls')}</button><button class="btn" id="pG" type="button">🎽 ${MZ('Garage (Lackierung, Helm)', 'Garage (livery, helmet)')}</button><button class="btn danger" id="pQ" type="button">⏏ ${MZ('Speichern & zum Hauptmenü', 'Save & main menu')}</button></div>`);
+  m.querySelector('#pR').onclick = owModalClose; m.querySelector('#pV').onclick = () => { owModalClose(); owOpenVehMenu(); }; m.querySelector('#pM').onclick = () => { owModalClose(); owOpenMap(); }; m.querySelector('#pA').onclick = () => { owModalClose(); owOpenActs(); }; m.querySelector('#pS').onclick = () => { owModalClose(); owOpenSettings(); }; m.querySelector('#pH').onclick = () => { owModalClose(); owToggleHelp(); }; m.querySelector('#pG').onclick = () => { owModalClose(); owOpenGarageUI(); }; m.querySelector('#pQ').onclick = () => owClose();
+}
+function owOpenSettings() {
+  const sv = OW.save, c = sv.cfg, opt = (v, t, cur) => `<option value="${v}"${String(cur) === String(v) ? ' selected' : ''}>${t}</option>`;
+  const m = owModal(`<h3>${MZ('Einstellungen & Grafik', 'Settings & graphics')}</h3><div class="ow-set">
+    <label>${MZ('Grafikqualität', 'Graphics quality')}<select id="sQ">${opt('auto', MZ('Automatisch (passt sich an)', 'Auto (adapts)'), c.q)}${opt('low', MZ('Niedrig', 'Low'), c.q)}${opt('med', MZ('Mittel', 'Medium'), c.q)}${opt('high', MZ('Hoch', 'High'), c.q)}${opt('ultra', MZ('Ultra', 'Ultra'), c.q)}</select></label>
+    <label>${MZ('Schatten', 'Shadows')}<input type="checkbox" id="sSh" ${c.shadow ? 'checked' : ''}></label>
+    <label>${MZ('Sichtweite', 'View distance')} <em id="sVv">${Math.round(c.viewK * 100)}%</em><input type="range" id="sV" min="50" max="130" value="${Math.round(c.viewK * 100)}"></label>
+    <label>${MZ('Verkehr & Passanten', 'Traffic & pedestrians')} <em id="sTv">${Math.round(c.traffic * 100)}%</em><input type="range" id="sT" min="0" max="200" value="${Math.round(c.traffic * 100)}"></label>
+    <label>${MZ('Wetter', 'Weather')}<select id="sW">${opt('auto', MZ('Dynamisch', 'Dynamic'), c.wx)}${OW.WEATHERS.map(w => opt(w, owWeatherLabel(w), c.wx)).join('')}</select></label>
+    <label>${MZ('Jahreszeit', 'Season')}<select id="sS">${opt('auto', MZ('Automatisch', 'Automatic'), c.season)}${owSeasonCol.map((s, i) => opt(i, MZ(s[4], s[5]), c.season)).join('')}</select></label>
+    <label>${MZ('Tageszeit', 'Time of day')} <em id="sHv">${OW.save.time.toFixed(1)} h</em><input type="range" id="sH" min="0" max="24" step="0.5" value="${OW.save.time.toFixed(1)}"></label>
+    <label>${MZ('Zeit läuft (Tag/Nacht)', 'Time passes (day/night)')}<input type="checkbox" id="sL" ${c.lock ? '' : 'checked'}></label>
+    <label>${MZ('Zeitgeschwindigkeit', 'Time speed')}<select id="sTS">${[0.5, 1, 2, 4].map(x => opt(x, '×' + x, c.tspeed)).join('')}</select></label>
+    <label>${MZ('Ton', 'Sound')}<input type="checkbox" id="sSn" ${c.snd ? 'checked' : ''}></label>
+    <label>${MZ('HUD anzeigen', 'Show HUD')}<input type="checkbox" id="sHd" ${c.hud ? 'checked' : ''}></label></div>
+    <p class="mute small" id="sInfo">${MZ('Aktuell', 'Current')}: ${OW.qk} · ${MZ('Chunks geladen', 'chunks loaded')} ${OW.chunks.size} · ${OW.R.info.render.calls} draw calls · ${Math.round(1000 / OW.ema)} FPS</p><div class="ow-btns"><button class="btn pri" id="sC" type="button">${MZ('Fertig', 'Done')}</button></div>`);
+  const q = id => m.querySelector(id), ap = () => { owApplyCfg(); owStream(OW.pl.x, OW.pl.z, false); };
+  q('#sC').onclick = owModalClose; q('#sQ').onchange = e => { c.q = e.target.value; ap(); }; q('#sSh').onchange = e => { c.shadow = e.target.checked; ap(); }; q('#sV').oninput = e => { c.viewK = e.target.value / 100; q('#sVv').textContent = e.target.value + '%'; ap(); }; q('#sT').oninput = e => { c.traffic = e.target.value / 100; q('#sTv').textContent = e.target.value + '%'; };
+  q('#sT').onchange = () => ap(); q('#sW').onchange = e => { c.wx = e.target.value; if (c.wx !== 'auto') OW.wx = c.wx; }; q('#sS').onchange = e => { c.season = e.target.value; if (c.season !== 'auto') owSetSeason(+c.season); }; q('#sH').oninput = e => { OW.save.time = +e.target.value % 24; q('#sHv').textContent = (+e.target.value).toFixed(1) + ' h'; }; q('#sL').onchange = e => { c.lock = !e.target.checked; }; q('#sTS').onchange = e => { c.tspeed = +e.target.value; }; q('#sSn').onchange = e => { c.snd = e.target.checked; if (OWAud.master) OWAud.master.gain.value = c.snd ? 0.5 : 0; }; q('#sHd').onchange = e => { c.hud = e.target.checked; };
+}
+const owWeatherLabel = w => { const W = OW.WX[w]; return W.ic + ' ' + owT(W.n); };
+// ---- Registrierung im Hauptmenü --------------------------------------------------------------------------------------------------------------------
+(function () {
+  try {
+    I18N.de.m_ow = 'Open World'; I18N.de.m_ow_d = 'Frei erkundbare 3D-Welt: Stadt, Landstraßen, Berge, Küste, Paddock, Team-Zentrale, Flughafen. Zu Fuß oder im Auto, mit Tag/Nacht und Wetter.'; I18N.en.m_ow = 'Open World'; I18N.en.m_ow_d = 'Freely explorable 3D world: city, country roads, mountains, coast, paddock, team HQ, airport. On foot or by car, with day/night and weather.';
+    I18N.de.eco_ow = 'Open World'; I18N.en.eco_ow = 'Open World';
+    if (typeof MODE_LIST !== 'undefined' && MODE_LIST.indexOf('ow') < 0) { MODE_LIST.splice(Math.max(0, MODE_LIST.indexOf('tut')), 0, 'ow'); MODE_ICON.ow = '🌍'; MODE_HANDLERS.ow = () => openOW(); }
+  } catch (e) { /* später */ }
 })();
 // ---- Oberfläche: Sprache, Intro, Hauptmenü, Auswahl, Karriere, Ergebnisse -------
 let LANG = 'de';
