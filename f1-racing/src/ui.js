@@ -74,6 +74,7 @@ function renderMain() {
     else if (m === 'tut') renderTutIntro();
     else if (m === 'legends') openLegends();
     else if (m === 'challenge') openChallenges();
+    else if (MODE_HANDLERS[m]) MODE_HANDLERS[m]();
     else openSetup(m);
   });
   r.querySelectorAll('.pill[data-l]').forEach(b => b.onclick = () => { setLang(b.dataset.l); renderMain(); });
@@ -391,7 +392,7 @@ function raceResults() {
   const total = reward.reduce((a, x) => a + x[1], 0);
   const r = $('#results'); r.style.setProperty('--team', player.color === '#0b0c10' ? '#8a93a6' : player.color);
   const cls = ['p2', 'p1', 'p3'];
-  const podHtml = [1, 0, 2].map((i, k) => { const c = rk[i]; return `<div class="pod ${cls[k]}" style="--tc:${c.ui}"><span class="pp">P${i + 1}</span><b>${c.drv.last}</b><small>#${c.num} · ${c.team.short}</small><small>${c.dnf ? tr('res_dnf') : fmtTotal(c.finishT)}</small></div>`; }).join('');
+  const podHtml = [1, 0, 2].map((i, k) => { const c = rk[i]; if (!c) return ''; return `<div class="pod ${cls[k]}" style="--tc:${c.ui}"><span class="pp">P${i + 1}</span><b>${c.drv.last}</b><small>#${c.num} · ${c.team.short}</small><small>${c.dnf ? tr('res_dnf') : fmtTotal(c.finishT)}</small></div>`; }).join('');
   const rows = rk.map((c, i) => {
     const gap = c.dnf ? tr('res_dnf') : i === 0 ? fmtTotal(c.finishT) : (c.finished ? '+' + (c.finishT - lead.finishT).toFixed(3) : tr('res_dnf'));
     return `<tr class="${c === player ? 'me' : ''}" style="--tc:${c.ui}"><td class="tc"><i></i></td><td>${i + 1}</td><td>#${c.num}</td><td>${flagOf(c.drv.nat)} ${c.drv.first} ${c.drv.last}</td><td>${c.team.short}</td><td>${gap}${c.penalty ? ` <small>(+${c.penalty} s)</small>` : ''}</td><td>${c.pitCount}</td><td class="${c === fl ? 'fl' : ''}">${fmtLap(c.bestLap)}</td><td>${c.dnf || !PTS()[i] ? '–' : PTS()[i]}</td></tr>`;

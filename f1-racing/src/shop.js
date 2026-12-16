@@ -60,7 +60,7 @@ function eco() {
   return (ECO_D = d);
 }
 const ecoSave = () => store.set('eco', JSON.stringify(eco()));
-const fmtCoins = n => Math.round(n).toLocaleString(langInfo().loc) + ' €';
+const fmtCoins = n => Math.round(n).toLocaleString(langInfo().loc) + ' Coins';
 function ecoAdd(amount, key, extra) {
   const d = eco(); d.bal += amount; d.hist.unshift({ t: Date.now(), k: key, x: extra || '', a: amount, b: d.bal }); if (d.hist.length > 80) d.hist.length = 80; ecoSave();
 }

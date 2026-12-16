@@ -1,0 +1,1 @@
+{ "name": "f1-game-payments", "private": true, "dependencies": { "stripe": "^14.0.0" } }

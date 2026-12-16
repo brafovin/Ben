@@ -1,4 +1,5 @@
 // ---- Spielmodi, Renneinstellungen, Grand-Prix-Wochenende ----------------------------------------------------
+const MODE_HANDLERS = {};
 const MODE_LIST = ['gp', 'quick', 'quali', 'qpro', 'career', 'champ', 'sprint', 'rain', 'tt', 'duel', 'free', 'tut'];
 const MODE_ICON = { gp: '🏁', quick: '⚡', quali: '⏱', qpro: '🏎', career: '🏆', champ: '🌍', sprint: '💨', rain: '🌧', tt: '⏲', duel: '⚔', free: '🔧', tut: '🎓' };
 const SEASON_MODES = ['career', 'champ'];

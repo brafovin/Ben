@@ -182,7 +182,7 @@ function shopRefresh() {
   const keepColl = sh.offers.filter(o => CAT[o.id] && CAT[o.id].r === 'collector' && o.exp > sh.n && !owns(o.id));
   const offers = keepColl.slice(), have = new Set(offers.map(o => o.id));
   Object.keys(CAT_SLOTS).forEach(cat => {
-    const list = (CAT_BY[cat] || []).filter(i => !i.legacy && i.r !== 'collector' && !owns(i.id));
+    const list = (CAT_BY[cat] || []).filter(i => !i.legacy && i.r !== 'collector' && !i.vip && !i.ev && !i.weekly && !owns(i.id));
     for (let k = 0; k < CAT_SLOTS[cat]; k++) {
       let ri = RAR_ORDER.indexOf(rollRarity(R2)), it = null;
       for (; ri >= 0 && !it; ri--) { const pool = list.filter(i => i.r === RAR_ORDER[ri] && !have.has(i.id)); if (pool.length) it = pool[Math.floor(R2() * pool.length)]; }

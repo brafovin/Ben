@@ -39,6 +39,7 @@ function itemThumb(it, w) {
       case 'spon': c = sponThumb(d, itName(it), w); break;
       case 'banner': c = bannerThumb(d, w, Math.round(w * 0.5)); break;
       case 'frame': c = frameThumb(d, w); break;
+      default: if (typeof metaThumb === 'function' && it.meta) c = metaThumb(it, w); break;
     }
   } catch (e) { c = swatchBox(['#444', '#222'], w, w * 0.5); }
   return c || swatchBox(['#444'], w, w * 0.5);
@@ -68,11 +69,11 @@ const catLabel = c => tr('cat_' + c);
 const priceTxt = it => fmtCoins(it.p);
 
 // ---- Shop ------------------------------------------------------------------------------------------------------------
-function expLabel(o) { const n = offerLeft(o); return n <= 1 ? tr('shop_exp1') : tr('shop_expn', { n }); }
+function expLabel(o) { if (o.evTxt) return o.evTxt; const n = offerLeft(o); return n <= 1 ? tr('shop_exp1') : tr('shop_expn', { n }); }
 function renderShop() {
   const body = $('#ecoBody'), x = ecoX(), sh = x.shop, offers = shopOffers(), notice = sh.notice.slice(); sh.pending = false; sh.notice = []; ecoSave();
-  const secs = ['liv', 'helm', 'wear', 'acc', 'coll', 'wish'];
-  const inSec = o => { const it = CAT[o.id]; if (shopSec === 'coll') return it.r === 'collector'; if (it.r === 'collector') return false; return SECTIONS[shopSec] && SECTIONS[shopSec].includes(it.cat); };
+  const secs = ['liv', 'helm', 'wear', 'acc', 'skins', 'pets', 'fun', 'limited', 'coll', 'wish'];
+  const inSec = o => { const it = CAT[o.id]; if (shopSec === 'coll') return it.r === 'collector'; if (it.r === 'collector') return false; if (shopSec === 'limited') return false; return SECTIONS[shopSec] && SECTIONS[shopSec].includes(it.cat); };
   const collN = offers.filter(o => CAT[o.id].r === 'collector').length;
   body.innerHTML = `${notice.length ? `<div class="wishbanner">★ ${tr('shop_wishhit', { n: notice.map(id => itName(CAT[id])).join(', ') })}</div>` : ''}
     <div class="shophead"><div><b>${tr('shop_round', { n: sh.n })}</b><small class="mute"> · ${tr('shop_refresh_note')}</small></div></div>
@@ -86,6 +87,11 @@ function renderShop() {
     ids.forEach((id, i) => grid.appendChild(shopCard(CAT[id], offers.find(o => o.id === id), i)));
     return;
   }
+  if (shopSec === 'limited') {
+    const evs = typeof activeEvents === 'function' ? activeEvents() : [], its = typeof META_ITEMS !== 'undefined' ? META_ITEMS.filter(i => i.ev && evs.some(e => e.id === i.ev)) : [];
+    if (!its.length) grid.innerHTML = `<p class="mute">${tr('shop_lim_empty')}</p>`;
+    its.forEach((it, i) => { const e = evs.find(x => x.id === it.ev); grid.appendChild(shopCard(it, { id: it.id, exp: 0, evTxt: evName(e) + ' · ' + evLeft(e) }, i)); }); return;
+  }
   const list = offers.filter(inSec).sort((a, b) => RI(CAT[b.id].r) - RI(CAT[a.id].r) || CAT[a.id].p - CAT[b.id].p);
   if (!list.length) grid.innerHTML = `<p class="mute">${shopSec === 'coll' ? tr('shop_coll_empty') : tr('eco_none')}</p>`;
   list.forEach((o, i) => grid.appendChild(shopCard(CAT[o.id], o, i)));
@@ -97,6 +103,8 @@ function shopCard(it, offer, i) {
     <div class="nm">${itName(it)}</div><div class="sb">${rarPill(it.r)} <span class="catl">${CAT_ICON[it.cat]} ${catLabel(it.cat)}</span></div>
     ${it.r === 'collector' ? `<div class="rare-note">${tr('shop_rare_note')}</div>` : ''}<div class="exp">${offer ? '⏱ ' + expLabel(offer) : ''}</div>`;
   c.querySelector('.th').appendChild(itemThumb(it, 150));
+  { const pv = el('button', 'prev', '🔍'); pv.type = 'button'; pv.title = tr('shop_preview'); pv.onclick = e => { e.stopPropagation(); previewItem(it); }; c.appendChild(pv); }
+  if (it.desc) { const ds = el('div', 'idesc', itemDesc(it)); c.insertBefore(ds, c.querySelector('.exp')); }
   c.querySelector('.heart').onclick = e => { e.stopPropagation(); if (x.shop.wish[it.id]) delete x.shop.wish[it.id]; else x.shop.wish[it.id] = 1; ecoSave(); Aud.ui('tick'); if (shopSec === 'wish') renderShop(); else { const h = c.querySelector('.heart'); h.classList.toggle('on'); h.textContent = h.classList.contains('on') ? '♥' : '♡'; } };
   const row = el('div', 'act');
   if (own) { row.innerHTML = `<span class="ok">✓ ${tr('shop_owned')}</span>`; const b = el('button', 'btn', isEquipped(it) ? tr('shop_equipped_b') : tr('shop_equip')); b.type = 'button'; b.onclick = () => { equipItem(it); toastShop(tr('shop_equipped')); renderShop(); }; row.appendChild(b); }
@@ -108,6 +116,7 @@ function shopCard(it, offer, i) {
 // ---- Kaufen + Präsentation -------------------------------------------------------------------------------------------
 function buyItem(it) {
   const d = eco(); if (owns(it.id)) return;
+  if (it.vip && vipTier() < it.vip) { toastShop(tr('shop_vip_need', { t: vipName(it.vip) }), true); return; }
   if (d.bal < it.p) { toastShop(tr('shop_poor') + ' (' + fmtCoins(it.p - d.bal) + ')', true); return; }
   if (it.p >= 500000 || it.p > d.bal * 0.6) { confirmBuy(it); return; }
   doBuy(it);
@@ -130,7 +139,7 @@ function presentPurchase(it) {
   let pv = null; const close = () => { if (pv) { try { pv.dispose(); } catch (e) { /* weg */ } } ov.remove(); if ($('#ecoBody')) renderEco(); };
   $('#pbOk').onclick = close; $('#pbEq').onclick = () => { equipItem(it); toastShop(tr('shop_equipped')); close(); };
   // Konfetti / Funken je nach Seltenheit
-  const fx = ov.querySelector('.fxcv'); fx.width = innerWidth; fx.height = innerHeight; const g = fx.getContext('2d'), P = [], n = [0, 0, 0, 40, 110, 220, 380][hi]; const R = Math.random;
+  const fx = ov.querySelector('.fxcv'); fx.width = innerWidth; fx.height = innerHeight; const g = fx.getContext('2d'), P = [], n = [0, 0, 0, 40, 110, 220, 380, 300][hi]; const R = Math.random;
   for (let i = 0; i < n; i++) P.push({ x: innerWidth / 2, y: innerHeight * 0.45, vx: (R() - 0.5) * 16, vy: -R() * 16 - 2, c: hi >= 5 ? ['#ffd60a', '#ff4d6d', '#ffffff', '#27f4d2'][i % 4] : RARITY[it.r], s: 3 + R() * 4, a: R() * 6.28 });
   let raf = 0; const tick = () => { if (!fx.isConnected) return; g.clearRect(0, 0, fx.width, fx.height); P.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.a += 0.2; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore(); }); raf = requestAnimationFrame(tick); }; if (n) tick();
   // Nahaufnahme in 3D für hochwertige Helme, Lackierungen, Anzüge, Lenkräder (Legendär und höher)
