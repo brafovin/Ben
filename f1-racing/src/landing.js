@@ -25,6 +25,8 @@ const LP_TXT = {
     st: ['Circuitos', 'Pilotos', 'Equipes', 'Idiomas'], fh: 'O que espera por você',
     f: [['Corridas 3D e câmeras', 'Câmeras de cockpit, TV e perseguição, halo, volante com mãos e física de pilotagem real.'], ['Todos os circuitos, equipes e pilotos', '24 circuitos, 11 equipes, 22 pilotos com valores e personalidades próprios.'], ['Carreira e campeonato', 'Temporada completa, classificação Q1–Q3, sprint, DRS, punições e pit stops.'], ['Clima e estratégia', 'Clima dinâmico, desgaste dos pneus, safety car e um engenheiro no rádio.'], ['Arena e Chaos Racing', 'Dez modos de jogo, rankings, torneios e um modo de kart com itens.'], ['Garagem, loja e editor', 'Pinturas, editor de capacete, loja de raridades, missões, conquistas e recompensas diárias.']], foot: 'Projeto de fãs sem ligação com a Fórmula 1. Todos os valores dos pilotos são fictícios.' }
 };
+const LP_SLOGAN = { de: 'Brumm, Brumm, Autos machen Brumm', en: 'Vroom, vroom – cars go vroom', fr: 'Vroum, vroum, les voitures font vroum', es: 'Brum, brum, los coches hacen brum', it: 'Brum, brum, le macchine fanno brum', nl: 'Brom, brom, auto’s gaan brom', pt: 'Vrum, vrum, os carros fazem vrum', br: 'Vruum, vruum, carro faz vruum' };
+const LP_CAR = `<svg class="lp-car" viewBox="0 0 640 210" aria-hidden="true"><g class="cb"><path d="M40 128 L70 96 L150 92 L205 70 L290 66 L330 84 L470 112 L600 132 L604 146 L60 150 Z" fill="#e10600"/><path d="M205 70 L290 66 L330 84 L250 88 Z" fill="#ff5a4d"/><path d="M250 66 Q285 40 322 66" fill="none" stroke="#1b1d26" stroke-width="7" stroke-linecap="round"/><ellipse cx="275" cy="70" rx="20" ry="11" fill="#f4f6ff"/><rect x="26" y="46" width="54" height="10" rx="3" fill="#1b1d26"/><rect x="40" y="56" width="8" height="60" fill="#1b1d26"/><rect x="548" y="150" width="86" height="10" rx="3" fill="#1b1d26"/><rect x="620" y="132" width="8" height="30" fill="#1b1d26"/><rect x="90" y="146" width="430" height="8" fill="#15161d"/></g><g class="wh"><circle cx="130" cy="150" r="44" fill="#0b0c10"/><circle cx="130" cy="150" r="22" fill="#9aa0ae"/><circle cx="130" cy="150" r="7" fill="#0b0c10"/><circle cx="482" cy="156" r="38" fill="#0b0c10"/><circle cx="482" cy="156" r="19" fill="#9aa0ae"/><circle cx="482" cy="156" r="6" fill="#0b0c10"/></g></svg>`;
 const LP_ICON = ['🏎', '🌍', '🏆', '🌧', '🎮', '🎨'];
 let lpOpen = false, lpDone = null, lpKey = null;
 function lpClose() { const o = document.getElementById('landing'); if (o) o.remove(); lpOpen = false; if (lpKey) { document.removeEventListener('keydown', lpKey, true); lpKey = null; } }
@@ -37,12 +39,14 @@ function showLanding(next) {
   const o = document.createElement('div'); o.id = 'landing'; o.className = 'lp'; o.lang = LANG;
   const nums = [typeof TRACKS !== 'undefined' ? TRACKS.length : 24, typeof TEAMS !== 'undefined' ? TEAMS.reduce((a, t) => a + t.drivers.length, 0) : 22, typeof TEAMS !== 'undefined' ? TEAMS.length : 11, typeof LANGS !== 'undefined' ? LANGS.length : 8];
   o.innerHTML = `<div class="lp-bg"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <header class="lp-top"><div class="brand">Grand<i>·</i>Prix</div><button class="lp-lang" type="button" id="lpLang">🌐 ${L.lang}</button></header>
-    <section class="lp-hero"><small>${L.k}</small><h1>${L.t}</h1><p>${L.s}</p>
-      <div class="lp-cta"><button class="btn pri big" id="lpPlay" type="button">▶ ${L.cta}</button><button class="btn" id="lpSkip" type="button">${L.skip}</button></div><em>${L.hint}</em>
+    <header class="lp-top"><div class="brand lp-brand">Formel<i>·</i>Fritten</div><button class="lp-lang" type="button" id="lpLang">🌐 ${L.lang}</button></header>
+    <section class="lp-hero"><div class="lp-copy"><small>${L.k}</small><h1><span>Formel</span> Fritten</h1><p class="lp-slogan">${LP_SLOGAN[LANG] || LP_SLOGAN.en}</p>
+      <button class="lp-play" id="lpPlay" type="button"><b>▶</b> ${L.cta}</button>
+      <div class="lp-sub"><button class="lp-link" id="lpSkip" type="button">${L.skip} »</button><em>${L.hint}</em></div></div>
+      <div class="lp-carwrap">${LP_CAR}</div>
       <div class="lp-stats">${nums.map((n, i) => `<div><b data-n="${n}">0</b><span>${L.st[i]}</span></div>`).join('')}</div></section>
     <section class="lp-feat"><h2>${L.fh}</h2><div class="lp-grid">${L.f.map((f, i) => `<article style="--d:${i * 70}ms"><i>${LP_ICON[i]}</i><h3>${f[0]}</h3><p>${f[1]}</p></article>`).join('')}</div>
-      <div class="lp-cta end"><button class="btn pri big" id="lpPlay2" type="button">▶ ${L.cta}</button></div></section>
+      <div class="lp-cta end"><button class="lp-play sm" id="lpPlay2" type="button"><b>▶</b> ${L.cta}</button></div></section>
     <footer class="lp-foot">${L.foot}</footer>`;
   document.body.appendChild(o);
   o.querySelector('#lpPlay').onclick = o.querySelector('#lpPlay2').onclick = () => lpGo(false);
