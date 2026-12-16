@@ -63,7 +63,7 @@ function renderMain() {
   r.innerHTML = `<canvas id="menuCv" class="menucv" width="640" height="360"></canvas><div class="mainwrap"><header><div class="brand big">Grand<i>·</i>Prix</div><div class="bal" id="balChip"><small>${tr('eco_coins')}</small><b>${fmtCoins(eco().bal)}</b></div><p>${tr('main_sub')}</p></header>
     <div class="modes m11">${cc}${MODE_LIST.map((m, i) => `<button class="mode" data-m="${m}" type="button" style="--i:${i}"><i>${MODE_ICON[m]}</i><b>${tr('m_' + m)}</b><span>${tr('m_' + m + '_d')}</span></button>`).join('')}
     </div>
-    <div class="opts sec">${[['driver', '🧑', 'm_driver'], ['garage', '🏎', 'm_garage'], ['shop', '🛒', 'm_shop'], ['collection', '💎', 'm_collection'], ['profile', '👤', 'm_profile'], ['stats', '📊', 'm_stats'], ['sponsors', '🏷', 'm_sponsors'], ['account', '💶', 'm_account'], ['settings', '🎚', 'm_settings'], ['design', '🎨', 'pm_s_design']].map(([k, ic, tk]) => `<button class="pill" data-m="${k}" type="button">${ic} ${tr(tk)}${k === 'shop' && ecoX().shop.pending ? ' <i class="dot"></i>' : ''}</button>`).join('')}</div>
+    <div class="opts sec">${[['driver', '🧑', 'm_driver'], ['garage', '🏎', 'm_garage'], ['shop', '🛒', 'm_shop'], ['collection', '💎', 'm_collection'], ['profile', '👤', 'm_profile'], ['stats', '📊', 'm_stats'], ['sponsors', '🏷', 'm_sponsors'], ['account', '💶', 'm_account'], ['settings', '🎚', 'm_settings'], ['design', '🎨', 'pm_s_design'], ['world', '🌍', 'm_world']].map(([k, ic, tk]) => `<button class="pill" data-m="${k}" type="button">${ic} ${tr(tk)}${k === 'shop' && ecoX().shop.pending ? ' <i class="dot"></i>' : ''}</button>`).join('')}</div>
     <div class="opts"><span>${tr('opt_lang')}</span>${LANGS.map(l => `<button class="pill${LANG === l.c ? ' on' : ''}" data-l="${l.c}" type="button">${l.n}</button>`).join('')}
       <label class="chk" for="voiceChk"><input type="checkbox" id="voiceChk"${state.voice ? ' checked' : ''}> ${tr('opt_voice')}</label>
       <label class="chk" for="commChk"><input type="checkbox" id="commChk"${state.comm ? ' checked' : ''}> ${tr('lbl_comm')}</label>
@@ -80,6 +80,7 @@ function renderMain() {
   r.querySelector('.pill[data-m="intro"]').onclick = startIntro;
   ['driver', 'garage', 'shop', 'collection', 'profile', 'stats', 'sponsors', 'account'].forEach(k => r.querySelector('.pill[data-m="' + k + '"]').onclick = () => openEco(k));
   r.querySelector('.pill[data-m="settings"]').onclick = () => openSettingsMenu();
+  r.querySelector('.pill[data-m="world"]').onclick = () => openWorld('teams');
   r.querySelector('.pill[data-m="design"]').onclick = () => openSettingsMenu('design');
   $('#voiceChk').onchange = e => { state.voice = e.target.checked; store.set('voice', state.voice ? '1' : '0'); };
   $('#commChk').onchange = e => { state.comm = e.target.checked; store.set('comm', state.comm ? '1' : '0'); };
@@ -362,6 +363,7 @@ function qualiResults() {
   const grid = { track: trk.id, order: ids, pos };
   if (session.career) { career.grid = grid; saveCareer(); }
   if (player.bestLap && (!trk.best || player.bestLap < trk.best)) store.set('best.' + trk.id, player.bestLap);
+  if (typeof qrecSet === 'function') qrecSet(trk.id, player.bestLap);
   const r = $('#results'); r.style.setProperty('--team', player.color === '#0b0c10' ? '#8a93a6' : player.color);
   r.innerHTML = `<div class="res"><h1>${pos === 1 ? tr('q_pole') : tr('q_pos', { p: pos })}</h1>
     <p class="sub">${trk.def.country} · ${trk.def.circuit} · ${tr('q_best')} ${fmtLap(player.bestLap)}</p>
@@ -379,6 +381,7 @@ function raceResults() {
   const rk = ranking(), lead = rk[0], myPos = rk.indexOf(player) + 1;
   if (!player.dnf && player.bestLap && (!trk.best || player.bestLap < trk.best)) store.set('best.' + trk.id, player.bestLap);
   const fl = cars.filter(c => c.bestLap && !c.dnf).sort((a, b) => a.bestLap - b.bestLap)[0];
+  if (typeof histAdd === 'function') histAdd(rk, fl, myPos);
   if (session.career) { rk.forEach((c, i) => { if (c.dnf) return; const p = PTS()[i] || 0; career.pts[c.id] = (career.pts[c.id] || 0) + p; career.tpts = career.tpts || {}; career.tpts[c.team.id] = (career.tpts[c.team.id] || 0) + p; }); if (myPos === 1 && !player.dnf) career.wins++; career.round++; career.grid = null; career.offers = []; saveCareer(); }
   // Prämien auf das Spielerkonto
   const ctx = { rw: session.rwMul, pos: myPos, laps: session.laps, diff: state.diff, pole: !!session.grid && player.startPos === 1, fl: fl === player, overs: player.overs || 0, clean: !player.dirty && !player.penalty && !player.dnf, start: player.startPos || myPos, track: trk.def.country, dnf: player.dnf, rain: !!session.rainSeen };

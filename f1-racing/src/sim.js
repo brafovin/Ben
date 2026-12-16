@@ -306,6 +306,7 @@ function aiInput(c, trk, prof, cars) {
   tv = Math.min(tv, c.vmax * ai.skill * (c.slipS || 1) * (1 + 0.05 * (c.drs || 0)), cap);
   if (c.surf === 'grass' || c.surf === 'gravel') tv = Math.min(tv, 220);
   if (!green && typeof rcCap === 'function') tv = Math.min(tv, rcCap(c, cars, tv));
+  if (c.dstat && typeof WX !== 'undefined' && WX.wet > 0.3) tv *= 1 - WX.wet * 0.05 * (1 - c.dstat.rain / 100);
   if (c.punct > 0 || c.dmgFW > 0.5) tv *= 0.85;
   const diff = tv - sp;
   let thr = clamp(diff / 26, 0, 1) * (1 - clamp(c.ws * 2.2, 0, 0.85));

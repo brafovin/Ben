@@ -46,8 +46,8 @@ function itemThumb(it, w) {
 
 // ---- Tabs ----------------------------------------------------------------------------------------------------------
 let ecoTab = 'shop', shopSec = 'liv', ecoSub = '';
-const ECO_TABS = ['shop', 'driver', 'garage', 'helm', 'collection', 'profile', 'sponsors', 'account'];
-const TAB_KEY = { driver: 'm_driver', shop: 'm_shop', garage: 'm_garage', helm: 'm_helmed', collection: 'm_collection', profile: 'm_profile', sponsors: 'm_sponsors', account: 'm_account' };
+const ECO_TABS = ['shop', 'driver', 'garage', 'helm', 'collection', 'profile', 'sponsors', 'account', 'world'];
+const TAB_KEY = { driver: 'm_driver', shop: 'm_shop', garage: 'm_garage', helm: 'm_helmed', collection: 'm_collection', profile: 'm_profile', sponsors: 'm_sponsors', account: 'm_account', world: 'm_world' };
 function openEco(tab, sub) { ecoTab = ECO_TABS.includes(tab) ? tab : (tab === 'stats' ? 'profile' : 'shop'); ecoSub = tab === 'stats' ? 'stats' : (sub || ''); showScreen('eco'); renderEco(); }
 function renderEco() {
   killShow();
@@ -59,7 +59,7 @@ function renderEco() {
     <div id="ecoBody" class="ecobody"></div><p class="mute small">${tr('eco_note')}</p></div>`;
   r.querySelectorAll('.ecotabs .pill').forEach(b => b.onclick = () => { ecoTab = b.dataset.t; ecoSub = ''; Aud.ui('tick'); renderEco(); });
   $('#ecoBack').onclick = () => { killShow(); renderMain(); };
-  ({ shop: renderShop, driver: renderDriverKit, garage: renderGarage, helm: renderHelmEditor, collection: renderCollection, profile: renderProfile, sponsors: renderSponsors, account: renderAccount })[ecoTab]();
+  ({ shop: renderShop, driver: renderDriverKit, garage: renderGarage, helm: renderHelmEditor, collection: renderCollection, profile: renderProfile, sponsors: renderSponsors, account: renderAccount, world: renderWorld })[ecoTab]();
 }
 function refreshBal() { const b = $('#balChip b'); if (b) b.textContent = fmtCoins(eco().bal); }
 function rarPill(r) { return `<span class="rar" style="--rc:${RARITY[r]}">${tr('rar_' + r)}</span>`; }

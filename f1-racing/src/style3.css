@@ -69,3 +69,29 @@ body:not(.noanim) .pill:hover { transform: translateY(-1px); border-color: var(-
 #pauseOv .pmb.pri { background: var(--flag); color: #000; border-left-color: transparent; }
 body:not(.noanim) #pauseOv .pmnav > * { animation: pmIn .3s both; }
 body:not(.noanim) #pauseOv .pmnav > *:nth-child(2) { animation-delay: .04s; } body:not(.noanim) #pauseOv .pmnav > *:nth-child(3) { animation-delay: .08s; } body:not(.noanim) #pauseOv .pmnav > *:nth-child(4) { animation-delay: .12s; } body:not(.noanim) #pauseOv .pmnav > *:nth-child(5) { animation-delay: .16s; } body:not(.noanim) #pauseOv .pmnav > *:nth-child(6) { animation-delay: .2s; } body:not(.noanim) #pauseOv .pmnav > *:nth-child(7) { animation-delay: .24s; } body:not(.noanim) #pauseOv .pmnav > *:nth-child(8) { animation-delay: .28s; }
+
+/* ---- F1-Welt ---- */
+.wnav { margin-bottom: 12px; flex-wrap: wrap; }
+.wgrid { display: grid; grid-template-columns: 220px 1fr; gap: 14px; }
+.wlist { display: flex; flex-direction: column; gap: 4px; max-height: 62vh; overflow-y: auto; }
+.wrow { display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; color: var(--text); cursor: pointer; font: inherit; text-align: left; }
+.wrow i { width: 4px; height: 18px; background: var(--tc, var(--line)); border-radius: 2px; }
+.wrow b { flex: 1; font-weight: 600; } .wrow small { color: var(--mute); }
+.wrow.on, .wrow:hover { border-color: var(--flag); }
+.wdet { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--tc, var(--flag)); border-radius: 8px; padding: 14px; max-height: 66vh; overflow-y: auto; }
+.wcard { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.dcard { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; } .dcard canvas { border-radius: 8px; background: var(--panel2); }
+.tgcv { width: 100%; max-width: 560px; background: var(--panel2); border-radius: 8px; border: 1px solid var(--line); }
+.tglist { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.calgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.calc { display: grid; gap: 2px; text-align: left; padding: 10px; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; color: var(--text); cursor: pointer; font: inherit; }
+.calc small, .calc span { color: var(--mute); font-size: 11px; } .calc em { font-style: normal; font-size: 12px; color: var(--flag); }
+.calc.done { border-color: color-mix(in srgb, var(--flag) 50%, var(--line)); } .calc.next { box-shadow: 0 0 0 1px var(--flag); } .calc.up { opacity: .7; }
+.wcols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; } @media (max-width: 900px) { .wcols, .wgrid { grid-template-columns: 1fr; } }
+.trophy { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.tro { text-align: center; padding: 14px 6px; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; opacity: .6; }
+.tro.on { opacity: 1; border-color: var(--flag); box-shadow: 0 0 16px -8px var(--flag); } .tro i { font-style: normal; font-size: 30px; display: block; } .tro b { font-size: 24px; display: block; } .tro small { color: var(--mute); }
+.awl { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; } .aw { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; opacity: .55; display: grid; } .aw.on { opacity: 1; border-color: var(--flag); } .aw small { color: var(--mute); }
+.ticker { overflow: hidden; white-space: nowrap; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 8px 0; margin-bottom: 10px; } .ticker span { display: inline-block; padding-left: 100%; animation: tick 60s linear infinite; } @keyframes tick { to { transform: translateX(-100%); } }
+.inbox { display: grid; gap: 6px; } .msg { display: flex; gap: 10px; padding: 8px 10px; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; } .msg i { font-style: normal; font-size: 22px; } .msg small { color: var(--mute); } .msg p { margin: 2px 0 0; }
+.rules details { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin-bottom: 8px; } .rules summary { cursor: pointer; font-weight: 700; color: var(--flag); }

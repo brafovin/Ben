@@ -37,4 +37,5 @@ function applyPersona(c, baseAgg) {
   a.err = p.err * (0.6 + baseAgg * 0.8);
   a.style = p.style;
   a.skill *= 1 + p.pace / 100;
+  if (typeof driverStats === 'function') { const s = driverStats(c.drv); c.dstat = s; a.err *= 1.3 - s.exp / 250; c.tyreMul = (c.tyreMul || 1) * (0.88 + s.tyre / 400); }
 }

@@ -655,6 +655,32 @@ body:not(.noanim) .pill:hover { transform: translateY(-1px); border-color: var(-
 #pauseOv .pmb.pri { background: var(--flag); color: #000; border-left-color: transparent; }
 body:not(.noanim) #pauseOv .pmnav > * { animation: pmIn .3s both; }
 body:not(.noanim) #pauseOv .pmnav > *:nth-child(2) { animation-delay: .04s; } body:not(.noanim) #pauseOv .pmnav > *:nth-child(3) { animation-delay: .08s; } body:not(.noanim) #pauseOv .pmnav > *:nth-child(4) { animation-delay: .12s; } body:not(.noanim) #pauseOv .pmnav > *:nth-child(5) { animation-delay: .16s; } body:not(.noanim) #pauseOv .pmnav > *:nth-child(6) { animation-delay: .2s; } body:not(.noanim) #pauseOv .pmnav > *:nth-child(7) { animation-delay: .24s; } body:not(.noanim) #pauseOv .pmnav > *:nth-child(8) { animation-delay: .28s; }
+
+/* ---- F1-Welt ---- */
+.wnav { margin-bottom: 12px; flex-wrap: wrap; }
+.wgrid { display: grid; grid-template-columns: 220px 1fr; gap: 14px; }
+.wlist { display: flex; flex-direction: column; gap: 4px; max-height: 62vh; overflow-y: auto; }
+.wrow { display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; color: var(--text); cursor: pointer; font: inherit; text-align: left; }
+.wrow i { width: 4px; height: 18px; background: var(--tc, var(--line)); border-radius: 2px; }
+.wrow b { flex: 1; font-weight: 600; } .wrow small { color: var(--mute); }
+.wrow.on, .wrow:hover { border-color: var(--flag); }
+.wdet { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--tc, var(--flag)); border-radius: 8px; padding: 14px; max-height: 66vh; overflow-y: auto; }
+.wcard { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.dcard { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; } .dcard canvas { border-radius: 8px; background: var(--panel2); }
+.tgcv { width: 100%; max-width: 560px; background: var(--panel2); border-radius: 8px; border: 1px solid var(--line); }
+.tglist { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.calgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.calc { display: grid; gap: 2px; text-align: left; padding: 10px; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; color: var(--text); cursor: pointer; font: inherit; }
+.calc small, .calc span { color: var(--mute); font-size: 11px; } .calc em { font-style: normal; font-size: 12px; color: var(--flag); }
+.calc.done { border-color: color-mix(in srgb, var(--flag) 50%, var(--line)); } .calc.next { box-shadow: 0 0 0 1px var(--flag); } .calc.up { opacity: .7; }
+.wcols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; } @media (max-width: 900px) { .wcols, .wgrid { grid-template-columns: 1fr; } }
+.trophy { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.tro { text-align: center; padding: 14px 6px; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; opacity: .6; }
+.tro.on { opacity: 1; border-color: var(--flag); box-shadow: 0 0 16px -8px var(--flag); } .tro i { font-style: normal; font-size: 30px; display: block; } .tro b { font-size: 24px; display: block; } .tro small { color: var(--mute); }
+.awl { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; } .aw { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; opacity: .55; display: grid; } .aw.on { opacity: 1; border-color: var(--flag); } .aw small { color: var(--mute); }
+.ticker { overflow: hidden; white-space: nowrap; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 8px 0; margin-bottom: 10px; } .ticker span { display: inline-block; padding-left: 100%; animation: tick 60s linear infinite; } @keyframes tick { to { transform: translateX(-100%); } }
+.inbox { display: grid; gap: 6px; } .msg { display: flex; gap: 10px; padding: 8px 10px; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; } .msg i { font-style: normal; font-size: 22px; } .msg small { color: var(--mute); } .msg p { margin: 2px 0 0; }
+.rules details { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin-bottom: 8px; } .rules summary { cursor: pointer; font-weight: 700; color: var(--flag); }
 </style>
 </head>
 <body>
@@ -1309,6 +1335,57 @@ Object.assign(I18N.en, {
   pm_s_design: 'Design', dsg_scheme: 'Colour scheme', dsg_accent: 'Accent colour', dsg_auto: 'Default', dsg_bg: 'Background', dsg_upload: 'Your own image', dsg_upload_d: 'Downscaled and stored on this device only.', dsg_anim: 'Menu animations',
   th_signal: 'Signal', th_neon: 'Neon', th_emerald: 'Emerald', th_sunset: 'Sunset', th_ice: 'Ice', th_violet: 'Violet', th_mono: 'Mono',
   mbg_show: 'Garage', mbg_grid: 'Grid', mbg_night: 'Night city', mbg_carbon: 'Carbon', mbg_dusk: 'Dusk', mbg_image: 'Own image',
+});
+// F1-Welt – Texte (DE + EN)
+Object.assign(I18N.de, {
+  m_world: 'F1-Welt', w_teams: 'Teams', w_drivers: 'Fahrer', w_tracks: 'Strecken', w_cal: 'Kalender', w_champ: 'Meisterschaft', w_rec: 'Rekorde', w_trophy: 'Trophäen', w_news: 'Nachrichten', w_hist: 'Rennberichte', w_rules: 'Regelwerk',
+  w_perf: 'Teamleistung', w_rank: 'Rang', w_years: 'Jahre', w_card: 'Fahrerkarte', w_mates: 'Teaminternes Duell', w_edge: 'hat die Nase vorn', w_switch: 'Zu {t} wechseln', w_switch_d: 'Das Team gilt für neue Rennen. Mitten in einer Karriere-Saison geht das nicht.', w_switch_no: 'Während einer laufenden Saison nicht möglich', w_switched: 'Du fährst jetzt für {t}',
+  w_age: 'Alter', w_age_d: 'Spielwert, frei einstellbar', w_styl: 'Fahrstil', w_season: 'Bilanz (gespeicherte Rennen)', w_wins: 'Siege', w_pods: 'Podien', w_fl: 'Schnellste Runden', w_poles: 'Poles', res_track: 'Strecke',
+  ds_speed: 'Geschwindigkeit', ds_tyre: 'Reifenschonung', ds_over: 'Überholen', ds_def: 'Verteidigung', ds_cons: 'Konstanz', ds_rain: 'Regenfähigkeit', ds_exp: 'Erfahrung', ds_agg: 'Aggressivität', ds_note: 'Diese Spielwerte sind erfunden, keine echten Fahrerdaten. Sie wirken auf die KI: Tempo, Zweikämpfe, Fehler, Reifenverschleiß und Regen-Tempo.',
+  persona_aggr: 'Aggressiv', persona_bal: 'Ausgewogen', persona_cau: 'Vorsichtig', persona_def: 'Defensiv', persona_late: 'Später Bremser', persona_pace: 'Rennpace-Spezialist',
+  tg_len: 'Länge', tg_turns: 'Kurven', tg_found: 'erkannt', tg_drs: 'DRS-Zonen', tg_best: 'Deine Bestzeit', tg_legend: 'Grün = DRS-Zone · rote Punkte = Bremszone · Zahlen = Kurven · S/F = Start/Ziel', tg_pick: 'Tippe eine Kurvennummer an.', tg_go: 'Hier trainieren', tg_turn: 'Kurve',
+  wg_c_hair: 'Spitzkehre', wg_c_med: 'Mittelschnelle Kurve', wg_c_fast: 'Schnelle Kurve', wg_right: 'Rechts', wg_left: 'Links', wg_brake: 'Bremszone davor', wg_flat: 'meist voll',
+  cal_season: 'Saison {n}: {r} von {t} Rennen gefahren', cal_nocareer: 'Keine Karriere aktiv – gezeigt werden Strecken mit gespeichertem Rennen.', cal_rd: 'Rennen', cal_done: 'Gefahren', cal_next: 'Als Nächstes', cal_up: 'Kommend',
+  ch_none: 'Starte eine Karriere oder Meisterschaft, um Tabellen zu sehen.', ch_drivers: 'Fahrerwertung', ch_teams: 'Konstrukteurswertung', ch_dev: 'Entwicklung (Punkte der Top 3)', ch_dev_d: 'Rennen der Saison →',
+  rec_pb: 'Persönliche Bestzeit', rec_race: 'Rennrekord (schnellste Runde)', rec_q: 'Quali-Bestzeit', rec_pos: 'Beste Platzierung',
+  tr_titles: 'Meisterschaften', tr_rain: 'Regensiege', tr_races: 'Rennen', tr_grand: 'Grand-Prix-Wochenenden', tr_recent: 'Letzte Podien', tr_none: 'Noch keine Podien gespeichert.', aw_title: 'Auszeichnungen',
+  aw_champ: 'Weltmeister', aw_champ_d: 'Eine Meisterschaft gewinnen', aw_pole: 'Pole-Position', aw_pole_d: 'Eine Pole holen', aw_win: 'Siegfahrer', aw_win_d: 'Ein Rennen gewinnen', aw_dotd: 'Fahrer des Tages', aw_dotd_d: 'Mit mind. 5 Plätzen Gewinn aufs Podium', aw_over: 'Überholkönig', aw_over_d: 'In einem Rennen 8+ Überholmanöver', aw_rain: 'Regenkönig', aw_rain_d: 'Ein Regenrennen gewinnen', aw_rec: 'Rekordhalter', aw_rec_d: 'Schnellste Rennrunde einer Strecke halten',
+  nw_res: '{t}: {w} gewinnt vor {s} und {th}', nw_out: '{t}: {n} Ausfälle im Rennen', nw_up: '{t}: {d} gewinnt {n} Plätze', nw_wx: '{t}: Wetter sorgt für Chaos', nw_lead: 'WM-Führung: {d} mit {p} Punkten, Vorsprung {g}', nw_tlead: 'Konstrukteure: {t} führt mit {p} Punkten', nw_next: 'Nächstes Rennen: {t} (Lauf {r})', nw_team: '{t}: Teamleistung aktuell {p}/100', nw_start: 'Willkommen in der F1-Welt – starte eine Karriere für mehr Meldungen.',
+  nw_k_res: 'Ergebnis', nw_k_inc: 'Vorfall', nw_k_wx: 'Wetter', nw_k_ch: 'Meisterschaft', nw_k_rem: 'Erinnerung', nw_k_team: 'Team',
+  hi_none: 'Noch keine Rennen gespeichert. Fahre ein Rennen, dann erscheint hier der Bericht.', rp_title: 'Rennbericht', rp_fl: 'Schnellste Runde', rp_pole: 'Pole', rp_up: 'Größter Gewinn', rp_down: 'Größter Verlust', rp_overs: 'Überholmanöver', rp_you: 'du', rp_pits: 'Boxenstopps', rp_dnf: 'Ausfälle', rp_pen: 'Strafen', rp_you2: 'Dein Ergebnis', rp_start: 'Start', rp_high: 'Highlights',
+  hl_up: '{d} fährt {n} Plätze nach vorn', hl_out: '{n} Ausfälle: {l}', hl_fight: 'Hartes Rennen mit {n} Überholmanövern', hl_wx: 'Wechselhaftes Wetter prägte das Rennen', hl_win: 'Du hast das Rennen gewonnen!', hl_pod: 'Du bist auf dem Podium (P{p})', hl_gain: 'Du hast {n} Plätze gutgemacht', hl_pen: '{n} Fahrer mit Zeitstrafe', hl_flother: 'Schnellste Runde ging an {d}', hl_calm: 'Ein ruhiges Rennen ohne große Ereignisse',
+  ru_quali: 'Qualifying', ru_quali1: 'Q1 (alle Fahrer, 16 kommen weiter), Q2 (10 kommen weiter), Q3 (Kampf um die Pole).', ru_quali2: 'Die schnellste gültige Runde je Session zählt. Runden mit Streckenbegrenzungsverstoß sind ungültig.', ru_quali3: 'Die Startaufstellung ergibt sich aus Q3, Q2, Q1; Strafen verschieben den Startplatz.',
+  ru_race: 'Rennen', ru_race1: 'Start aus dem Stand nach fünf roten Lichtern, die nacheinander angehen und dann erlöschen.', ru_race2: 'Boxenstopps sind erlaubt. Die Pflicht zum Reifenwechsel hängt von den Renneinstellungen ab.', ru_race3: 'Überrundete Fahrer sehen die blaue Flagge und lassen Führende vorbei.',
+  ru_flags: 'Flaggen', ru_flags1: 'Gelb: Gefahr, kein Überholen, Tempo reduzieren.', ru_flags2: 'Blau: Du wirst überrundet, mach Platz.', ru_flags3: 'Grün: Strecke frei.', ru_flags4: 'Zielflagge (Schach): Rennende.',
+  ru_drs: 'DRS', ru_drs1: 'DRS öffnet den Heckflügel in den markierten Zonen für mehr Topspeed.', ru_drs2: 'Erlaubt, wenn du in der Messzone weniger als 1,0 s hinter dem Vordermann warst.', ru_drs3: 'Nicht in den ersten Runden, nicht bei Nässe, nicht unter Safety Car. Bremsen schließt DRS.',
+  ru_pen: 'Strafen', ru_pen1: 'Verwarnung bei kleinen Vergehen, 5 oder 10 s Zeitstrafe bei Vorteil durch Abkürzen oder Kollision.', ru_pen2: 'Durchfahrtsstrafe bei schweren Vergehen. Zeitstrafen werden auf die Rennzeit addiert.', ru_pen3: 'Zu schnell in der Boxengasse wird ebenfalls bestraft.',
+  ru_sc: 'Safety Car', ru_sc1: 'Nach schweren Zwischenfällen fährt das Safety Car vor; Überholen ist verboten.', ru_sc2: 'Virtuelles Safety Car: festes Tempolimit ohne Safety Car auf der Strecke.', ru_sc3: 'Zum Restart fahren alle wieder voll, das Safety Car geht in die Box.',
+  ru_pts: 'Punkte', ru_wk: 'Rennwochenende', ru_wk1: 'Freies Training, Qualifying, Rennen. Bei Sprint-Wochenenden zusätzlich Sprint-Qualifying und Sprint.', ru_wk2: 'Die Punkte zählen für Fahrer- und Konstrukteurswertung.',
+});
+Object.assign(I18N.en, {
+  m_world: 'F1 World', w_teams: 'Teams', w_drivers: 'Drivers', w_tracks: 'Tracks', w_cal: 'Calendar', w_champ: 'Championship', w_rec: 'Records', w_trophy: 'Trophies', w_news: 'News', w_hist: 'Race reports', w_rules: 'Rulebook',
+  w_perf: 'Team performance', w_rank: 'Rank', w_years: 'years', w_card: 'Driver card', w_mates: 'Team duel', w_edge: 'has the edge', w_switch: 'Switch to {t}', w_switch_d: 'The team applies to new races. Not possible in the middle of a career season.', w_switch_no: 'Not possible during a running season', w_switched: 'You now drive for {t}',
+  w_age: 'Age', w_age_d: 'game value, freely editable', w_styl: 'Driving style', w_season: 'Record (saved races)', w_wins: 'Wins', w_pods: 'Podiums', w_fl: 'Fastest laps', w_poles: 'Poles', res_track: 'Track',
+  ds_speed: 'Speed', ds_tyre: 'Tyre saving', ds_over: 'Overtaking', ds_def: 'Defending', ds_cons: 'Consistency', ds_rain: 'Wet skill', ds_exp: 'Experience', ds_agg: 'Aggression', ds_note: 'These game values are invented, not real driver data. They affect the AI: pace, duels, mistakes, tyre wear and wet pace.',
+  persona_aggr: 'Aggressive', persona_bal: 'Balanced', persona_cau: 'Cautious', persona_def: 'Defensive', persona_late: 'Late braker', persona_pace: 'Race-pace specialist',
+  tg_len: 'Length', tg_turns: 'Turns', tg_found: 'detected', tg_drs: 'DRS zones', tg_best: 'Your best', tg_legend: 'Green = DRS zone · red dots = braking zone · numbers = corners · S/F = start/finish', tg_pick: 'Tap a corner number.', tg_go: 'Practise here', tg_turn: 'Turn',
+  wg_c_hair: 'Hairpin', wg_c_med: 'Medium-speed corner', wg_c_fast: 'Fast corner', wg_right: 'Right', wg_left: 'Left', wg_brake: 'braking zone before', wg_flat: 'mostly flat',
+  cal_season: 'Season {n}: {r} of {t} races done', cal_nocareer: 'No career active – showing tracks with a saved race.', cal_rd: 'Round', cal_done: 'Done', cal_next: 'Next up', cal_up: 'Upcoming',
+  ch_none: 'Start a career or championship to see tables.', ch_drivers: 'Drivers\' standings', ch_teams: 'Constructors\' standings', ch_dev: 'Progress (top 3 points)', ch_dev_d: 'Races of the season →',
+  rec_pb: 'Personal best', rec_race: 'Race record (fastest lap)', rec_q: 'Quali best', rec_pos: 'Best finish',
+  tr_titles: 'Championships', tr_rain: 'Rain wins', tr_races: 'Races', tr_grand: 'Grand Prix weekends', tr_recent: 'Recent podiums', tr_none: 'No podiums saved yet.', aw_title: 'Awards',
+  aw_champ: 'World champion', aw_champ_d: 'Win a championship', aw_pole: 'Pole position', aw_pole_d: 'Take a pole', aw_win: 'Race winner', aw_win_d: 'Win a race', aw_dotd: 'Driver of the day', aw_dotd_d: 'Podium after gaining 5+ places', aw_over: 'Overtaking king', aw_over_d: '8+ overtakes in one race', aw_rain: 'Rain master', aw_rain_d: 'Win a wet race', aw_rec: 'Record holder', aw_rec_d: 'Hold a track\'s fastest race lap',
+  nw_res: '{t}: {w} wins ahead of {s} and {th}', nw_out: '{t}: {n} retirements', nw_up: '{t}: {d} gains {n} places', nw_wx: '{t}: weather causes chaos', nw_lead: 'Title fight: {d} leads with {p} points, gap {g}', nw_tlead: 'Constructors: {t} lead with {p} points', nw_next: 'Next race: {t} (round {r})', nw_team: '{t}: team performance now {p}/100', nw_start: 'Welcome to the F1 world – start a career for more news.',
+  nw_k_res: 'Result', nw_k_inc: 'Incident', nw_k_wx: 'Weather', nw_k_ch: 'Championship', nw_k_rem: 'Reminder', nw_k_team: 'Team',
+  hi_none: 'No races saved yet. Drive a race and its report appears here.', rp_title: 'Race report', rp_fl: 'Fastest lap', rp_pole: 'Pole', rp_up: 'Biggest gain', rp_down: 'Biggest loss', rp_overs: 'Overtakes', rp_you: 'you', rp_pits: 'Pit stops', rp_dnf: 'Retirements', rp_pen: 'Penalties', rp_you2: 'Your result', rp_start: 'start', rp_high: 'Highlights',
+  hl_up: '{d} moves up {n} places', hl_out: '{n} retirements: {l}', hl_fight: 'Hard-fought race with {n} overtakes', hl_wx: 'Changeable weather shaped the race', hl_win: 'You won the race!', hl_pod: 'You are on the podium (P{p})', hl_gain: 'You gained {n} places', hl_pen: '{n} drivers with time penalties', hl_flother: 'Fastest lap went to {d}', hl_calm: 'A calm race without big events',
+  ru_quali: 'Qualifying', ru_quali1: 'Q1 (all drivers, 16 advance), Q2 (10 advance), Q3 (fight for pole).', ru_quali2: 'Each session counts the fastest valid lap. Laps with a track-limits breach are deleted.', ru_quali3: 'The grid follows Q3, Q2, Q1; penalties move the grid slot.',
+  ru_race: 'Race', ru_race1: 'Standing start after five red lights come on one by one and go out.', ru_race2: 'Pit stops are allowed. A mandatory tyre change depends on the race settings.', ru_race3: 'Lapped drivers see the blue flag and let leaders through.',
+  ru_flags: 'Flags', ru_flags1: 'Yellow: danger, no overtaking, slow down.', ru_flags2: 'Blue: you are being lapped, let them by.', ru_flags3: 'Green: track clear.', ru_flags4: 'Chequered: end of the race.',
+  ru_drs: 'DRS', ru_drs1: 'DRS opens the rear wing in marked zones for more top speed.', ru_drs2: 'Allowed if you were less than 1.0 s behind at the detection point.', ru_drs3: 'Not in the first laps, not in the wet, not under Safety Car. Braking closes DRS.',
+  ru_pen: 'Penalties', ru_pen1: 'Warning for small offences, 5 or 10 s for gaining an advantage by cutting or causing a collision.', ru_pen2: 'Drive-through for serious offences. Time penalties are added to the race time.', ru_pen3: 'Speeding in the pit lane is penalised too.',
+  ru_sc: 'Safety car', ru_sc1: 'After serious incidents the Safety Car leads; no overtaking.', ru_sc2: 'Virtual Safety Car: fixed speed limit with no car on track.', ru_sc3: 'At the restart everyone races again and the Safety Car pits.',
+  ru_pts: 'Points', ru_wk: 'Race weekend', ru_wk1: 'Practice, qualifying, race. Sprint weekends add sprint qualifying and a sprint.', ru_wk2: 'Points count for the drivers\' and constructors\' standings.',
 });
 Object.assign(I18N.fr, {
 "intro_pre": "Saison 2026",
@@ -5416,6 +5493,7 @@ function applyPersona(c, baseAgg) {
   a.err = p.err * (0.6 + baseAgg * 0.8);
   a.style = p.style;
   a.skill *= 1 + p.pace / 100;
+  if (typeof driverStats === 'function') { const s = driverStats(c.drv); c.dstat = s; a.err *= 1.3 - s.exp / 250; c.tyreMul = (c.tyreMul || 1) * (0.88 + s.tyre / 400); }
 }
 // ---- Strecken-Geometrie ------------------------------------------------------
 const UNITS_PER_KM = 5600;   // Spielweltmaßstab
@@ -5834,6 +5912,7 @@ function aiInput(c, trk, prof, cars) {
   tv = Math.min(tv, c.vmax * ai.skill * (c.slipS || 1) * (1 + 0.05 * (c.drs || 0)), cap);
   if (c.surf === 'grass' || c.surf === 'gravel') tv = Math.min(tv, 220);
   if (!green && typeof rcCap === 'function') tv = Math.min(tv, rcCap(c, cars, tv));
+  if (c.dstat && typeof WX !== 'undefined' && WX.wet > 0.3) tv *= 1 - WX.wet * 0.05 * (1 - c.dstat.rain / 100);
   if (c.punct > 0 || c.dmgFW > 0.5) tv *= 0.85;
   const diff = tv - sp;
   let thr = clamp(diff / 26, 0, 1) * (1 - clamp(c.ws * 2.2, 0, 0.85));
@@ -9039,8 +9118,8 @@ function itemThumb(it, w) {
 
 // ---- Tabs ----------------------------------------------------------------------------------------------------------
 let ecoTab = 'shop', shopSec = 'liv', ecoSub = '';
-const ECO_TABS = ['shop', 'driver', 'garage', 'helm', 'collection', 'profile', 'sponsors', 'account'];
-const TAB_KEY = { driver: 'm_driver', shop: 'm_shop', garage: 'm_garage', helm: 'm_helmed', collection: 'm_collection', profile: 'm_profile', sponsors: 'm_sponsors', account: 'm_account' };
+const ECO_TABS = ['shop', 'driver', 'garage', 'helm', 'collection', 'profile', 'sponsors', 'account', 'world'];
+const TAB_KEY = { driver: 'm_driver', shop: 'm_shop', garage: 'm_garage', helm: 'm_helmed', collection: 'm_collection', profile: 'm_profile', sponsors: 'm_sponsors', account: 'm_account', world: 'm_world' };
 function openEco(tab, sub) { ecoTab = ECO_TABS.includes(tab) ? tab : (tab === 'stats' ? 'profile' : 'shop'); ecoSub = tab === 'stats' ? 'stats' : (sub || ''); showScreen('eco'); renderEco(); }
 function renderEco() {
   killShow();
@@ -9052,7 +9131,7 @@ function renderEco() {
     <div id="ecoBody" class="ecobody"></div><p class="mute small">${tr('eco_note')}</p></div>`;
   r.querySelectorAll('.ecotabs .pill').forEach(b => b.onclick = () => { ecoTab = b.dataset.t; ecoSub = ''; Aud.ui('tick'); renderEco(); });
   $('#ecoBack').onclick = () => { killShow(); renderMain(); };
-  ({ shop: renderShop, driver: renderDriverKit, garage: renderGarage, helm: renderHelmEditor, collection: renderCollection, profile: renderProfile, sponsors: renderSponsors, account: renderAccount })[ecoTab]();
+  ({ shop: renderShop, driver: renderDriverKit, garage: renderGarage, helm: renderHelmEditor, collection: renderCollection, profile: renderProfile, sponsors: renderSponsors, account: renderAccount, world: renderWorld })[ecoTab]();
 }
 function refreshBal() { const b = $('#balChip b'); if (b) b.textContent = fmtCoins(eco().bal); }
 function rarPill(r) { return `<span class="rar" style="--rc:${RARITY[r]}">${tr('rar_' + r)}</span>`; }
@@ -9313,6 +9392,208 @@ function killMenuShow() { if (MSHOW) { try { MSHOW.dispose(); } catch (e) { /* w
 function startMenuShow() {
   killMenuShow(); if (!has3D()) return; const cv = $('#menuCv'); if (!cv) return;
   try { MSHOW = new Showroom(cv, { mode: 'menu' }); MSHOW.setLoadout(loadoutNow()); MSHOW.camPreset('orbit'); MSHOW.start(); } catch (e) { MSHOW = null; }
+}
+// ---- F1-Welt: Fahrerkarten, Streckenführer, Kalender, Tabellen, Rekorde, Regelwerk, Trophäen, News, Rennberichte ----
+// Alle Ansichten lesen echte Spieldaten (Karriere, Rennhistorie, Rekorde, Profilstatistik).
+const DSTAT_X = { // erfundene Spielwerte: Reifenschonung / Regen / Erfahrung / Alter (konfigurierbar)
+  HAM: [88, 92, 99, 41], LEC: [70, 84, 80, 28], NOR: [78, 80, 72, 26], PIA: [80, 82, 62, 25], VER: [76, 97, 92, 29], HAD: [62, 66, 40, 22],
+  RUS: [82, 86, 78, 28], ANT: [74, 78, 48, 19], LAW: [66, 70, 52, 24], LIN: [58, 62, 30, 19], GAS: [72, 76, 74, 30], COL: [64, 68, 44, 23],
+  ALO: [90, 94, 99, 44], STR: [66, 74, 78, 27], ALB: [84, 80, 70, 29], SAI: [86, 82, 84, 31], BEA: [68, 72, 50, 21], CAM: [60, 62, 28, 20],
+  HUL: [78, 88, 90, 38], BOR: [66, 68, 46, 22], BOT: [80, 76, 92, 36], PER: [86, 78, 90, 36] };
+function dAge(d) { const o = JSON.parse(store.get('dage', '{}') || '{}'); return o[d.tla] || (DSTAT_X[d.tla] || [0, 0, 0, 25])[3]; }
+function driverStats(d) {
+  const p = personaOf(d), x = DSTAT_X[d.tla] || [70, 70, 50, 25], sp = Math.round(60 + (d.skill - 0.85) * 260);
+  const ov = { late: 6, dive: 10, patient: 2 }[p.style] || 0;
+  return { speed: clamp(sp, 40, 100), tyre: x[0], over: clamp(Math.round(55 + p.agg * 30 + ov), 30, 100), def: clamp(Math.round(40 + p.defP * 55), 30, 100),
+    cons: clamp(Math.round(100 - p.err * 28), 30, 100), rain: x[1], exp: x[2], agg: Math.round(p.agg * 100) };
+}
+// ---- Rennhistorie (wird nach jedem Rennen gefüllt) ----------------------------------------------------------------
+function histGet() { try { return JSON.parse(store.get('hist', '[]')) || []; } catch (e) { return []; } }
+function histAdd(rk, fl, myPos) {
+  try {
+    const h = histGet(), best = x => x ? x.drv.tla : '';
+    const gain = rk.filter(c => !c.dnf && c.startPos).map(c => ({ t: c.drv.tla, n: c.startPos - (rk.indexOf(c) + 1) })).sort((a, b) => b.n - a.n);
+    h.push({ t: Date.now(), tid: trk.id, sprint: !!session.sprint, laps: session.laps, wx: WX.mode || '', career: !!session.career, season: career ? career.seasonNo || 1 : 0,
+      pod: rk.slice(0, 3).map(c => [c.drv.tla, c.team.id, c.drv.last]), fl: fl ? [fl.drv.tla, fl.bestLap] : null, me: myPos, st: player.startPos || 0, dnf: player.dnf ? 1 : 0,
+      overs: player.overs || 0, ovTot: rk.reduce((a, c) => a + (c.overs || 0), 0), pits: rk.reduce((a, c) => a + (c.pitCount || 0), 0),
+      outs: rk.filter(c => c.dnf).map(c => c.drv.tla), up: gain[0] && gain[0].n > 0 ? gain[0] : null, down: gain.length ? gain[gain.length - 1] : null,
+      pole: rk.find(c => c.startPos === 1) ? best(rk.find(c => c.startPos === 1)) : '', pen: rk.filter(c => c.penalty > 0).length, drs: !!(typeof drsEnabled === 'function' && drsEnabled()) });
+    while (h.length > 150) h.shift();
+    store.set('hist', JSON.stringify(h));
+    const r = JSON.parse(store.get('rrec', '{}')); // Streckenrekorde: schnellste Rennrunde und beste Platzierung
+    const o = r[trk.id] || {};
+    if (fl && (!o.fl || fl.bestLap < o.fl[1])) o.fl = [fl.drv.tla, fl.bestLap, !!fl.isPlayer];
+    if (!player.dnf && (!o.pos || myPos < o.pos)) o.pos = myPos;
+    if (!player.dnf && player.bestLap && (!o.my || player.bestLap < o.my)) o.my = player.bestLap;
+    r[trk.id] = o; store.set('rrec', JSON.stringify(r));
+  } catch (e) { /* Historie ist optional */ }
+}
+function qrecSet(id, t) { try { const r = JSON.parse(store.get('qrec', '{}')); if (t && (!r[id] || t < r[id])) { r[id] = t; store.set('qrec', JSON.stringify(r)); } } catch (e) { /* */ } }
+// ---- Hilfen ------------------------------------------------------------------------------------------------------------
+let wTab = 'teams', wSel = null;
+const WTABS = ['teams', 'drivers', 'tracks', 'cal', 'champ', 'rec', 'trophy', 'news', 'hist', 'rules'];
+const allDrivers = () => { const o = []; TEAMS.forEach((t, ti) => t.drivers.forEach((d, di) => o.push({ t, d, ti, di }))); return o; };
+const wbar = (l, v) => `<div class="statrow"><span>${l}</span><div class="bar"><i style="width:${v}%"></i></div><b>${v}</b></div>`;
+function teamPerf(t) { return Math.round(t.pace * 100); }
+function wTrackById(id) { return TRACKS.find(x => x.id === id); }
+function trackName(id) { const t = wTrackById(id); return t ? t.country : id; }
+function seasonResults(tla) { // Platzierungen eines Fahrers in der gespeicherten Historie
+  return histGet().filter(r => r.pod.some(p => p[0] === tla)).length;
+}
+// ---- Streckenführer (Karte, Kurvennummern, DRS, Bremszonen) --------------------------------------------------------
+const GUIDE = {};
+function guideFor(def) {
+  if (GUIDE[def.id]) return GUIDE[def.id];
+  const t = buildTrack(def), N = t.N, ds = t.ds, sm = new Float32Array(N);
+  for (let i = 0; i < N; i++) { let m = 0; for (let j = -3; j <= 3; j++) m += Math.abs(t.k[(i + j + N) % N]); sm[i] = m / 7; }
+  const peaks = [];
+  for (let i = 0; i < N; i++) { let ok = sm[i] > 0.0016; for (let j = -10; j <= 10 && ok; j++) if (j && sm[(i + j + N) % N] > sm[i]) ok = false; if (ok && (!peaks.length || (i - peaks[peaks.length - 1]) * ds > 120)) peaks.push(i); }
+  const corners = peaks.map((i, n) => { const r = 1 / sm[i], kind = r < 55 ? 'hair' : r < 130 ? 'med' : 'fast'; let dir = 0; for (let j = -3; j <= 3; j++) dir += t.k[(i + j + N) % N]; return { n: n + 1, i, r: Math.round(r), kind, dir: dir > 0 ? 'R' : 'L', brake: kind !== 'fast' }; });
+  const drs = drsBuildZones(t);
+  return GUIDE[def.id] = { t, corners, drs };
+}
+function drawGuide(cv, g, hi) {
+  const t = g.t, c = cv.getContext('2d'), W = cv.width, H = cv.height, sc = Math.min((W - 40) / t.width, (H - 40) / t.height), ox = (W - t.width * sc) / 2, oy = (H - t.height * sc) / 2;
+  c.clearRect(0, 0, W, H); c.lineJoin = c.lineCap = 'round';
+  const P = i => [ox + t.x[(i + t.N) % t.N] * sc, oy + t.y[(i + t.N) % t.N] * sc];
+  c.beginPath(); for (let i = 0; i <= t.N; i += 3) { const [X, Y] = P(i); i ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.closePath();
+  c.strokeStyle = 'rgba(255,255,255,.2)'; c.lineWidth = 11; c.stroke(); c.strokeStyle = '#6b7384'; c.lineWidth = 6; c.stroke();
+  g.drs.forEach(z => { const a = Math.round(z.s0 / t.ds), b = Math.round(z.s1 / t.ds), n = (b - a + t.N) % t.N; c.beginPath(); for (let q = 0; q <= n; q += 2) { const [X, Y] = P(a + q); q ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.strokeStyle = '#2ecc71'; c.lineWidth = 6; c.stroke(); });
+  g.corners.forEach(k => { if (k.brake) { const [X, Y] = P(k.i - Math.round(110 / t.ds)); c.fillStyle = '#e8002d'; c.fillRect(X - 3, Y - 3, 6, 6); } });
+  g.corners.forEach(k => { const [X, Y] = P(k.i), nx = t.nx[k.i], ny = t.ny[k.i], sgn = k.dir === 'R' ? -1 : 1, px = X + nx * 17 * sgn, py = Y + ny * 17 * sgn; c.beginPath(); c.arc(px, py, 9, 0, 7); c.fillStyle = hi === k.n ? '#ffd60a' : '#12141a'; c.fill(); c.strokeStyle = '#fff6'; c.lineWidth = 1; c.stroke(); c.fillStyle = hi === k.n ? '#000' : '#fff'; c.font = '600 10px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(k.n, px, py + 0.5); });
+  const [sx, sy] = P(0); c.fillStyle = '#fff'; c.fillRect(sx - 2, sy - 9, 4, 18); c.fillStyle = '#ffd60a'; c.font = '700 11px sans-serif'; c.textAlign = 'left'; c.fillText('S/F', sx + 8, sy - 8);
+}
+const cornerTxt = k => tr('wg_c_' + k.kind) + ' · ' + tr(k.dir === 'R' ? 'wg_right' : 'wg_left') + ' · R≈' + k.r + ' m' + (k.brake ? ' · ' + tr('wg_brake') : ' · ' + tr('wg_flat'));
+// ---- Rendern -----------------------------------------------------------------------------------------------------------
+function openWorld(tab, sel) { wTab = WTABS.includes(tab) ? tab : 'teams'; wSel = sel || null; ecoTab = 'world'; ecoSub = ''; showScreen('eco'); renderEco(); }
+function renderWorld() {
+  const body = $('#ecoBody');
+  const nav = `<div class="shoptabs wnav">${WTABS.map(t => `<button class="pill${wTab === t ? ' on' : ''}" data-w="${t}" type="button">${tr('w_' + t)}</button>`).join('')}</div>`;
+  const fn = { teams: wTeams, drivers: wDrivers, tracks: wTracks, cal: wCal, champ: wChamp, rec: wRec, trophy: wTrophy, news: wNews, hist: wHist, rules: wRules }[wTab];
+  body.innerHTML = nav + `<div id="wBody"></div>`;
+  body.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { wTab = b.dataset.w; wSel = null; Aud.ui('tick'); renderWorld(); });
+  fn($('#wBody'));
+}
+function wTeams(r) {
+  const cur = wSel != null ? +wSel : state.teamIdx, t = TEAMS[cur];
+  r.innerHTML = `<div class="wgrid"><div class="wlist">${TEAMS.map((x, i) => `<button class="wrow${i === cur ? ' on' : ''}" data-i="${i}" style="--tc:${x.ui}" type="button"><i></i><b>${x.name}</b><small>${teamPerf(x)}</small></button>`).join('')}</div>
+    <div class="wdet" style="--tc:${t.ui}"><h3>${t.name}</h3><p class="mute">${tr('w_perf')}: <b>${teamPerf(t)}</b> / 100 · ${tr('w_rank')}: ${TEAMS.slice().sort((a, b) => b.pace - a.pace).indexOf(t) + 1} / ${TEAMS.length}</p>
+    ${t.drivers.map(d => { const s = driverStats(d); return `<div class="wcard"><b>#${d.num} ${d.first} ${d.last}</b> <small>${d.nat} · ${dAge(d)} ${tr('w_years')}</small>${wbar(tr('ds_speed'), s.speed)}${wbar(tr('ds_over'), s.over)}${wbar(tr('ds_cons'), s.cons)}<button class="pill sm" data-d="${d.tla}" type="button">${tr('w_card')}</button></div>`; }).join('')}
+    <p class="mute">${tr('w_mates')}: ${(() => { const [a, b] = t.drivers.map(driverStats); const sa = a.speed + a.over + a.cons, sb = b.speed + b.over + b.cons; return (sa >= sb ? t.drivers[0] : t.drivers[1]).last + ' ' + tr('w_edge'); })()}</p>
+    <button class="btn pri" id="wSwitch" type="button">${tr('w_switch', { t: t.short })}</button><p class="mute small">${tr('w_switch_d')}</p></div></div>`;
+  r.querySelectorAll('.wrow').forEach(b => b.onclick = () => { wSel = b.dataset.i; wTeams(r); });
+  r.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { wTab = 'drivers'; wSel = b.dataset.d; renderWorld(); });
+  $('#wSwitch').onclick = () => { if (career && career.round > 0 && career.round < career.season) { toastShop(tr('w_switch_no'), true); return; } state.teamIdx = cur; state.drvIdx = 0; try { store.set('team', cur); } catch (e) { /* */ } toastShop(tr('w_switched', { t: t.name })); };
+}
+function wDrivers(r) {
+  const L = allDrivers(), cur = L.find(x => x.d.tla === wSel) || L.find(x => x.ti === state.teamIdx && x.di === state.drvIdx) || L[0], { t, d } = cur, s = driverStats(d), h = histGet();
+  const wins = h.filter(x => x.pod[0][0] === d.tla).length, pods = h.filter(x => x.pod.some(p => p[0] === d.tla)).length, fls = h.filter(x => x.fl && x.fl[0] === d.tla).length, poles = h.filter(x => x.pole === d.tla).length;
+  const cp = career && career.pts ? (career.pts[d.id] || 0) : 0;
+  r.innerHTML = `<div class="wgrid"><div class="wlist">${L.map(x => `<button class="wrow${x.d === d ? ' on' : ''}" data-t="${x.d.tla}" style="--tc:${x.t.ui}" type="button"><i></i><b>${x.d.last}</b><small>#${x.d.num}</small></button>`).join('')}</div>
+    <div class="wdet" style="--tc:${t.ui}"><div class="dcard"><canvas id="dcv" width="150" height="170"></canvas><div><h3>${d.first} ${d.last}</h3><p class="mute">#${d.num} · ${d.tla} · ${d.nat} · ${t.name}</p>
+    <p>${tr('w_age')}: <input type="number" id="dAge" min="17" max="60" value="${dAge(d)}" style="width:64px"> <small class="mute">${tr('w_age_d')}</small></p>
+    <p class="mute">${tr('w_styl')}: <b>${tr('persona_' + personaOf(d).tag)}</b></p></div></div>
+    ${wbar(tr('ds_speed'), s.speed)}${wbar(tr('ds_tyre'), s.tyre)}${wbar(tr('ds_over'), s.over)}${wbar(tr('ds_def'), s.def)}${wbar(tr('ds_cons'), s.cons)}${wbar(tr('ds_rain'), s.rain)}${wbar(tr('ds_exp'), s.exp)}${wbar(tr('ds_agg'), s.agg)}
+    <p class="mute small">${tr('ds_note')}</p>
+    <h4>${tr('w_season')}</h4><p>${tr('w_wins')}: <b>${wins}</b> · ${tr('w_pods')}: <b>${pods}</b> · ${tr('w_fl')}: <b>${fls}</b> · ${tr('w_poles')}: <b>${poles}</b> · ${tr('res_pts')} (${tr('m_career')}): <b>${cp}</b></p></div></div>`;
+  const cv = $('#dcv'); try { drawPortrait(cv, { num: d.num, skin: 1 + (d.num % 5), hair: ['short', 'curly', 'long', 'short', 'bald'][d.num % 5], hairc: d.num % 4, eyes: d.num % 3, beard: d.num % 4 === 0 ? 'stubble' : 'none', glasses: 0, helm: t.ui, helm2: '#ffffff', suit: t.ui, suit2: '#ffffff' }, null); } catch (e) { const g = cv.getContext('2d'); g.fillStyle = t.ui; g.fillRect(0, 0, 150, 170); }
+  r.querySelectorAll('.wrow').forEach(b => b.onclick = () => { wSel = b.dataset.t; wDrivers(r); });
+  $('#dAge').onchange = e => { const o = JSON.parse(store.get('dage', '{}') || '{}'); o[d.tla] = clamp(+e.target.value || 25, 17, 60); store.set('dage', JSON.stringify(o)); };
+}
+function wTracks(r) {
+  const def = wSel ? TRACKS.find(x => x.id === wSel) || TRACKS[0] : TRACKS[0], g = guideFor(def), rec = (JSON.parse(store.get('rrec', '{}')) || {})[def.id] || {}, best = store.get('best.' + def.id, null);
+  r.innerHTML = `<div class="wgrid"><div class="wlist">${TRACKS.map(x => `<button class="wrow${x === def ? ' on' : ''}" data-t="${x.id}" type="button"><b>${x.country}</b><small>${x.km.toFixed(1)}</small></button>`).join('')}</div>
+    <div class="wdet"><h3>${def.country} · ${def.city}</h3><p class="mute">${def.circuit}</p>
+    <p>${tr('tg_len')}: <b>${def.km.toFixed(3)} km</b> · ${tr('tg_turns')}: <b>${def.turns}</b> (${g.corners.length} ${tr('tg_found')}) · ${tr('tg_drs')}: <b>${g.drs.length}</b> · ${tr('tg_best')}: <b>${best ? fmtLap(+best) : '–'}</b></p>
+    <canvas id="tgCv" width="560" height="360" class="tgcv"></canvas><p class="mute small">${tr('tg_legend')}</p><div class="tglist" id="tgList">${g.corners.map(k => `<button class="pill sm" data-k="${k.n}" type="button">${k.n}</button>`).join('')}</div><p id="tgTxt" class="mute">${tr('tg_pick')}</p>
+    <div class="btns"><button class="btn pri" id="tgGo" type="button">${tr('tg_go')}</button></div></div></div>`;
+  const cv = $('#tgCv'); drawGuide(cv, g, 0);
+  r.querySelectorAll('.wrow').forEach(b => b.onclick = () => { wSel = b.dataset.t; wTracks(r); });
+  r.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = g.corners[+b.dataset.k - 1]; drawGuide(cv, g, k.n); $('#tgTxt').innerHTML = `<b>${tr('tg_turn')} ${k.n}</b> – ${cornerTxt(k)}`; });
+  $('#tgGo').onclick = () => { launchFree(def.id); };
+}
+function launchFree(id) { const i = TRACKS.findIndex(x => x.id === id); try { startSession({ type: 'practice', trackIdx: i, laps: 99, free: true }); } catch (e) { toastShop('!', true); } }
+function wCal(r) {
+  const done = career ? career.round : 0, hist = histGet();
+  r.innerHTML = `<p class="mute">${career ? tr('cal_season', { n: career.seasonNo || 1, r: done, t: career.season }) : tr('cal_nocareer')}</p><div class="calgrid">${TRACKS.map((t, i) => {
+    const h = hist.filter(x => x.tid === t.id && !x.sprint).pop(), st = career ? (i < done ? 'done' : i === done ? 'next' : 'up') : (h ? 'done' : 'up');
+    return `<button class="calc ${st}" data-i="${i}" type="button"><small>${tr('cal_rd')} ${i + 1}</small><b>${t.country}</b><span>${t.city}</span><em>${st === 'done' ? (h ? 'P' + h.me + ' · ' + h.pod[0][0] : tr('cal_done')) : st === 'next' ? tr('cal_next') : tr('cal_up')}</em></button>`; }).join('')}</div>`;
+  r.querySelectorAll('.calc').forEach(b => b.onclick = () => { const t = TRACKS[+b.dataset.i], h = hist.filter(x => x.tid === t.id).pop(); if (h) { wTab = 'hist'; wSel = hist.indexOf(h); renderWorld(); } else { wTab = 'tracks'; wSel = t.id; renderWorld(); } });
+}
+function wChamp(r) {
+  if (!career) { r.innerHTML = `<p class="mute">${tr('ch_none')}</p><button class="btn pri" id="wGo" type="button">${tr('m_career')}</button>`; $('#wGo').onclick = () => renderMain(); return; }
+  const dt = driverTable(), tt = teamTable(), h = histGet().filter(x => x.career && x.season === (career.seasonNo || 1));
+  const wins = tla => h.filter(x => x.pod[0][0] === tla).length, pods = tla => h.filter(x => x.pod.some(p => p[0] === tla)).length, fls = tla => h.filter(x => x.fl && x.fl[0] === tla).length;
+  const lead = dt[0].pts;
+  r.innerHTML = `<div class="wcols"><div><h4>${tr('ch_drivers')}</h4><div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>#</th><th>${tr('res_driver')}</th><th>${tr('res_team')}</th><th>${tr('res_pts')}</th><th>Δ</th><th>${tr('w_wins')}</th><th>${tr('w_pods')}</th><th>${tr('w_fl')}</th></tr></thead><tbody>${dt.map((x, i) => `<tr class="${x.me ? 'me' : ''}" style="--tc:${x.t.ui}"><td class="tc"><i></i></td><td>${i + 1}</td><td>${x.d.first} ${x.d.last}</td><td>${x.t.short}</td><td>${x.pts}</td><td>${i ? '−' + (lead - x.pts) : ''}</td><td>${wins(x.d.tla)}</td><td>${pods(x.d.tla)}</td><td>${fls(x.d.tla)}</td></tr>`).join('')}</tbody></table></div></div>
+    <div><h4>${tr('ch_teams')}</h4><div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>#</th><th>${tr('res_team')}</th><th>${tr('res_pts')}</th><th>Δ</th></tr></thead><tbody>${tt.map((x, i) => `<tr class="${x.me ? 'me' : ''}" style="--tc:${x.t.ui}"><td class="tc"><i></i></td><td>${i + 1}</td><td>${x.t.name}</td><td>${x.pts}</td><td>${i ? '−' + (tt[0].pts - x.pts) : ''}</td></tr>`).join('')}</tbody></table></div>
+    <h4>${tr('ch_dev')}</h4><canvas id="chCv" width="440" height="190" class="tgcv"></canvas></div></div>`;
+  // Entwicklung: kumulierte Podiumspunkte der Top 3 über die gespeicherten Saisonrennen
+  const cv = $('#chCv'), c = cv.getContext('2d'), top = dt.slice(0, 3), P = session && false ? [] : POINTS;
+  c.strokeStyle = '#2a2f3a'; c.strokeRect(30, 10, 400, 160);
+  const n = Math.max(1, h.length), series = top.map(x => { let a = 0; return h.map(r => { const k = r.pod.findIndex(p => p[0] === x.d.tla); a += k >= 0 ? P[k] : 0; return a; }); });
+  const mx = Math.max(1, ...series.map(s => s[s.length - 1] || 0));
+  series.forEach((s, i) => { c.beginPath(); s.forEach((v, j) => { const X = 30 + (n > 1 ? j / (n - 1) : 0.5) * 400, Y = 170 - v / mx * 160; j ? c.lineTo(X, Y) : c.moveTo(X, Y); }); c.strokeStyle = top[i].t.ui; c.lineWidth = 2; c.stroke(); c.fillStyle = top[i].t.ui; c.font = '11px sans-serif'; c.fillText(top[i].d.tla, 36 + i * 44, 24); });
+  c.fillStyle = '#8a93a6'; c.font = '10px sans-serif'; c.fillText(tr('ch_dev_d'), 34, 186);
+}
+function wRec(r) {
+  const R = JSON.parse(store.get('rrec', '{}')) || {}, Q = JSON.parse(store.get('qrec', '{}')) || {};
+  r.innerHTML = `<div class="tblwrap"><table class="tbl"><thead><tr><th>${tr('res_track')}</th><th>${tr('rec_pb')}</th><th>${tr('rec_race')}</th><th>${tr('rec_q')}</th><th>${tr('rec_pos')}</th></tr></thead><tbody>${TRACKS.map(t => { const o = R[t.id] || {}, b = store.get('best.' + t.id, null); return `<tr><td>${t.country}</td><td>${b ? fmtLap(+b) : '–'}</td><td>${o.fl ? fmtLap(o.fl[1]) + ' · ' + o.fl[0] : '–'}</td><td>${Q[t.id] ? fmtLap(Q[t.id]) : '–'}</td><td>${o.pos ? 'P' + o.pos : '–'}</td></tr>`; }).join('')}</tbody></table></div>`;
+}
+function wTrophy(r) {
+  const s = eco().stats, h = histGet(), x = ecoX();
+  const items = [['🏆', tr('tr_titles'), s.titles], ['🥇', tr('w_wins'), s.wins], ['🥈', tr('w_pods'), s.podiums], ['⏱', tr('w_poles'), s.poles], ['🌧', tr('tr_rain'), s.rainWins], ['🏁', tr('tr_races'), s.races], ['⭐', tr('tr_grand'), s.grand]];
+  const aw = awards();
+  r.innerHTML = `<div class="trophy">${items.map(([i, l, n]) => `<div class="tro${n ? ' on' : ''}"><i>${i}</i><b>${n || 0}</b><small>${l}</small></div>`).join('')}</div>
+    <h4>${tr('aw_title')}</h4><div class="awl">${aw.map(a => `<div class="aw${a.ok ? ' on' : ''}"><b>${a.ok ? '★' : '☆'} ${tr('aw_' + a.k)}</b><small>${tr('aw_' + a.k + '_d')}</small></div>`).join('')}</div>
+    <h4>${tr('tr_recent')}</h4>${h.filter(r => r.me <= 3 && !r.dnf).slice(-8).reverse().map(r => `<p>${r.me === 1 ? '🥇' : r.me === 2 ? '🥈' : '🥉'} ${trackName(r.tid)} ${r.sprint ? '(Sprint)' : ''} · ${new Date(r.t).toLocaleDateString(langInfo().loc)}</p>`).join('') || `<p class="mute">${tr('tr_none')}</p>`}`;
+}
+function awards() {
+  const s = eco().stats, h = histGet();
+  return [{ k: 'champ', ok: s.titles > 0 }, { k: 'pole', ok: s.poles > 0 }, { k: 'win', ok: s.wins > 0 }, { k: 'dotd', ok: h.some(r => r.me <= 3 && r.st - r.me >= 5) }, { k: 'over', ok: h.some(r => (r.overs || 0) >= 8) }, { k: 'rain', ok: s.rainWins > 0 }, { k: 'rec', ok: Object.keys(JSON.parse(store.get('rrec', '{}')) || {}).some(k => (JSON.parse(store.get('rrec', '{}'))[k].fl || [])[2]) }];
+}
+function newsList() {
+  const n = [], h = histGet().slice().reverse(), me = TEAMS[state.teamIdx];
+  h.slice(0, 6).forEach(r => n.push([r.t, 'res', tr('nw_res', { t: trackName(r.tid), w: r.pod[0][2], s: r.pod[1][2], th: r.pod[2][2] })]));
+  h.slice(0, 4).forEach(r => { if (r.outs.length) n.push([r.t - 1, 'inc', tr('nw_out', { t: trackName(r.tid), n: r.outs.length })]); if (r.up) n.push([r.t - 2, 'inc', tr('nw_up', { d: r.up.t, n: r.up.n, t: trackName(r.tid) })]); if (r.wx && r.wx !== 'dry') n.push([r.t - 3, 'wx', tr('nw_wx', { t: trackName(r.tid) })]); });
+  if (career) { const dt = driverTable(), tt = teamTable(); n.push([Date.now(), 'ch', tr('nw_lead', { d: dt[0].d.last, p: dt[0].pts, g: dt[0].pts - dt[1].pts })]); n.push([Date.now() - 5, 'ch', tr('nw_tlead', { t: tt[0].t.name, p: tt[0].pts })]); const nx = TRACKS[Math.min(career.round, TRACKS.length - 1)]; n.push([Date.now() - 6, 'rem', tr('nw_next', { t: nx.country, r: career.round + 1 })]); n.push([Date.now() - 7, 'team', tr('nw_team', { t: me.name, p: teamPerf(me) })]); }
+  else n.push([Date.now(), 'rem', tr('nw_start')]);
+  return n.sort((a, b) => b[0] - a[0]);
+}
+function wNews(r) {
+  const items = newsList(), ic = { res: '🏁', inc: '⚠', wx: '🌧', ch: '📊', rem: '📅', team: '🏎' };
+  r.innerHTML = `<div class="ticker"><span>${items.slice(0, 5).map(x => x[2]).join('  ·  ')}</span></div><div class="inbox">${items.map(x => `<div class="msg ${x[1]}"><i>${ic[x[1]]}</i><div><small>${tr('nw_k_' + x[1])}</small><p>${x[2]}</p></div></div>`).join('')}</div>`;
+}
+function wHist(r) {
+  const h = histGet(), sel = wSel != null && h[+wSel] ? +wSel : h.length - 1;
+  if (!h.length) { r.innerHTML = `<p class="mute">${tr('hi_none')}</p>`; return; }
+  const x = h[sel], rv = x.me && x.pod.some(p => p[0] === player_tla()) ? '' : '';
+  r.innerHTML = `<div class="wgrid"><div class="wlist">${h.map((e, i) => `<button class="wrow${i === sel ? ' on' : ''}" data-i="${i}" type="button"><b>${trackName(e.tid)}${e.sprint ? ' S' : ''}</b><small>P${e.me}</small></button>`).reverse().join('')}</div>
+    <div class="wdet"><h3>${tr('rp_title')}: ${trackName(x.tid)}${x.sprint ? ' (Sprint)' : ''}</h3><p class="mute">${new Date(x.t).toLocaleString(langInfo().loc)} · ${x.laps} ${tr('lbl_laps')}${x.wx ? ' · ' + x.wx : ''}</p>
+    <p>🥇 <b>${x.pod[0][2]}</b> · 🥈 ${x.pod[1][2]} · 🥉 ${x.pod[2][2]}</p>
+    <p>${tr('rp_fl')}: <b>${x.fl ? x.fl[0] + ' ' + fmtLap(x.fl[1]) : '–'}</b> · ${tr('rp_pole')}: <b>${x.pole || '–'}</b></p>
+    <p>${tr('rp_up')}: <b>${x.up ? x.up.t + ' +' + x.up.n : '–'}</b> · ${tr('rp_down')}: <b>${x.down && x.down.n < 0 ? x.down.t + ' ' + x.down.n : '–'}</b></p>
+    <p>${tr('rp_overs')}: <b>${x.ovTot}</b> (${tr('rp_you')} ${x.overs}) · ${tr('rp_pits')}: <b>${x.pits}</b> · ${tr('rp_dnf')}: <b>${x.outs.length ? x.outs.join(', ') : '–'}</b> · ${tr('rp_pen')}: <b>${x.pen}</b></p>
+    <p>${tr('rp_you2')}: <b>${x.dnf ? tr('res_dnf') : 'P' + x.me}</b> (${tr('rp_start')} P${x.st || '–'})</p>
+    <h4>${tr('rp_high')}</h4><ul>${highlights(x).map(s => `<li>${s}</li>`).join('')}</ul></div></div>`;
+  r.querySelectorAll('.wrow').forEach(b => b.onclick = () => { wSel = b.dataset.i; wHist(r); });
+}
+const player_tla = () => (typeof player !== 'undefined' && player && player.drv ? player.drv.tla : '');
+function highlights(x) {
+  const o = [];
+  if (x.up && x.up.n >= 4) o.push(tr('hl_up', { d: x.up.t, n: x.up.n }));
+  if (x.outs.length) o.push(tr('hl_out', { n: x.outs.length, l: x.outs.join(', ') }));
+  if (x.ovTot >= 25) o.push(tr('hl_fight', { n: x.ovTot }));
+  if (x.wx && x.wx !== 'dry') o.push(tr('hl_wx'));
+  if (x.me === 1 && !x.dnf) o.push(tr('hl_win')); else if (x.me <= 3 && !x.dnf) o.push(tr('hl_pod', { p: x.me }));
+  if (x.st && x.me && x.st - x.me >= 5 && !x.dnf) o.push(tr('hl_gain', { n: x.st - x.me }));
+  if (x.pen) o.push(tr('hl_pen', { n: x.pen }));
+  const rv = x.pod[0][0] && x.fl && x.fl[0] !== x.pod[0][0] ? tr('hl_flother', { d: x.fl[0] }) : ''; if (rv) o.push(rv);
+  return o.length ? o : [tr('hl_calm')];
+}
+function wRules(r) {
+  const sec = (k, n) => `<details open><summary>${tr('ru_' + k)}</summary>${Array.from({ length: n }, (_, i) => `<p>${tr('ru_' + k + (i + 1))}</p>`).join('')}</details>`;
+  r.innerHTML = `<div class="rules">${sec('quali', 3)}${sec('race', 3)}${sec('flags', 4)}${sec('drs', 3)}${sec('pen', 3)}${sec('sc', 3)}<details open><summary>${tr('ru_pts')}</summary><p>${POINTS.map((p, i) => `P${i + 1}: ${p}`).join(' · ')}</p><p>Sprint: ${SPRINT_POINTS.map((p, i) => `P${i + 1}: ${p}`).join(' · ')}</p></details>${sec('wk', 2)}</div>`;
 }
 // ---- Fahrer-Konfigurator: eigener Fahrer, Porträt, Aussehen, Team, Auto, Sponsor --------------------
 const SKINS = ['#f6d5bd', '#eab98f', '#d39a6a', '#b57a4f', '#8c5a36', '#5b3a22'];
@@ -11002,7 +11283,7 @@ function renderMain() {
   r.innerHTML = `<canvas id="menuCv" class="menucv" width="640" height="360"></canvas><div class="mainwrap"><header><div class="brand big">Grand<i>·</i>Prix</div><div class="bal" id="balChip"><small>${tr('eco_coins')}</small><b>${fmtCoins(eco().bal)}</b></div><p>${tr('main_sub')}</p></header>
     <div class="modes m11">${cc}${MODE_LIST.map((m, i) => `<button class="mode" data-m="${m}" type="button" style="--i:${i}"><i>${MODE_ICON[m]}</i><b>${tr('m_' + m)}</b><span>${tr('m_' + m + '_d')}</span></button>`).join('')}
     </div>
-    <div class="opts sec">${[['driver', '🧑', 'm_driver'], ['garage', '🏎', 'm_garage'], ['shop', '🛒', 'm_shop'], ['collection', '💎', 'm_collection'], ['profile', '👤', 'm_profile'], ['stats', '📊', 'm_stats'], ['sponsors', '🏷', 'm_sponsors'], ['account', '💶', 'm_account'], ['settings', '🎚', 'm_settings'], ['design', '🎨', 'pm_s_design']].map(([k, ic, tk]) => `<button class="pill" data-m="${k}" type="button">${ic} ${tr(tk)}${k === 'shop' && ecoX().shop.pending ? ' <i class="dot"></i>' : ''}</button>`).join('')}</div>
+    <div class="opts sec">${[['driver', '🧑', 'm_driver'], ['garage', '🏎', 'm_garage'], ['shop', '🛒', 'm_shop'], ['collection', '💎', 'm_collection'], ['profile', '👤', 'm_profile'], ['stats', '📊', 'm_stats'], ['sponsors', '🏷', 'm_sponsors'], ['account', '💶', 'm_account'], ['settings', '🎚', 'm_settings'], ['design', '🎨', 'pm_s_design'], ['world', '🌍', 'm_world']].map(([k, ic, tk]) => `<button class="pill" data-m="${k}" type="button">${ic} ${tr(tk)}${k === 'shop' && ecoX().shop.pending ? ' <i class="dot"></i>' : ''}</button>`).join('')}</div>
     <div class="opts"><span>${tr('opt_lang')}</span>${LANGS.map(l => `<button class="pill${LANG === l.c ? ' on' : ''}" data-l="${l.c}" type="button">${l.n}</button>`).join('')}
       <label class="chk" for="voiceChk"><input type="checkbox" id="voiceChk"${state.voice ? ' checked' : ''}> ${tr('opt_voice')}</label>
       <label class="chk" for="commChk"><input type="checkbox" id="commChk"${state.comm ? ' checked' : ''}> ${tr('lbl_comm')}</label>
@@ -11019,6 +11300,7 @@ function renderMain() {
   r.querySelector('.pill[data-m="intro"]').onclick = startIntro;
   ['driver', 'garage', 'shop', 'collection', 'profile', 'stats', 'sponsors', 'account'].forEach(k => r.querySelector('.pill[data-m="' + k + '"]').onclick = () => openEco(k));
   r.querySelector('.pill[data-m="settings"]').onclick = () => openSettingsMenu();
+  r.querySelector('.pill[data-m="world"]').onclick = () => openWorld('teams');
   r.querySelector('.pill[data-m="design"]').onclick = () => openSettingsMenu('design');
   $('#voiceChk').onchange = e => { state.voice = e.target.checked; store.set('voice', state.voice ? '1' : '0'); };
   $('#commChk').onchange = e => { state.comm = e.target.checked; store.set('comm', state.comm ? '1' : '0'); };
@@ -11301,6 +11583,7 @@ function qualiResults() {
   const grid = { track: trk.id, order: ids, pos };
   if (session.career) { career.grid = grid; saveCareer(); }
   if (player.bestLap && (!trk.best || player.bestLap < trk.best)) store.set('best.' + trk.id, player.bestLap);
+  if (typeof qrecSet === 'function') qrecSet(trk.id, player.bestLap);
   const r = $('#results'); r.style.setProperty('--team', player.color === '#0b0c10' ? '#8a93a6' : player.color);
   r.innerHTML = `<div class="res"><h1>${pos === 1 ? tr('q_pole') : tr('q_pos', { p: pos })}</h1>
     <p class="sub">${trk.def.country} · ${trk.def.circuit} · ${tr('q_best')} ${fmtLap(player.bestLap)}</p>
@@ -11318,6 +11601,7 @@ function raceResults() {
   const rk = ranking(), lead = rk[0], myPos = rk.indexOf(player) + 1;
   if (!player.dnf && player.bestLap && (!trk.best || player.bestLap < trk.best)) store.set('best.' + trk.id, player.bestLap);
   const fl = cars.filter(c => c.bestLap && !c.dnf).sort((a, b) => a.bestLap - b.bestLap)[0];
+  if (typeof histAdd === 'function') histAdd(rk, fl, myPos);
   if (session.career) { rk.forEach((c, i) => { if (c.dnf) return; const p = PTS()[i] || 0; career.pts[c.id] = (career.pts[c.id] || 0) + p; career.tpts = career.tpts || {}; career.tpts[c.team.id] = (career.tpts[c.team.id] || 0) + p; }); if (myPos === 1 && !player.dnf) career.wins++; career.round++; career.grid = null; career.offers = []; saveCareer(); }
   // Prämien auf das Spielerkonto
   const ctx = { rw: session.rwMul, pos: myPos, laps: session.laps, diff: state.diff, pole: !!session.grid && player.startPos === 1, fl: fl === player, overs: player.overs || 0, clean: !player.dirty && !player.penalty && !player.dnf, start: player.startPos || myPos, track: trk.def.country, dnf: player.dnf, rain: !!session.rainSeen };
