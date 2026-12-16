@@ -43,6 +43,7 @@ function mgrOpen(tab) {
   const o = mgruiOv(); o.hidden = false; o.className = 'ov mgov';
   if (mgruiHas('mgrEnter') && mgruiM()) { try { mgrEnter(); } catch (e) { /* */ } }
   if (tab && MGRUI_TABS.some(t => t[0] === tab)) MGRUI_S.tab = tab;
+  const m0 = mgruiM(); if (MGRUI_S.raceOn && m0 && m0.round > (MGRUI_S.launchRound || 0) && (tab || 'wk') === 'wk') { MGRUI_S.tab = 'wk'; MGRUI_S.wkStep = 'review'; MGRUI_S.review = mgruiHas('mgrRaceReview') ? mgruiCall('mgrRaceReview') : null; } else if (MGRUI_S.raceOn && tab === 'wk') MGRUI_S.wkStep = null;
   MGRUI_S.raceOn = false; mgruiRender();
 }
 function mgruiHide() { const o = $('#mgrOv'); if (o) o.hidden = true; mgruiDlgClose(); }
@@ -658,7 +659,7 @@ MGRUI_R.save = function (b) {
 // ---------- Tab: Rennwochenende ----------
 const MGRUI_STEPS = [['brief', '📋', 'Briefing', 'Briefing'], ['fp', '🛠', 'Training', 'Practice'], ['setup', '⚙️', 'Setup', 'Setup'], ['quali', '⏱', 'Qualifying', 'Qualifying'], ['race', '🏁', 'Rennen', 'Race'], ['review', '📊', 'Analyse', 'Analysis']];
 const MGRUI_BR = { att: ['⚔️', 'Angriff', 'Attack', 'Mehr Tempo, mehr Risiko für Fehler und Kollisionen.', 'More pace, more risk of errors and contact.'], bal: ['⚖️', 'Ausgewogen', 'Balanced', 'Solider Kompromiss aus Tempo und Sicherheit.', 'Solid trade-off between pace and safety.'], con: ['🛡', 'Konservativ', 'Conservative', 'Sicher ins Ziel, weniger Fehler, etwas langsamer.', 'Safe to the flag, fewer errors, a bit slower.'] };
-function mgruiAfterLaunch() { if (typeof scr !== 'undefined' && scr === 'race') { MGRUI_S.raceOn = true; mgruiHide(); return true; } return false; }
+function mgruiAfterLaunch() { const m = mgruiM(); MGRUI_S.raceOn = true; MGRUI_S.launchRound = m ? m.round : 0; mgruiHide(); return true; }
 function mgruiGoStep(s) { MGRUI_S.wkStep = s; const w = mgruiCall('mgrWeekend') || {}, a = MGRUI_STEPS.findIndex(x => x[0] === s), b = MGRUI_STEPS.findIndex(x => x[0] === w.stage); if (a > b && s !== 'review' && mgruiHas('mgrWeekendStage')) mgruiCall('mgrWeekendStage', s); mgruiRender(); }
 function mgruiResultTable(rows) {
   return mgruiTable(['P', MZ('Fahrer', 'Driver'), 'Team', MZ('Zeit/Status', 'Time/Status'), MZ('Pkt', 'Pts')], rows.map((r, i) => { const o = Array.isArray(r) ? { did: r[0], tid: r[1], pts: r[2], st: r[3] } : r, d = mgruiDrvOf(o.did || o.id || o.d), tid = o.tid || (d && d.team), me = tid === mgruiM().me; return { cls: me ? 'me' : '', c: [o.pos || o.p || i + 1, mgruiH(d ? mgruiDName(d) : (o.name || o.did || '–')), mgruiH(mgruiTName(tid)), mgruiH(o.status || o.st || o.time || (o.dnf ? 'DNF' : '') || ''), o.pts != null ? o.pts : o.points != null ? o.points : ''] }; }));
@@ -702,10 +703,11 @@ MGRUI_R.wk = function (b) {
     body = mgruiCard('⏱ ' + MZ('Qualifying-Plan', 'Qualifying plan'), `<p class="mg-mute">${MZ('Weichere Reifen sind schneller, aber der Gummi hält kürzer. Mehr Versuche = bessere Rundenzeit, aber höheres Verschleiß- und Fehlerrisiko.', 'Softer tyres are faster but wear quicker. More runs = better lap but more wear and risk.')}</p>
       <div class="mg-opts">${[['S', MZ('Weich', 'Soft'), '#ff3b3b'], ['M', MZ('Mittel', 'Medium'), '#ffd60a']].map(x => `<button type="button" class="btn${MGRUI_S.qp.tyre === x[0] ? ' pri' : ''}" data-qt="${x[0]}"><b><i class="mg-tyre" style="background:${x[2]}"></i> ${x[1]}</b></button>`).join('')}</div>
       <div class="mg-opts">${[1, 2, 3].map(n => `<button type="button" class="btn${MGRUI_S.qp.runs === n ? ' pri' : ''}" data-qr="${n}"><b>${n} ${MZ(n === 1 ? 'Versuch' : 'Versuche', n === 1 ? 'run' : 'runs')}</b></button>`).join('')}</div>
-      <div class="btns"><button class="btn pri" id="wkQp" type="button">✔ ${MZ('Plan festlegen', 'Set plan')}</button></div>` + (MGRUI_S.qgrid && MGRUI_S.qgrid.round === m.round + '.' + m.season ? mgruiCard('🏁 ' + MZ('Startaufstellung', 'Starting grid'), mgruiTable(['P', MZ('Fahrer', 'Driver'), 'Team', MZ('Rückstand', 'Gap')], MGRUI_S.qgrid.grid.map(g => ({ cls: g.tid === m.me ? 'me' : '', c: [g.pos, mgruiH(g.name), mgruiH(mgruiTName(g.tid)), g.pos === 1 ? 'POLE' : '+' + mgruiNum(g.gap, 3) + ' s'] })))) : ''));
+      <div class="btns"><button class="btn pri" id="wkQp" type="button">✔ ${MZ('Simulieren & Plan festlegen', 'Simulate & set plan')}</button>${mgruiHas('mgrStartQuali') ? `<button class="btn" id="wkQ3" type="button">🎮 ${MZ('Qualifying fahren (3D)', 'Drive qualifying (3D)')}</button>` : ''}</div>` + (MGRUI_S.qgrid && MGRUI_S.qgrid.round === m.round + '.' + m.season ? mgruiCard('🏁 ' + MZ('Startaufstellung', 'Starting grid'), mgruiTable(['P', MZ('Fahrer', 'Driver'), 'Team', MZ('Rückstand', 'Gap')], MGRUI_S.qgrid.grid.map(g => ({ cls: g.tid === m.me ? 'me' : '', c: [g.pos, mgruiH(g.name), mgruiH(mgruiTName(g.tid)), g.pos === 1 ? 'POLE' : '+' + mgruiNum(g.gap, 3) + ' s'] })))) : ''));
   } else if (step === 'race') {
     body = mgruiCard('🏁 ' + MZ('Rennen', 'Race'), `<p>${MZ('Starte das Rennen im 3D – du fährst selbst, dein Teamkollege wird von der KI gesteuert und über das Funk-Overlay dirigiert. Oder simuliere das Rennen auf Basis der gleichen Werte.', 'Start the race in 3D – you drive yourself, your team-mate is AI-controlled and directed via the live overlay. Or simulate the race using the same values.')}</p>
       <h4>${MZ('Stallorder', 'Team orders')}</h4><div class="mg-opts">${[['free', '🕊', 'Freies Rennen', 'Free race', 'Beide Fahrer dürfen kämpfen.', 'Both drivers may fight.'], ['fav0', '1️⃣', 'Fahrer 1 bevorzugen', 'Favour driver 1', mgruiDName(mgruiDrvOf((t.drivers || [])[0])), mgruiDName(mgruiDrvOf((t.drivers || [])[0]))], ['fav1', '2️⃣', 'Fahrer 2 bevorzugen', 'Favour driver 2', mgruiDName(mgruiDrvOf((t.drivers || [])[1])), mgruiDName(mgruiDrvOf((t.drivers || [])[1]))], ['hold', '🧊', 'Positionen halten', 'Hold positions', 'Kein Risiko im Teamduell.', 'No risk in the team duel.']].map(o => `<button type="button" class="btn${((w.orders && w.orders.kind) || 'free') === o[0] ? ' pri' : ''}" data-to2="${o[0]}"><b>${o[1]} ${MZ(o[2], o[3])}</b><small>${mgruiH(MZ(o[4], o[5]))}</small></button>`).join('')}</div>
+      <h4>${MZ('Renndistanz & Fahrer', 'Race distance & driver')}</h4><div class="mg-opts">${[3, 5, 8, 12].map(n => `<button type="button" class="btn${(MGRUI_S.laps || (m.cfg && m.cfg.laps) || 5) === n ? ' pri' : ''}" data-lp="${n}"><b>${n} ${MZ('Runden', 'laps')}</b></button>`).join('')}</div><div class="mg-opts">${(t.drivers || []).map((id, i) => `<button type="button" class="btn${((m.cfg && m.cfg.drv) || 0) === i ? ' pri' : ''}" data-pd="${i}"><b>🎮 ${MZ('Du fährst: ', 'You drive: ')}${mgruiH(mgruiDName(mgruiDrvOf(id)))}</b></button>`).join('')}</div>
       <div class="btns"><button class="btn pri big" id="wkRace" type="button">🎮 ${MZ('Rennen im 3D starten', 'Start race in 3D')}</button><button class="btn big" id="wkSim" type="button">⚡ ${MZ('Rennen simulieren', 'Simulate race')}</button></div>`);
     nextBtn = '';
   } else {
@@ -720,9 +722,12 @@ MGRUI_R.wk = function (b) {
   on('wkFpS', () => { const r = mgruiAct('mgrFP', ['sim'], MZ('Training simuliert.', 'Practice simulated.')); });
   b.querySelectorAll('[data-qt]').forEach(x => x.onclick = () => { MGRUI_S.qp.tyre = x.dataset.qt; mgruiRender(); });
   b.querySelectorAll('[data-qr]').forEach(x => x.onclick = () => { MGRUI_S.qp.runs = +x.dataset.qr; mgruiRender(); });
+  on('wkQ3', () => { const r = mgruiCall('mgrStartQuali'); if (r && r.ok === false) { mgruiToast(r.err, true); return; } mgruiAfterLaunch(); });
   on('wkQp', () => { const r = mgruiCall('mgrQualiPlan', MGRUI_S.qp); if (r && r.ok === false) mgruiToast(r.err, true); else if (r && r.grid) { MGRUI_S.qgrid = { round: m.round + '.' + m.season, grid: r.grid }; const mine = r.grid.filter(g => g.tid === m.me).map(g => mgruiDName(mgruiDrvOf(g.did)) + ' P' + g.pos).join(' · '); mgruiToast('⏱ ' + mine); } mgruiRender(); });
   b.querySelectorAll('[data-to2]').forEach(x => x.onclick = () => mgruiAct('mgrTeamOrder', [x.dataset.to2], false));
-  on('wkRace', () => { const r = mgruiCall('mgrStartRace', {}); if (r === undefined) { mgruiToast(MZ('Noch nicht verfügbar.', 'Not available yet.'), true); return; } if (r && r.ok === false) { mgruiToast(r.err, true); return; } if (!mgruiAfterLaunch()) mgruiRender(); });
+  b.querySelectorAll('[data-lp]').forEach(x => x.onclick = () => { MGRUI_S.laps = +x.dataset.lp; mgruiRender(); });
+  b.querySelectorAll('[data-pd]').forEach(x => x.onclick = () => mgruiAct('mgrSetPlayerDriver', [+x.dataset.pd], false));
+  on('wkRace', () => { const r = mgruiCall('mgrStartRace', { laps: MGRUI_S.laps || (m.cfg && m.cfg.laps) || 5 }); if (r === undefined) { mgruiToast(MZ('Noch nicht verfügbar.', 'Not available yet.'), true); return; } if (r && r.ok === false) { mgruiToast(r.err, true); return; } if (!mgruiAfterLaunch()) mgruiRender(); });
   on('wkSim', () => { const r = mgruiCall('mgrQuickSim'); if (r === undefined) { mgruiToast(MZ('Noch nicht verfügbar.', 'Not available yet.'), true); return; } if (r && r.ok === false) { mgruiToast(r.err, true); return; } MGRUI_S.review = mgruiHas('mgrRaceReview') ? mgruiCall('mgrRaceReview') : r; MGRUI_S.wkStep = 'review'; mgruiRender(); });
   on('wkAdv', () => { MGRUI_S.wkStep = null; MGRUI_S.review = null; mgruiRender(); });
   on('wkRest', () => mgruiConfirm(MZ('Alle verbleibenden Rennen der Saison automatisch simulieren? Du verpasst dabei alle Entscheidungen.', 'Automatically simulate all remaining races? You miss all decisions in between.'), () => { MGRUI_S.wkStep = null; mgruiAct('mgrSimSeasonRest', [], MZ('Saison simuliert.', 'Season simulated.')); }, MZ('Simulieren', 'Simulate')));
@@ -742,8 +747,6 @@ function mgruiLiveTick() {
     e = el('div', 'mg-live'); e.id = 'mgLive'; e.innerHTML = `<small>${MZ('TEAMFUNK', 'TEAM RADIO')}</small>` + MGRUI_LIVE.map((x, i) => `<button type="button" data-k="${x[0]}" title="${MZ(x[2], x[3])}${i < 4 ? ' (F' + (i + 1) + ')' : ''}"><i>${x[1]}</i><span>${MZ(x[2], x[3])}</span>${i < 4 ? `<kbd>F${i + 1}</kbd>` : ''}</button>`).join(''); document.body.appendChild(e);
     e.querySelectorAll('button').forEach(x => { x.onmousedown = ev => ev.preventDefault(); x.onclick = () => { mgruiLiveOrder(x.dataset.k); x.blur(); }; });
   }
-  // Rückkehr ins Menü nach dem Manager-Rennen: Overlay wieder öffnen
-  if (MGRUI_S.raceOn && typeof scr !== 'undefined' && scr === 'main' && mgruiM()) { MGRUI_S.raceOn = false; MGRUI_S.wkStep = 'review'; MGRUI_S.review = mgruiHas('mgrRaceReview') ? mgruiCall('mgrRaceReview') : null; mgrOpen('wk'); }
 }
 setInterval(mgruiLiveTick, 300);
 window.addEventListener('keydown', e => {
