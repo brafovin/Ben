@@ -83,6 +83,7 @@ function renderPause(tab) {
     ${nav('settings', 'pm_settings')}
     ${s.type === 'quali' || (s.type === 'practice' && !s.lesson) ? `<button class="pmb" data-a="end" type="button">${tr('btn_end_session')}</button>` : ''}
     <button class="pmb" data-a="restart" type="button">${tr('btn_restart')}</button>
+    <button class="pmb" data-a="admin" type="button">🛡 Admin</button>
     <button class="pmb" data-a="quit" type="button">${tr('btn_menu')}</button></aside>
     <section class="pmmain" id="pmMain"></section></div>`;
   pmContent();
@@ -109,6 +110,7 @@ function pmContent() {
 function pmAction(a) {
   const s = session;
   if (a === 'resume') pause(false);
+  else if (a === 'admin') { openAdminGate(); }
   else if (a === 'replay') { pause(false); replayStart(); }
   else if (a === 'restart') { $('#pauseOv').hidden = true; if (s.lesson) startLesson(s.lesson); else startSession(Object.assign({}, s.opts, { wxFixed: s.wxMode })); }
   else if (a === 'end') { pause(false); player.finished = true; player.finishT = raceT; }

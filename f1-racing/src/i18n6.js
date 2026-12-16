@@ -49,3 +49,4 @@ Object.assign(I18N.en, {
   ru_sc: 'Safety car', ru_sc1: 'After serious incidents the Safety Car leads; no overtaking.', ru_sc2: 'Virtual Safety Car: fixed speed limit with no car on track.', ru_sc3: 'At the restart everyone races again and the Safety Car pits.',
   ru_pts: 'Points', ru_wk: 'Race weekend', ru_wk1: 'Practice, qualifying, race. Sprint weekends add sprint qualifying and a sprint.', ru_wk2: 'Points count for the drivers\' and constructors\' standings.',
 });
+Object.assign(I18N.de, { m_admin: 'Admin' }); Object.assign(I18N.en, { m_admin: 'Admin' });

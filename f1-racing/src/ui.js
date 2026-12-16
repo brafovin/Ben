@@ -63,7 +63,7 @@ function renderMain() {
   r.innerHTML = `<canvas id="menuCv" class="menucv" width="640" height="360"></canvas><div class="mainwrap"><header><div class="brand big">Grand<i>·</i>Prix</div><div class="bal" id="balChip"><small>${tr('eco_coins')}</small><b>${fmtCoins(eco().bal)}</b></div><p>${tr('main_sub')}</p></header>
     <div class="modes m11">${cc}${MODE_LIST.map((m, i) => `<button class="mode" data-m="${m}" type="button" style="--i:${i}"><i>${MODE_ICON[m]}</i><b>${tr('m_' + m)}</b><span>${tr('m_' + m + '_d')}</span></button>`).join('')}
     </div>
-    <div class="opts sec">${[['driver', '🧑', 'm_driver'], ['garage', '🏎', 'm_garage'], ['shop', '🛒', 'm_shop'], ['collection', '💎', 'm_collection'], ['profile', '👤', 'm_profile'], ['stats', '📊', 'm_stats'], ['sponsors', '🏷', 'm_sponsors'], ['account', '💶', 'm_account'], ['settings', '🎚', 'm_settings'], ['design', '🎨', 'pm_s_design'], ['world', '🌍', 'm_world']].map(([k, ic, tk]) => `<button class="pill" data-m="${k}" type="button">${ic} ${tr(tk)}${k === 'shop' && ecoX().shop.pending ? ' <i class="dot"></i>' : ''}</button>`).join('')}</div>
+    <div class="opts sec">${[['driver', '🧑', 'm_driver'], ['garage', '🏎', 'm_garage'], ['shop', '🛒', 'm_shop'], ['collection', '💎', 'm_collection'], ['profile', '👤', 'm_profile'], ['stats', '📊', 'm_stats'], ['sponsors', '🏷', 'm_sponsors'], ['account', '💶', 'm_account'], ['settings', '🎚', 'm_settings'], ['design', '🎨', 'pm_s_design'], ['world', '🌍', 'm_world'], ['admin', '🛡', 'm_admin']].map(([k, ic, tk]) => `<button class="pill" data-m="${k}" type="button">${ic} ${tr(tk)}${k === 'shop' && ecoX().shop.pending ? ' <i class="dot"></i>' : ''}</button>`).join('')}</div>
     <div class="opts"><span>${tr('opt_lang')}</span>${LANGS.map(l => `<button class="pill${LANG === l.c ? ' on' : ''}" data-l="${l.c}" type="button">${l.n}</button>`).join('')}
       <label class="chk" for="voiceChk"><input type="checkbox" id="voiceChk"${state.voice ? ' checked' : ''}> ${tr('opt_voice')}</label>
       <label class="chk" for="commChk"><input type="checkbox" id="commChk"${state.comm ? ' checked' : ''}> ${tr('lbl_comm')}</label>
@@ -80,6 +80,7 @@ function renderMain() {
   r.querySelector('.pill[data-m="intro"]').onclick = startIntro;
   ['driver', 'garage', 'shop', 'collection', 'profile', 'stats', 'sponsors', 'account'].forEach(k => r.querySelector('.pill[data-m="' + k + '"]').onclick = () => openEco(k));
   r.querySelector('.pill[data-m="settings"]').onclick = () => openSettingsMenu();
+  r.querySelector('.pill[data-m="admin"]').onclick = () => openAdminGate();
   r.querySelector('.pill[data-m="world"]').onclick = () => openWorld('teams');
   r.querySelector('.pill[data-m="design"]').onclick = () => openSettingsMenu('design');
   $('#voiceChk').onchange = e => { state.voice = e.target.checked; store.set('voice', state.voice ? '1' : '0'); };
@@ -422,7 +423,7 @@ $('#pauseBtn').onclick = () => pause(flow !== 'paused');
 function boot(data) {
   if (data && data.sel) Object.assign(state, data.sel);
   state.teamIdx = clamp(state.teamIdx | 0, 0, TEAMS.length - 1); state.trackIdx = clamp(state.trackIdx | 0, 0, TRACKS.length - 1); state.drvIdx = clamp(state.drvIdx | 0, 0, 1);
-  try { themeApply(); } catch (e) { /* Standard */ } loadOpts(); loadKB(); loadSetup(); try { applyDriverKit(); } catch (e) { /* Standard */ } state.voice = store.get('voice', '1') === '1'; state.comm = store.get('comm', '1') === '1'; Aud.load();
+  try { themeApply(); } catch (e) { /* Standard */ } try { admApplyAll(); } catch (e) { /* Standard */ } loadOpts(); loadKB(); loadSetup(); try { applyDriverKit(); } catch (e) { /* Standard */ } state.voice = store.get('voice', '1') === '1'; state.comm = store.get('comm', '1') === '1'; Aud.load();
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b && !b.classList.contains('lb')) { Aud.init(); Aud.ui('tick'); } }, true);
   { const nl = (navigator.language || 'de').toLowerCase(); LANG = store.get('lang', nl === 'pt-br' ? 'br' : (LANGS.find(l => nl.startsWith(l.c)) || LANGS[1]).c); if (!LANGS.some(l => l.c === LANG)) LANG = 'en'; }
   setLang(LANG);
