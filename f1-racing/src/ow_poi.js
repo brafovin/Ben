@@ -237,7 +237,7 @@ function owBuildPeak(P, ent) {
   owInter({ x: P.x, z: P.z, r: 6, fl: 0, label: owName('Gipfelbuch – Aussicht genießen (+Münzen, einmalig)', 'Summit log – enjoy the view (+coins, once)'), act: () => owSummit() });
   return g;
 }
-function owPoiBuilder(id) { return { hq: owBuildHQ, paddock: owBuildPaddock, airport: owBuildAirport, fact: owBuildFactories, plaza: owBuildCityPoi, hotel: owBuildCityPoi, parking: owBuildCityPoi, shop: owBuildCityPoi, gas1: owBuildGas, gas2: owBuildGas, gas3: owBuildGas, light: owBuildLight, peak: owBuildPeak }[id]; }
+function owPoiBuilder(id) { return { estA: owhBuildEstate, estB: owhBuildEstate, hq: owBuildHQ, paddock: owBuildPaddock, airport: owBuildAirport, fact: owBuildFactories, plaza: owBuildCityPoi, hotel: owBuildCityPoi, parking: owBuildCityPoi, shop: owBuildCityPoi, gas1: owBuildGas, gas2: owBuildGas, gas3: owBuildGas, light: owBuildLight, peak: owBuildPeak }[id]; }
 function owPoiLoad(P) { const f = owPoiBuilder(P.id); if (!f) return; const ent = { P, list: [], npcs: [], lights: [], g: null }; OW.curOwner = ent; try { ent.g = f(P, ent); } catch (e) { console.warn('POI', P.id, e); ent.g = ent.g || new THREE.Group(); } OW.curOwner = null; OW.S.add(ent.g); OW.poiLive.set(P.id, ent); }
 function owPoiFree(P) {
   const ent = OW.poiLive.get(P.id); if (!ent) return; OW.S.remove(ent.g);

@@ -16,6 +16,8 @@ OW.POIS = [
   { id: 'hotel', x: -250, z: 250, r: 60, ic: '🏨', n: owName('Grand Hotel', 'Grand Hotel'), kind: 'city' },
   { id: 'parking', x: 250, z: 250, r: 55, ic: '🅿️', n: owName('Parkhaus-Platz', 'Parking Lot'), kind: 'city' },
   { id: 'shop', x: 350, z: -250, r: 55, ic: '🔧', n: owName('Werkstatt & Tuning', 'Workshop & Tuning'), kind: 'city' },
+  { id: 'estA', x: -250, z: -250, r: 58, ic: '🏡', n: owName('Wohnviertel Süd', 'Residential South'), kind: 'city' },
+  { id: 'estB', x: -450, z: -250, r: 58, ic: '🏰', n: owName('Villenviertel', 'Villa Quarter'), kind: 'city' },
   { id: 'hq', x: -1000, z: 600, r: 130, ic: '🏢', n: owName('Team-Zentrale', 'Team HQ'), area: true },
   { id: 'fact', x: -1000, z: -600, r: 130, ic: '🏭', n: owName('Teamfabriken', 'Team Factories'), area: true },
   { id: 'paddock', x: 1800, z: 0, r: 440, ic: '🏁', n: owName('F1-Paddock & Rennstrecke', 'F1 Paddock & Circuit'), area: true },

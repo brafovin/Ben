@@ -3,15 +3,16 @@
   const SITE_URL = 'website/index.html';
   const btn = document.createElement('button'); btn.id = 'siteBtn'; btn.type = 'button'; btn.innerHTML = '<span>🌐</span> OFFICIAL WEBSITE'; btn.title = 'Official Website';
   document.body.appendChild(btn);
-  function open() {
-    if (document.getElementById('siteOv')) return;
+  function open(hash) {
+    if (document.getElementById('siteOv')) { const f = document.querySelector('#siteOv iframe'); if (f && typeof hash === 'string' && hash) f.src = SITE_URL + '?embed=1&lang=' + (typeof LANG !== 'undefined' ? LANG : 'de') + hash; return; }
     const ov = document.createElement('div'); ov.id = 'siteOv';
-    ov.innerHTML = `<div class="sitebar"><button type="button" id="siteBack" class="btn pri">← ${typeof LANG !== 'undefined' && LANG === 'de' ? 'Zurück zum Spiel' : 'Back to game'}</button><a class="btn" id="siteTab" href="${SITE_URL}" target="_blank" rel="noopener">↗ ${typeof LANG !== 'undefined' && LANG === 'de' ? 'In neuem Tab' : 'New tab'}</a></div><iframe title="Official Website" src="${SITE_URL}?embed=1&lang=${typeof LANG !== 'undefined' ? LANG : 'de'}"></iframe>`;
+    ov.innerHTML = `<div class="sitebar"><button type="button" id="siteBack" class="btn pri">← ${typeof LANG !== 'undefined' && LANG === 'de' ? 'Zurück zum Spiel' : 'Back to game'}</button><a class="btn" id="siteTab" href="${SITE_URL}" target="_blank" rel="noopener">↗ ${typeof LANG !== 'undefined' && LANG === 'de' ? 'In neuem Tab' : 'New tab'}</a></div><iframe title="Official Website" src="${SITE_URL}?embed=1&lang=${typeof LANG !== 'undefined' ? LANG : 'de'}${typeof hash === 'string' ? hash : ''}"></iframe>`;
     document.body.appendChild(ov); document.body.classList.add('siteopen');
     ov.querySelector('#siteBack').onclick = close;
   }
   function close() { const ov = document.getElementById('siteOv'); if (ov) ov.remove(); document.body.classList.remove('siteopen'); }
-  btn.onclick = open;
+  btn.onclick = () => open();
+  window.ffOpenSite = open;
   window.addEventListener('message', e => { if (e.data && e.data.type === 'f1site-close') close(); });
   window.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('siteOv')) { close(); e.stopPropagation(); } }, true);
   // Nur auf Menüs/Landing zeigen – nicht im Rennen, in der Open World oder in anderen Vollbild-Modi

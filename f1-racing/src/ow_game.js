@@ -70,6 +70,7 @@ function owBindInput() {
     if (document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) && c !== 'Escape') return;
     e.stopImmediatePropagation(); if (/^(Arrow|Space|Tab)/.test(c) || c === 'KeyE') e.preventDefault();
     if (e.repeat && c !== 'ArrowLeft' && c !== 'ArrowRight') { return; } K[c] = true; OWAud.start();
+    if (typeof owHomeKey === 'function' && owHomeKey(c)) return;
     if (c === 'Escape') { if (OW.modals.length) owModalClose(); else if (OW.photo) owPhotoToggle(false); else owPause(); return; }
     if (OW.modals.length) { if (c === 'KeyE' && OW.dlg) owTalkNext(); return; }
     if (c === 'KeyE') owInteract(); else if (c === 'KeyV') { OW.camMode = (OW.camMode + 1) % 3; owToast([MZ('Kamera: Verfolger', 'Camera: chase'), MZ('Kamera: Cockpit', 'Camera: cockpit'), MZ('Kamera: weit', 'Camera: far')][OW.camMode]); }
@@ -117,7 +118,7 @@ function owUpdate(dt) {
   else if (inCar) owUpdateCar(dt); else owUpdateFoot(dt);
   if (v && !inCar) { v.vx *= Math.exp(-3 * dt); v.vz *= Math.exp(-3 * dt); v.x += v.vx * dt; v.z += v.vz * dt; }
   owVehVisual(dt);
-  OW.interior = !!(p.fl === 1 || OW.poiLive.has('hq') && (() => { const P = OW.poiLive.get('hq').P; return Math.abs(p.x - P.x) < 32 && Math.abs(p.z - P.z) < 18; })() || (OW.poiLive.has('airport') && (() => { const P = OW.poiLive.get('airport').P; return p.x > P.x - 65 && p.x < P.x + 45 && p.z > P.z - 120 && p.z < P.z - 90; })()));
+  OW.interior = !!(p.fl === 1 || (typeof owhInsideAny === 'function' && owhInsideAny(p)) || OW.poiLive.has('hq') && (() => { const P = OW.poiLive.get('hq').P; return Math.abs(p.x - P.x) < 32 && Math.abs(p.z - P.z) < 18; })() || (OW.poiLive.has('airport') && (() => { const P = OW.poiLive.get('airport').P; return p.x > P.x - 65 && p.x < P.x + 45 && p.z > P.z - 120 && p.z < P.z - 90; })()));
   // Verkehr, Passanten, Welt-Objekte
   owTrafficUpdate(dt, p.x, p.z, inCar && v ? v.h : p.yaw, inCar ? v : null); owPedsUpdate(dt, p.x, p.z, sv.time); owSmokeUpdate(dt); owWorldAnim(dt); owCoins(dt); owActUpdate(dt); owInteractScan();
   const sp = inCar && v ? Math.abs(v.speed) : 0; OWAud.set(sp, v ? v.stats.top : 80, inCar ? (owK('KeyW', 'ArrowUp') ? 1 : 0) : 0, inCar, OW.rainAmt);
@@ -203,7 +204,7 @@ function owCoins(dt) {
 }
 // ---- Interaktion --------------------------------------------------------------------------------------------------------------------------------
 function owInteractScan() {
-  const p = OW.pl; let best = null, bd = 1e9; if (p.mode === 'foot' && !OW.lift) { for (const o of OW.inter) { if (o.fl !== undefined && o.fl !== -1 && o.fl !== p.fl) continue; const d = Math.hypot(p.x - o.x, p.z - o.z); if (d < o.r && d < bd) { bd = d; best = o; } } const v = OW.veh; if (v && Math.hypot(p.x - v.x, p.z - v.z) < 6.5 && (!best || Math.hypot(p.x - v.x, p.z - v.z) < bd)) best = { car: true, label: owName('Einsteigen (' + owT(OW.VEH[v.type].n) + ')', 'Enter (' + owT(OW.VEH[v.type].n) + ')') }; }
+  const p = OW.pl; let best = null, bd = 1e9; if (p.mode === 'foot' && !OW.lift) { for (const o of OW.inter) { if (o.fl !== undefined && o.fl !== -1 && o.fl !== p.fl) continue; if (o.label === null || o.label === '') continue; const d = Math.hypot(p.x - o.x, p.z - o.z); if (d < o.r && d < bd) { bd = d; best = o; } } const v = OW.veh; if (v && Math.hypot(p.x - v.x, p.z - v.z) < 6.5 && (!best || Math.hypot(p.x - v.x, p.z - v.z) < bd)) best = { car: true, label: owName('Einsteigen (' + owT(OW.VEH[v.type].n) + ')', 'Enter (' + owT(OW.VEH[v.type].n) + ')') }; }
   else if (p.mode === 'car' && OW.veh && Math.abs(OW.veh.speed) < 6) best = { exit: true, label: owName('Aussteigen', 'Get out') };
   OW.target = best;
 }

@@ -68,6 +68,7 @@ footer { margin-left: var(--nav); padding: 40px clamp(20px, 5vw, 80px); border-t
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .rv { opacity: 1; transform: none; } }
 body.embed .playbtn, body.embed .cta { cursor: pointer; }
 </style>
+<link rel="stylesheet" href="preorder.css">
 </head>
 <body>
 <button id="burger" aria-label="Menü">☰</button><div id="scrim"></div><div class="topcd" id="topCd">--:--:--</div>
@@ -128,6 +129,7 @@ body.embed .playbtn, body.embed .cta { cursor: pointer; }
 <div id="vm"><button class="x" aria-label="Schließen">×</button><div class="box"><div class="stage" id="vmStage"></div><div class="ctl"><button id="vmPlay">⏸ Pause</button><span id="vmT"></span></div></div></div>
 <div id="launch"><canvas></canvas><div class="box"><h1>WE ARE LIVE!</h1><a class="cta" href="../index.html" data-t="play_big">Jetzt spielen</a></div></div>
 <script src="data.js"></script>
+<script src="ff-config.js"></script>
 <script>
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -270,5 +272,6 @@ $('#vmPlay').onclick = () => { vm.paused = !vm.paused; if (vm.v) { vm.paused ? v
   (function f() { requestAnimationFrame(f); if (!vis || document.hidden) return; g.clearRect(0, 0, W, H); P.forEach(p => { p.y -= p.v; p.x += p.v * .4; if (p.y < -10 || p.x > W + 10) { p.y = H + 10; p.x = Math.random() * W; } g.globalAlpha = .55; g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill(); g.globalAlpha = .12; g.fillRect(p.x - p.v * 18, p.y, p.v * 18, 1); }); g.globalAlpha = 1; })(); })();
 watch();
 </script>
+<script src="preorder.js"></script>
 </body>
 </html>
