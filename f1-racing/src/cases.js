@@ -164,7 +164,7 @@ function csDoOpen(c, test) {
   try {
     if (!test) { inv = csInv(); const own = inv.cases[c.id] > 0, cost = (own ? 0 : c.price) + c.key; if (eco().bal < cost) { CS.busy = false; return csToast(MZ('Nicht genug Coins.', 'Not enough coins.')); }
       res = csDraw(c); if (own) inv.cases[c.id]--; else inv.spent += c.price; if (cost) ecoAdd(-cost, 'cs_open', c.n); inv.spent += c.key; const uid = csUid(); inv.items.push({ u: uid, i: res.i, w: res.w, st: res.st, num: res.num, t: Date.now() }); inv.opens++; inv.seen[res.i] = 1; inv.hist.unshift({ t: Date.now(), c: c.id, cn: c.n, i: res.i, u: uid, w: res.w, cost }); if (inv.hist.length > 300) inv.hist.length = 300;
-      const d = csD(); d.opens[c.id] = (d.opens[c.id] || 0) + 1; const it = csItem(res.i); d.rc[it.r] = (d.rc[it.r] || 0) + 1; csSave(); csInvSave(inv); res.u = uid; }
+      const d = csD(); d.opens[c.id] = (d.opens[c.id] || 0) + 1; const it = csItem(res.i); d.rc[it.r] = (d.rc[it.r] || 0) + 1; csSave(); csInvSave(inv); res.u = uid; try { s2Fire('case_open', {}); if (csRars().findIndex(r => r.id === it.r) >= 4) s2Fire('case_rare', {}); } catch (e) { /* */ } }
     else res = csDraw(c, test);
   } catch (e) { CS.busy = false; return csToast(e.message); }
   csRoulette(c, res, test);
