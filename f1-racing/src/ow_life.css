@@ -1,0 +1,32 @@
+/* Open World · Paddock-Leben */
+.ow-modal.phone .ow-mbox { width: min(360px, 100%); padding: 10px; border-radius: 34px; border: 3px solid #2b303b; background: #07090d; box-shadow: 0 0 0 6px #14171e, 0 30px 80px #000d; }
+.ph { display: flex; flex-direction: column; height: min(640px, 86vh); border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, #10141c, #0b0d12); }
+.ph-top { display: flex; justify-content: space-between; gap: 8px; padding: 10px 16px 6px; font-size: 11px; color: #b9c2d3; } .ph-top b { color: #fff; font-weight: 700; }
+.ph-scr { flex: 1; overflow-y: auto; padding: 6px 14px 12px; }
+.ph-nav { display: flex; gap: 8px; justify-content: center; padding: 8px 12px 12px; border-top: 1px solid #1d222c; } .ph-nav .btn { padding: 6px 22px; }
+.ph-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 8px; }
+.ph-app { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; color: #dfe5f2; cursor: pointer; font-size: 11px; padding: 4px; }
+.ph-app i { font-style: normal; font-size: 28px; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 16px; background: linear-gradient(145deg, #232a38, #161b25); border: 1px solid #2f3748; transition: transform .15s; } .ph-app:hover i { transform: scale(1.08); border-color: #e8002d; }
+.ph-app em { position: absolute; top: 0; right: 10px; min-width: 18px; padding: 1px 5px; border-radius: 9px; background: #e8002d; color: #fff; font-size: 10px; font-style: normal; font-weight: 700; }
+.ph-tip { margin-top: 18px; text-align: center; font-size: 11px; }
+.ph-back { margin-bottom: 6px; padding: 3px 10px; font-size: 11px; }
+.ph h4 { margin: 8px 0 8px; }
+.ph-bub { background: #171c27; border: 1px solid #262e3d; border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; } .ph-bub b { font-size: 12px; color: #ffd60a; } .ph-bub small { float: right; color: #7c869a; font-size: 10px; } .ph-bub p { margin: 4px 0 0; font-size: 13px; line-height: 1.35; } .ph-bub.me { border-color: #2f6fd0; background: #14233f; }
+.ph-card { border: 2px solid #e8002d; border-radius: 14px; padding: 12px; background: #141922; } .ph-card > b { font-size: 18px; display: block; } .ph-card > small { color: #9aa5ba; }
+.ph-kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin-top: 10px; font-size: 13px; } .ph-kv span { color: #8f9ab0; } .ph-kv b { text-align: right; } .ph-kv.big { font-size: 14px; }
+.ph-titles { margin-top: 10px; color: #ffd60a; font-weight: 700; }
+.ph-row { display: flex; align-items: center; gap: 10px; width: 100%; background: #171c27; border: 1px solid #262e3d; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; color: #e6ebf6; cursor: pointer; text-align: left; font-size: 13px; } .ph-row i { font-style: normal; font-size: 22px; } .ph-row span { flex: 1; } .ph-row em { font-style: normal; } .ph-row input[type=range] { width: 110px; }
+.ph-mis { display: flex; gap: 10px; align-items: center; background: #171c27; border: 1px solid #262e3d; border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; } .ph-mis i { font-style: normal; font-size: 22px; } .ph-mis div { flex: 1; } .ph-mis b { display: block; font-size: 13px; } .ph-mis small { display: block; color: #8f9ab0; font-size: 11px; line-height: 1.3; } .ph-mis .rw { color: #ffd60a; } .ph-mis.cur { border-color: #e8002d; } .ph-mis.done { opacity: .55; }
+.ow-keys2 tr.cur td { color: #ffd60a; font-weight: 700; }
+.ow-pill.trk { cursor: pointer; border-color: #e8002d; max-width: 270px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ow-pill.trk:hover { background: rgba(60,12,16,.85); }
+#owBPh { position: relative; } #owBPh i { font-style: normal; position: absolute; top: -6px; right: -6px; min-width: 16px; padding: 0 4px; border-radius: 8px; background: #e8002d; font-size: 10px; font-weight: 700; }
+.ow-q { font-size: 15px; line-height: 1.4; } .ow-btns.col { flex-direction: column; align-items: stretch; } .ow-btns.col .btn { text-align: left; }
+.ow-merch { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 8px 0 14px; }
+.ow-mi { position: relative; display: flex; flex-direction: column; gap: 3px; align-items: center; padding: 14px 8px; border-radius: 12px; background: #171c27; border: 1px solid #2c3445; color: #e6ebf6; cursor: pointer; transition: transform .15s, border-color .15s; } .ow-mi:hover { transform: translateY(-3px); border-color: #ffd60a; } .ow-mi i { font-style: normal; font-size: 32px; } .ow-mi small { color: #ffd60a; } .ow-mi em { position: absolute; top: 6px; right: 8px; font-style: normal; color: #35ff8a; font-weight: 700; }
+#owLifeFlash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 14; } #owLifeFlash.go { animation: owLFl .5s ease-out; } @keyframes owLFl { 0% { opacity: .95; } 100% { opacity: 0; } }
+.ow-cine { position: absolute; inset: 0; z-index: 12; pointer-events: none; font-family: var(--display, sans-serif); }
+.ow-cine .cn-top { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); text-align: center; background: linear-gradient(90deg, transparent, rgba(10,13,18,.85), transparent); padding: 8px 60px; } .ow-cine .cn-top b { display: block; font-size: 30px; letter-spacing: .12em; color: #ffd60a; } .ow-cine .cn-top span { font-size: 13px; color: #dfe5f2; }
+.ow-cine .cn-bar { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; pointer-events: auto; } .ow-cine .cn-hint { position: absolute; bottom: 70px; width: 100%; text-align: center; font-size: 12px; color: #c4ccdb; text-shadow: 0 1px 4px #000; }
+.ow-cine .cn-res { position: absolute; right: 24px; top: 100px; width: 300px; background: rgba(10,13,18,.88); border: 1px solid #3a4050; border-radius: 10px; padding: 12px 14px; animation: owIn .4s; } .ow-cine .cn-res h4 { margin: 0 0 8px; color: #ffd60a; }
+.ow-cine .cn-row { display: flex; align-items: center; gap: 10px; border-left: 5px solid; padding: 6px 8px; margin-bottom: 6px; background: #151a24; } .ow-cine .cn-row b { font-size: 22px; width: 22px; } .ow-cine .cn-row span { flex: 1; } .ow-cine .cn-row small { color: #8f9ab0; } .ow-cine .cn-row em { font-style: normal; font-size: 11px; color: #b6c0d4; }
+@media (max-width: 700px) { .ow-pill.trk { max-width: 190px; font-size: 11px; } .ow-cine .cn-res { right: 8px; width: 230px; top: 80px; } .ow-cine .cn-bar { flex-wrap: wrap; justify-content: center; width: 96%; } }

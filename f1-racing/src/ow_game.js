@@ -73,7 +73,7 @@ function owBindInput() {
     if (c === 'Escape') { if (OW.modals.length) owModalClose(); else if (OW.photo) owPhotoToggle(false); else owPause(); return; }
     if (OW.modals.length) { if (c === 'KeyE' && OW.dlg) owTalkNext(); return; }
     if (c === 'KeyE') owInteract(); else if (c === 'KeyV') { OW.camMode = (OW.camMode + 1) % 3; owToast([MZ('Kamera: Verfolger', 'Camera: chase'), MZ('Kamera: Cockpit', 'Camera: cockpit'), MZ('Kamera: weit', 'Camera: far')][OW.camMode]); }
-    else if (c === 'KeyM') owOpenMap(); else if (c === 'KeyJ') owOpenActs(); else if (c === 'KeyF') owPhotoToggle(); else if (c === 'KeyH') owToggleHelp(); else if (c === 'KeyG' && OW.photo) { OW.filt = (OW.filt + 1) % 5; owApplyFilter(); } else if ((c === 'KeyP' || c === 'Enter') && OW.photo) OW.snap = true; else if (c === 'KeyC') owCallCar(); else if (c === 'KeyT') { OW.save.cfg.lock = !OW.save.cfg.lock; owToast(OW.save.cfg.lock ? MZ('Uhrzeit angehalten', 'Time frozen') : MZ('Uhrzeit läuft', 'Time running')); }
+    else if (c === 'KeyP') { if (typeof owPhone === 'function') owPhone(); } else if (c === 'KeyM') owOpenMap(); else if (c === 'KeyJ') owOpenActs(); else if (c === 'KeyF') owPhotoToggle(); else if (c === 'KeyH') owToggleHelp(); else if (c === 'KeyG' && OW.photo) { OW.filt = (OW.filt + 1) % 5; owApplyFilter(); } else if ((c === 'KeyP' || c === 'Enter') && OW.photo) OW.snap = true; else if (c === 'KeyC') owCallCar(); else if (c === 'KeyT') { OW.save.cfg.lock = !OW.save.cfg.lock; owToast(OW.save.cfg.lock ? MZ('Uhrzeit angehalten', 'Time frozen') : MZ('Uhrzeit läuft', 'Time running')); }
   };
   OW.ku = e => { if (!OW.on) return; K[e.code] = false; };
   window.addEventListener('keydown', OW.kd, true); window.addEventListener('keyup', OW.ku, true);

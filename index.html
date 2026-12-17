@@ -1284,6 +1284,38 @@ body[data-scr="main"] #siteBtn { display: none !important; }
 #pauseOv .pmb.pri { background: var(--acc, #e8002d); border-color: var(--acc, #e8002d); } #pauseOv .pmb.pri:hover { background: #ff2a4a; }
 #pauseOv .pmmain { margin: 5vh 4vw 5vh 0; padding: 22px; background: rgba(8,6,10,.82); backdrop-filter: blur(10px); border-top: 3px solid var(--acc, #e8002d); overflow: auto; max-width: 760px; justify-self: end; width: 100%; }
 @media (max-width: 760px) { #pauseOv .pmbox { grid-template-columns: 1fr; grid-template-rows: auto 1fr; overflow: auto; } #pauseOv .pmnav { padding-left: 34px; } #pauseOv .pmmain { margin: 0 10px 10px; } }
+/* Open World · Paddock-Leben */
+.ow-modal.phone .ow-mbox { width: min(360px, 100%); padding: 10px; border-radius: 34px; border: 3px solid #2b303b; background: #07090d; box-shadow: 0 0 0 6px #14171e, 0 30px 80px #000d; }
+.ph { display: flex; flex-direction: column; height: min(640px, 86vh); border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, #10141c, #0b0d12); }
+.ph-top { display: flex; justify-content: space-between; gap: 8px; padding: 10px 16px 6px; font-size: 11px; color: #b9c2d3; } .ph-top b { color: #fff; font-weight: 700; }
+.ph-scr { flex: 1; overflow-y: auto; padding: 6px 14px 12px; }
+.ph-nav { display: flex; gap: 8px; justify-content: center; padding: 8px 12px 12px; border-top: 1px solid #1d222c; } .ph-nav .btn { padding: 6px 22px; }
+.ph-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 8px; }
+.ph-app { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; color: #dfe5f2; cursor: pointer; font-size: 11px; padding: 4px; }
+.ph-app i { font-style: normal; font-size: 28px; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 16px; background: linear-gradient(145deg, #232a38, #161b25); border: 1px solid #2f3748; transition: transform .15s; } .ph-app:hover i { transform: scale(1.08); border-color: #e8002d; }
+.ph-app em { position: absolute; top: 0; right: 10px; min-width: 18px; padding: 1px 5px; border-radius: 9px; background: #e8002d; color: #fff; font-size: 10px; font-style: normal; font-weight: 700; }
+.ph-tip { margin-top: 18px; text-align: center; font-size: 11px; }
+.ph-back { margin-bottom: 6px; padding: 3px 10px; font-size: 11px; }
+.ph h4 { margin: 8px 0 8px; }
+.ph-bub { background: #171c27; border: 1px solid #262e3d; border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; } .ph-bub b { font-size: 12px; color: #ffd60a; } .ph-bub small { float: right; color: #7c869a; font-size: 10px; } .ph-bub p { margin: 4px 0 0; font-size: 13px; line-height: 1.35; } .ph-bub.me { border-color: #2f6fd0; background: #14233f; }
+.ph-card { border: 2px solid #e8002d; border-radius: 14px; padding: 12px; background: #141922; } .ph-card > b { font-size: 18px; display: block; } .ph-card > small { color: #9aa5ba; }
+.ph-kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin-top: 10px; font-size: 13px; } .ph-kv span { color: #8f9ab0; } .ph-kv b { text-align: right; } .ph-kv.big { font-size: 14px; }
+.ph-titles { margin-top: 10px; color: #ffd60a; font-weight: 700; }
+.ph-row { display: flex; align-items: center; gap: 10px; width: 100%; background: #171c27; border: 1px solid #262e3d; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; color: #e6ebf6; cursor: pointer; text-align: left; font-size: 13px; } .ph-row i { font-style: normal; font-size: 22px; } .ph-row span { flex: 1; } .ph-row em { font-style: normal; } .ph-row input[type=range] { width: 110px; }
+.ph-mis { display: flex; gap: 10px; align-items: center; background: #171c27; border: 1px solid #262e3d; border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; } .ph-mis i { font-style: normal; font-size: 22px; } .ph-mis div { flex: 1; } .ph-mis b { display: block; font-size: 13px; } .ph-mis small { display: block; color: #8f9ab0; font-size: 11px; line-height: 1.3; } .ph-mis .rw { color: #ffd60a; } .ph-mis.cur { border-color: #e8002d; } .ph-mis.done { opacity: .55; }
+.ow-keys2 tr.cur td { color: #ffd60a; font-weight: 700; }
+.ow-pill.trk { cursor: pointer; border-color: #e8002d; max-width: 270px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ow-pill.trk:hover { background: rgba(60,12,16,.85); }
+#owBPh { position: relative; } #owBPh i { font-style: normal; position: absolute; top: -6px; right: -6px; min-width: 16px; padding: 0 4px; border-radius: 8px; background: #e8002d; font-size: 10px; font-weight: 700; }
+.ow-q { font-size: 15px; line-height: 1.4; } .ow-btns.col { flex-direction: column; align-items: stretch; } .ow-btns.col .btn { text-align: left; }
+.ow-merch { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 8px 0 14px; }
+.ow-mi { position: relative; display: flex; flex-direction: column; gap: 3px; align-items: center; padding: 14px 8px; border-radius: 12px; background: #171c27; border: 1px solid #2c3445; color: #e6ebf6; cursor: pointer; transition: transform .15s, border-color .15s; } .ow-mi:hover { transform: translateY(-3px); border-color: #ffd60a; } .ow-mi i { font-style: normal; font-size: 32px; } .ow-mi small { color: #ffd60a; } .ow-mi em { position: absolute; top: 6px; right: 8px; font-style: normal; color: #35ff8a; font-weight: 700; }
+#owLifeFlash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 14; } #owLifeFlash.go { animation: owLFl .5s ease-out; } @keyframes owLFl { 0% { opacity: .95; } 100% { opacity: 0; } }
+.ow-cine { position: absolute; inset: 0; z-index: 12; pointer-events: none; font-family: var(--display, sans-serif); }
+.ow-cine .cn-top { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); text-align: center; background: linear-gradient(90deg, transparent, rgba(10,13,18,.85), transparent); padding: 8px 60px; } .ow-cine .cn-top b { display: block; font-size: 30px; letter-spacing: .12em; color: #ffd60a; } .ow-cine .cn-top span { font-size: 13px; color: #dfe5f2; }
+.ow-cine .cn-bar { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; pointer-events: auto; } .ow-cine .cn-hint { position: absolute; bottom: 70px; width: 100%; text-align: center; font-size: 12px; color: #c4ccdb; text-shadow: 0 1px 4px #000; }
+.ow-cine .cn-res { position: absolute; right: 24px; top: 100px; width: 300px; background: rgba(10,13,18,.88); border: 1px solid #3a4050; border-radius: 10px; padding: 12px 14px; animation: owIn .4s; } .ow-cine .cn-res h4 { margin: 0 0 8px; color: #ffd60a; }
+.ow-cine .cn-row { display: flex; align-items: center; gap: 10px; border-left: 5px solid; padding: 6px 8px; margin-bottom: 6px; background: #151a24; } .ow-cine .cn-row b { font-size: 22px; width: 22px; } .ow-cine .cn-row span { flex: 1; } .ow-cine .cn-row small { color: #8f9ab0; } .ow-cine .cn-row em { font-style: normal; font-size: 11px; color: #b6c0d4; }
+@media (max-width: 700px) { .ow-pill.trk { max-width: 190px; font-size: 11px; } .ow-cine .cn-res { right: 8px; width: 230px; top: 80px; } .ow-cine .cn-bar { flex-wrap: wrap; justify-content: center; width: 96%; } }
 </style>
 </head>
 <body>
@@ -7519,34 +7551,64 @@ function buildCockpit(g) {
   const u = g.userData; if (u.wheelG) return;
   const M = u.mats, mBtn = col => new THREE.MeshBasicMaterial({ color: col });
   const mGlove = new THREE.MeshLambertMaterial({ color: 0x17181c });
-  const wheelG = new THREE.Group(); wheelG.position.set(7.4, 6.5, 0); wheelG.rotation.z = -0.4; wheelG.scale.set(0.6, 0.6, 0.6); g.add(wheelG);
+  const wheelG = new THREE.Group(); wheelG.position.set(7.0, 7.6, 0); wheelG.rotation.z = -0.22; wheelG.scale.set(0.88, 0.88, 0.88); g.add(wheelG);
   const wInner = new THREE.Group(); wheelG.add(wInner);
   const bx = (w, h, d, x, y, z, m, par) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); (par || wInner).add(o); return o; };
   const WL = wheelNorm(window.WHEEL_LOOK);
   const mPlate = WL.fin === 'carbon' || !window.WHEEL_LOOK ? new THREE.MeshPhongMaterial({ color: window.WHEEL_LOOK ? 0xffffff : 0x24262c, map: window.WHEEL_LOOK ? carbonTexture(WL.body) : null, shininess: 40, specular: 0x333333 }) : finishMat(WL.fin, WL.body, null);
   const mWAcc = new THREE.MeshPhongMaterial({ color: new THREE.Color(WL.acc), shininess: 60 });
   bx(0.7, 2.4, 4.8, 0, 0, 0, mPlate);                                              // Platte
-  for (const sg of [-1, 1]) bx(1.0, 3.2, 1.5, 0, -0.2, sg * 3.0, window.WHEEL_LOOK ? mPlate : M.mDark);           // Griffe
+  // Griffe: abgerundet (ovaler Zylinder) mit Gummi-Optik
+  const mGrip = window.WHEEL_LOOK ? mPlate : new THREE.MeshPhongMaterial({ color: 0x15161a, shininess: 18 });
+  for (const sg of [-1, 1]) { const gr = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 3.3, 18), mGrip); gr.scale.set(0.78, 1, 1); gr.position.set(0, -0.2, sg * 3.0); wInner.add(gr); bx(0.5, 2.4, 1.05, 0, 0, sg * 2.45, mGrip); }
   if (window.WHEEL_LOOK) { bx(0.1, 0.16, 4.7, -0.38, -1.1, 0, mWAcc); bx(0.1, 0.16, 4.7, -0.38, 1.3, 0, mWAcc); for (const sg of [-1, 1]) bx(0.12, 2.6, 0.22, -0.52, -0.2, sg * 3.0, mWAcc); }
-  // Display mit Live-Anzeige
-  const scrC = document.createElement('canvas'); scrC.width = 192; scrC.height = 88; const scrT = new THREE.CanvasTexture(scrC);
-  const scr = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.15), new THREE.MeshBasicMaterial({ map: scrT })); scr.rotation.y = -Math.PI / 2; scr.position.set(-0.43, 0.3, 0); wInner.add(scr);
-  [0x35ff8a, 0x35ff8a, 0x35ff8a, 0xff3030, 0xff3030, 0x3a7bff, 0x3a7bff].forEach((col, i) => bx(0.14, 0.2, 0.3, -0.4, 1.12, -1.2 + i * 0.4, mBtn(col)));   // Schaltleuchten
-  // Knöpfe mit Leuchten
+  else for (const sg of [-1, 1]) bx(0.08, 2.2, 0.16, -0.5, -0.2, sg * 3.0, new THREE.MeshPhongMaterial({ color: 0xd8d8de, shininess: 80 }));
+  // Schaltpaddles (silber, hinter der Platte)
+  const mPad = new THREE.MeshPhongMaterial({ color: 0xc8cbd2, shininess: 90, specular: 0x888888 });
+  for (const sg of [-1, 1]) { bx(0.12, 2.0, 0.55, 0.75, 0.1, sg * 3.55, mPad); bx(0.12, 1.5, 0.45, 0.95, -0.1, sg * 3.35, mPad); }
+  // Gedruckte Frontplatte (Rahmen, Beschriftungen, Regler-Skalen) – transparent über der Carbon-Platte
+  const fC = document.createElement('canvas'); fC.width = 1024; fC.height = 512; const fg = fC.getContext('2d');
+  const PX = z => (z + 2.4) / 4.8 * 1024, PY = y => (1.2 - y) / 2.4 * 512;
+  fg.lineCap = 'round';
+  // Display-Rahmen
+  fg.fillStyle = '#0b0c10'; fg.strokeStyle = '#6c717c'; fg.lineWidth = 5; fg.beginPath(); fg.roundRect(PX(-1.36), PY(0.93), PX(1.36) - PX(-1.36), PY(-0.33) - PY(0.93), 18); fg.fill(); fg.stroke();
+  // LED-Leiste Gehäuse
+  fg.fillStyle = '#0b0c10'; fg.beginPath(); fg.roundRect(PX(-1.75), PY(1.18), PX(1.75) - PX(-1.75), PY(0.96) - PY(1.18), 12); fg.fill(); fg.stroke();
+  // Knopfringe + Beschriftung
+  fg.font = '700 17px sans-serif'; fg.textAlign = 'center'; fg.textBaseline = 'middle';
+  const lab = { difp: 'DIFF+', difm: 'DIFF-', talk: 'RADIO', bbm: 'BB-', pit: 'PIT', ovt: 'OVT', tyre: 'TYRE', bbp: 'BB+' };
+  WBTN.forEach(d => { const cx = PX(d.z), cy = PY(d.y); fg.fillStyle = '#101116'; fg.strokeStyle = '#' + d.col.toString(16).padStart(6, '0'); fg.lineWidth = 4; fg.beginPath(); fg.arc(cx, cy, 36, 0, 6.3); fg.fill(); fg.stroke(); fg.fillStyle = '#d9dce3'; fg.fillText(lab[d.id], cx, cy + (d.y > 0.4 ? -50 : 52)); });
+  // Drehregler-Skalen (Segmente in Farben)
+  const ringCols = ['#ff6fb5', '#ffe14a', '#3a9bff', '#2fd06a', '#ff8a1f'];
+  const dialPos = [[-1.3, -0.85, 0], [0, -0.85, 1], [1.3, -0.85, 2], [-2.1, -0.52, 3], [2.1, -0.52, 4]];
+  dialPos.forEach(([z, y, k]) => { const cx = PX(z), cy = PY(y); for (let i = 0; i < 12; i++) { const a = -2.4 + i * (4.8 / 11); fg.strokeStyle = i % 3 === 0 ? ringCols[k] : '#8a8f9b'; fg.lineWidth = i % 3 === 0 ? 6 : 3; fg.beginPath(); fg.moveTo(cx + Math.sin(a) * 44, cy - Math.cos(a) * 44); fg.lineTo(cx + Math.sin(a) * 54, cy - Math.cos(a) * 54); fg.stroke(); } });
+  fg.fillStyle = '#c9ccd4'; fg.font = '700 15px sans-serif'; [['TYRE', -1.3], ['MODE', 0], ['BIAS', 1.3]].forEach(([t, z]) => fg.fillText(t, PX(z), PY(-1.1)));
+  // Beschriftung
+  fg.fillStyle = '#9a9ea8'; fg.font = '700 15px sans-serif'; fg.textAlign = 'left'; fg.fillText('FORMEL FRITTEN · F1', PX(-2.25), PY(1.1)); fg.textAlign = 'right'; fg.fillText('MCU-9', PX(2.25), PY(1.1));
+  const fT = new THREE.CanvasTexture(fC); fT.anisotropy = 4;
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(4.8, 2.4), new THREE.MeshBasicMaterial({ map: fT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 })); face.rotation.y = -Math.PI / 2; face.position.set(-0.365, 0, 0); wInner.add(face);
+  // Display mit Live-Anzeige (hochauflösend)
+  const scrC = document.createElement('canvas'); scrC.width = 320; scrC.height = 148; const scrT = new THREE.CanvasTexture(scrC);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(2.64, 1.22), new THREE.MeshBasicMaterial({ map: scrT })); scr.rotation.y = -Math.PI / 2; scr.position.set(-0.4, 0.3, 0); wInner.add(scr);
+  // Schaltleuchten: 15 LEDs, leuchten je nach Drehzahl
+  const leds = [];
+  for (let i = 0; i < 15; i++) { const col = i < 5 ? 0x35ff8a : i < 10 ? 0xff3030 : 0x3a7bff; const m = new THREE.MeshBasicMaterial({ color: col }); m.userData = { col }; bx(0.14, 0.14, 0.17, -0.4, 1.07, -1.58 + i * 0.226, m); leds.push(m); }
+  // Knöpfe (rund) mit Leuchten
   const btns = {};
   WBTN.forEach(d => {
-    const m = bx(0.14, 0.42, 0.42, -0.4, d.y, d.z, mBtn(d.col));
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.16, 20), mBtn(d.col)); m.rotation.z = Math.PI / 2; m.position.set(-0.4, d.y, d.z); wInner.add(m);
     const gm = new THREE.MeshBasicMaterial({ color: d.col, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
     const glow = bx(0.05, 0.8, 0.8, -0.5, d.y, d.z, gm);
     btns[d.id] = { d, m, glow, gm, x0: -0.4 };
   });
-  // Drehregler: Reifenwahl, Modus, Bremsbalance
+  // Drehregler: 3 funktionale (Reifen, Modus, Bremsbalance) + 2 dekorative
   const dials = [];
-  [[-1.3, 0xff6fb5], [0, 0xffe14a], [1.3, 0x3a9bff]].forEach(([z, col]) => {
-    const dg = new THREE.Group(); dg.position.set(-0.42, -0.85, z); wInner.add(dg);
-    const d = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.24, 12), mBtn(col)); d.rotation.z = Math.PI / 2; dg.add(d);
-    const pt = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.34, 0.08), M.mDark); pt.position.set(-0.14, 0.18, 0); dg.add(pt);
-    dials.push(dg);
+  [[-1.3, 0xff6fb5, -0.85], [0, 0xffe14a, -0.85], [1.3, 0x3a9bff, -0.85], [-2.1, 0x2fd06a, -0.52], [2.1, 0xff8a1f, -0.52]].forEach(([z, col, y], k) => {
+    const dg = new THREE.Group(); dg.position.set(-0.43, y, z); wInner.add(dg);
+    const d = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.34, 0.26, 20), new THREE.MeshPhongMaterial({ color: 0x1a1b20, shininess: 60 })); d.rotation.z = Math.PI / 2; dg.add(d);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.05, 16), mBtn(col)); cap.rotation.z = Math.PI / 2; cap.position.x = -0.14; dg.add(cap);
+    const pt = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.3, 0.07), mBtn(0xffffff)); pt.position.set(-0.18, 0.2, 0); dg.add(pt);
+    if (k < 3) dials.push(dg);
   });
   const arms = [];
   for (const sg of [-1, 1]) {
@@ -7560,7 +7622,7 @@ function buildCockpit(g) {
     arms.push({ sg, hand, th, tip, up: mk(0.95, 0.85), fo: mk(0.85, 0.65), cuff: (() => { const o = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.9, 10), mGlove); g.add(o); return o; })() });
   }
   wheelG.visible = false; arms.forEach(a => { a.up.visible = a.fo.visible = a.cuff.visible = false; });
-  u.wheelG = wheelG; u.wInner = wInner; u.arms = arms; u.btns = btns; u.dials = dials; u.scr = { c: scrC, t: scrT, g: scrC.getContext('2d'), n: 0 }; u.press = null;
+  u.wheelG = wheelG; u.wInner = wInner; u.arms = arms; u.btns = btns; u.dials = dials; u.leds = leds; u.scr = { c: scrC, t: scrT, g: scrC.getContext('2d'), n: 0 }; u.press = null;
 }
 // Fahrer betätigt einen Knopf am Lenkrad
 function wheelPress(id) { const c = (typeof player !== 'undefined') ? player : null; if (c && c.obj && c.obj.userData.btns && c.obj.userData.btns[id]) c.obj.userData.press = { id, t: 0 }; }
@@ -7580,6 +7642,7 @@ function updateArms(g, on, dt, c) {
     if (c) { if (id === 'pit' && c.pitReq) lit = Math.max(lit, 0.55 + 0.35 * Math.sin(now * 8)); if (id === 'ovt' && c.ovt) lit = Math.max(lit, 0.8); }
     b.gm.opacity += (lit - b.gm.opacity) * 0.35; b.m.position.x = b.x0 + (pr && pr.id === id ? 0.14 * pushed : 0);
   }
+  if (c && u.leds) { const rp = clamp(c.speed / c.vmax, 0, 1), on = c.speed < 8 ? 0 : Math.floor(Math.pow(rp, 1.6) * 15.5), fl = rp > 0.985 && Math.floor(now * 12) % 2; u.leds.forEach((m, i) => m.color.setHex(fl ? 0x3a7bff : i < on ? m.userData.col : 0x1a1d22)); }
   if (c) {
     u.dials[0].rotation.x = TYRES.indexOf(c.nextTyre || 'M') * 0.7 - 1.2; u.dials[2].rotation.x = c.bias * 1.6; u.dials[1].rotation.x = c.diff * 1.2;
   }
@@ -7601,18 +7664,37 @@ function updateArms(g, on, dt, c) {
 // Anzeige im Lenkrad-Display (ca. 10 Hz)
 function wheelHud(p) {
   const u = p.obj && p.obj.userData; if (!u || !u.scr || !u.wheelG.visible) return;
-  const S = u.scr; S.n++; if (S.n % 6) return;
-  const g = S.g, w = S.c.width, h = S.c.height;
-  g.fillStyle = '#03100a'; g.fillRect(0, 0, w, h);
-  g.fillStyle = '#35ff8a'; g.textBaseline = 'middle';
+  const S = u.scr; S.n++; if (S.n % 4) return;
+  const g = S.g, w = S.c.width, h = S.c.height, now = performance.now() / 1000;
   const fr = clamp(p.speed / p.vmax, 0, 1), gear = p.vf < -5 ? 'R' : (p.speed < 8 ? 'N' : Math.min(8, Math.floor(fr * 8) + 1));
-  g.font = '700 54px monospace'; g.textAlign = 'center'; g.fillText(gear, w * 0.5, h * 0.46);
-  g.font = '600 15px monospace'; g.textAlign = 'left'; g.fillText(Math.round(Math.abs(p.vf) * U2KMH) + ' km/h', 6, 12);
-  g.textAlign = 'right'; g.fillStyle = '#ffd60a'; g.fillText('P' + (typeof ranking === 'function' && session && session.type === 'race' ? ranking().indexOf(p) + 1 : '–'), w - 6, 12);
-  g.textAlign = 'left'; g.fillStyle = '#9fe9ff'; g.font = '600 13px monospace';
-  g.fillText('BB ' + (56 + p.bias * 4).toFixed(1), 6, h - 22); g.fillText('DIFF ' + Math.round(50 + p.diff * 30), 6, h - 8);
-  g.textAlign = 'right'; g.fillStyle = p.ovt ? '#ffd60a' : '#9fe9ff'; g.fillText('ERS ' + Math.round(p.ers * 100), w - 6, h - 22);
-  g.fillStyle = COMP[p.tyre].col; g.fillText(p.tyre + ' ' + Math.round((1 - p.wear) * 100) + '%', w - 6, h - 8);
+  const race = typeof session !== 'undefined' && session && session.type === 'race';
+  const pos = race && typeof ranking === 'function' ? ranking().indexOf(p) + 1 : 0;
+  const lapN = p.lap || 0, tot = (typeof session !== 'undefined' && session && session.laps) || 0;
+  const cur = (typeof raceT !== 'undefined' && typeof running !== 'undefined' && running && p.lapStart != null) ? Math.max(0, raceT - p.lapStart) : 0;
+  const fmt = t => (!t ? '-:--.---' : Math.floor(t / 60) + ':' + (t % 60 < 10 ? '0' : '') + (t % 60).toFixed(3));
+  const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#0a1424'); bg.addColorStop(1, '#03060c'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  g.textBaseline = 'middle';
+  // Kopfzeile
+  g.fillStyle = '#16233a'; g.fillRect(0, 0, w, 24);
+  g.font = '700 15px monospace'; g.textAlign = 'left'; g.fillStyle = '#ffd60a'; g.fillText(pos ? 'P' + pos : 'FREE', 8, 12);
+  g.textAlign = 'center'; g.fillStyle = '#e8ecf5'; g.fillText('LAP ' + lapN + (tot ? '/' + tot : ''), w / 2, 12);
+  const dOn = (p.drs || 0) > 0.5; g.textAlign = 'right'; g.fillStyle = dOn ? '#35ff8a' : '#3b4a5e'; g.fillRect(w - 62, 4, 54, 16); g.fillStyle = dOn ? '#031208' : '#8fa0b8'; g.textAlign = 'center'; g.font = '700 12px monospace'; g.fillText('DRS', w - 35, 12.5);
+  // Gang (groß, Mitte)
+  g.font = '700 84px monospace'; g.textAlign = 'center'; g.fillStyle = fr > 0.97 ? '#ff4d4d' : '#f4f6fb'; g.fillText(gear, w * 0.5, 70);
+  // Links: Tempo / Reifen / BB
+  g.textAlign = 'left'; g.font = '700 26px monospace'; g.fillStyle = '#9fe9ff'; g.fillText(String(Math.round(Math.abs(p.vf) * U2KMH)), 8, 52); g.font = '600 11px monospace'; g.fillStyle = '#7fa3bd'; g.fillText('KM/H', 8, 72);
+  g.font = '700 14px monospace'; g.fillStyle = COMP[p.tyre].col; g.fillText(p.tyre + ' ' + Math.round((1 - p.wear) * 100) + '%', 8, 94);
+  g.fillStyle = '#9fe9ff'; g.font = '600 12px monospace'; g.fillText('BB ' + (56 + p.bias * 4).toFixed(1), 8, 112);
+  // Rechts: ERS-Balken + Diff
+  g.textAlign = 'right'; g.font = '600 12px monospace'; g.fillStyle = p.ovt ? '#ffd60a' : '#9fe9ff'; g.fillText('ERS ' + Math.round(p.ers * 100) + '%', w - 8, 38);
+  g.fillStyle = '#1b2840'; g.fillRect(w - 38, 46, 28, 52); g.fillStyle = p.ovt ? '#ffd60a' : '#35ff8a'; const eh = 52 * clamp(p.ers, 0, 1); g.fillRect(w - 38, 46 + 52 - eh, 28, eh);
+  g.fillStyle = '#9fe9ff'; g.fillText('DIFF ' + Math.round(50 + p.diff * 30), w - 8, 112);
+  // Delta-Balken (aktuelle Runde gegen Bestzeit, nur wenn vorhanden)
+  g.fillStyle = '#16233a'; g.fillRect(0, h - 30, w, 30);
+  g.fillStyle = '#2a3a55'; g.fillRect(w / 2 - 80, h - 24, 160, 6); g.fillStyle = '#e8ecf5'; g.fillRect(w / 2 - 1, h - 27, 2, 12);
+  if (p.bestLap && p.lastLap) { const dl = p.lastLap - p.bestLap; const k = clamp(dl / 2, -1, 1); g.fillStyle = dl <= 0 ? '#35ff8a' : '#ff4d4d'; if (k >= 0) g.fillRect(w / 2, h - 24, 80 * k, 6); else g.fillRect(w / 2 + 80 * k, h - 24, -80 * k, 6); }
+  g.font = '700 13px monospace'; g.textAlign = 'left'; g.fillStyle = '#e8ecf5'; g.fillText(fmt(cur), 8, h - 8);
+  g.textAlign = 'right'; g.fillStyle = '#c58cff'; g.fillText('BEST ' + fmt(p.bestLap), w - 8, h - 8);
   S.t.needsUpdate = true;
 }
 function setTyreColor(c) { if (c.obj) c.obj.userData.rings.forEach(m => m.color.set(COMP[c.tyre].col)); }
@@ -17422,7 +17504,7 @@ function owBindInput() {
     if (c === 'Escape') { if (OW.modals.length) owModalClose(); else if (OW.photo) owPhotoToggle(false); else owPause(); return; }
     if (OW.modals.length) { if (c === 'KeyE' && OW.dlg) owTalkNext(); return; }
     if (c === 'KeyE') owInteract(); else if (c === 'KeyV') { OW.camMode = (OW.camMode + 1) % 3; owToast([MZ('Kamera: Verfolger', 'Camera: chase'), MZ('Kamera: Cockpit', 'Camera: cockpit'), MZ('Kamera: weit', 'Camera: far')][OW.camMode]); }
-    else if (c === 'KeyM') owOpenMap(); else if (c === 'KeyJ') owOpenActs(); else if (c === 'KeyF') owPhotoToggle(); else if (c === 'KeyH') owToggleHelp(); else if (c === 'KeyG' && OW.photo) { OW.filt = (OW.filt + 1) % 5; owApplyFilter(); } else if ((c === 'KeyP' || c === 'Enter') && OW.photo) OW.snap = true; else if (c === 'KeyC') owCallCar(); else if (c === 'KeyT') { OW.save.cfg.lock = !OW.save.cfg.lock; owToast(OW.save.cfg.lock ? MZ('Uhrzeit angehalten', 'Time frozen') : MZ('Uhrzeit läuft', 'Time running')); }
+    else if (c === 'KeyP') { if (typeof owPhone === 'function') owPhone(); } else if (c === 'KeyM') owOpenMap(); else if (c === 'KeyJ') owOpenActs(); else if (c === 'KeyF') owPhotoToggle(); else if (c === 'KeyH') owToggleHelp(); else if (c === 'KeyG' && OW.photo) { OW.filt = (OW.filt + 1) % 5; owApplyFilter(); } else if ((c === 'KeyP' || c === 'Enter') && OW.photo) OW.snap = true; else if (c === 'KeyC') owCallCar(); else if (c === 'KeyT') { OW.save.cfg.lock = !OW.save.cfg.lock; owToast(OW.save.cfg.lock ? MZ('Uhrzeit angehalten', 'Time frozen') : MZ('Uhrzeit läuft', 'Time running')); }
   };
   OW.ku = e => { if (!OW.on) return; K[e.code] = false; };
   window.addEventListener('keydown', OW.kd, true); window.addEventListener('keyup', OW.ku, true);
@@ -17770,6 +17852,629 @@ const owWeatherLabel = w => { const W = OW.WX[w]; return W.ic + ' ' + owT(W.n); 
     if (typeof MODE_LIST !== 'undefined' && MODE_LIST.indexOf('ow') < 0) { MODE_LIST.splice(Math.max(0, MODE_LIST.indexOf('tut')), 0, 'ow'); MODE_ICON.ow = '🌍'; MODE_HANDLERS.ow = () => openOW(); }
   } catch (e) { /* später */ }
 })();
+// ===================================================================================================================
+// OPEN WORLD · PADDOCK-LEBEN: Smartphone, Pressekonferenz, Briefing, Merch, Missionen, Fahrer-Interaktion (Autogramm/Foto),
+// Parc Fermé + Siegerehrung (Kamerafahrt), Boxenstopp-Crew + fahrende Autos, Telemetrie-Monitore, 3D-Sound, Durchsagen, Regenschirme.
+// Wird als Aufsatz auf die bestehende Open World gelegt (Wrapper um owBuildPaddock / owTalk / owCamera / owWorldAnim).
+// ===================================================================================================================
+const OWL = { pad: null, t: 0, hrT: 0, missT: 0, hudT: 0, umbT: 0, paT: 25, monT: 0, tipShown: false, err: 0, cine: null, runT: 6, flashT: 0 };
+const owLifeCfgDef = { spatial: true, pa: true, vol: 0.8, umbrella: true, notif: true };
+function owLifeS() {
+  const s = OW.save; if (!s.life) s.life = {}; const L = s.life;
+  const d = { rep: 50, fans: 120, morale: 70, msgs: [], unread: 0, hrs: -1, autos: {}, shots: 0, posted: 0, miss: {}, int: { n: 0, day: -9 }, brief: { day: -9, focus: '' }, spons: { day: -9 }, agent: { day: -9 }, merch: {}, posts: [], pod: 0, pits: 0, titles: [], track: '' };
+  for (const k in d) if (L[k] === undefined) L[k] = d[k];
+  if (!L.cfg) L.cfg = {}; for (const k in owLifeCfgDef) if (L.cfg[k] === undefined) L.cfg[k] = owLifeCfgDef[k];
+  return L;
+}
+const owlClamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const owlDayType = () => OW.save.day % 3;
+const owlDayName = () => [MZ('Freitag · Training', 'Friday · Practice'), MZ('Samstag · Qualifying', 'Saturday · Qualifying'), MZ('Sonntag · Rennen', 'Sunday · Race')][owlDayType()];
+function owlMyTeam() { const i = (typeof state !== 'undefined' ? state.teamIdx : 0) | 0; return TEAMS[owlClamp(i, 0, TEAMS.length - 1)]; }
+function owlMyDrv() { const T = owlMyTeam(), j = (typeof state !== 'undefined' ? state.drvIdx : 0) | 0; return T.drivers[owlClamp(j, 0, 1)]; }
+const owlPOI = id => OW.POIS.find(p => p.id === id);
+function owlPadP() { const p = owlPOI('paddock'); return p || { x: 0, z: 0 }; }
+const owlGx = i => -170 + i * 34;
+const owlDist = (x, z) => Math.hypot(OW.pl.x - x, OW.pl.z - z);
+const owlFmtMS = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+function owlPick(a, seed) { return a[Math.abs(seed | 0) % a.length]; }
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// MISSIONEN
+const OWL_MISS = [
+  { id: 'boss', ic: '👔', n: ['Sprich mit deinem Teamchef', 'Talk to your team principal'], d: ['Der Teamchef sitzt im Büro im ersten Stock des Team-HQ.', 'The team principal sits in the office on the first floor of the team HQ.'], rew: { c: 1500, xp: 40, rep: 3 }, at: () => { const h = owlPOI('hq'); return h ? [h.x - 27, h.z + 13] : null; } },
+  { id: 'eng', ic: '🎧', n: ['Finde deinen Renningenieur', 'Find your race engineer'], d: ['Dein Ingenieur steht hinter deiner Garage im Paddock.', 'Your engineer stands behind your garage in the paddock.'], rew: { c: 1200, xp: 35, rep: 2 }, at: () => { const P = owlPadP(), i = TEAMS.indexOf(owlMyTeam()); return [P.x + owlGx(i), P.z + 108]; } },
+  { id: 'garage', ic: '🏁', n: ['Besuche deine Teamgarage', 'Visit your team garage'], d: ['Lauf in deine Garage und sieh dir die Crew an.', 'Walk into your garage and watch the crew.'], rew: { c: 1000, xp: 30, rep: 2 }, at: () => { const P = owlPadP(), i = TEAMS.indexOf(owlMyTeam()); return [P.x + owlGx(i), P.z + 150]; } },
+  { id: 'inspect', ic: '🔧', n: ['Untersuche dein Fahrzeug', 'Inspect your car'], d: ['Stell dich ans Auto in deiner Garage und drücke E.', 'Stand next to the car in your garage and press E.'], rew: { c: 1400, xp: 40, rep: 2 }, at: () => { const P = owlPadP(), i = TEAMS.indexOf(owlMyTeam()); return [P.x + owlGx(i), P.z + 158]; } },
+  { id: 'brief', ic: '📋', n: ['Besuche das Fahrerbriefing', 'Attend the driver briefing'], d: ['Der Briefing-Raum liegt links vom Pressezentrum.', 'The briefing room is left of the press centre.'], rew: { c: 1800, xp: 50, rep: 3 }, at: () => { const P = owlPadP(); return [P.x - 64, P.z + 60]; } },
+  { id: 'press', ic: '🎤', n: ['Nimm an einer Pressekonferenz teil', 'Attend a press conference'], d: ['Die Bühne steht vor dem Pressezentrum.', 'The stage stands in front of the press centre.'], rew: { c: 2200, xp: 60, rep: 4 }, at: () => { const P = owlPadP(); return [P.x + 20, P.z + 62]; } },
+  { id: 'meet', ic: '🤝', n: ['Triff einen anderen Fahrer', 'Meet another driver'], d: ['Sprich vor einer fremden Garage mit einem Fahrer.', 'Talk to a driver in front of another team’s garage.'], rew: { c: 1600, xp: 45, rep: 3 }, at: () => { const P = owlPadP(), i = (TEAMS.indexOf(owlMyTeam()) + 1) % TEAMS.length; return [P.x + owlGx(i), P.z + 163]; } },
+  { id: 'podium', ic: '🏆', n: ['Besuche das Podium', 'Visit the podium'], d: ['Das Podium steht links im Paddock. Mit E startest du die Siegerehrung.', 'The podium stands on the left of the paddock. Press E to watch the ceremony.'], rew: { c: 3000, xp: 80, rep: 5 }, at: () => { const P = owlPadP(); return [P.x - 110, P.z + 84]; } },
+];
+const OWL_TITLES = { rookie: ['Paddock-Neuling', 'Paddock rookie'], pro: ['Paddock-Profi', 'Paddock pro'] };
+function owLifeMission(id) {
+  const L = owLifeS(); if (L.miss[id]) return; const M = OWL_MISS.find(m => m.id === id); if (!M) return;
+  L.miss[id] = OW.save.day + 1; L.rep = owlClamp(L.rep + M.rew.rep, 0, 100); owGain(M.rew.c, 'mission', M.rew.xp);
+  owToast(`🎯 ${MZ('Mission erledigt', 'Mission done')}: ${MZ(M.n[0], M.n[1])} (+${M.rew.c} 🪙, +${M.rew.xp} XP)`);
+  owLifeMsg(MZ('Team', 'Team'), MZ(`Mission „${M.n[0]}“ abgeschlossen. Weiter so!`, `Mission “${M.n[1]}” completed. Keep it up!`));
+  const left = OWL_MISS.filter(m => !L.miss[m.id]); if (!left.length && !L.titles.includes('pro')) { L.titles.push('pro'); owToast('🏅 ' + MZ('Titel freigeschaltet: Paddock-Profi', 'Title unlocked: Paddock pro')); owGain(5000, 'mission', 150); }
+  else if (!L.titles.includes('rookie')) L.titles.push('rookie');
+  L.track = (left[0] || {}).id || ''; owLifeHud(true);
+}
+function owLifeNextMission() { const L = owLifeS(); return OWL_MISS.find(m => m.id === L.track && !L.miss[m.id]) || OWL_MISS.find(m => !L.miss[m.id]) || null; }
+function owLifeMissCheck() {
+  const P = owlPadP(), p = OW.pl, i = TEAMS.indexOf(owlMyTeam()), gx = P.x + owlGx(i);
+  if (p.mode === 'foot' && p.fl === 0) {
+    if (Math.abs(p.x - gx) < 11 && p.z > P.z + 138 && p.z < P.z + 162) owLifeMission('garage');
+    if (owlDist(P.x - 110, P.z + 78) < 12) owLifeMission('podium');
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// NACHRICHTEN (aktualisieren sich während des Rennwochenendes mit der Spielzeit)
+const OWL_MSG = [
+  { h: 7, d: 0, f: ['Teamchef', 'Team principal'], t: () => [`Guten Morgen! Freitag, Trainingstag. Wir testen heute Reifen und Setup – ${owlMyDrv().last}, zeig, was drinsteckt.`, `Good morning! Friday, practice day. We test tyres and setup today – ${owlMyDrv().last}, show what you have.`] },
+  { h: 10, d: 0, f: ['Renningenieur', 'Race engineer'], t: () => ['FP1 startet gleich. Plan: zwei Runs auf Medium, dann ein Quali-Sim auf Soft.', 'FP1 starts soon. Plan: two runs on mediums, then a quali sim on softs.'] },
+  { h: 16, d: 0, f: ['Presse', 'Press'], t: () => ['Der Pressetermin morgen früh wurde bestätigt. Bitte kurz im Pressezentrum melden.', 'Tomorrow’s press slot is confirmed. Please check in at the press centre.'] },
+  { h: 8, d: 1, f: ['Teamchef', 'Team principal'], t: () => ['Samstag, Qualifying. Wir brauchen eine saubere Q3-Runde – keine Experimente.', 'Saturday, qualifying. We need a clean Q3 lap – no experiments.'] },
+  { h: 12, d: 1, f: ['Renningenieur', 'Race engineer'], t: () => [`Streckentemperatur steigt. ${OW.wx === 'rain' || OW.wx === 'storm' ? 'Regen möglich – bleib flexibel.' : 'Wir erwarten trockene Bedingungen.'}`, `Track temperature rising. ${OW.wx === 'rain' || OW.wx === 'storm' ? 'Rain possible – stay flexible.' : 'We expect dry conditions.'}`] },
+  { h: 15, d: 1, f: ['Sponsor', 'Sponsor'], t: () => ['Tolle Show heute! Unsere Marke wurde 4,2 Mio. Mal gesehen. Lass uns morgen feiern.', 'Great show today! Our brand reached 4.2 million views. Let’s celebrate tomorrow.'] },
+  { h: 8, d: 2, f: ['Teamchef', 'Team principal'], t: () => ['Renntag! Fokus auf den Start. Die Reifenstrategie ist im Briefing.', 'Race day! Focus on the start. Tyre strategy is in the briefing.'] },
+  { h: 11, d: 2, f: ['Mutter', 'Mum'], t: () => ['Viel Erfolg heute, wir schauen alle zu! Pass auf dich auf ❤️', 'Good luck today, we are all watching! Take care ❤️'] },
+  { h: 14, d: 2, f: ['Renningenieur', 'Race engineer'], t: () => ['Boxenstopp-Fenster ab Runde 15. Funk bleibt offen. Kein Stress.', 'Pit window opens on lap 15. Radio stays open. No stress.'] },
+  { h: 18, d: 2, f: ['Teamchef', 'Team principal'], t: () => ['Gutes Wochenende! Morgen geht’s weiter – Debrief im Büro.', 'Good weekend! We continue tomorrow – debrief in the office.'] },
+  { h: 13, d: null, f: ['Agent', 'Agent'], t: () => ['Mehrere Sponsoren fragen nach einem Termin. Ruf mich an, wenn du Zeit hast.', 'Several sponsors want a meeting. Call me when you have time.'] },
+  { h: 20, d: null, f: ['Fan-Club', 'Fan club'], t: () => [`Wir sind jetzt ${owLifeS().fans} Fans! Danke für die Autogramme!`, `We are now ${owLifeS().fans} fans! Thanks for the autographs!`] },
+];
+function owLifeMsg(from, text) {
+  const L = owLifeS(); L.msgs.unshift({ f: from, t: text, day: OW.save.day, h: OW.save.time }); if (L.msgs.length > 40) L.msgs.length = 40; L.unread++;
+  if (L.cfg.notif) owToast('📱 ' + from + ': ' + text.slice(0, 70) + (text.length > 70 ? '…' : '')); owLifeHud(true);
+}
+function owLifeMsgTick() {
+  const L = owLifeS(), hr = Math.floor(OW.save.time), key = OW.save.day * 24 + hr; if (L.hrs === key) return; const prev = L.hrs; L.hrs = key; if (prev < 0) return;
+  const dt = owlDayType(); for (const m of OWL_MSG) if (m.h === hr && (m.d === null || m.d === dt)) { const t = m.t(); owLifeMsg(MZ(m.f[0], m.f[1]), MZ(t[0], t[1])); }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// SMARTPHONE
+const OWL_APPS = [['msg', '💬', 'Nachrichten', 'Messages'], ['drv', '🪪', 'Fahrerprofil', 'Driver profile'], ['cal', '📅', 'Kalender', 'Calendar'], ['news', '📰', 'Teamnews', 'Team news'], ['soc', '📸', 'Social', 'Social'], ['stat', '📊', 'Statistiken', 'Statistics'], ['map', '🗺', 'Karte', 'Map'], ['con', '📞', 'Kontakte', 'Contacts'], ['mis', '🎯', 'Missionen', 'Missions'], ['set', '⚙️', 'Einstellungen', 'Settings']];
+let owPh = { m: null, app: 'home' };
+function owPhone() {
+  if (OW.modals.length || OWL.cine) return; const L = owLifeS();
+  const m = owModal(`<div class="ph"><div class="ph-top"><b id="phT"></b><span>📶 FFnet · 🔋 100%</span></div><div class="ph-scr" id="phScr"></div><div class="ph-nav"><button class="btn" id="phH" type="button">⌂</button><button class="btn pri" id="phX" type="button">✕</button></div></div>`, 'phone');
+  owPh.m = m; owPh.app = 'home'; m.querySelector('#phX').onclick = owModalClose; m.querySelector('#phH').onclick = () => owPhGo('home'); owPhGo('home'); L.unread = 0; owLifeHud(true);
+}
+function owPhGo(app, arg) {
+  const m = owPh.m; if (!m || !m.isConnected) return; owPh.app = app; const L = owLifeS(), scr = m.querySelector('#phScr'), hh = Math.floor(OW.save.time), mm = Math.floor((OW.save.time - hh) * 60);
+  m.querySelector('#phT').textContent = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0') + ' · ' + owlDayName();
+  const T = owlMyTeam(), D = owlMyDrv(); let h = '', bind = null;
+  const back = `<button class="btn ph-back" data-g="home" type="button">‹ ${MZ('Zurück', 'Back')}</button>`;
+  if (app === 'home') {
+    h = `<div class="ph-grid">${OWL_APPS.map(a => `<button class="ph-app" data-g="${a[0]}" type="button"><i>${a[1]}</i><span>${MZ(a[2], a[3])}</span>${a[0] === 'msg' && L.msgs.length ? `<em>${L.msgs.length}</em>` : ''}</button>`).join('')}</div><div class="ph-tip mute">${MZ('Tipp: Mit P öffnest du das Handy jederzeit.', 'Tip: press P any time to open the phone.')}</div>`;
+  } else if (app === 'msg') {
+    h = back + `<h4>${MZ('Nachrichten', 'Messages')}</h4>` + (L.msgs.length ? L.msgs.map(x => `<div class="ph-bub"><b>${x.f}</b><small>${MZ('Tag', 'Day')} ${x.day + 1} · ${String(Math.floor(x.h)).padStart(2, '0')}:00</small><p>${x.t}</p></div>`).join('') : `<p class="mute">${MZ('Noch keine Nachrichten. Neue kommen im Laufe des Wochenendes.', 'No messages yet. New ones arrive during the race weekend.')}</p>`);
+  } else if (app === 'drv') {
+    const pts = typeof career !== 'undefined' && career ? (typeof playerPts === 'function' ? playerPts() : 0) : 0, wins = typeof career !== 'undefined' && career ? career.wins || 0 : 0;
+    h = back + `<div class="ph-card" style="border-color:${T.color}"><b>#${D.num} ${D.first} ${D.last}</b><small>${T.name} · ${D.nat || ''}</small><div class="ph-kv"><span>${MZ('Reputation', 'Reputation')}</span><b>${Math.round(L.rep)}/100</b><span>${MZ('Fans', 'Fans')}</span><b>${L.fans.toLocaleString()}</b><span>${MZ('Teamstimmung', 'Team morale')}</span><b>${Math.round(L.morale)}%</b><span>${MZ('Karriere-Punkte', 'Career points')}</span><b>${pts}</b><span>${MZ('Siege', 'Wins')}</span><b>${wins}</b></div>${L.titles.length ? `<div class="ph-titles">${L.titles.map(t => '🏅 ' + MZ(OWL_TITLES[t][0], OWL_TITLES[t][1])).join('<br>')}</div>` : ''}</div>`;
+  } else if (app === 'cal') {
+    const r0 = typeof career !== 'undefined' && career ? career.round : 0, list = [];
+    for (let k = 0; k < 6; k++) { const t = TRACKS[(r0 + k) % TRACKS.length]; list.push(`<tr><td>${(r0 + k) % TRACKS.length + 1}</td><td>${t.country}</td><td>${t.city}</td></tr>`); }
+    const dt = owlDayType();
+    h = back + `<h4>${MZ('Dieses Wochenende', 'This weekend')}</h4><table class="ow-keys2"><tr class="${dt === 0 ? 'cur' : ''}"><td>${MZ('Freitag', 'Friday')}</td><td>FP1 11:30 · FP2 15:00</td></tr><tr class="${dt === 1 ? 'cur' : ''}"><td>${MZ('Samstag', 'Saturday')}</td><td>FP3 11:30 · Quali 15:00</td></tr><tr class="${dt === 2 ? 'cur' : ''}"><td>${MZ('Sonntag', 'Sunday')}</td><td>${MZ('Rennen', 'Race')} 15:00</td></tr></table><h4>${MZ('Kommende Rennen', 'Upcoming races')}</h4><table class="ow-keys2">${list.join('')}</table>`;
+  } else if (app === 'news') {
+    const lines = []; if (typeof career !== 'undefined' && career) { const all = []; TEAMS.forEach(t => t.drivers.forEach(d => all.push({ t, d, p: career.pts[t.id + d.num] !== undefined ? career.pts[t.id + d.num] : 0 }))); }
+    const gens = [[`${T.short}: Die Fabrik meldet neue Aero-Teile für das nächste Rennen.`, `${T.short}: the factory reports new aero parts for the next race.`], [`${D.last} im Fokus – Experten loben die Rennintelligenz.`, `${D.last} in focus – experts praise race intelligence.`], [`Reifenhersteller: Soft-Mischung hält auf dieser Strecke nur ca. 12 Runden.`, `Tyre maker: the soft compound lasts only ~12 laps here.`], [`Wetterdienst: ${OW.wx === 'rain' || OW.wx === 'storm' ? 'Regenrisiko am Renntag hoch.' : 'Rennen voraussichtlich trocken.'}`, `Weather service: ${OW.wx === 'rain' || OW.wx === 'storm' ? 'high rain risk on race day.' : 'race expected to be dry.'}`], [`Fan-Umfrage: ${Math.round(L.fans / 12)}% unserer Leser tippen auf ${T.short}.`, `Fan poll: ${Math.round(L.fans / 12)}% of our readers back ${T.short}.`]];
+    h = back + `<h4>${MZ('Teamnews', 'Team news')}</h4>` + gens.map(g => `<div class="ph-bub"><p>${MZ(g[0], g[1])}</p></div>`).join('');
+  } else if (app === 'soc') {
+    const base = [['@pitwall_fan', 'Was für ein Paddock-Tag! 🏎️', 'What a paddock day! 🏎️'], ['@tifosi_99', `${T.short} liegt heute vorn, ich sag’s euch.`, `${T.short} are ahead today, mark my words.`], ['@regenradar', OW.wx === 'rain' || OW.wx === 'storm' ? 'Regen im Anmarsch! Intermediates bereit?' : 'Sonne satt – Reifen-Show!', OW.wx === 'rain' || OW.wx === 'storm' ? 'Rain incoming! Intermediates ready?' : 'Plenty of sun – tyre show!']];
+    const mine = L.posts.slice(0, 6).map(p => `<div class="ph-bub me"><b>@${D.last.toLowerCase()}</b><p>${p}</p></div>`).join('');
+    h = back + `<h4>${MZ('Social', 'Social')} · ${L.fans.toLocaleString()} ${MZ('Fans', 'fans')}</h4>${L.shots > L.posted ? `<button class="btn pri" id="phPost" type="button">📸 ${MZ('Foto posten', 'Post photo')} (${L.shots - L.posted})</button>` : `<p class="mute">${MZ('Mach Fotos mit Fahrern, um Beiträge zu posten.', 'Take photos with drivers to post.')}</p>`}${mine}` + base.map(b => `<div class="ph-bub"><b>${b[0]}</b><p>${MZ(b[1], b[2])}</p></div>`).join('');
+    bind = () => { const b = m.querySelector('#phPost'); if (b) b.onclick = () => { L.posted++; L.fans += 40 + Math.round(L.rep / 4); L.rep = owlClamp(L.rep + 0.5, 0, 100); L.posts.unshift(MZ('Foto mit einem Kollegen im Paddock 📸 #FormelFritten', 'Photo with a fellow driver in the paddock 📸 #FormelFritten')); owToast('❤️ ' + MZ('Beitrag kommt gut an: +Fans', 'Post is a hit: +fans')); owPhGo('soc'); }; };
+  } else if (app === 'stat') {
+    const st = OW.save.st, tot = Object.keys(L.merch).reduce((a, k) => a + L.merch[k], 0);
+    h = back + `<h4>${MZ('Statistiken', 'Statistics')}</h4><div class="ph-kv big"><span>${MZ('Gefahrene km', 'Distance')}</span><b>${(st.km || 0).toFixed(1)}</b><span>${MZ('Höchstgeschwindigkeit', 'Top speed')}</span><b>${Math.round(st.top || 0)} km/h</b><span>${MZ('Autogramme', 'Autographs')}</span><b>${Object.keys(L.autos).length}/22</b><span>${MZ('Fotos', 'Photos')}</span><b>${L.shots}</b><span>${MZ('Pressekonferenzen', 'Press conferences')}</span><b>${L.int.n}</b><span>${MZ('Boxenstopps gesehen', 'Pit stops watched')}</span><b>${L.pits}</b><span>${MZ('Siegerehrungen', 'Ceremonies')}</span><b>${L.pod}</b><span>${MZ('Missionen', 'Missions')}</span><b>${Object.keys(L.miss).length}/${OWL_MISS.length}</b><span>${MZ('Fanartikel', 'Merch items')}</span><b>${tot}</b></div>`;
+  } else if (app === 'map') { owModalClose(); setTimeout(owOpenMap, 30); return; }
+  else if (app === 'con') {
+    h = back + `<h4>${MZ('Kontakte', 'Contacts')}</h4>` + [['boss', '👔', 'Teamchef', 'Team principal'], ['eng', '🎧', 'Renningenieur', 'Race engineer'], ['agent', '💼', 'Agent (Verträge)', 'Agent (contracts)'], ['spons', '🤝', 'Sponsor-Manager', 'Sponsor manager']].map(c => `<button class="ph-row" data-c="${c[0]}" type="button"><i>${c[1]}</i><span>${MZ(c[2], c[3])}</span><em>📞</em></button>`).join('');
+    bind = () => m.querySelectorAll('[data-c]').forEach(b => b.onclick = () => owPhCall(b.dataset.c));
+  } else if (app === 'mis') {
+    const nx = owLifeNextMission();
+    h = back + `<h4>${MZ('Missionen', 'Missions')} · ${Object.keys(L.miss).length}/${OWL_MISS.length}</h4>` + OWL_MISS.map(M => `<div class="ph-mis ${L.miss[M.id] ? 'done' : ''} ${nx && nx.id === M.id ? 'cur' : ''}"><i>${L.miss[M.id] ? '✅' : M.ic}</i><div><b>${MZ(M.n[0], M.n[1])}</b><small>${MZ(M.d[0], M.d[1])}</small><small class="rw">+${M.rew.c} 🪙 · +${M.rew.xp} XP · +${M.rew.rep} ${MZ('Rep.', 'rep.')}</small></div>${L.miss[M.id] ? '' : `<button class="btn" data-w="${M.id}" type="button">📍</button>`}</div>`).join('');
+    bind = () => m.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const M = OWL_MISS.find(x => x.id === b.dataset.w), a = M.at(); if (a) { OW.wp = { x: a[0], z: a[1], label: MZ(M.n[0], M.n[1]) }; L.track = M.id; owToast('📍 ' + MZ('Wegpunkt gesetzt', 'Waypoint set')); owLifeHud(true); } });
+  } else if (app === 'set') {
+    const c = L.cfg, row = (k, de, en) => `<label class="ph-row"><span>${MZ(de, en)}</span><input type="checkbox" data-k="${k}" ${c[k] ? 'checked' : ''}></label>`;
+    h = back + `<h4>${MZ('Einstellungen', 'Settings')}</h4>${row('spatial', '3D-Sound im Paddock', '3D paddock sound')}${row('pa', 'Lautsprecherdurchsagen', 'PA announcements')}${row('umbrella', 'Regenschirme bei Regen', 'Umbrellas in rain')}${row('notif', 'Handy-Benachrichtigungen', 'Phone notifications')}<label class="ph-row"><span>${MZ('Lautstärke Paddock', 'Paddock volume')}</span><input type="range" min="0" max="100" value="${Math.round(c.vol * 100)}" id="phVol"></label><button class="btn" id="phSet" type="button">⚙ ${MZ('Spieleinstellungen', 'Game settings')}</button>`;
+    bind = () => { m.querySelectorAll('[data-k]').forEach(i => i.onchange = () => { c[i.dataset.k] = i.checked; }); m.querySelector('#phVol').oninput = e => { c.vol = e.target.value / 100; if (OWLA.bus) OWLA.bus.gain.value = c.vol * 0.55; }; m.querySelector('#phSet').onclick = () => { owModalClose(); setTimeout(() => { try { owOpenSettings(); } catch (e) { /* */ } }, 30); }; };
+  }
+  scr.innerHTML = h; scr.scrollTop = 0; scr.querySelectorAll('[data-g]').forEach(b => b.onclick = () => owPhGo(b.dataset.g)); if (bind) bind();
+}
+function owPhCall(who) {
+  const L = owLifeS(), D = owlMyDrv(), T = owlMyTeam(); let s = '';
+  if (who === 'boss') { s = MZ(`Teamchef: „${D.first}, ich erwarte Konstanz. Komm mal im HQ vorbei – oben im Büro.“`, `Team principal: “${D.first}, I expect consistency. Drop by the HQ – upstairs office.”`); const h = owlPOI('hq'); if (h) OW.wp = { x: h.x - 27, z: h.z + 13, label: MZ('Teamchef-Büro', 'Principal’s office') }; }
+  else if (who === 'eng') { s = MZ('Renningenieur: „Ich bin hinter unserer Garage. Ich schick dir den Wegpunkt.“', 'Race engineer: “I’m behind our garage. Sending you the waypoint.”'); const P = owlPadP(), i = TEAMS.indexOf(T); OW.wp = { x: P.x + owlGx(i), z: P.z + 108, label: MZ('Renningenieur', 'Race engineer') }; }
+  else if (who === 'agent') {
+    if (L.agent.day === OW.save.day) s = MZ('Agent: „Heute ist alles verhandelt. Morgen wieder.“', 'Agent: “Everything is negotiated for today. Tomorrow again.”');
+    else { const ok = Math.random() < 0.35 + L.rep / 200; L.agent.day = OW.save.day; if (ok) { const c = 2000 + Math.round(L.fans * 2.2 + L.rep * 30); owGain(c, 'vertrag', 40); s = MZ(`Agent: „Verhandlung erfolgreich! Neuer Bonus: ${c} 🪙.“`, `Agent: “Negotiation successful! New bonus: ${c} 🪙.”`); L.rep = owlClamp(L.rep + 1, 0, 100); } else { s = MZ('Agent: „Das Team hat abgelehnt. Mehr Ergebnisse, dann klappt’s.“', 'Agent: “The team said no. More results and it will work.”'); L.morale = owlClamp(L.morale - 3, 0, 100); } }
+  } else if (who === 'spons') {
+    if (L.spons.day === OW.save.day) s = MZ('Sponsor-Manager: „Wir sehen uns morgen wieder.“', 'Sponsor manager: “See you tomorrow.”');
+    else { owPhSponsor(); return; }
+  }
+  owInfo(MZ('📞 Anruf', '📞 Call'), `<p>${s}</p>`);
+}
+function owPhSponsor() {
+  const L = owLifeS(), safe = 1500 + Math.round(L.fans * 1.5), risky = 5200 + Math.round(L.rep * 40);
+  owInfo(MZ('🤝 Sponsorentermin', '🤝 Sponsor meeting'), `<p>${MZ('Zwei Angebote liegen auf dem Tisch:', 'Two offers are on the table:')}</p>`, [[`${MZ('Sicherer Vertrag', 'Safe deal')}: ${safe} 🪙`, () => { owModalClose(); L.spons.day = OW.save.day; owGain(safe, 'sponsor', 30); L.rep = owlClamp(L.rep + 1, 0, 100); owToast('🤝 ' + MZ('Vertrag unterschrieben', 'Deal signed')); }], [`${MZ('Risiko-Deal', 'Risky deal')}: ${risky} 🪙 (45%)`, () => { owModalClose(); L.spons.day = OW.save.day; if (Math.random() < 0.45) { owGain(risky, 'sponsor', 60); L.rep = owlClamp(L.rep + 2, 0, 100); owToast('💰 ' + MZ('Treffer! Der Sponsor zahlt', 'Jackpot! The sponsor pays')); } else { L.rep = owlClamp(L.rep - 2, 0, 100); owToast(MZ('Der Sponsor springt ab.', 'The sponsor walked away.'), true); } }]]);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// PRESSEKONFERENZ / INTERVIEWS
+const OWL_Q = [
+  { q: ['Wie war dein Wochenende bisher?', 'How has your weekend been so far?'], a: [['Ich war der Schnellste – das Auto fliegt!', 'I was the quickest – the car flies!', 'b'], ['Das Team hat toll gearbeitet, ich bin dankbar.', 'The team did a great job, I’m grateful.', 'h'], ['Wir sind auf einem guten Weg, mal sehen.', 'We’re on a good path, let’s see.', 'd']] },
+  { q: ['Dein Teamkollege war heute schneller. Ein Problem?', 'Your team-mate was quicker today. A problem?'], a: [['Nein. Morgen ist er hinter mir.', 'No. Tomorrow he’ll be behind me.', 'b'], ['Er hat es verdient. Ich lerne von ihm.', 'He deserved it. I learn from him.', 'h'], ['Wir pushen uns gegenseitig – das hilft dem Team.', 'We push each other – that helps the team.', 'd']] },
+  { q: ['Hast du Respekt vor dem Wetter?', 'Are you wary of the weather?'], a: [['Regen? Ich liebe Regen!', 'Rain? I love rain!', 'b'], ['Ja, wir sind vorsichtig und bereiten uns vor.', 'Yes, we are careful and preparing.', 'h'], ['Wir haben für alles einen Plan.', 'We have a plan for everything.', 'd']] },
+  { q: ['Wer ist dein größter Rivale?', 'Who is your biggest rival?'], a: [['Keiner. Ich fahre mein eigenes Rennen.', 'Nobody. I race my own race.', 'b'], ['Alle hier sind Weltklasse.', 'Everyone here is world class.', 'h'], ['Die Teams vor uns – wir wollen sie jagen.', 'The teams ahead – we want to hunt them.', 'd']] },
+  { q: ['Wie fühlst du dich vor dem Start?', 'How do you feel before the start?'], a: [['Ich bin bereit für den Sieg.', 'I’m ready to win.', 'b'], ['Aufgeregt, aber konzentriert.', 'Nervous but focused.', 'h'], ['Ruhig. Wir haben alles besprochen.', 'Calm. We’ve discussed everything.', 'd']] },
+  { q: ['Das Team will Entwicklungen bringen. Dein Wunsch?', 'The team plans upgrades. Your wish?'], a: [['Mehr Leistung – sonst werden wir nie gewinnen.', 'More power – otherwise we never win.', 'b'], ['Ich vertraue den Ingenieuren.', 'I trust the engineers.', 'h'], ['Ausgewogene Verbesserungen sind das Wichtigste.', 'Balanced improvements matter most.', 'd']] },
+  { q: ['Was sagst du den Fans in der Tribüne?', 'What do you say to the fans in the grandstand?'], a: [['Ihr seht heute den nächsten Weltmeister!', 'You’re watching tomorrow’s champion!', 'b'], ['Danke für eure Unterstützung – ihr seid unglaublich.', 'Thank you for the support – you are incredible.', 'h'], ['Kommt zahlreich, es wird ein spannendes Rennen.', 'Come in numbers, it’ll be a thrilling race.', 'd']] },
+  { q: ['Ein Journalist meint, du seist überbewertet. Antwort?', 'A journalist says you are overrated. Reply?'], a: [['Schau dir die Ergebnisse an und schreib das nochmal.', 'Look at the results and write that again.', 'b'], ['Kritik gehört dazu – ich arbeite weiter.', 'Criticism comes with it – I keep working.', 'h'], ['Ich lasse die Strecke sprechen.', 'I let the track do the talking.', 'd']] },
+];
+function owLifeInterview() {
+  const L = owLifeS(); if (L.int.day === OW.save.day) { owInfo(MZ('🎤 Pressekonferenz', '🎤 Press conference'), `<p>${MZ('Für heute sind alle Fragen beantwortet. Komm morgen wieder.', 'All questions are answered for today. Come back tomorrow.')}</p>`); return; }
+  const seed = OW.save.day * 7 + 3, qs = [0, 1, 2].map(k => OWL_Q[(seed + k * 3) % OWL_Q.length]); let i = 0, score = 0;
+  const ask = () => {
+    if (i >= qs.length) { L.int.day = OW.save.day; L.int.n++; const c = 600 + Math.round(L.rep * 8) + score * 100; owGain(c, 'presse', 50); owLifeMission('press'); owModalClose(); owInfo(MZ('🎤 Konferenz beendet', '🎤 Conference over'), `<p>${MZ('Reputation', 'Reputation')}: <b>${Math.round(L.rep)}/100</b> · ${MZ('Fans', 'Fans')}: <b>${L.fans.toLocaleString()}</b><br>+${c} 🪙</p>`); owLifeMsg(MZ('Presse', 'Press'), MZ('Dein Auftritt wird in den Medien diskutiert.', 'Your appearance is being discussed in the media.')); return; }
+    const q = qs[i]; if (OW.modals.length) owModalClose();
+    const m = owModal(`<h3>🎤 ${MZ('Pressekonferenz', 'Press conference')} ${i + 1}/${qs.length}</h3><p class="ow-q"><b>${MZ('Journalist', 'Journalist')}:</b> ${MZ(q.q[0], q.q[1])}</p><div class="ow-btns col" id="qb"></div>`);
+    const qb = m.querySelector('#qb'); q.a.forEach(a => { const b = el('button', 'btn', MZ(a[0], a[1])); b.type = 'button'; b.onclick = () => {
+      let dr = 0, df = 0, dm = 0; if (a[2] === 'b') { dr = L.rep >= 55 ? 4 : -2; df = 30; dm = -1; } else if (a[2] === 'h') { dr = 2; df = 12; dm = 3; } else { dr = 3; df = 18; dm = 1; }
+      L.rep = owlClamp(L.rep + dr, 0, 100); L.fans += df; L.morale = owlClamp(L.morale + dm, 0, 100); score += dr > 0 ? 1 : 0; owToast(`${dr >= 0 ? '▲' : '▼'} ${MZ('Reputation', 'Reputation')} ${dr >= 0 ? '+' : ''}${dr} · +${df} ${MZ('Fans', 'fans')}`, dr < 0); i++; ask();
+    }; qb.appendChild(b); });
+  };
+  ask();
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// BRIEFING, MERCH, FAHRZEUG-CHECK
+function owLifeBriefing() {
+  const L = owLifeS(); if (L.brief.day === OW.save.day) { owInfo(MZ('📋 Fahrerbriefing', '📋 Driver briefing'), `<p>${MZ('Das heutige Briefing ist erledigt. Dein Fokus:', 'Today’s briefing is done. Your focus:')} <b>${L.brief.focus}</b></p>`); owLifeMission('brief'); return; }
+  const opts = [[MZ('Reifenmanagement', 'Tyre management'), MZ('Sanft fahren, Reifen schonen', 'Drive smooth, save the tyres'), 2], [MZ('Überholen', 'Overtaking'), MZ('Aggressiv im DRS-Fenster', 'Aggressive in the DRS zone'), 1], [MZ('Regen-Plan', 'Wet plan'), MZ('Intermediates, früh reagieren', 'Intermediates, react early'), 3], [MZ('Start & erste Runde', 'Start & first lap'), MZ('Sauber ohne Kontakt', 'Clean, no contact'), 2]];
+  owInfo(MZ('📋 Fahrerbriefing', '📋 Driver briefing'), `<p>${MZ('Der Renningenieur zeigt die Daten. Wähle deinen Fokus für das Rennwochenende:', 'The race engineer shows the data. Choose your focus for the weekend:')}</p>`, opts.map(o => [`${o[0]} – ${o[1]}`, () => { owModalClose(); L.brief.day = OW.save.day; L.brief.focus = o[0]; L.morale = owlClamp(L.morale + o[2], 0, 100); owGain(500, 'briefing', 35); owToast('📋 ' + MZ('Briefing abgeschlossen: ', 'Briefing done: ') + o[0]); owLifeMission('brief'); }]));
+}
+const OWL_MERCH = [['cap', '🧢', 'Teamkappe', 'Team cap', 450, 8], ['shirt', '👕', 'Fan-Shirt', 'Fan shirt', 800, 15], ['poster', '🖼', 'Poster', 'Poster', 250, 4], ['model', '🏎', 'Modellauto 1:18', 'Model car 1:18', 1500, 25], ['jacket', '🧥', 'Team-Jacke', 'Team jacket', 2800, 50], ['helm', '⛑', 'Signierter Helm', 'Signed helmet', 9000, 160]];
+function owLifeMerch() {
+  const L = owLifeS(); const draw = () => {
+    if (OW.modals.length) owModalClose(); const T = owlMyTeam();
+    const m = owModal(`<h3>🛍 ${MZ('Fan-Shop', 'Fan shop')} · ${T.short}</h3><div class="ow-merch">${OWL_MERCH.map(x => `<button class="ow-mi" data-b="${x[0]}" type="button"><i>${x[1]}</i><b>${MZ(x[2], x[3])}</b><small>${x[4]} 🪙 · +${x[5]} ${MZ('Fans', 'fans')}</small><em>${L.merch[x[0]] ? '× ' + L.merch[x[0]] : ''}</em></button>`).join('')}</div><div class="ow-btns"><button class="btn pri" id="mc" type="button">${MZ('Schließen', 'Close')}</button></div>`, 'wide');
+    m.querySelector('#mc').onclick = owModalClose;
+    m.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { const x = OWL_MERCH.find(y => y[0] === b.dataset.b); if (owPay(x[4], MZ(x[2], x[3]))) { L.merch[x[0]] = (L.merch[x[0]] || 0) + 1; L.fans += x[5]; L.rep = owlClamp(L.rep + 0.3, 0, 100); owToast('🛍 ' + MZ(x[2], x[3]) + ' ✓'); draw(); } });
+  }; draw();
+}
+function owLifeInspect(i) {
+  const T = TEAMS[i], mine = T === owlMyTeam(), up = (typeof career !== 'undefined' && career && career.up) ? career.up : { eng: 0, aero: 0, chas: 0, crew: 0 };
+  const pw = Math.round(T.pace * 100), aero = Math.round(70 + T.pace * 25 + (mine ? (up.aero || 0) * 2 : 0)), eng = Math.round(68 + T.pace * 28 + (mine ? (up.eng || 0) * 2 : 0)), chas = Math.round(66 + T.pace * 26 + (mine ? (up.chas || 0) * 2 : 0));
+  owInfo(`🔧 ${T.name}`, `<div class="ph-kv big"><span>${MZ('Gesamtpace', 'Overall pace')}</span><b>${pw}</b><span>${MZ('Aerodynamik', 'Aerodynamics')}</span><b>${aero}</b><span>${MZ('Motor', 'Engine')}</span><b>${eng}</b><span>${MZ('Chassis', 'Chassis')}</span><b>${chas}</b><span>${MZ('Fahrer', 'Drivers')}</span><b>${T.drivers.map(d => '#' + d.num + ' ' + d.last).join(' · ')}</b></div><p class="mute">${mine ? MZ('Deine Upgrades aus der Karriere fließen in diese Werte ein.', 'Your career upgrades feed into these values.') : MZ('Fremdes Auto – nur ansehen.', 'Another team’s car – look only.')}</p>`);
+  if (mine) owLifeMission('inspect');
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// FAHRER-MENÜ (Autogramm, Foto, Info) – ersetzt den einfachen Dialog bei Fahrern, Gespräch bleibt erhalten
+const owLifeTalkOrig = owTalk;
+owTalk = function (npc) {
+  try {
+    if (npc && npc.name && /Fahrer|Driver/.test(npc.role)) { owLifeDriverMenu(npc); return; }
+    if (npc && /Ingenieur|Engineer|Ingenieurin/.test(npc.role)) { const P = owlPadP(), i = TEAMS.indexOf(owlMyTeam()); if (npc.x === undefined || Math.abs(npc.x - (P.x + owlGx(i))) < 3 || /Lena/.test(npc.name)) owLifeMission('eng'); }
+    if (npc && /Teamchef|Team principal/.test(npc.role)) owLifeMission('boss');
+  } catch (e) { console.warn(e); }
+  owLifeTalkOrig(npc);
+};
+function owLifeFindDrv(name) { for (const T of TEAMS) for (const d of T.drivers) if ((d.first + ' ' + d.last) === name) return { T, d }; return null; }
+function owLifeDriverMenu(npc) {
+  const L = owLifeS(), f = owLifeFindDrv(npc.name), got = !!L.autos[npc.name];
+  const m = owModal(`<div class="ow-dlg"><b>${npc.name}</b><small>${f ? '#' + f.d.num + ' · ' + f.T.name + ' · ' + (f.d.nat || '') : npc.role}</small><p>“${owT(npc.lines[0] || { de: 'Hi!', en: 'Hi!' })}”</p><div class="ow-btns col"><button class="btn" id="dgT" type="button">💬 ${MZ('Gespräch', 'Chat')}</button><button class="btn" id="dgA" type="button">✍ ${MZ('Autogramm', 'Autograph')}${got ? ' ✓' : ''}</button><button class="btn" id="dgP" type="button">📸 ${MZ('Gemeinsames Foto', 'Photo together')}</button><button class="btn" id="dgI" type="button">ℹ ${MZ('Fahrer-Info', 'Driver info')}</button><button class="btn pri" id="dgC" type="button">${MZ('Schließen', 'Close')}</button></div></div>`, 'dlg');
+  m.querySelector('#dgC').onclick = owModalClose;
+  m.querySelector('#dgT').onclick = () => { owModalClose(); owLifeTalkOrig(npc); };
+  m.querySelector('#dgA').onclick = () => { if (L.autos[npc.name]) { owToast(MZ('Autogramm hast du schon.', 'You already have this autograph.')); return; } L.autos[npc.name] = OW.save.day + 1; L.fans += 20; L.rep = owlClamp(L.rep + 0.5, 0, 100); owGain(250, 'autogramm', 10); owToast('✍ ' + MZ('Autogramm von ', 'Autograph from ') + npc.name + ' (+250 🪙)'); owLifeMeet(f); owModalClose(); owLifeDriverMenu(npc); };
+  m.querySelector('#dgP').onclick = () => { owModalClose(); owLifeSelfie(npc); owLifeMeet(f); };
+  m.querySelector('#dgI').onclick = () => { owModalClose(); const sk = f ? Math.round(f.d.skill * 100) : 80; owInfo(npc.name, `<div class="ph-kv big"><span>${MZ('Team', 'Team')}</span><b>${f ? f.T.name : '–'}</b><span>${MZ('Startnummer', 'Number')}</span><b>${f ? f.d.num : '–'}</b><span>${MZ('Nation', 'Nation')}</span><b>${f ? f.d.nat : '–'}</b><span>${MZ('Fahrerstärke', 'Driver rating')}</span><b>${sk}</b></div>`); };
+}
+function owLifeMeet(f) { if (f && f.T !== owlMyTeam()) owLifeMission('meet'); }
+function owLifeSelfie(npc) {
+  const L = owLifeS(); L.shots++; L.fans += 25; OW.save.st.photos = (OW.save.st.photos || 0) + 1; owLifeFlash(); owToast('📸 ' + MZ('Foto mit ', 'Photo with ') + npc.name + ' ✓'); try { OWAud.blip(1200); } catch (e) { /* */ }
+}
+function owLifeFlash() { let f = document.getElementById('owLifeFlash'); if (!f) { f = el('div'); f.id = 'owLifeFlash'; $('#owOv').appendChild(f); } f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// HUD: Handy-Knopf + Missions-Tracker
+const owLifeBuildHudOrig = owBuildHud;
+owBuildHud = function () {
+  owLifeBuildHudOrig();
+  try {
+    const keys = document.querySelector('#owHud .ow-keys'); if (keys && !$('#owBPh')) { keys.insertAdjacentHTML('beforeend', '<button class="btn" id="owBPh" type="button">📱 P <i id="owPhB"></i></button>'); $('#owBPh').onclick = owPhone; }
+    const tl = document.querySelector('#owHud .ow-tl'); if (tl && !$('#owTrk')) { tl.insertAdjacentHTML('beforeend', '<div id="owTrk" class="ow-pill trk" hidden></div>'); $('#owTrk').onclick = () => { owPhone(); setTimeout(() => owPhGo('mis'), 20); }; }
+  } catch (e) { console.warn(e); }
+};
+function owLifeHud(force) {
+  const L = owLifeS(), b = $('#owPhB'); if (b) { b.textContent = L.unread ? L.unread : ''; b.style.display = L.unread ? '' : 'none'; }
+  const t = $('#owTrk'); if (!t) return; const M = owLifeNextMission(); if (!M) { t.hidden = false; t.textContent = '🏅 ' + MZ('Alle Missionen erledigt', 'All missions done'); return; }
+  const a = M.at(), d = a ? Math.round(owlDist(a[0], a[1])) : 0; t.hidden = false; t.textContent = `🎯 ${MZ(M.n[0], M.n[1])}${a ? ' · ' + (d > 999 ? (d / 1000).toFixed(1) + ' km' : d + ' m') : ''}`;
+}
+function owLifeOpenMissions() { owPhone(); setTimeout(() => owPhGo('mis'), 20); }
+// ===================================================================================================================
+// OPEN WORLD · PADDOCK-LEBEN, Teil 2: offene Teamgaragen, Crew, Boxenstopps, fahrende Autos, Parc Fermé, Podium, Monitore
+// ===================================================================================================================
+// ---- einfache animierbare Person (Beine/Arme als Pivots) -------------------------------------------------------------
+const OWL_SKIN = ['#e8b794', '#d39b73', '#b97a52', '#8a5636', '#6b4029'];
+function owLifePerson(parent, x, z, o) {
+  o = o || {}; const M = owMats(), f = new THREE.Group(), cloth = M.col(o.col || '#3a6ea5'), pants = M.col(o.pants || '#22262e'), skin = M.col(o.skin || OWL_SKIN[(Math.random() * 5) | 0]);
+  const mk = (w, h, d, mat, px, py, pz, par) => owMesh(new THREE.BoxGeometry(w, h, d), mat, px, py, pz, par || f);
+  const legs = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(s * 0.12, 0.82, 0); f.add(p); mk(0.2, 0.82, 0.22, pants, 0, -0.41, 0, p); return p; });
+  const body = mk(0.52, 0.66, 0.28, cloth, 0, 1.15, 0);
+  const arms = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(s * 0.34, 1.42, 0); f.add(p); mk(0.14, 0.62, 0.16, cloth, 0, -0.3, 0, p); mk(0.13, 0.13, 0.15, skin, 0, -0.66, 0, p); return p; });
+  const head = owMesh(new THREE.SphereGeometry(0.17, 10, 8), skin, 0, 1.66, 0, f);
+  if (o.helmet) owMesh(new THREE.SphereGeometry(0.2, 10, 8), M.col(o.helmet), 0, 1.7, 0, f); else owMesh(new THREE.CylinderGeometry(0.19, 0.19, 0.08, 10), M.col(o.cap || o.col || '#fff'), 0, 1.8, 0, f);
+  f.position.set(x, o.y || 0, z); f.rotation.y = o.ry || 0; parent.add(f);
+  return { g: f, legs, arms, body, ph: Math.random() * 6, hold: null };
+}
+function owLifeWalk(p, t, amt) { p.legs[0].rotation.x = Math.sin(t) * 0.7 * amt; p.legs[1].rotation.x = -Math.sin(t) * 0.7 * amt; p.arms[0].rotation.x = -Math.sin(t) * 0.55 * amt; p.arms[1].rotation.x = Math.sin(t) * 0.55 * amt; }
+function owLifeWork(p, t) { p.arms[0].rotation.x = -1.25 + Math.sin(t * 22) * 0.08; p.arms[1].rotation.x = -1.2 + Math.cos(t * 19) * 0.08; p.legs[0].rotation.x = p.legs[1].rotation.x = 0; }
+
+// ---- Aufbau auf das bestehende Paddock -----------------------------------------------------------------------------------------
+const owLifeBuildPadOrig = owBuildPaddock;
+owBuildPaddock = function (P, ent) {
+  const g = owLifeBuildPadOrig(P, ent);
+  try { owLifeBuildPad(P, ent, g); } catch (e) { console.warn('OWL build', e); }
+  return g;
+};
+function owLifeBuildPad(P, ent, g) {
+  const M = owMats(), L = owLifeS(); OWL.pad = { P, ent, g, cars: [], gar: [], runs: [], mon: [], crowdT: 0, tl: null, persons: [], umb: new Map(), photog: [], flashes: [] };
+  const pad = OWL.pad;
+  // Garagenfahrzeuge finden (Gruppe mit Autos bei z=152)
+  const garG = g.children.find(c => c.isGroup && c.children.length >= 2 && c.children[0].position && Math.abs(c.children[0].position.z - 152) < 0.3 && Math.abs(c.children[0].rotation.y - Math.PI) < 0.01);
+  TEAMS.forEach((T, i) => {
+    const gx = owlGx(i), col = T.color || '#e8002d'; const G = { i, gx, T, mech: [], mon: null, lights: [], active: false, car: null };
+    pad.gar.push(G);
+    // altes massives Garagenhaus entfernen → offene Box mit Innenleben
+    for (let k = g.children.length - 1; k >= 0; k--) { const m = g.children[k]; if (m.userData && m.userData.col && m.geometry && m.geometry.parameters && m.geometry.parameters.width === 22 && m.geometry.parameters.height === 6.4 && Math.abs(m.position.x - gx) < 0.1) { const c = m.userData.col, ix = OW.colliders.indexOf(c); if (ix >= 0) OW.colliders.splice(ix, 1); if (g.userData.cols) { const j = g.userData.cols.indexOf(c); if (j >= 0) g.userData.cols.splice(j, 1); } g.remove(m); } }
+    const wall = M.col('#d4d8df', { roughness: 0.55 }), dark = M.col('#1a1c21'), floorM = M.col('#4a4e56', { roughness: 0.35 });
+    owBox(g, 22, 6.4, 0.5, gx, 3.2, 142.2, wall, true, 0);                         // Rückwand
+    owBox(g, 0.5, 6.4, 12, gx - 11, 3.2, 148, wall, true, 0); owBox(g, 0.5, 6.4, 12, gx + 11, 3.2, 148, wall, true, 0); // Seitenwände
+    owBox(g, 22, 0.5, 12.4, gx, 6.65, 148, M.col('#eceef2'), false);                // Dach
+    owBox(g, 21, 0.06, 11, gx, 0.13, 148.2, floorM, false); owBox(g, 21, 0.07, 0.6, gx, 0.15, 153.2, M.col(col), false);  // Boden + Teamstreifen
+    const mLamp = new THREE.MeshBasicMaterial({ color: 0xfff6dc }); [-6, 0, 6].forEach(dx => { const lamp = owBox(g, 0.7, 0.15, 9, gx + dx, 6.3, 148, mLamp, false); }); G.lampMat = mLamp;
+    // Reifenstapel
+    for (let s = 0; s < 3; s++) for (let h = 0; h < 4; h++) { const t = owCyl(g, 0.36, 0.36, 0.38, gx - 9.6, 0.32 + h * 0.4, 144.2 + s * 1.1, M.col('#17181b'), 12); if (h === 3) owCyl(g, 0.365, 0.365, 0.05, gx - 9.6, 0.32 + h * 0.4 + 0.2, 144.2 + s * 1.1, M.col(['#e8002d', '#ffd60a', '#f4f4f4'][s]), 12); }
+    // Werkzeugwagen
+    owBox(g, 1.6, 1.1, 0.8, gx + 9.2, 0.58, 144.4, M.col('#c4262c'), false); owBox(g, 1.6, 0.08, 0.9, gx + 9.2, 1.15, 144.4, M.col('#333'), false); for (let d = 0; d < 3; d++) owBox(g, 1.4, 0.22, 0.04, gx + 9.2, 0.3 + d * 0.3, 144.78, M.col('#e8e8e8'), false);
+    owBox(g, 1.6, 1.1, 0.8, gx + 9.2, 0.58, 146.1, M.col('#2a2d33'), false);
+    // Telemetrie-Wand
+    G.mon = owLifeMonitor(g, gx, col, T); owBox(g, 12, 0.9, 1.2, gx, 0.45, 143.4, M.col('#262a31'), false);
+    // Garagenauto: nach innen, Nase zur Rückwand (wie vorher) – leicht nach vorne
+    const car = garG ? garG.children.find(c => Math.abs(c.position.x - gx) < 0.5) : null; if (car) { car.position.z = 148.6; G.car = car; pad.cars[i] = car; }
+    // 3 Mechaniker + 1 Ingenieur am Pult
+    [[-3.4, 148.6, 0], [3.4, 148.4, 1], [0, 145.4, 2]].forEach((a, k) => { const m = owLifePerson(g, gx + a[0], a[1], { col: col, cap: k % 2 ? '#ffffff' : col, ry: k === 2 ? 0 : (k ? -Math.PI / 2 : Math.PI / 2) }); m.home = [gx + a[0], a[1]]; m.k = k; m.t = Math.random() * 4; m.st = 'work'; G.mech.push(m); });
+    const eng = owLifePerson(g, gx - 3.2, 144.2, { col: '#e8e8ee', cap: col, ry: 0 }); eng.k = 9; G.mech.push(eng);
+    // Interaktion: Fahrzeug ansehen
+    owInter({ x: P.x + gx, z: P.z + 148.6, r: 8, fl: 0, label: owName(`Auto ansehen – ${T.short}`, `Inspect car – ${T.short}`), act: () => owLifeInspect(i) });
+  });
+  // ---- Pressebühne ----
+  owBox(g, 14, 0.5, 6, 20, 0.25, 68, M.col('#2b2f38'), true, 0); owBox(g, 14, 4, 0.3, 20, 2.6, 65.2, M.col('#0e1118'), false); owSign(g, MZ('PRESSEKONFERENZ', 'PRESS CONFERENCE'), 11, 1.4, 20, 3.7, 65.0, 0, '#0e1118', '#ffd60a');
+  owBox(g, 9, 0.9, 1.4, 20, 1.1, 67, M.col('#d9dde4'), false); [-3, 0, 3].forEach(dx => { owCyl(g, 0.03, 0.03, 0.4, 20 + dx, 1.75, 66.8, M.dark, 6); owLifePerson(g, 20 + dx * 1.3, 66.3, { col: ['#1b2230', '#2b3a55', '#3a2b2b'][dx / 3 + 1], skin: OWL_SKIN[(dx + 3) % 5], ry: Math.PI, y: 0.5, cap: '#fff' }); });
+  owInter({ x: P.x + 20, z: P.z + 73, r: 6, fl: 0, label: owName('Pressekonferenz – Fragen beantworten', 'Press conference – answer questions'), act: () => owLifeInterview() });
+  // ---- Briefing-Raum ----
+  owBox(g, 22, 8, 14, -64, 4, 50, M.col('#c9ced6', { roughness: 0.5 }), true, 0); owBox(g, 22.2, 1.2, 14.2, -64, 8.2, 50, M.col('#2a6fdb'), false); owBox(g, 12, 3.2, 0.2, -64, 3.3, 57.1, M.glass, false); owSign(g, MZ('FAHRERBRIEFING', 'DRIVER BRIEFING'), 15, 1.6, -64, 6.2, 57.15, 0, '#0e1118', '#7fd0ff');
+  owInter({ x: P.x - 64, z: P.z + 62, r: 5.5, fl: 0, label: owName('Fahrerbriefing besuchen', 'Attend driver briefing'), act: () => owLifeBriefing() });
+  owLifePerson(g, -58, 60, { col: '#2a6fdb', cap: '#fff', ry: Math.PI });
+  // ---- Fan-Shop ----
+  owBox(g, 22, 8, 14, 64, 4, 50, M.col('#f0e9dc', { roughness: 0.6 }), true, 0); owBox(g, 22.2, 1.2, 14.2, 64, 8.2, 50, M.col(owlMyTeam().color || '#e8002d'), false); owBox(g, 22, 0.4, 4, 64, 5.2, 59.2, M.col(owlMyTeam().color || '#e8002d'), false); owBox(g, 12, 3.2, 0.2, 64, 2.6, 57.1, M.glass, false); owSign(g, MZ('FAN-SHOP', 'FAN SHOP'), 12, 1.8, 64, 6.9, 57.15, 0, '#0e1118', '#ffd60a');
+  owInter({ x: P.x + 64, z: P.z + 62, r: 5.5, fl: 0, label: owName('Fan-Shop – Merchandise kaufen', 'Fan shop – buy merchandise'), act: () => owLifeMerch() });
+  owLifePerson(g, 70, 60, { col: '#e8002d', cap: '#fff', ry: Math.PI });
+  // ---- Parc Fermé ----
+  const FZ = 76, FX = 125; [[-25, 0, 50, 0.12], [25, 0, 50, 0.12]].forEach(() => 0);
+  owBox(g, 50, 1.1, 0.12, FX, 0.55, FZ - 14, M.col('#aab0bb'), true, 0); owBox(g, 50, 1.1, 0.12, FX, 0.55, FZ + 14, M.col('#aab0bb'), true, 0); owBox(g, 0.12, 1.1, 28, FX - 25, 0.55, FZ, M.col('#aab0bb'), true, 0); owBox(g, 0.12, 1.1, 28, FX + 25, 0.55, FZ, M.col('#aab0bb'), true, 0);
+  owBox(g, 50, 0.05, 28, FX, 0.1, FZ, M.col('#2c3038'), false); owSign(g, 'PARC FERMÉ', 12, 1.6, FX, 4.2, FZ - 14, 0, '#c4262c', '#fff'); owCyl(g, 0.1, 0.1, 4, FX - 5, 2, FZ - 14, M.pole, 6); owCyl(g, 0.1, 0.1, 4, FX + 5, 2, FZ - 14, M.pole, 6);
+  pad.parc = [];
+  [0, 1, 2, 3, 4, 5].forEach(k => { const T = TEAMS[(k * 2 + 1) % TEAMS.length]; try { const c = makeCarModel({ team: T, color: T.color, accent: T.accent, tyre: 'M', livery: null, helmet: null, num: T.drivers[0].num, id: 0 }, false, true), cm = owFitCar(c, 5.6, false); cm.position.set(FX - 15 + (k % 3) * 15, 0.1, FZ - 6 + Math.floor(k / 3) * 12); cm.rotation.y = Math.PI * (k % 2 ? 0.5 : 1.5); g.add(cm); pad.parc.push({ cm, T, x: cm.position.x, z: cm.position.z }); owLifePerson(g, cm.position.x + 3.4, cm.position.z, { col: T.color, cap: T.accent || '#fff', ry: -Math.PI / 2 }); } catch (e) { /* */ } });
+  owInter({ x: P.x + FX, z: P.z + FZ + 18, r: 12, fl: 0, label: owName('Parc Fermé – Fahrzeug untersuchen', 'Parc fermé – inspect a car'), act: () => { let best = null, bd = 1e9; (pad.parc || []).forEach(p => { const d = Math.hypot(OW.pl.x - (P.x + p.x), OW.pl.z - (P.z + p.z)); if (d < bd) { bd = d; best = p; } }); if (best) owLifeInspect(TEAMS.indexOf(best.T)); } });
+  // ---- Podium ----
+  const PX = -110, PZ = 74; pad.pod = { x: PX, z: PZ };
+  owBox(g, 28, 0.2, 18, PX, 0.12, PZ + 2, M.col('#1b3a78'), false); owBox(g, 28, 8, 0.4, PX, 4.1, PZ - 8, M.col('#0d1424'), false); owSign(g, MZ('SIEGEREHRUNG', 'PODIUM CEREMONY'), 22, 3.2, PX, 5.6, PZ - 7.7, 0, '#0d1424', '#ffd60a');
+  [[0, 1.0, 'P1'], [-3.4, 0.68, 'P2'], [3.4, 0.4, 'P3']].forEach(a => { owBox(g, 3.2, a[1], 2.6, PX + a[0], a[1] / 2 + 0.2, PZ - 3, M.col(a[2] === 'P1' ? '#ffd24a' : a[2] === 'P2' ? '#d6dae0' : '#cd7f32'), true, 0); owSign(g, a[2].replace('P', ''), 1.6, 1.6, PX + a[0], a[1] / 2 + 0.2, PZ - 1.65, 0, '#101318', '#ffffff'); });
+  for (let s = 0; s < 8; s++) { owCyl(g, 0.08, 0.08, 5.5, PX - 15 + (s % 2 ? 0 : 30), 2.75, PZ - 7 + Math.floor(s / 2) * 4.5, M.pole, 6); }
+  owInter({ x: P.x + PX, z: P.z + PZ + 10, r: 9, fl: 0, label: owName('Podium – Siegerehrung ansehen', 'Podium – watch the ceremony'), act: () => { if (OWL.cine) owLifeCineNext(); else owLifeCineStart(); } });
+  // ---- Fotografen & Kamerateams (Blitz) ----
+  [[-20, 70, 0.6], [-5, 66, 0.3], [34, 78, -0.4], [PX - 6, PZ + 14, 0.5], [PX + 6, PZ + 16, 0.3], [PX + 1, PZ + 20, 0.2]].forEach((a, k) => { const pp = owLifePerson(g, a[0], a[1], { col: '#202228', cap: '#202228', ry: Math.PI + a[2] }); const cam = owBox(g, 0.28, 0.2, 0.34, 0, 0, 0, M.col('#101010'), false); pp.g.add(cam); cam.position.set(0, 1.62, 0.3); pp.arms[0].rotation.x = pp.arms[1].rotation.x = -1.35; const fm = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.9), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); fm.position.set(0, 1.62, 0.6); pp.g.add(fm); pad.photog.push({ pp, fm, t: Math.random() * 6, k }); });
+  // ---- Fahrzeug-NPC „Streckenposten, Sicherheitskräfte, VIP“ ----
+  [[-51, 150, '#ff8a1f', 'Marshall'], [45, 173, '#ff8a1f', 'Marshall'], [160, 172, '#ff8a1f', 'Marshall'], [-160, 172, '#ff8a1f', 'Marshall']].forEach((a, k) => owNpc(g, a[0], a[1], { col: a[2], name: MZ('Streckenposten', 'Marshal') + ' ' + (k + 1), role: MZ('Streckenposten', 'Marshal'), cap: '#ffffff', ry: Math.PI, lines: [owName('Achtung Boxengasse! Fahrzeuge haben immer Vorrang.', 'Watch the pit lane! Cars always have priority.'), owName('Gleich kommt ein Boxenstopp – bleib hinter der gelben Linie.', 'A pit stop is coming up – stay behind the yellow line.')] }));
+  [[-40, 100, '#111111', 'Security'], [40, 100, '#111111', 'Security'], [0, 70, '#111111', 'Security']].forEach((a, k) => owNpc(g, a[0], a[1], { col: a[2], name: 'Security ' + (k + 1), role: MZ('Sicherheitskraft', 'Security'), helmet: '#111', ry: Math.PI, lines: [owName('Zutritt nur mit Pass. Für dich ist das okay.', 'Access with pass only. You’re fine.')] }));
+  [[10, 104, '#8e44ad', 'VIP'], [-10, 104, '#c0392b', 'VIP']].forEach((a, k) => owNpc(g, a[0], a[1], { col: a[2], name: 'VIP ' + (k + 1), role: MZ('VIP-Gast', 'VIP guest'), cap: '#ffffff', ry: 0, lines: [owName('Ich bin Sponsor-Gast! Das Paddock ist atemberaubend.', 'I’m a sponsor guest! The paddock is breathtaking.')] }));
+  [[88, 98, '#e8002d'], [93, 100, '#1e5bc6'], [-30, 98, '#ffd60a'], [-70, 98, '#2fd06a']].forEach((a, k) => owNpc(g, a[0], a[1], { col: a[2], name: MZ('Fan ', 'Fan ') + (k + 1), role: 'Fan', cap: a[2], ry: Math.PI * 0.5, lines: [owName('Kann ich ein Selfie mit dir? Ich bin riesiger Fan!', 'Can I get a selfie with you? I’m a huge fan!'), owName('Heute gewinnt unser Team – ich spür’s!', 'Our team wins today – I can feel it!')] }));
+  // ---- Fahrzeug-Läufe vorbereiten: Streckenpunkte lokal ----
+  if (ent.track) pad.tl = ent.track.pts.map(p => [p[0] - P.x, p[1] - P.z]);
+}
+
+// ---- Telemetrie-Monitor pro Garage ---------------------------------------------------------------------------------------------
+function owLifeMonitor(g, gx, col, T) {
+  const c = document.createElement('canvas'); c.width = 384; c.height = 96; const t = new THREE.CanvasTexture(c); t.anisotropy = 2;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(12, 3), new THREE.MeshBasicMaterial({ map: t })); m.position.set(gx, 3.6, 142.5); g.add(m);
+  const fr = owMesh(new THREE.BoxGeometry(12.3, 3.3, 0.1), new THREE.MeshStandardMaterial({ color: 0x0b0c10, roughness: 0.6 }), gx, 3.6, 142.42, g, false);
+  return { c, t, g: c.getContext('2d'), col, T, seed: Math.random() * 100, m };
+}
+function owLifeMonDraw(M, now, hype) {
+  const g = M.g, w = M.c.width, h = M.c.height; g.fillStyle = '#05080e'; g.fillRect(0, 0, w, h);
+  for (let p = 0; p < 3; p++) {
+    const x0 = p * 128 + 4; g.strokeStyle = '#18222f'; g.lineWidth = 1; for (let k = 0; k < 5; k++) { g.beginPath(); g.moveTo(x0, 14 + k * 16); g.lineTo(x0 + 120, 14 + k * 16); g.stroke(); }
+    g.strokeStyle = [M.col, '#35ff8a', '#4cd3ff'][p]; g.lineWidth = 2; g.beginPath();
+    for (let x = 0; x <= 120; x += 3) { const tt = now * (1.2 + p * 0.3) + x * 0.07 + M.seed + p * 2, v = 0.5 + 0.28 * Math.sin(tt) + 0.14 * Math.sin(tt * 2.7 + 1) + 0.05 * Math.sin(tt * 7); const y = 16 + (1 - v) * 62; if (x) g.lineTo(x0 + x, y); else g.moveTo(x0 + x, y); }
+    g.stroke(); g.fillStyle = '#b6c6d8'; g.font = '700 10px monospace'; g.textAlign = 'left'; g.fillText([`SPEED ${Math.round(220 + 90 * Math.sin(now + M.seed))}`, `ERS ${Math.round(55 + 40 * Math.sin(now * 0.7 + M.seed))}%`, `TYRE ${Math.round(98 - ((now * 0.4 + M.seed) % 60))}%`][p], x0 + 2, 10);
+  }
+  g.fillStyle = M.col; g.fillRect(0, h - 14, w, 14); g.fillStyle = '#fff'; g.font = '700 11px monospace'; g.fillText('LIVE · ' + (M.T.short || '').toUpperCase() + ' · LAP ' + (1 + Math.floor((now * 0.04 + M.seed) % 56)), 6, h - 3); g.textAlign = 'right'; g.fillText(Math.round(hype * 100) + '%', w - 6, h - 3);
+  M.t.needsUpdate = true;
+}
+
+// ---- Auto-Läufe: Garage → Boxengasse → Runde → Boxenstopp → zurück ---------------------------------------------------------------
+const OWL_PITV = 22;
+function owLifeBuildPath(i) {
+  const pad = OWL.pad; if (!pad.tl) return null; const gx = owlGx(i), tl = pad.tl, N = tl.length; const pts = []; const add = (x, z, v) => pts.push({ x, z, v });
+  const near = (x, z) => { let b = 0, bd = 1e9; for (let k = 0; k < N; k++) { const d = Math.hypot(tl[k][0] - x, tl[k][1] - z); if (d < bd) { bd = d; b = k; } } return b; };
+  const kA = near(-214, 177), kB = near(214, 177);
+  add(gx, 148.6, 5); add(gx, 156, 7); add(gx - 4, 164, 12); add(gx - 12, 167, OWL_PITV); add(-205, 167, OWL_PITV); add(-214, 172, OWL_PITV);
+  let k = kA, guard = 0; while (guard++ < N + 2) {
+    const a = tl[(k + N - 1) % N], b = tl[k], c = tl[(k + 1) % N]; const a1 = Math.atan2(c[1] - b[1], c[0] - b[0]), a0 = Math.atan2(b[1] - a[1], b[0] - a[0]); let da = a1 - a0; while (da > Math.PI) da -= 6.2832; while (da < -Math.PI) da += 6.2832;
+    const kap = Math.abs(da) / (Math.hypot(c[0] - b[0], c[1] - b[1]) || 1); add(b[0], b[1], owlClamp(Math.sqrt(26 / Math.max(kap, 0.0005)), 22, 66)); if (k === kB) break; k = (k + 1) % N;
+  }
+  add(214, 172, OWL_PITV); add(205, 167, OWL_PITV); add(gx + 14, 167, OWL_PITV); const stopIdx = pts.length; add(gx + 2.5, 164.8, 8); add(gx - 3, 164.8, 8); add(gx - 1, 158, 6); add(gx, 152, 5); add(gx, 148.6, 3);
+  return { pts, stopIdx };
+}
+function owLifeStartRun(i) {
+  const pad = OWL.pad; if (!pad || !pad.tl) return false; const G = pad.gar[i]; if (!G || !G.car || G.car.userData.run) return false; if (pad.runs.length >= 2) return false;
+  const P = owLifeBuildPath(i); if (!P) return false; const car = G.car;
+  const r = { i, car, G, path: P.pts, stopIdx: P.stopIdx, seg: 0, s: 0, v: 0, state: 'drive', t: 0, D: 0, crew: null, label: null, yaw: Math.PI, done: false, tOut: 0 };
+  car.userData.run = r; car.userData.baseY = car.position.y; pad.runs.push(r); owLifePA(MZ(`Achtung Boxengasse: ${G.T.short} fährt aus der Garage.`, `Attention pit lane: ${G.T.short} is leaving the garage.`), 0.5);
+  return true;
+}
+function owLifeSpawnCrew(r) {
+  const pad = OWL.pad, G = r.G, col = G.T.color || '#e8002d', P = pad.path ? 0 : 0; const crew = { list: [], tyres: [], lolli: null };
+  const mk = (role, x, z) => { const p = owLifePerson(pad.g, x, z, { col, cap: role === 'lol' ? '#ffffff' : col, ry: Math.PI }); p.role = role; p.tx = x; p.tz = z; p.x0 = x; p.z0 = z; crew.list.push(p); return p; };
+  const gx = G.gx; ['FL', 'FR', 'RL', 'RR'].forEach((n, k) => mk(n, gx - 6 + k * 1.2, 160.5)); mk('JF', gx - 7.6, 160.8); mk('JR', gx - 2.5, 160.8); const lol = mk('lol', gx - 9, 160.8); crew.lolli = lol;
+  const M = owMats(); const sign = owBox(lol.g, 0.8, 0.5, 0.05, 0, 1.9, 0.3, new THREE.MeshBasicMaterial({ color: 0xff2020 }), false); crew.sign = sign; lol.arms[0].rotation.x = -1.6;
+  for (let k = 0; k < 4; k++) { const t = owCyl(pad.g, 0.36, 0.36, 0.38, 0, 0.3, 0, M.col('#17181b'), 12); t.visible = false; crew.tyres.push(t); }
+  return crew;
+}
+function owLifeRunUpdate(r, dt, pad) {
+  const car = r.car, P = pad.P; r.t += dt;
+  if (r.state === 'stop') { owLifePitStop(r, dt, pad); return; }
+  const p = r.path; let A = p[r.seg], B = p[r.seg + 1]; if (!B) { r.done = true; return; }
+  let L = Math.hypot(B.x - A.x, B.z - A.z) || 0.01;
+  // Zielgeschwindigkeit + Bremsen zum Stopppunkt
+  let tv = Math.min(A.v, B.v); if (r.seg < r.stopIdx && !r.stopped) { let rem = L - r.s; for (let k = r.seg + 1; k < r.stopIdx; k++) rem += Math.hypot(p[k + 1].x - p[k].x, p[k + 1].z - p[k].z); if (r.stopIdx - r.seg < 4) tv = Math.min(tv, Math.max(3, Math.sqrt(2 * 9 * rem))); if (rem < 0.35 && r.seg >= r.stopIdx - 1) { r.state = 'stop'; r.tS = 0; r.v = 0; r.crew = owLifeSpawnCrew(r); r.D = 2.0 + Math.random() * 2.0 + (Math.random() < 0.15 ? 1.4 + Math.random() * 1.6 : 0); r.slow = r.D > 3.8; owLifeSound('arrive', car, r); return; } }
+  else { const last = p.length - 1; let rem = L - r.s; for (let k = r.seg + 1; k < last; k++) rem += Math.hypot(p[k + 1].x - p[k].x, p[k + 1].z - p[k].z); tv = Math.min(tv, Math.max(1.5, Math.sqrt(2 * 7 * rem))); if (rem < 0.2) { r.done = true; return; } }
+  if (r.t < 1.6) tv = Math.min(tv, 4);
+  r.v += owlClamp(tv - r.v, -45 * dt, 24 * dt); r.s += r.v * dt;
+  while (r.s >= L && p[r.seg + 2]) { r.s -= L; r.seg++; A = p[r.seg]; B = p[r.seg + 1]; L = Math.hypot(B.x - A.x, B.z - A.z) || 0.01; if (r.seg === r.stopIdx) { r.state = 'go'; } }
+  const f = Math.min(1, r.s / L), x = A.x + (B.x - A.x) * f, z = A.z + (B.z - A.z) * f; car.position.x = x; car.position.z = z; car.position.y = car.userData.baseY + (r.jack || 0);
+  const ty = Math.atan2(B.x - A.x, B.z - A.z); let dy = ty - r.yaw; while (dy > Math.PI) dy -= 6.2832; while (dy < -Math.PI) dy += 6.2832; if (r.t < 1.6) dy *= 0.3; r.yaw += dy * Math.min(1, dt * (r.v < 8 ? 3 : 6)); car.rotation.y = r.yaw; r.wx = P.x + x; r.wz = P.z + z;
+  // Crew zieht sich zurück
+  if (r.crew) owLifeCrewRetreat(r, dt);
+}
+function owLifeCrewRetreat(r, dt) { const c = r.crew; if (!c || r.state === 'stop') return; c.out = (c.out || 0) + dt; c.list.forEach(p => { const k = Math.min(1, c.out / 1.2); const gx = p.g.position.x, gz = p.g.position.z; p.g.position.x += (p.x0 - gx) * Math.min(1, dt * 3); p.g.position.z += (p.z0 - gz) * Math.min(1, dt * 3); owLifeWalk(p, c.out * 9, 0.5); }); if (c.out > 3) owLifeCrewRemove(r); }
+function owLifeCrewRemove(r) { const c = r.crew; if (!c) return; const pad = OWL.pad; c.list.forEach(p => pad.g.remove(p.g)); c.tyres.forEach(t => pad.g.remove(t)); if (r.label) { pad.g.remove(r.label); r.label = null; } r.crew = null; }
+function owLifePitStop(r, dt, pad) {
+  r.tS += dt; const c = r.crew, car = r.car, T = r.tS, D = r.D, cx = car.position.x, cz = car.position.z, W = [[cx - 1.75, cz - 1.4], [cx - 1.75, cz + 1.4], [cx + 1.75, cz - 1.4], [cx + 1.75, cz + 1.4]];
+  const arriveT = 0.7, workA = arriveT + 0.2, workB = Math.max(workA + 0.8, D - 0.5);
+  // Aufbocken
+  const up = T > arriveT && T < D - 0.3 ? 1 : 0; r.jack = (r.jack || 0) + (up * 0.2 - (r.jack || 0)) * Math.min(1, dt * 9); car.position.y = car.userData.baseY + r.jack;
+  c.list.forEach(p => {
+    let tx = p.x0, tz = p.z0, mode = 'walk';
+    if (T < D) { if (p.role === 'FL') { tx = W[0][0] - 0.2; tz = W[0][1] - 0.2; } else if (p.role === 'FR') { tx = W[1][0] - 0.2; tz = W[1][1] + 0.2; } else if (p.role === 'RL') { tx = W[2][0] + 0.2; tz = W[2][1] - 0.2; } else if (p.role === 'RR') { tx = W[3][0] + 0.2; tz = W[3][1] + 0.2; } else if (p.role === 'JF') { tx = cx - 3.5; tz = cz; } else if (p.role === 'JR') { tx = cx + 3.5; tz = cz; } else { tx = cx - 5.8; tz = cz + 1.1; } }
+    else { tx = p.x0; tz = p.z0; }
+    const dx = tx - p.g.position.x, dz = tz - p.g.position.z, d = Math.hypot(dx, dz);
+    if (d > 0.08) { const sp = Math.min(d, 8 * dt); p.g.position.x += dx / d * sp; p.g.position.z += dz / d * sp; p.g.rotation.y = Math.atan2(dx, dz); owLifeWalk(p, T * 11 + p.ph, 1); p.g.scale.y = 1; }
+    else if (T >= workA && T <= workB && p.role.length === 2) { p.g.rotation.y = Math.atan2(cx - p.g.position.x, cz - p.g.position.z); owLifeWork(p, T); p.g.scale.y = 0.82; }
+    else if (p.role === 'lol') { p.g.rotation.y = Math.PI / 2; p.arms[0].rotation.x = -1.6; p.arms[1].rotation.x = -1.4; p.legs[0].rotation.x = p.legs[1].rotation.x = 0; }
+    else { p.legs[0].rotation.x = p.legs[1].rotation.x = 0; p.g.scale.y = 1; }
+  });
+  c.sign.material.color.setHex(T > D - 0.2 ? 0x2fd06a : 0xff2020); c.lolli.arms[0].rotation.x = T > D - 0.2 ? -2.6 : -1.6;
+  // Reifenwechsel: alte Reifen fliegen weg, neue kommen
+  c.tyres.forEach((t, k) => { const w = W[k], a = owlClamp((T - workA) / 0.9, 0, 1); t.visible = T > workA && T < D + 1.8; const ox = w[0] + (k < 2 ? -0.9 : 0.9) * 0.2, oz = w[1] + (k % 2 ? 1 : -1) * (0.3 + 1.6 * a); t.position.set(ox, 0.32 + 0.5 * Math.sin(Math.PI * a) * (a < 1 ? 1 : 0), oz); t.rotation.z = Math.PI / 2; });
+  if (!r.sparkDone && T > workA) { r.sparkDone = true; owLifeSound('gun', car, r); }
+  if (T > D - 0.55 && !r.gun2) { r.gun2 = true; owLifeSound('gun', car, r); }
+  if (T >= D) {
+    if (!r.label) { r.time = D; r.label = owLifeLabel(r, D); pad.g.add(r.label); const near = owlDist(pad.P.x + cx, pad.P.z + cz) < 150; if (near) { const L = owLifeS(); L.pits++; owToast(`⏱ ${r.G.T.short}: ${D.toFixed(2)} s${r.slow ? ' – ' + MZ('langsamer Stopp!', 'slow stop!') : ''}`, r.slow); } owLifePA(MZ(`Boxenstopp ${r.G.T.short}: ${D.toFixed(1)} Sekunden.`, `Pit stop ${r.G.T.short}: ${D.toFixed(1)} seconds.`), 0.45); }
+    r.label.position.set(cx, 3.2, cz); if (T > D + 0.5) { r.state = 'go'; r.stopped = true; r.crew.out = 0; r.v = 0; r.s += 0.01; owLifeSound('launch', car, r); }
+  }
+}
+function owLifeLabel(r, D) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 96; const g = c.getContext('2d'); g.fillStyle = r.slow ? '#7a1010' : '#0e1118'; g.fillRect(0, 0, 256, 96); g.strokeStyle = r.G.T.color || '#fff'; g.lineWidth = 6; g.strokeRect(3, 3, 250, 90); g.fillStyle = '#ffd60a'; g.font = '700 44px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(D.toFixed(2) + ' s', 128, 38); g.fillStyle = '#fff'; g.font = '700 22px sans-serif'; g.fillText((r.G.T.short || '').toUpperCase() + (r.slow ? ' · SLOW' : ' · PIT'), 128, 74);
+  const t = new THREE.CanvasTexture(c), m = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.2), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide })); m.userData.bill = true; return m;
+}
+function owLifeRunFinish(r, pad) {
+  r.car.position.set(r.G.gx, r.car.userData.baseY, 148.6); r.car.rotation.y = Math.PI; r.car.userData.run = null; r.car.position.y = r.car.userData.baseY; owLifeCrewRemove(r);
+}
+
+// ---- Tick ------------------------------------------------------------------------------------------------------------------------
+function owLifeTick(dt) {
+  OWL.t += dt; const L = owLifeS(), now = OWL.t;
+  const live = OW.poiLive.get('paddock'); if (OWL.pad && (!live || live !== OWL.pad.ent)) owLifeReset();
+  owLifeMsgTick();
+  OWL.missT -= dt; if (OWL.missT <= 0) { OWL.missT = 0.4; owLifeMissCheck(); }
+  OWL.hudT -= dt; if (OWL.hudT <= 0) { OWL.hudT = 0.5; owLifeHud(); if (!OWL.tipShown && OWL.t > 6) { OWL.tipShown = true; owToast('📱 ' + MZ('Tipp: P = Smartphone · Missionen findest du dort', 'Tip: P = smartphone · find missions there')); } }
+  owLifeUmbrellas(dt);
+  owLifePA_tick(dt);
+  owLaTick(dt);
+  const pad = OWL.pad; if (!pad) return;
+  const px = OW.pl.x - pad.P.x, pz = OW.pl.z - pad.P.z, near = px > -240 && px < 240 && pz > 20 && pz < 240;
+  // Garagen: Lampen (Nacht heller), Mechaniker animieren, Monitore
+  const night = OW.night || 0; pad.gar.forEach(G => {
+    const d = Math.hypot(px - G.gx, pz - 148); G.active = d < 90; if (G.lampMat) G.lampMat.color.setScalar(0.72 + 0.28 * night);
+    if (!G.active) return;
+    G.mech.forEach(m => {
+      if (m.k === 9) return; m.t -= dt; const car = G.car; const busy = car && car.userData.run;
+      if (busy) { owLifeWalk(m, 0, 0); return; }
+      if (m.t <= 0) { m.st = m.st === 'work' ? 'walk' : 'work'; m.t = m.st === 'work' ? 3 + Math.random() * 3 : 1.5 + Math.random() * 1.5; m.tgt = m.st === 'walk' ? [G.gx + (Math.random() - 0.5) * 14, 144.5 + Math.random() * 6] : m.home; }
+      if (m.st === 'walk' && m.tgt) { const dx = m.tgt[0] - m.g.position.x, dz = m.tgt[1] - m.g.position.z, dd = Math.hypot(dx, dz); if (dd > 0.1) { const s = Math.min(dd, 1.6 * dt); m.g.position.x += dx / dd * s; m.g.position.z += dz / dd * s; m.g.rotation.y = Math.atan2(dx, dz); owLifeWalk(m, now * 6 + m.ph, 1); m.g.scale.y = 1; } }
+      else { const car = G.car; if (car) m.g.rotation.y = Math.atan2(car.position.x - m.g.position.x, car.position.z - m.g.position.z); owLifeWork(m, now + m.ph); m.g.scale.y = 0.88; }
+    });
+  });
+  OWL.monT -= dt; if (OWL.monT <= 0) { OWL.monT = 0.12; pad.mon.k = ((pad.mon.k || 0) + 1) % pad.gar.length; const G = pad.gar[pad.mon.k]; if (G && G.mon && Math.hypot(px - G.gx, pz - 142) < 130) owLifeMonDraw(G.mon, now, 0.3 + 0.2 * Math.sin(now)); }
+  // Fotografen blitzen
+  pad.photog.forEach(f => { f.t -= dt; if (f.t <= 0) { f.t = 1.5 + Math.random() * 4; f.fl = 0.14; } if (f.fl > 0) { f.fl -= dt; f.fm.material.opacity = f.fl > 0 ? 0.9 : 0; f.fm.lookAt(OW.cam.position); } else f.fm.material.opacity = 0; });
+  // Auto-Läufe
+  OWL.runT -= dt; if (OWL.runT <= 0 && near) { OWL.runT = 16 + Math.random() * 20; const free = pad.gar.filter(G => G.car && !G.car.userData.run); if (free.length) owLifeStartRun(free[(Math.random() * free.length) | 0].i); }
+  for (let k = pad.runs.length - 1; k >= 0; k--) { const r = pad.runs[k]; owLifeRunUpdate(r, dt, pad); if (r.label) { r.label.quaternion.copy(OW.cam.quaternion); } if (r.done) { owLifeRunFinish(r, pad); pad.runs.splice(k, 1); } }
+}
+function owLifeReset() { OWL.pad = null; if (OWL.cine) { OWL.cine = null; OW.paused = false; } for (const k in OWLA.src) owLifeKillSrc(OWLA.src[k]); OWLA.src = {}; }
+// ===================================================================================================================
+// OPEN WORLD · PADDOCK-LEBEN, Teil 3: räumlicher 3D-Sound, Durchsagen, Regenschirme, Siegerehrung (Kamerafahrt)
+// ===================================================================================================================
+// ---- 3D-Sound (Web Audio, nutzt den Kontext der Open World) ---------------------------------------------------------------------
+const OWLA = { ctx: null, bus: null, src: {}, fwd: new THREE.Vector3(), hype: 0, noiseB: null };
+function owLaNoise(c) { if (OWLA.noiseB && OWLA.noiseB.ctxId === c) return OWLA.noiseB; const b = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; l = (l + 0.02 * w) / 1.02; d[i] = l * 3.5; } b.ctxId = c; OWLA.noiseB = b; return b; }
+function owLaInit() {
+  const c = OWAud.ctx; if (!c) return false; if (OWLA.ctx === c && OWLA.bus) return true;
+  OWLA.ctx = c; OWLA.src = {}; const L = owLifeS(); OWLA.bus = c.createGain(); OWLA.bus.gain.value = L.cfg.vol * 0.55; OWLA.bus.connect(OWAud.master || c.destination);
+  return true;
+}
+function owLaSrc(name, build, pos, ref, maxD, base) {
+  let s = OWLA.src[name]; if (s) return s; const c = OWLA.ctx; s = { name, pos, ref, maxD, base, g: c.createGain(), p: c.createStereoPanner ? c.createStereoPanner() : null, nodes: [], last: 0, ext: {} }; s.g.gain.value = 0;
+  s.g.connect(s.p || OWLA.bus); if (s.p) s.p.connect(OWLA.bus); build(c, s, s.g); OWLA.src[name] = s; return s;
+}
+function owLaNoiseSrc(c, s) { const n = c.createBufferSource(); n.buffer = OWAud.noise || owLaNoise(c); n.loop = true; n.start(); if (s) s.nodes.push(n); return n; }
+function owLifeKillSrc(s) { try { s.g.gain.setTargetAtTime(0, OWLA.ctx ? OWLA.ctx.currentTime : 0, 0.05); } catch (e) { /* */ } setTimeout(() => { s.nodes.forEach(n => { try { n.stop(); } catch (e) { /* */ } try { n.disconnect(); } catch (e) { /* */ } }); try { s.g.disconnect(); if (s.p) s.p.disconnect(); } catch (e) { /* */ } }, 600); }
+function owLaSpace(s, wx, wz, dt, boost) {
+  const L = owLifeS(), cam = OW.cam, c = OWLA.ctx; if (!cam) return; const dx = wx - cam.position.x, dz = wz - cam.position.z, d = Math.hypot(dx, dz);
+  cam.getWorldDirection(OWLA.fwd); const fx = OWLA.fwd.x, fz = OWLA.fwd.z, fl = Math.hypot(fx, fz) || 1, rx = -fz / fl, rz = fx / fl;
+  let v = d > s.maxD ? 0 : s.base * (boost || 1) / (1 + (d / s.ref) * (d / s.ref)); if (OW.interior) v *= 0.7; if (!L.cfg.spatial) v = 0;
+  const pan = d > 1 ? owlClamp((dx * rx + dz * rz) / d, -1, 1) * (d > 6 ? 0.9 : 0.3) : 0; s.g.gain.setTargetAtTime(v, c.currentTime, 0.1); if (s.p) s.p.pan.setTargetAtTime(pan, c.currentTime, 0.1); s.d = d;
+}
+function owLaTick(dt) {
+  const pad = OWL.pad; if (!pad || !OWAud.ctx || OWAud.ctx.state === 'closed') { return; } if (!owLaInit()) return; const c = OWLA.ctx, L = owLifeS(), P = pad.P, now = c.currentTime;
+  OWLA.bus.gain.setTargetAtTime(L.cfg.spatial ? L.cfg.vol * 0.55 : 0, now, 0.2);
+  // Grundrauschen / Gespräche
+  const bed = owLaSrc('bed', (c, s, out) => { const n = owLaNoiseSrc(c, s), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 520; n.connect(f); f.connect(out); }, null, 1, 9999, 0.05); bed.g.gain.setTargetAtTime(L.cfg.spatial && Math.abs(OW.pl.x - P.x) < 300 ? 0.05 : 0, now, 0.4);
+  const chat = owLaSrc('chat', (c, s, out) => { const n = owLaNoiseSrc(c, s), f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = 0.7; const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 3.1; lg.gain.value = 0.5; const m = c.createGain(); m.gain.value = 0.6; lfo.connect(lg); lg.connect(m.gain); lfo.start(); s.nodes.push(lfo); n.connect(f); f.connect(m); m.connect(out); }, null, 38, 160, 0.14); owLaSpace(chat, P.x, P.z + 105, dt);
+  // Publikum auf der Tribüne
+  const hype = OWLA.hype = Math.max(owlClamp(OWLA.hype - dt * 0.2, 0, 1), pad.runs.some(r => r.v > 30) ? 0.55 : 0.3, OWL.cine ? 1 : 0), crowd = owLaSrc('crowd', (c, s, out) => { const n = owLaNoiseSrc(c, s), f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 650; f.Q.value = 0.5; n.connect(f); f.connect(out); }, null, 120, 420, 0.22); owLaSpace(crowd, P.x, P.z + 214, dt, 0.4 + hype);
+  // Generatoren
+  [-110, 0, 110].forEach((x, k) => { const g = owLaSrc('gen' + k, (c, s, out) => { const o1 = c.createOscillator(), o2 = c.createOscillator(), f = c.createBiquadFilter(); o1.type = 'sawtooth'; o2.type = 'square'; o1.frequency.value = 48 + k * 1.7; o2.frequency.value = 96 + k * 3; f.type = 'lowpass'; f.frequency.value = 170; o1.connect(f); o2.connect(f); f.connect(out); o1.start(); o2.start(); s.nodes.push(o1, o2); }, null, 22, 90, 0.07); owLaSpace(g, P.x + x, P.z + 128, dt); });
+  // Motoren der fahrenden Autos (mit Doppler)
+  pad.runs.forEach(r => {
+    const e = owLaSrc('car' + r.i, (c, s, out) => { const o1 = c.createOscillator(), o2 = c.createOscillator(), f = c.createBiquadFilter(), sh = c.createWaveShaper(); o1.type = 'sawtooth'; o2.type = 'square'; f.type = 'lowpass'; f.frequency.value = 1600; f.Q.value = 2; o1.connect(f); o2.connect(f); f.connect(out); o1.start(); o2.start(); s.nodes.push(o1, o2); s.ext.o1 = o1; s.ext.o2 = o2; s.ext.f = f; }, null, 40, 360, 0.22);
+    const rpm = 70 + Math.abs(r.v) * 4.8 + (r.state === 'stop' ? 18 : 0), vr = e.d !== undefined && e.pd !== undefined ? (e.d - e.pd) / Math.max(dt, 0.001) : 0; e.pd = e.d; const dop = owlClamp(-vr / 343, -0.25, 0.25), fr = rpm * (1 + dop);
+    e.ext.o1.frequency.setTargetAtTime(fr, now, 0.06); e.ext.o2.frequency.setTargetAtTime(fr * 0.5, now, 0.06); e.ext.f.frequency.setTargetAtTime(700 + Math.abs(r.v) * 40, now, 0.1); owLaSpace(e, r.wx || (P.x + r.car.position.x), r.wz || (P.z + r.car.position.z), dt, 0.6 + Math.min(1.4, Math.abs(r.v) / 40));
+    r.audio = e;
+  });
+  // beendete Autos ausblenden
+  for (const k in OWLA.src) if (/^car/.test(k)) { const i = +k.slice(3); if (!pad.runs.some(r => r.i === i)) { const s = OWLA.src[k]; s.g.gain.setTargetAtTime(0, now, 0.1); if (!s.dead) { s.dead = now; } else if (now - s.dead > 1) { owLifeKillSrc(s); delete OWLA.src[k]; } } }
+}
+function owLifeSound(kind, car, r) {
+  if (!OWLA.ctx || !OWL.pad) return; const c = OWLA.ctx, L = owLifeS(); if (!L.cfg.spatial) return; const wx = OWL.pad.P.x + car.position.x, wz = OWL.pad.P.z + car.position.z, cam = OW.cam; if (!cam) return;
+  const d = Math.hypot(wx - cam.position.x, wz - cam.position.z); if (d > 200) return; const vol = 0.5 / (1 + (d / 22) * (d / 22));
+  const burst = (dur, hp, q, t0, gain) => { const n = c.createBufferSource(); n.buffer = OWAud.noise || owLaNoise(c); const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = hp; f.Q.value = q; const g = c.createGain(); g.gain.setValueAtTime(0, c.currentTime + t0); g.gain.linearRampToValueAtTime(vol * gain, c.currentTime + t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0008, c.currentTime + t0 + dur); n.connect(f); f.connect(g); g.connect(OWLA.bus); n.start(c.currentTime + t0, Math.random()); n.stop(c.currentTime + t0 + dur + 0.05); };
+  if (kind === 'gun') { for (let i = 0; i < 4; i++) burst(0.09, 2800 + i * 300, 3, i * 0.07, 1.1); }
+  else if (kind === 'arrive') burst(0.7, 3200, 4, 0, 0.8);
+  else if (kind === 'launch') burst(0.5, 1500, 2, 0, 0.7);
+}
+
+// ---- Lautsprecherdurchsagen ----------------------------------------------------------------------------------------------------
+const OWL_PA = [
+  ['Achtung, Achtung: Die Boxengasse ist für Fahrzeuge geöffnet. Bitte hinter der gelben Linie bleiben.', 'Attention please: the pit lane is open for cars. Please stay behind the yellow line.'],
+  ['Der Parc Fermé ist für Unbefugte gesperrt.', 'The parc fermé is closed to unauthorised persons.'],
+  ['Das Fahrerbriefing beginnt in fünf Minuten.', 'The driver briefing starts in five minutes.'],
+  ['Die Pressekonferenz beginnt in Kürze im Pressezentrum.', 'The press conference starts shortly at the press centre.'],
+  ['Fans werden gebeten, den Zugang zur Boxengasse freizuhalten.', 'Fans are asked to keep the pit lane access clear.'],
+  ['Die Siegerehrung findet nach dem Rennen am Podium statt.', 'The podium ceremony takes place after the race at the podium.'],
+];
+const OWL_LANGV = { de: 'de-DE', en: 'en-GB', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', nl: 'nl-NL', pt: 'pt-PT', br: 'pt-BR' };
+function owLifePA(text, prox) {
+  const pad = OWL.pad, L = owLifeS(); if (!pad || !L.cfg.pa) return; const d = Math.hypot(OW.pl.x - pad.P.x, OW.pl.z - (pad.P.z + 110)), vol = L.cfg.vol * owlClamp(1.15 - d / 320, 0, 1); if (vol < 0.06) return;
+  owToast('📢 ' + text); try { if (window.speechSynthesis && !speechSynthesis.speaking) { const u = new SpeechSynthesisUtterance(text); u.lang = OWL_LANGV[LANG] || 'en-GB'; u.volume = vol; u.rate = 0.98; u.pitch = 0.85; speechSynthesis.speak(u); } } catch (e) { /* */ }
+}
+function owLifePA_tick(dt) {
+  OWL.paT -= dt; if (OWL.paT > 0 || !OWL.pad) return; OWL.paT = 48 + Math.random() * 40;
+  const rainy = OW.wx === 'rain' || OW.wx === 'storm'; const list = OWL_PA.slice(); if (rainy) list.push(['Wetterwarnung: Starker Regen im Anmarsch. Bitte Schirme bereithalten.', 'Weather warning: heavy rain approaching. Please have umbrellas ready.']);
+  const k = rainy && Math.random() < 0.5 ? list.length - 1 : (Math.random() * (list.length - (rainy ? 1 : 0))) | 0; owLifePA(MZ(list[k][0], list[k][1]));
+}
+
+// ---- Regenschirme ----------------------------------------------------------------------------------------------------------------
+const OWL_UCOL = ['#d83a3a', '#2f6fd0', '#2fb06a', '#e8a31f', '#8e44ad', '#222428'];
+function owLifeUmbrellas(dt) {
+  OWL.umbT -= dt; if (OWL.umbT > 0) return; OWL.umbT = 1; const L = owLifeS(), rain = L.cfg.umbrella && OW.rainAmt > 0.28; let made = 0;
+  OW.npcs.forEach((n, i) => {
+    if (!n.grp || /Mechanik|Mechanic|Ingenieur|Engineer|Marshal|Streckenposten|Security|Sicherheit|Pilot|Check-in/.test(n.role || '')) return;
+    let u = n.umb; if (!u) { if (!rain || made >= 12 || Math.hypot(OW.pl.x - n.x, OW.pl.z - n.z) > 160) return; made++; u = n.umb = new THREE.Group(); const M = owMats();
+      owMesh(new THREE.CylinderGeometry(0.015, 0.015, 0.9, 5), M.dark, 0.34, 1.35, 0.1, u, false); const cn = owMesh(new THREE.ConeGeometry(0.62, 0.3, 10), M.col(OWL_UCOL[i % OWL_UCOL.length], { side: THREE.DoubleSide }), 0.34, 1.92, 0.1, u, false); n.grp.add(u); n.umbCol = cn; }
+    u.visible = rain; if (rain && n.arm) { /* */ }
+  });
+}
+
+// ---- Siegerehrung (Kamerafahrt, Figuren, Konfetti, Champagner, Blitzlicht) -----------------------------------------------------
+const OWL_TR = ['p1', 'p2', 'p3'];
+function owLifeStandings() {
+  const rows = []; const car = typeof career !== 'undefined' ? career : null, mine = car ? car.team * 2 + car.drv : -1;
+  TEAMS.forEach((T, ti) => T.drivers.forEach((d, j) => { const id = ti * 2 + j; let pts = car ? (id === mine ? (typeof playerPts === 'function' ? playerPts() : 0) : (car.pts[d.id !== undefined ? d.id : id] || 0)) : 0; rows.push({ T, d, id, pts, r: T.pace * 0.6 + (d.skill || 0.8) * 0.4 + Math.random() * 0.12 }); }));
+  const any = rows.some(r => r.pts > 0); rows.sort((a, b) => any ? (b.pts - a.pts || b.r - a.r) : b.r - a.r); return rows;
+}
+function owLifeCineStart() {
+  const pad = OWL.pad; if (!pad || OWL.cine || typeof m25driver !== 'function') return; const L = owLifeS(), PX = pad.pod.x, PZ = pad.pod.z;
+  const top = owLifeStandings().slice(0, 3), grp = new THREE.Group(); pad.g.add(grp); const offs = [0, -3.4, 3.4], hs = [1.2, 0.88, 0.6]; const figs = [];
+  top.forEach((r, k) => { const f = m25driver({ name: r.d.first + r.d.last, team: r.T.short, suit: r.T.color, sec: r.T.accent, pose: ['cup', 'hips', 'cross'][k], beard: false }); f.position.set(PX + offs[k] * 1.4, 0.12, PZ + 22 + k * 1.2); f.rotation.y = Math.PI; grp.add(f); figs.push(f);
+    const tr = new THREE.Group(); const gold = new THREE.MeshStandardMaterial({ color: k === 0 ? 0xffd24a : k === 1 ? 0xd6dae0 : 0xcd7f32, metalness: 0.9, roughness: 0.25 }); const a = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.18, 0.36, 10), gold), b = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), gold); a.position.y = 0.18; b.position.y = 0.5; tr.add(a, b); tr.visible = false; grp.add(tr); f.userData.trophy = tr; });
+  // Partikel: Konfetti + Champagner
+  const NC = 320, cp = new Float32Array(NC * 3), cc = new Float32Array(NC * 3), cv = []; const pal = [0xff3b3b, 0xffd60a, 0x35ff8a, 0x4cd3ff, 0xffffff, 0xff6fb5];
+  for (let i = 0; i < NC; i++) { cp[i * 3] = PX + (Math.random() - 0.5) * 30; cp[i * 3 + 1] = 40; cp[i * 3 + 2] = PZ + (Math.random() - 0.5) * 18; const col = new THREE.Color(pal[i % pal.length]); cc[i * 3] = col.r; cc[i * 3 + 1] = col.g; cc[i * 3 + 2] = col.b; cv.push([Math.random() * 6, 0.8 + Math.random() * 1.4, Math.random() * 6]); }
+  const cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.BufferAttribute(cp, 3)); cg.setAttribute('color', new THREE.BufferAttribute(cc, 3)); const conf = new THREE.Points(cg, new THREE.PointsMaterial({ size: 0.34, vertexColors: true, sizeAttenuation: true })); conf.frustumCulled = false; grp.add(conf);
+  const NS = 150, sp = new Float32Array(NS * 3), sv = []; for (let i = 0; i < NS; i++) { sp[i * 3 + 1] = -50; sv.push([0, 0, 0, 0]); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); const spray = new THREE.Points(sg, new THREE.PointsMaterial({ size: 0.2, color: 0xfff3c0, transparent: true, opacity: 0.85 })); spray.frustumCulled = false; grp.add(spray);
+  const flash = new THREE.PointLight(0xffffff, 0, 60, 1.6); flash.position.set(PX, 6, PZ + 14); grp.add(flash);
+  const C = { t: 0, cam: 0, auto: true, camT: 0, top, figs, grp, conf, cp, cv, NC, spray, sp, sv, NS, flash, PX, PZ, offs, hs, pad, hud: OW.save.cfg.hud, pos: new THREE.Vector3(), look: new THREE.Vector3(), shown: false, flashT: 0, sprayI: 0 };
+  C.pos.copy(OW.cam.position); C.look.set(PX, 2, PZ); OWL.cine = C; OW.paused = true; OW.save.cfg.hud = false; OW.target = null;
+  const ui = el('div', 'ow-cine', `<div class="cn-top"><b>🏆 ${MZ('SIEGEREHRUNG', 'PODIUM CEREMONY')}</b><span id="cnInfo"></span></div><div class="cn-bar" id="cnBar">${[[-1, MZ('Auto', 'Auto')], [0, MZ('Weit', 'Wide')], [1, MZ('Podium', 'Front')], [2, MZ('Orbit', 'Orbit')], [3, MZ('Sieger', 'Winner')]].map(a => `<button class="btn" data-c="${a[0]}" type="button">${a[1]}</button>`).join('')}<button class="btn pri" id="cnEnd" type="button">✕ ${MZ('Beenden', 'Exit')}</button></div><div class="cn-res" id="cnRes" hidden></div><div class="cn-hint">${MZ('E: nächste Kamera · Esc: beenden', 'E: next camera · Esc: exit')}</div>`); $('#owOv').appendChild(ui); C.ui = ui;
+  ui.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const k = +b.dataset.c; if (k < 0) { C.auto = true; } else { C.auto = false; C.cam = k; } });
+  ui.querySelector('#cnEnd').onclick = owLifeCineEnd; owLifePA(MZ('Meine Damen und Herren: die Siegerehrung beginnt.', 'Ladies and gentlemen: the podium ceremony is about to begin.'));
+}
+function owLifeCineNext() { const C = OWL.cine; if (!C) return; C.auto = false; C.cam = (C.cam + 1) % 4; }
+function owLifeCineEnd() {
+  const C = OWL.cine; if (!C) return; const L = owLifeS(); OWL.cine = null; try { C.pad.g.remove(C.grp); C.ui.remove(); } catch (e) { /* */ } OW.save.cfg.hud = C.hud; OW.paused = OW.modals.length > 0; L.pod++; owLifeMission('podium'); owGain(400, 'siegerehrung', 40); owToast('🏆 ' + MZ('Siegerehrung angesehen (+400 🪙)', 'Ceremony watched (+400 🪙)')); try { speechSynthesis.cancel(); } catch (e) { /* */ }
+}
+function owLifeCineFrame(dt) {
+  const C = OWL.cine, cam = OW.cam; if (!C) return; C.t += dt; const t = C.t, PX = C.PX, PZ = C.PZ;
+  // Ablauf: 0–5 s Einlauf, 5–7 Podest hoch, 7–9 Pokal, ab 9 Feier
+  C.figs.forEach((f, k) => {
+    const tx = PX + C.offs[k], tz = PZ - 3 + 0.2, walkT = 5.2 + k * 0.5; const sx = PX + C.offs[k] * 1.4, sz = PZ + 22 + k * 1.2;
+    if (t < walkT) { const q = t / walkT; f.position.x = sx + (tx - sx) * q; f.position.z = sz + (tz + 3.4 - sz) * q; f.position.y = 0.12 + Math.abs(Math.sin(t * 7 + k)) * 0.04; f.rotation.y = Math.atan2(tx - sx, tz + 3.4 - sz); }
+    else if (t < walkT + 1.3) { const q = (t - walkT) / 1.3; f.position.x = tx; f.position.z = tz + 3.4 - 3.4 * q; f.position.y = 0.12 + C.hs[k] * q; f.rotation.y = Math.PI * (1 - q); }
+    else { f.position.set(tx, 0.12 + C.hs[k], tz); f.rotation.y = 0; f.position.y += (t > 9 ? Math.abs(Math.sin(t * 5 + k * 1.3)) * 0.09 : 0); }
+    if (f.userData.trophy) { const tr = f.userData.trophy; tr.visible = t > 7.5; tr.position.set(f.position.x + 0.28, f.position.y + (t > 9 ? 2.15 + Math.sin(t * 4 + k) * 0.08 : 1.4), f.position.z + 0.2); }
+  });
+  // Konfetti + Champagner ab 9 s
+  const a = C.cp; for (let i = 0; i < C.NC; i++) { const v = C.cv[i]; if (t > 9 && t < 34) { if (a[i * 3 + 1] < 0.2) { if (t < 26) { a[i * 3] = PX + (Math.random() - 0.5) * 30; a[i * 3 + 1] = 14 + Math.random() * 10; a[i * 3 + 2] = PZ + (Math.random() - 0.5) * 18; } } else { a[i * 3 + 1] -= v[1] * 4 * dt; a[i * 3] += Math.sin(t * 2 + v[0]) * 1.2 * dt; a[i * 3 + 2] += Math.cos(t * 1.6 + v[2]) * 1.0 * dt; } } else if (t <= 9) a[i * 3 + 1] = 40; }
+  C.conf.geometry.attributes.position.needsUpdate = true;
+  if (t > 9.5 && t < 22) { for (let b = 0; b < 3; b++) for (let k = 0; k < 2; k++) { const i = (C.sprayI++) % C.NS, f = C.figs[b]; if (!f) continue; C.sp[i * 3] = f.position.x + 0.3; C.sp[i * 3 + 1] = f.position.y + 1.9; C.sp[i * 3 + 2] = f.position.z + 0.3; C.sv[i] = [(Math.random() - 0.5) * 3, 6 + Math.random() * 3, 1.5 + Math.random() * 3.5, 1]; } }
+  for (let i = 0; i < C.NS; i++) { const v = C.sv[i]; if (!v[3]) continue; C.sp[i * 3] += v[0] * dt; C.sp[i * 3 + 1] += v[1] * dt; C.sp[i * 3 + 2] += v[2] * dt; v[1] -= 9.5 * dt; if (C.sp[i * 3 + 1] < 0.2) { v[3] = 0; C.sp[i * 3 + 1] = -50; } }
+  C.spray.geometry.attributes.position.needsUpdate = true;
+  // Blitzlicht
+  C.flashT -= dt; if (C.flashT <= 0 && t > 3) { C.flashT = 0.12 + Math.random() * 0.35; C.flash.intensity = 9; C.flash.position.set(PX + (Math.random() - 0.5) * 18, 3 + Math.random() * 3, PZ + 10 + Math.random() * 12); } else C.flash.intensity *= Math.exp(-dt * 14);
+  // Kamera
+  if (C.auto) { C.camT += dt; if (C.camT > 5) { C.camT = 0; C.cam = (C.cam + 1) % 4; } }
+  const k = C.cam; let px, py, pz, lx, ly, lz; const wy = C.figs[0] ? C.figs[0].position.y : 1.3;
+  if (k === 0) { px = PX + Math.sin(t * 0.12) * 9; py = 7; pz = PZ + 30; lx = PX; ly = 2.4; lz = PZ - 3; }
+  else if (k === 1) { px = PX; py = 1.4; pz = PZ + 9; lx = PX; ly = 2.3; lz = PZ - 3; }
+  else if (k === 2) { const an = t * 0.28; px = PX + Math.sin(an) * 13; py = 3.4; pz = PZ - 3 + Math.cos(an) * 13; lx = PX; ly = 2.4; lz = PZ - 3; }
+  else { px = PX + 1.9; py = wy + 1.6; pz = PZ + 3.4; lx = PX; ly = wy + 1.55; lz = PZ - 3; }
+  const kk = Math.min(1, dt * 2.6); C.pos.x += (px - C.pos.x) * kk; C.pos.y += (py - C.pos.y) * kk; C.pos.z += (pz - C.pos.z) * kk; C.look.x += (lx - C.look.x) * kk; C.look.y += (ly - C.look.y) * kk; C.look.z += (lz - C.look.z) * kk;
+  cam.position.set(C.pos.x + pad_ox(C), C.pos.y + (C.pad.g.position.y || 0), C.pos.z + pad_oz(C)); cam.lookAt(C.look.x + pad_ox(C), C.look.y + (C.pad.g.position.y || 0), C.look.z + pad_oz(C)); if (Math.abs(cam.fov - 55) > 0.1) { cam.fov = 55; cam.updateProjectionMatrix(); }
+  // UI
+  const info = $('#cnInfo'); if (info) info.textContent = t < 5 ? MZ('Die Fahrer kommen zum Podium', 'The drivers walk to the podium') : t < 9 ? MZ('Pokalübergabe', 'Trophy presentation') : MZ('Siegesfeier', 'Celebration');
+  if (t > 12 && !C.shown) { C.shown = true; const res = $('#cnRes'); res.hidden = false; res.innerHTML = `<h4>${MZ('Ergebnis', 'Result')}</h4>${C.top.map((r, i) => `<div class="cn-row" style="border-color:${r.T.color}"><b>${i + 1}</b><span>${r.d.first} ${r.d.last} <small>${r.d.nat || ''}</small></span><em>${r.T.short}</em></div>`).join('')}`; }
+  OWLA.hype = 1;
+}
+const pad_ox = C => C.pad.P.x, pad_oz = C => C.pad.P.z;
+
+// ---- Anbindung an bestehende Funktionen ------------------------------------------------------------------------------------------
+const owLifeCamOrig = owCamera; owCamera = function (dt) { if (OWL.cine) { owLifeCineFrame(dt); return; } owLifeCamOrig(dt); };
+const owLifeInteractOrig = owInteract; owInteract = function () { if (OWL.cine) { owLifeCineNext(); return; } owLifeInteractOrig(); };
+const owLifePauseOrig = owPause; owPause = function () { if (OWL.cine) { owLifeCineEnd(); return; } owLifePauseOrig(); };
+const owLifeWorldAnimOrig = owWorldAnim; owWorldAnim = function (dt) { owLifeWorldAnimOrig(dt); try { owLifeTick(dt); } catch (e) { if (!OWL.err) { console.warn('OWL tick', e); OWL.err = 1; } } };
+{ const st = OWAud.stop; OWAud.stop = function () { OWLA.ctx = null; OWLA.bus = null; OWLA.src = {}; OWL.pad = null; return st.apply(this, arguments); }; }
 // ---- UPDATE 6.0/7.0: Wirtschaft (Limit ~1 Billiarde), Admin 2.0, Item-Universum, Owner-Freischaltung -------------------------------
 // EHRLICHER HINWEIS: Das Spiel läuft komplett im Browser, es gibt keinen Server. Alles hier ist eine Sperre auf dem Gerät:
 // Wer den Quelltext liest oder den lokalen Speicher bearbeitet, kann sie umgehen. Echte serverseitige Prüfung braucht ein Backend.

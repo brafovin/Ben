@@ -546,34 +546,64 @@ function buildCockpit(g) {
   const u = g.userData; if (u.wheelG) return;
   const M = u.mats, mBtn = col => new THREE.MeshBasicMaterial({ color: col });
   const mGlove = new THREE.MeshLambertMaterial({ color: 0x17181c });
-  const wheelG = new THREE.Group(); wheelG.position.set(7.4, 6.5, 0); wheelG.rotation.z = -0.4; wheelG.scale.set(0.6, 0.6, 0.6); g.add(wheelG);
+  const wheelG = new THREE.Group(); wheelG.position.set(7.0, 7.6, 0); wheelG.rotation.z = -0.22; wheelG.scale.set(0.88, 0.88, 0.88); g.add(wheelG);
   const wInner = new THREE.Group(); wheelG.add(wInner);
   const bx = (w, h, d, x, y, z, m, par) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); (par || wInner).add(o); return o; };
   const WL = wheelNorm(window.WHEEL_LOOK);
   const mPlate = WL.fin === 'carbon' || !window.WHEEL_LOOK ? new THREE.MeshPhongMaterial({ color: window.WHEEL_LOOK ? 0xffffff : 0x24262c, map: window.WHEEL_LOOK ? carbonTexture(WL.body) : null, shininess: 40, specular: 0x333333 }) : finishMat(WL.fin, WL.body, null);
   const mWAcc = new THREE.MeshPhongMaterial({ color: new THREE.Color(WL.acc), shininess: 60 });
   bx(0.7, 2.4, 4.8, 0, 0, 0, mPlate);                                              // Platte
-  for (const sg of [-1, 1]) bx(1.0, 3.2, 1.5, 0, -0.2, sg * 3.0, window.WHEEL_LOOK ? mPlate : M.mDark);           // Griffe
+  // Griffe: abgerundet (ovaler Zylinder) mit Gummi-Optik
+  const mGrip = window.WHEEL_LOOK ? mPlate : new THREE.MeshPhongMaterial({ color: 0x15161a, shininess: 18 });
+  for (const sg of [-1, 1]) { const gr = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 3.3, 18), mGrip); gr.scale.set(0.78, 1, 1); gr.position.set(0, -0.2, sg * 3.0); wInner.add(gr); bx(0.5, 2.4, 1.05, 0, 0, sg * 2.45, mGrip); }
   if (window.WHEEL_LOOK) { bx(0.1, 0.16, 4.7, -0.38, -1.1, 0, mWAcc); bx(0.1, 0.16, 4.7, -0.38, 1.3, 0, mWAcc); for (const sg of [-1, 1]) bx(0.12, 2.6, 0.22, -0.52, -0.2, sg * 3.0, mWAcc); }
-  // Display mit Live-Anzeige
-  const scrC = document.createElement('canvas'); scrC.width = 192; scrC.height = 88; const scrT = new THREE.CanvasTexture(scrC);
-  const scr = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.15), new THREE.MeshBasicMaterial({ map: scrT })); scr.rotation.y = -Math.PI / 2; scr.position.set(-0.43, 0.3, 0); wInner.add(scr);
-  [0x35ff8a, 0x35ff8a, 0x35ff8a, 0xff3030, 0xff3030, 0x3a7bff, 0x3a7bff].forEach((col, i) => bx(0.14, 0.2, 0.3, -0.4, 1.12, -1.2 + i * 0.4, mBtn(col)));   // Schaltleuchten
-  // Knöpfe mit Leuchten
+  else for (const sg of [-1, 1]) bx(0.08, 2.2, 0.16, -0.5, -0.2, sg * 3.0, new THREE.MeshPhongMaterial({ color: 0xd8d8de, shininess: 80 }));
+  // Schaltpaddles (silber, hinter der Platte)
+  const mPad = new THREE.MeshPhongMaterial({ color: 0xc8cbd2, shininess: 90, specular: 0x888888 });
+  for (const sg of [-1, 1]) { bx(0.12, 2.0, 0.55, 0.75, 0.1, sg * 3.55, mPad); bx(0.12, 1.5, 0.45, 0.95, -0.1, sg * 3.35, mPad); }
+  // Gedruckte Frontplatte (Rahmen, Beschriftungen, Regler-Skalen) – transparent über der Carbon-Platte
+  const fC = document.createElement('canvas'); fC.width = 1024; fC.height = 512; const fg = fC.getContext('2d');
+  const PX = z => (z + 2.4) / 4.8 * 1024, PY = y => (1.2 - y) / 2.4 * 512;
+  fg.lineCap = 'round';
+  // Display-Rahmen
+  fg.fillStyle = '#0b0c10'; fg.strokeStyle = '#6c717c'; fg.lineWidth = 5; fg.beginPath(); fg.roundRect(PX(-1.36), PY(0.93), PX(1.36) - PX(-1.36), PY(-0.33) - PY(0.93), 18); fg.fill(); fg.stroke();
+  // LED-Leiste Gehäuse
+  fg.fillStyle = '#0b0c10'; fg.beginPath(); fg.roundRect(PX(-1.75), PY(1.18), PX(1.75) - PX(-1.75), PY(0.96) - PY(1.18), 12); fg.fill(); fg.stroke();
+  // Knopfringe + Beschriftung
+  fg.font = '700 17px sans-serif'; fg.textAlign = 'center'; fg.textBaseline = 'middle';
+  const lab = { difp: 'DIFF+', difm: 'DIFF-', talk: 'RADIO', bbm: 'BB-', pit: 'PIT', ovt: 'OVT', tyre: 'TYRE', bbp: 'BB+' };
+  WBTN.forEach(d => { const cx = PX(d.z), cy = PY(d.y); fg.fillStyle = '#101116'; fg.strokeStyle = '#' + d.col.toString(16).padStart(6, '0'); fg.lineWidth = 4; fg.beginPath(); fg.arc(cx, cy, 36, 0, 6.3); fg.fill(); fg.stroke(); fg.fillStyle = '#d9dce3'; fg.fillText(lab[d.id], cx, cy + (d.y > 0.4 ? -50 : 52)); });
+  // Drehregler-Skalen (Segmente in Farben)
+  const ringCols = ['#ff6fb5', '#ffe14a', '#3a9bff', '#2fd06a', '#ff8a1f'];
+  const dialPos = [[-1.3, -0.85, 0], [0, -0.85, 1], [1.3, -0.85, 2], [-2.1, -0.52, 3], [2.1, -0.52, 4]];
+  dialPos.forEach(([z, y, k]) => { const cx = PX(z), cy = PY(y); for (let i = 0; i < 12; i++) { const a = -2.4 + i * (4.8 / 11); fg.strokeStyle = i % 3 === 0 ? ringCols[k] : '#8a8f9b'; fg.lineWidth = i % 3 === 0 ? 6 : 3; fg.beginPath(); fg.moveTo(cx + Math.sin(a) * 44, cy - Math.cos(a) * 44); fg.lineTo(cx + Math.sin(a) * 54, cy - Math.cos(a) * 54); fg.stroke(); } });
+  fg.fillStyle = '#c9ccd4'; fg.font = '700 15px sans-serif'; [['TYRE', -1.3], ['MODE', 0], ['BIAS', 1.3]].forEach(([t, z]) => fg.fillText(t, PX(z), PY(-1.1)));
+  // Beschriftung
+  fg.fillStyle = '#9a9ea8'; fg.font = '700 15px sans-serif'; fg.textAlign = 'left'; fg.fillText('FORMEL FRITTEN · F1', PX(-2.25), PY(1.1)); fg.textAlign = 'right'; fg.fillText('MCU-9', PX(2.25), PY(1.1));
+  const fT = new THREE.CanvasTexture(fC); fT.anisotropy = 4;
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(4.8, 2.4), new THREE.MeshBasicMaterial({ map: fT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 })); face.rotation.y = -Math.PI / 2; face.position.set(-0.365, 0, 0); wInner.add(face);
+  // Display mit Live-Anzeige (hochauflösend)
+  const scrC = document.createElement('canvas'); scrC.width = 320; scrC.height = 148; const scrT = new THREE.CanvasTexture(scrC);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(2.64, 1.22), new THREE.MeshBasicMaterial({ map: scrT })); scr.rotation.y = -Math.PI / 2; scr.position.set(-0.4, 0.3, 0); wInner.add(scr);
+  // Schaltleuchten: 15 LEDs, leuchten je nach Drehzahl
+  const leds = [];
+  for (let i = 0; i < 15; i++) { const col = i < 5 ? 0x35ff8a : i < 10 ? 0xff3030 : 0x3a7bff; const m = new THREE.MeshBasicMaterial({ color: col }); m.userData = { col }; bx(0.14, 0.14, 0.17, -0.4, 1.07, -1.58 + i * 0.226, m); leds.push(m); }
+  // Knöpfe (rund) mit Leuchten
   const btns = {};
   WBTN.forEach(d => {
-    const m = bx(0.14, 0.42, 0.42, -0.4, d.y, d.z, mBtn(d.col));
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.16, 20), mBtn(d.col)); m.rotation.z = Math.PI / 2; m.position.set(-0.4, d.y, d.z); wInner.add(m);
     const gm = new THREE.MeshBasicMaterial({ color: d.col, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
     const glow = bx(0.05, 0.8, 0.8, -0.5, d.y, d.z, gm);
     btns[d.id] = { d, m, glow, gm, x0: -0.4 };
   });
-  // Drehregler: Reifenwahl, Modus, Bremsbalance
+  // Drehregler: 3 funktionale (Reifen, Modus, Bremsbalance) + 2 dekorative
   const dials = [];
-  [[-1.3, 0xff6fb5], [0, 0xffe14a], [1.3, 0x3a9bff]].forEach(([z, col]) => {
-    const dg = new THREE.Group(); dg.position.set(-0.42, -0.85, z); wInner.add(dg);
-    const d = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.24, 12), mBtn(col)); d.rotation.z = Math.PI / 2; dg.add(d);
-    const pt = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.34, 0.08), M.mDark); pt.position.set(-0.14, 0.18, 0); dg.add(pt);
-    dials.push(dg);
+  [[-1.3, 0xff6fb5, -0.85], [0, 0xffe14a, -0.85], [1.3, 0x3a9bff, -0.85], [-2.1, 0x2fd06a, -0.52], [2.1, 0xff8a1f, -0.52]].forEach(([z, col, y], k) => {
+    const dg = new THREE.Group(); dg.position.set(-0.43, y, z); wInner.add(dg);
+    const d = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.34, 0.26, 20), new THREE.MeshPhongMaterial({ color: 0x1a1b20, shininess: 60 })); d.rotation.z = Math.PI / 2; dg.add(d);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.05, 16), mBtn(col)); cap.rotation.z = Math.PI / 2; cap.position.x = -0.14; dg.add(cap);
+    const pt = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.3, 0.07), mBtn(0xffffff)); pt.position.set(-0.18, 0.2, 0); dg.add(pt);
+    if (k < 3) dials.push(dg);
   });
   const arms = [];
   for (const sg of [-1, 1]) {
@@ -587,7 +617,7 @@ function buildCockpit(g) {
     arms.push({ sg, hand, th, tip, up: mk(0.95, 0.85), fo: mk(0.85, 0.65), cuff: (() => { const o = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.9, 10), mGlove); g.add(o); return o; })() });
   }
   wheelG.visible = false; arms.forEach(a => { a.up.visible = a.fo.visible = a.cuff.visible = false; });
-  u.wheelG = wheelG; u.wInner = wInner; u.arms = arms; u.btns = btns; u.dials = dials; u.scr = { c: scrC, t: scrT, g: scrC.getContext('2d'), n: 0 }; u.press = null;
+  u.wheelG = wheelG; u.wInner = wInner; u.arms = arms; u.btns = btns; u.dials = dials; u.leds = leds; u.scr = { c: scrC, t: scrT, g: scrC.getContext('2d'), n: 0 }; u.press = null;
 }
 // Fahrer betätigt einen Knopf am Lenkrad
 function wheelPress(id) { const c = (typeof player !== 'undefined') ? player : null; if (c && c.obj && c.obj.userData.btns && c.obj.userData.btns[id]) c.obj.userData.press = { id, t: 0 }; }
@@ -607,6 +637,7 @@ function updateArms(g, on, dt, c) {
     if (c) { if (id === 'pit' && c.pitReq) lit = Math.max(lit, 0.55 + 0.35 * Math.sin(now * 8)); if (id === 'ovt' && c.ovt) lit = Math.max(lit, 0.8); }
     b.gm.opacity += (lit - b.gm.opacity) * 0.35; b.m.position.x = b.x0 + (pr && pr.id === id ? 0.14 * pushed : 0);
   }
+  if (c && u.leds) { const rp = clamp(c.speed / c.vmax, 0, 1), on = c.speed < 8 ? 0 : Math.floor(Math.pow(rp, 1.6) * 15.5), fl = rp > 0.985 && Math.floor(now * 12) % 2; u.leds.forEach((m, i) => m.color.setHex(fl ? 0x3a7bff : i < on ? m.userData.col : 0x1a1d22)); }
   if (c) {
     u.dials[0].rotation.x = TYRES.indexOf(c.nextTyre || 'M') * 0.7 - 1.2; u.dials[2].rotation.x = c.bias * 1.6; u.dials[1].rotation.x = c.diff * 1.2;
   }
@@ -628,18 +659,37 @@ function updateArms(g, on, dt, c) {
 // Anzeige im Lenkrad-Display (ca. 10 Hz)
 function wheelHud(p) {
   const u = p.obj && p.obj.userData; if (!u || !u.scr || !u.wheelG.visible) return;
-  const S = u.scr; S.n++; if (S.n % 6) return;
-  const g = S.g, w = S.c.width, h = S.c.height;
-  g.fillStyle = '#03100a'; g.fillRect(0, 0, w, h);
-  g.fillStyle = '#35ff8a'; g.textBaseline = 'middle';
+  const S = u.scr; S.n++; if (S.n % 4) return;
+  const g = S.g, w = S.c.width, h = S.c.height, now = performance.now() / 1000;
   const fr = clamp(p.speed / p.vmax, 0, 1), gear = p.vf < -5 ? 'R' : (p.speed < 8 ? 'N' : Math.min(8, Math.floor(fr * 8) + 1));
-  g.font = '700 54px monospace'; g.textAlign = 'center'; g.fillText(gear, w * 0.5, h * 0.46);
-  g.font = '600 15px monospace'; g.textAlign = 'left'; g.fillText(Math.round(Math.abs(p.vf) * U2KMH) + ' km/h', 6, 12);
-  g.textAlign = 'right'; g.fillStyle = '#ffd60a'; g.fillText('P' + (typeof ranking === 'function' && session && session.type === 'race' ? ranking().indexOf(p) + 1 : '–'), w - 6, 12);
-  g.textAlign = 'left'; g.fillStyle = '#9fe9ff'; g.font = '600 13px monospace';
-  g.fillText('BB ' + (56 + p.bias * 4).toFixed(1), 6, h - 22); g.fillText('DIFF ' + Math.round(50 + p.diff * 30), 6, h - 8);
-  g.textAlign = 'right'; g.fillStyle = p.ovt ? '#ffd60a' : '#9fe9ff'; g.fillText('ERS ' + Math.round(p.ers * 100), w - 6, h - 22);
-  g.fillStyle = COMP[p.tyre].col; g.fillText(p.tyre + ' ' + Math.round((1 - p.wear) * 100) + '%', w - 6, h - 8);
+  const race = typeof session !== 'undefined' && session && session.type === 'race';
+  const pos = race && typeof ranking === 'function' ? ranking().indexOf(p) + 1 : 0;
+  const lapN = p.lap || 0, tot = (typeof session !== 'undefined' && session && session.laps) || 0;
+  const cur = (typeof raceT !== 'undefined' && typeof running !== 'undefined' && running && p.lapStart != null) ? Math.max(0, raceT - p.lapStart) : 0;
+  const fmt = t => (!t ? '-:--.---' : Math.floor(t / 60) + ':' + (t % 60 < 10 ? '0' : '') + (t % 60).toFixed(3));
+  const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#0a1424'); bg.addColorStop(1, '#03060c'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  g.textBaseline = 'middle';
+  // Kopfzeile
+  g.fillStyle = '#16233a'; g.fillRect(0, 0, w, 24);
+  g.font = '700 15px monospace'; g.textAlign = 'left'; g.fillStyle = '#ffd60a'; g.fillText(pos ? 'P' + pos : 'FREE', 8, 12);
+  g.textAlign = 'center'; g.fillStyle = '#e8ecf5'; g.fillText('LAP ' + lapN + (tot ? '/' + tot : ''), w / 2, 12);
+  const dOn = (p.drs || 0) > 0.5; g.textAlign = 'right'; g.fillStyle = dOn ? '#35ff8a' : '#3b4a5e'; g.fillRect(w - 62, 4, 54, 16); g.fillStyle = dOn ? '#031208' : '#8fa0b8'; g.textAlign = 'center'; g.font = '700 12px monospace'; g.fillText('DRS', w - 35, 12.5);
+  // Gang (groß, Mitte)
+  g.font = '700 84px monospace'; g.textAlign = 'center'; g.fillStyle = fr > 0.97 ? '#ff4d4d' : '#f4f6fb'; g.fillText(gear, w * 0.5, 70);
+  // Links: Tempo / Reifen / BB
+  g.textAlign = 'left'; g.font = '700 26px monospace'; g.fillStyle = '#9fe9ff'; g.fillText(String(Math.round(Math.abs(p.vf) * U2KMH)), 8, 52); g.font = '600 11px monospace'; g.fillStyle = '#7fa3bd'; g.fillText('KM/H', 8, 72);
+  g.font = '700 14px monospace'; g.fillStyle = COMP[p.tyre].col; g.fillText(p.tyre + ' ' + Math.round((1 - p.wear) * 100) + '%', 8, 94);
+  g.fillStyle = '#9fe9ff'; g.font = '600 12px monospace'; g.fillText('BB ' + (56 + p.bias * 4).toFixed(1), 8, 112);
+  // Rechts: ERS-Balken + Diff
+  g.textAlign = 'right'; g.font = '600 12px monospace'; g.fillStyle = p.ovt ? '#ffd60a' : '#9fe9ff'; g.fillText('ERS ' + Math.round(p.ers * 100) + '%', w - 8, 38);
+  g.fillStyle = '#1b2840'; g.fillRect(w - 38, 46, 28, 52); g.fillStyle = p.ovt ? '#ffd60a' : '#35ff8a'; const eh = 52 * clamp(p.ers, 0, 1); g.fillRect(w - 38, 46 + 52 - eh, 28, eh);
+  g.fillStyle = '#9fe9ff'; g.fillText('DIFF ' + Math.round(50 + p.diff * 30), w - 8, 112);
+  // Delta-Balken (aktuelle Runde gegen Bestzeit, nur wenn vorhanden)
+  g.fillStyle = '#16233a'; g.fillRect(0, h - 30, w, 30);
+  g.fillStyle = '#2a3a55'; g.fillRect(w / 2 - 80, h - 24, 160, 6); g.fillStyle = '#e8ecf5'; g.fillRect(w / 2 - 1, h - 27, 2, 12);
+  if (p.bestLap && p.lastLap) { const dl = p.lastLap - p.bestLap; const k = clamp(dl / 2, -1, 1); g.fillStyle = dl <= 0 ? '#35ff8a' : '#ff4d4d'; if (k >= 0) g.fillRect(w / 2, h - 24, 80 * k, 6); else g.fillRect(w / 2 + 80 * k, h - 24, -80 * k, 6); }
+  g.font = '700 13px monospace'; g.textAlign = 'left'; g.fillStyle = '#e8ecf5'; g.fillText(fmt(cur), 8, h - 8);
+  g.textAlign = 'right'; g.fillStyle = '#c58cff'; g.fillText('BEST ' + fmt(p.bestLap), w - 8, h - 8);
   S.t.needsUpdate = true;
 }
 function setTyreColor(c) { if (c.obj) c.obj.userData.rings.forEach(m => m.color.set(COMP[c.tyre].col)); }
