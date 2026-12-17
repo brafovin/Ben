@@ -124,7 +124,7 @@ const Aud = {
     this.rpmOff *= Math.exp(-dt * 9); this.shiftT -= dt;
     this.rpm += (clamp(tgt + this.rpmOff, 0.1, 1.05) - this.rpm) * (1 - Math.exp(-dt * 22));
     const f0 = 80 + this.rpm * 430;
-    this.setTimbre(this.eng, p.team.id);
+    this.setTimbre(this.eng, (p.cc && p.cc.snd) || p.team.id);
     this.setF0(this.eng, f0, t, 0.025);
     this.eng.f.frequency.setTargetAtTime((450 + this.rpm * 1500 + p.pt * 900 + (camIdx === 3 ? 300 : 0)) * this.eng.bm, t, 0.05);
     const eg = run ? (0.05 + 0.12 * p.pt + 0.05 * this.rpm) * camF * (this.shiftT > 0 ? 0.4 : 1) : 0;
@@ -164,7 +164,7 @@ const Aud = {
       const o = e.o, d = Math.max(20, e.d), ux = e.dx / d, uy = e.dy / d;
       const vr = (o.vx - p.vx) * ux + (o.vy - p.vy) * uy, dop = 2744 / (2744 + vr);
       const rpm = this.rpmOf(o), fo = (80 + rpm * 430) * dop;
-      this.setTimbre(v, o.team.id); this.setF0(v, fo, t, 0.05);
+      this.setTimbre(v, (o.cc && o.cc.snd) || o.team.id); this.setF0(v, fo, t, 0.05);
       v.f.frequency.setTargetAtTime((500 + (1 - d / 1100) * 1500 + rpm * 800) * v.bm, t, 0.08);
       const gv = Math.pow(clamp(1 - d / 1100, 0, 1), 1.7) * (0.22 + 0.78 * o.pt) * (o.pit ? 0.5 : 1) * 0.5;
       v.g.gain.setTargetAtTime(gv, t, 0.07);

@@ -407,11 +407,11 @@ function mergeGeoms(list) {
 function makeCarModel(c, isPlayer, noAttach) {
   const g = new THREE.Group();
   const lv = c.livery ? livNorm(c.livery) : null;
-  const L0 = TEAM_LOOK[c.team && c.team.id] || { tier: 1, main: c.color || '#cccccc', sec: c.color || '#cccccc', acc: c.accent || '#ffffff', trim: '#ffffff', nose: 'needle', side: 'wide', rw: 'plain', suit: c.color || '#cccccc' };
+  const L0 = (c.cc && c.cc.look) || TEAM_LOOK[c.team && c.team.id] || { tier: 1, main: c.color || '#cccccc', sec: c.color || '#cccccc', acc: c.accent || '#ffffff', trim: '#ffffff', nose: 'needle', side: 'wide', rw: 'plain', suit: c.color || '#cccccc' };
   const L = Object.assign({}, L0); if (lv) { L.main = lv.main; L.sec = lv.sec; L.acc = lv.acc; L.trim = lv.acc; L.suit = lv.main; }
   const T = L.tier;
   const fin = lv ? lv.fin : 'gloss';
-  const useTex = !!lv && (lv.pat !== 'none' || lv.grad || fin === 'carbon' || fin === 'holo');
+  const useTex = !!lv && (lv.pat !== 'none' || lv.grad || fin === 'carbon' || fin === 'holo' || !!lv.logo || (lv.stk && lv.stk.length > 0));
   const mBody = finishMat(fin, L.main, useTex ? liveryTexture(lv) : null);
   const mSec = finishMat(fin, L.sec, fin === 'carbon' ? carbonTexture() : null, true);
   const mAcc = new THREE.MeshPhongMaterial({ color: new THREE.Color(L.acc), shininess: 50 });
@@ -834,13 +834,15 @@ function paintLivery(g, lv, W, H) {
   else if (P === 'fade') { const gr = g.createLinearGradient(0, h * 0.25, 0, h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, lv.acc); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
   else if (P === 'dots') { g.fillStyle = lv.acc; for (let j = 0; j < 7; j++) for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(i * 20 + (j % 2) * 10 + 4, j * 19 + 8, 4.6, 0, 7); g.fill(); } }
   if (lv.sp) { g.fillStyle = lv.spc || '#fff'; g.font = '800 15px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (const px of [24, 104]) { g.save(); g.translate(px, 64); g.rotate(-Math.PI / 2); g.fillText(lv.sp.toUpperCase(), 0, 0); g.restore(); } }
+  if (lv.stk && lv.stk.length) lv.stk.forEach(s => { g.save(); g.fillStyle = s.c; g.font = '800 ' + s.s + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.translate(s.x * w, s.y * h); g.rotate(-Math.PI / 2); g.fillText(s.t, 0, 0); g.restore(); });
+  if (lv.logo) { const im = (typeof crLogoImg === 'function') ? crLogoImg(lv.logo) : null; if (im) { const sz = (lv.ls || 0.3) * w; g.drawImage(im, (lv.lx || 0.5) * w - sz / 2, (lv.ly || 0.3) * h - sz / 2, sz, sz); } }
   g.restore();
   paintFinishOver(g, lv.fin, 0, 0, W, H);
 }
 function liveryTexture(lv) {
   lv = livNorm(lv);
   const big = lv.grad || lv.fin !== 'gloss', S = big ? 256 : 128;
-  return cachedTex('liv' + [lv.main, lv.sec, lv.acc, lv.pat, lv.fin, lv.grad, lv.sp, lv.spc, S].join('|'), () => canvasTex(S, S, (g, w, h) => paintLivery(g, lv, w, h)));
+  return cachedTex('liv' + [lv.main, lv.sec, lv.acc, lv.pat, lv.fin, lv.grad, lv.sp, lv.spc, S, lv.logo ? (lv.lx + ',' + lv.ly + ',' + lv.ls + ',' + lv.logo.length + (typeof crLogoReady === 'function' && crLogoReady(lv.logo) ? 'R' : 'W')) : '', (lv.stk || []).map(s => s.t + s.x + s.y + s.s + s.c).join(';')].join('|'), () => canvasTex(S, S, (g, w, h) => paintLivery(g, lv, w, h)));
 }
 // Animierte Lichteffekte (nur Autos mit userData.fx)
 const _fxC = new THREE.Color();

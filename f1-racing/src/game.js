@@ -98,7 +98,7 @@ function startSession(o) {
     c.wearK = WEAR_K[OPT.wear]; c.fuel = FUEL_K[OPT.fuel] * (o.laps > 40 ? 25 : 1.75 * o.laps + 2); c.fuelBurn = o.laps > 40 ? 0 : FUEL_K[OPT.fuel] * 1.75 / trk.L;
     c.tyreLife = tyreLifeFor(c);
     c.ai.pitAt = session.laps >= 2 ? clamp((0.28 + Math.random() * 0.22) * session.laps * trk.L, trk.L * 0.6, (session.laps - 1) * trk.L - 1700) : 1e12;
-    if (isP) { player = c; c.bias = SETUP.bias; c.diff = SETUP.diff; applySetupWing(c); if (mine) { c.livery = mine.livery; c.helmet = mine.helmet; c.rim = mine.rim; } if (o.career && !(career && career.champ) && typeof applyUpgrades === 'function') applyUpgrades(c); }
+    if (isP) { player = c; c.bias = SETUP.bias; c.diff = SETUP.diff; applySetupWing(c); if (mine) { c.livery = mine.livery; c.helmet = mine.helmet; c.rim = mine.rim; } if (typeof crApplyCar === 'function') crApplyCar(c); if (o.career && !(career && career.champ) && typeof applyUpgrades === 'function') applyUpgrades(c); }
     cars.push(c);
   }
   if (!player) player = cars[0];

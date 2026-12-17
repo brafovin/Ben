@@ -187,6 +187,7 @@ function aOwner(r) {
   };
 }
 // ---- Control Center / Admin 2.0 (gemeinsame Abschnitte) ----
+const OC_EXT = {};
 const OC_SECS = [
   ['prof', '👑', 'Owner-Profil', 'Owner profile', null, true], ['perm', '🛡', 'Berechtigungen', 'Permissions', 'perms', true], ['econ', '💶', 'Wirtschaft', 'Economy', 'money', false], ['items', '📦', 'Item-Creator', 'Item creator', 'items', false],
   ['shopm', '🛒', 'Shopverwaltung', 'Shop admin', 'shop', false], ['veh', '🏎', 'Fahrzeug-Editor', 'Vehicle editor', 'vehicles', false], ['prop', '🏢', 'Immobilien', 'Property', 'property', false], ['world', '🌍', 'Welt-Editor', 'World editor', 'world', false],
@@ -201,7 +202,7 @@ function aCenter(r, onlyAdmin) {
   if ($('#ocRole')) $('#ocRole').onchange = e => { OC.role = e.target.value; ocLog(OCX('Rollenansicht: ', 'Role view: ') + OC.role); aCenter(r, onlyAdmin); };
   if ($('#ocOut')) $('#ocOut').onclick = () => { ocLock(); ocLog(OCX('Owner gesperrt', 'Owner locked')); renderAdmin(); };
   const S = secs.find(s => s[0] === cur), box = $('#ocSec'); if (S[4] && !ocCan(S[4])) { box.innerHTML = ocDeny(S[4]); return; } if (S[5] && !OC.unlocked) { box.innerHTML = ocDeny('owner'); return; }
-  ({ prof: sProf, perm: sPerm, econ: sEcon, items: sItems, shopm: sShopM, veh: sVeh, prop: sProp, world: sWorld, npc: sNpc, events: sEvents, spons: sSpons, inv: sInv, ply: sPly, sys: sSys, bak: sBak, alog: sALog, pre: sPre })[cur](box);
+  ({ prof: sProf, perm: sPerm, econ: sEcon, items: sItems, shopm: sShopM, veh: sVeh, prop: sProp, world: sWorld, npc: sNpc, events: sEvents, spons: sSpons, inv: sInv, ply: sPly, sys: sSys, bak: sBak, alog: sALog, pre: sPre })[cur] ? ({ prof: sProf, perm: sPerm, econ: sEcon, items: sItems, shopm: sShopM, veh: sVeh, prop: sProp, world: sWorld, npc: sNpc, events: sEvents, spons: sSpons, inv: sInv, ply: sPly, sys: sSys, bak: sBak, alog: sALog, pre: sPre })[cur](box) : OC_EXT[cur](box);
 }
 const aAdm2 = r => aCenter(r, true);
 const ocField = (id, label, val, type) => `<label>${label}<input id="${id}" ${type ? 'type="' + type + '" ' : ''}value="${ocEsc(val)}" autocomplete="off"></label>`;

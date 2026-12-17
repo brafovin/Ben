@@ -18,7 +18,9 @@ const oneOf = (v, list, d) => list.includes(v) ? v : d;
 // Lackierung: {main, sec, acc, pat, fin, grad(0|1: Verlauf main->sec entlang des Autos), fx}
 function livNorm(d) {
   d = d || {};
-  return { main: hx(d.main, '#e8002d'), sec: hx(d.sec, '#151515'), acc: hx(d.acc, '#ffffff'), pat: oneOf(d.pat, L_PATS, 'none'), fin: oneOf(d.fin, FIN, 'gloss'), grad: d.grad ? 1 : 0, fx: oneOf(d.fx, FX, 'none'), sp: String(d.sp || '').slice(0, 10), spc: hx(d.spc, '#ffffff') };
+  return { main: hx(d.main, '#e8002d'), sec: hx(d.sec, '#151515'), acc: hx(d.acc, '#ffffff'), pat: oneOf(d.pat, L_PATS, 'none'), fin: oneOf(d.fin, FIN, 'gloss'), grad: d.grad ? 1 : 0, fx: oneOf(d.fx, FX, 'none'), sp: String(d.sp || '').slice(0, 10), spc: hx(d.spc, '#ffffff'),
+    logo: (typeof d.logo === 'string' && d.logo.indexOf('data:image/png;base64,') === 0 && d.logo.length < 120000) ? d.logo : '', lx: Number.isFinite(+d.lx) ? +d.lx : 0.5, ly: Number.isFinite(+d.ly) ? +d.ly : 0.3, ls: Number.isFinite(+d.ls) ? +d.ls : 0.3, nx: Number.isFinite(+d.nx) ? +d.nx : 0.5, ny: Number.isFinite(+d.ny) ? +d.ny : 0.7,
+    stk: Array.isArray(d.stk) ? d.stk.slice(0, 4).map(s => ({ t: String(s.t || '').slice(0, 8), x: +s.x || 0.5, y: +s.y || 0.5, s: Math.max(6, Math.min(30, +s.s || 14)), c: hx(s.c, '#ffffff') })) : [] };
 }
 // Helm: Basis plus pro Bereich überschreibbare Werte.  area = {c, c2, pat, acc}  (alle optional)
 // {base, acc, pat, grad(#hex|null), fin, visor, visorFin, vents(0|1), ventCol, num, numCol, name, nameCol, spon:[ids], areas:{top,left,right,front,back}}
