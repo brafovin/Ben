@@ -98,9 +98,9 @@ function u3Panel() {
   p.querySelector('#u3rst').onclick = () => { u3Snap(); delete u3R()[U3.selS]; u3Persist(); u3Place(); u3Panel(); };
   const dl = p.querySelector('#u3del'); if (dl) dl.onclick = () => { u3Snap(); const id = U3.sel.id.replace('u3b_', ''); U3.btns = u3B().filter(x => x.id !== id); delete u3R()[U3.selS]; U3.sel = null; u3Persist(); u3Place(); u3Panel(); };
 }
-function u3Pick(t) { if (!t || t.closest('#u3bar,#u3pan,#u3hl,#u3rs,#adminOv')) return null; return t === document.documentElement ? document.body : t; }
+function u3Pick(t) { if (!t || t.closest('#u3bar,#u3pan,#u3hl,#u3rs,#adminOv,#s4ret')) return null; const e = t === document.documentElement ? document.body : t; try { const r = u3R()[u3Sel(e)]; if (r && r.lock) return null; } catch (x) { /* */ } return e; }
 function u3Down(e) {
-  if (!U3.on) return; if (e.target.closest('#u3bar,#u3pan')) return;
+  if (!U3.on) return; if (e.target.closest('#u3bar,#u3pan,#s4ret')) return;
   if (e.target.id === 'u3rs') { e.preventDefault(); e.stopPropagation(); const el = U3.sel, r0 = el.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY; u3Snap(); const mv = ev => { u3Set('w', Math.max(20, Math.round(r0.width + ev.clientX - x0))); u3Set('h', Math.max(12, Math.round(r0.height + ev.clientY - y0))); }, up = () => { document.removeEventListener('pointermove', mv, true); document.removeEventListener('pointerup', up, true); u3Panel(); }; document.addEventListener('pointermove', mv, true); document.addEventListener('pointerup', up, true); return; }
   const t = u3Pick(e.target); if (!t) return; e.preventDefault(); e.stopPropagation();
   U3.sel = t; U3.selS = u3Sel(t); u3Panel(); u3Place();
@@ -108,7 +108,7 @@ function u3Down(e) {
   const mv = ev => { const dx = ev.clientX - x0, dy = ev.clientY - y0; if (!moved && Math.abs(dx) + Math.abs(dy) < 4) return; if (!moved) { moved = true; u3Snap(); } u3Set('tx', Math.round(tx0 + dx)); u3Set('ty', Math.round(ty0 + dy)); }, up = () => { document.removeEventListener('pointermove', mv, true); document.removeEventListener('pointerup', up, true); };
   document.addEventListener('pointermove', mv, true); document.addEventListener('pointerup', up, true);
 }
-function u3Click(e) { if (U3.on && !e.target.closest('#u3bar,#u3pan')) { e.preventDefault(); e.stopPropagation(); } }
+function u3Click(e) { if (U3.on && !e.target.closest('#u3bar,#u3pan,#s4ret')) { e.preventDefault(); e.stopPropagation(); } }
 function u3Hover(e) { if (!U3.on) return; const h = document.getElementById('u3hv'), t = u3Pick(e.target); if (!h) return; if (!t) { h.style.display = 'none'; return; } const r = t.getBoundingClientRect(); Object.assign(h.style, { display: 'block', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }); }
 function u3Key(e) {
   if (!U3.on || /INPUT|SELECT|TEXTAREA/.test((e.target || {}).tagName || '')) return;

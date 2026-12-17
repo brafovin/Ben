@@ -4,7 +4,7 @@ const u3Fld = (id, lbl, v, type, extra) => `<label class="u3f">${lbl}<input id="
 function u3Img(file, w, h, cb) { const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; const k = Math.max(w / im.width, h / im.height); c.getContext('2d').drawImage(im, (w - im.width * k) / 2, (h - im.height * k) / 2, im.width * k, im.height * k); cb(c.toDataURL('image/jpeg', 0.85)); }; im.onerror = () => toast(u3X('Bild konnte nicht gelesen werden', 'Could not read image'), 'bad'); im.src = fr.result; }; fr.readAsDataURL(file); }
 
 // ---- Datenbank-Studio ----
-let u3dbTab = 'drivers', u3dbSel = null;
+let u3dbTab = 'drivers', u3dbSel = null, u3dbHide = false;
 function u3Dups() {
   const out = [], seen = { tla: {}, num: {}, name: {} };
   TEAMS.forEach(t => t.drivers.forEach(d => { [['tla', d.tla], ['num', d.num], ['name', (d.first + ' ' + d.last).toLowerCase()]].forEach(([k, v]) => { if (seen[k][v]) out.push(u3X('Doppelt: ', 'Duplicate: ') + k + ' “' + v + '” → ' + seen[k][v] + ' / ' + d.last); else seen[k][v] = d.last; }); }));
@@ -15,7 +15,7 @@ function u3Db(b) {
   const tabs = [['drivers', u3X('Fahrer', 'Drivers')], ['teams', 'Teams'], ['cars', u3X('Fahrzeuge', 'Cars')], ['tracks', u3X('Strecken', 'Tracks')], ['seasons', u3X('Saisons', 'Seasons')], ['races', u3X('Rennen', 'Races')], ['spons', u3X('Sponsoren', 'Sponsors')], ['prof', u3X('Fahrer-/Team-Profile', 'Driver / team profiles')], ['io', u3X('Export / Import', 'Export / import')]];
   const dup = u3Dups();
   b.innerHTML = `<h4>🗄 ${u3X('Datenbank-Studio', 'Database studio')}</h4>${dup.length ? `<div class="admcard" style="border-color:#ff8a5c"><small>⚠ ${u3X('Duplikate erkannt', 'Duplicates detected')}</small>${dup.map(x => `<div>${u3E(x)}</div>`).join('')}</div>` : `<p class="mute">✅ ${u3X('Keine Duplikate bei Fahrern und Teams.', 'No duplicates among drivers and teams.')}</p>`}
-    <div class="shoptabs">${tabs.map(t => `<button class="pill${u3dbTab === t[0] ? ' on' : ''}" data-t="${t[0]}" type="button">${t[1]}</button>`).join('')}</div><div id="u3dbb"></div>`;
+    ${u3dbHide ? '' : `<div class="shoptabs">${tabs.map(t => `<button class="pill${u3dbTab === t[0] ? ' on' : ''}" data-t="${t[0]}" type="button">${t[1]}</button>`).join('')}</div>`}<div id="u3dbb"></div>`;
   b.querySelectorAll('[data-t]').forEach(x => x.onclick = () => { u3dbTab = x.dataset.t; u3dbSel = null; u3Db(b); });
   const c = b.querySelector('#u3dbb'), tbl = (h, rows) => (typeof ocTable === 'function' ? ocTable(h, rows) : '');
   const save = (key, id, o) => { const ov = admGet(key, {}); ov[id] = Object.assign(ov[id] || {}, o); admSet(key, ov); };
