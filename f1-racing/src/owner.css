@@ -13,3 +13,9 @@
 .occard { background: linear-gradient(180deg, #1b1e26, #13151b); border: 1px solid var(--rc); border-radius: 10px; padding: 10px; display: grid; gap: 4px; box-shadow: 0 0 14px color-mix(in srgb, var(--rc) 22%, transparent); transition: transform .15s; } .occard:hover { transform: translateY(-3px); }
 .occard .ocimg { text-align: center; min-height: 96px; } .occard p { font-size: 11px; color: var(--mute); margin: 0; min-height: 28px; } .occard .ocrow { display: flex; justify-content: space-between; gap: 6px; align-items: center; } .occard .ocrow .btn { flex: 1; padding: 4px 6px; font-size: 12px; }
 @media (max-width: 700px) { .ocgrid { grid-template-columns: repeat(2, 1fr); } .occrole { float: none; } }
+/* Official Website Button + Overlay */
+#siteBtn { position: fixed; top: 12px; right: 14px; z-index: 9100; display: flex; gap: 8px; align-items: center; padding: 9px 16px; border-radius: 22px; border: 1px solid #e8002d; background: linear-gradient(90deg, #5a0716, #e8002d); color: #fff; font: 800 13px var(--display); letter-spacing: .1em; box-shadow: 0 0 18px #e8002d66; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+#siteBtn:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 0 30px #e8002daa; } #siteBtn span { font-size: 16px; animation: siteSpin 6s linear infinite; display: inline-block; } @keyframes siteSpin { to { transform: rotate(360deg); } }
+body.siteopen #siteBtn { display: none !important; }
+#siteOv { position: fixed; inset: 0; z-index: 9400; background: #000; display: flex; flex-direction: column; animation: owIn .25s; } #siteOv iframe { flex: 1; border: 0; width: 100%; background: #0a0b0e; } .sitebar { display: flex; gap: 8px; padding: 8px 12px; background: #0a0b0e; border-bottom: 1px solid var(--line); } .sitebar .btn { text-decoration: none; }
+@media (max-width: 700px) { #siteBtn { top: 8px; right: 8px; padding: 7px 11px; font-size: 11px; } }

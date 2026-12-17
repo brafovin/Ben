@@ -23,10 +23,11 @@ echo '</head>'
 echo '<body>'
 cat src/body.html
 echo '<script>'
-cat src/i18n.js src/i18n2.js src/i18n3.js src/i18n4.js src/i18n5.js src/i18n6.js src/i18n_fr.js src/i18n_es.js src/i18n_it.js src/i18n_nl.js src/i18n_pt.js src/i18n_br.js $(ls src/i18n4_*.js 2>/dev/null) src/data.js src/persona.js src/track.js src/sim.js src/rc.js src/drs.js src/scene.js src/scene2.js src/design.js src/showroom.js src/audio.js src/broadcast.js src/shop.js src/shop2.js src/shopui.js src/garage.js src/world.js src/admin.js src/universe.js src/meta.js src/meta2.js src/pay.js src/meta3.js src/driverkit.js src/profile.js src/opts.js src/theme.js src/qualq.js src/carsetup.js src/game.js src/game2.js src/lessons.js src/modes.js src/modes2.js src/arena.js src/chaos.js src/mgr.js src/mgr2.js src/mgrui.js src/landing.js src/chess.js src/chessui.js src/ow_world.js src/ow_poi.js src/ow_ent.js src/ow_game.js src/ow_ui.js src/owner.js src/ui.js
+cat src/i18n.js src/i18n2.js src/i18n3.js src/i18n4.js src/i18n5.js src/i18n6.js src/i18n_fr.js src/i18n_es.js src/i18n_it.js src/i18n_nl.js src/i18n_pt.js src/i18n_br.js $(ls src/i18n4_*.js 2>/dev/null) src/data.js src/persona.js src/track.js src/sim.js src/rc.js src/drs.js src/scene.js src/scene2.js src/design.js src/showroom.js src/audio.js src/broadcast.js src/shop.js src/shop2.js src/shopui.js src/garage.js src/world.js src/admin.js src/universe.js src/meta.js src/meta2.js src/pay.js src/meta3.js src/driverkit.js src/profile.js src/opts.js src/theme.js src/qualq.js src/carsetup.js src/game.js src/game2.js src/lessons.js src/modes.js src/modes2.js src/arena.js src/chaos.js src/mgr.js src/mgr2.js src/mgrui.js src/landing.js src/chess.js src/chessui.js src/ow_world.js src/ow_poi.js src/ow_ent.js src/ow_game.js src/ow_ui.js src/owner.js src/site.js src/ui.js
 echo '</script>'
 echo '</body>'
 echo '</html>'
 } > index.html
 cp index.html ../index.html
+rm -rf ../website && cp -r website ../website
 echo "index.html: $(wc -c < index.html) bytes"

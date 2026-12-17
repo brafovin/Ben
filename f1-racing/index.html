@@ -1196,6 +1196,12 @@ body:not(.noanim) #pauseOv .pmnav > *:nth-child(2) { animation-delay: .04s; } bo
 .occard { background: linear-gradient(180deg, #1b1e26, #13151b); border: 1px solid var(--rc); border-radius: 10px; padding: 10px; display: grid; gap: 4px; box-shadow: 0 0 14px color-mix(in srgb, var(--rc) 22%, transparent); transition: transform .15s; } .occard:hover { transform: translateY(-3px); }
 .occard .ocimg { text-align: center; min-height: 96px; } .occard p { font-size: 11px; color: var(--mute); margin: 0; min-height: 28px; } .occard .ocrow { display: flex; justify-content: space-between; gap: 6px; align-items: center; } .occard .ocrow .btn { flex: 1; padding: 4px 6px; font-size: 12px; }
 @media (max-width: 700px) { .ocgrid { grid-template-columns: repeat(2, 1fr); } .occrole { float: none; } }
+/* Official Website Button + Overlay */
+#siteBtn { position: fixed; top: 12px; right: 14px; z-index: 9100; display: flex; gap: 8px; align-items: center; padding: 9px 16px; border-radius: 22px; border: 1px solid #e8002d; background: linear-gradient(90deg, #5a0716, #e8002d); color: #fff; font: 800 13px var(--display); letter-spacing: .1em; box-shadow: 0 0 18px #e8002d66; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+#siteBtn:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 0 30px #e8002daa; } #siteBtn span { font-size: 16px; animation: siteSpin 6s linear infinite; display: inline-block; } @keyframes siteSpin { to { transform: rotate(360deg); } }
+body.siteopen #siteBtn { display: none !important; }
+#siteOv { position: fixed; inset: 0; z-index: 9400; background: #000; display: flex; flex-direction: column; animation: owIn .25s; } #siteOv iframe { flex: 1; border: 0; width: 100%; background: #0a0b0e; } .sitebar { display: flex; gap: 8px; padding: 8px 12px; background: #0a0b0e; border-bottom: 1px solid var(--line); } .sitebar .btn { text-decoration: none; }
+@media (max-width: 700px) { #siteBtn { top: 8px; right: 8px; padding: 7px 11px; font-size: 11px; } }
 </style>
 </head>
 <body>
@@ -18074,6 +18080,26 @@ function ocOpenItemShop(shop) {
     I18N.de.m_ishop = 'Item-Shop'; I18N.en.m_ishop = 'Item shop'; I18N.de.m_ishop_d = 'Kleidung, Helme, Fahrzeuge, Immobilien, Möbel und Sammlerstücke – alles mit Spielgeld kaufen und verkaufen.'; I18N.en.m_ishop_d = 'Clothes, helmets, vehicles, property, furniture and collectibles – buy and sell with game money.'; I18N.de.eco_sell = 'Verkauf'; I18N.en.eco_sell = 'Sale'; I18N.de.eco_spons = 'Sponsor'; I18N.en.eco_spons = 'Sponsor';
     if (typeof MODE_LIST !== 'undefined' && MODE_LIST.indexOf('ishop') < 0) { MODE_LIST.splice(Math.max(0, MODE_LIST.indexOf('tut')), 0, 'ishop'); MODE_ICON.ishop = '🛒'; MODE_HANDLERS.ishop = () => ocOpenItemShop('all'); }
   } catch (e) { /* später */ }
+})();
+// ---- Offizielle Website: Button oben rechts + eingebetteter Bereich (Spiel läuft im Hintergrund weiter, kein Neustart) ----
+(function () {
+  const SITE_URL = 'website/index.html';
+  const btn = document.createElement('button'); btn.id = 'siteBtn'; btn.type = 'button'; btn.innerHTML = '<span>🌐</span> OFFICIAL WEBSITE'; btn.title = 'Official Website';
+  document.body.appendChild(btn);
+  function open() {
+    if (document.getElementById('siteOv')) return;
+    const ov = document.createElement('div'); ov.id = 'siteOv';
+    ov.innerHTML = `<div class="sitebar"><button type="button" id="siteBack" class="btn pri">← ${typeof LANG !== 'undefined' && LANG === 'de' ? 'Zurück zum Spiel' : 'Back to game'}</button><a class="btn" id="siteTab" href="${SITE_URL}" target="_blank" rel="noopener">↗ ${typeof LANG !== 'undefined' && LANG === 'de' ? 'In neuem Tab' : 'New tab'}</a></div><iframe title="Official Website" src="${SITE_URL}?embed=1&lang=${typeof LANG !== 'undefined' ? LANG : 'de'}"></iframe>`;
+    document.body.appendChild(ov); document.body.classList.add('siteopen');
+    ov.querySelector('#siteBack').onclick = close;
+  }
+  function close() { const ov = document.getElementById('siteOv'); if (ov) ov.remove(); document.body.classList.remove('siteopen'); }
+  btn.onclick = open;
+  window.addEventListener('message', e => { if (e.data && e.data.type === 'f1site-close') close(); });
+  window.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('siteOv')) { close(); e.stopPropagation(); } }, true);
+  // Nur auf Menüs/Landing zeigen – nicht im Rennen, in der Open World oder in anderen Vollbild-Modi
+  function vis() { let show = true; try { if (typeof flow !== 'undefined' && flow !== 'none') show = false; if (typeof OW !== 'undefined' && OW.on) show = false; if (document.getElementById('chaosRoot') || document.querySelector('.chessov')) show = false; } catch (e) { /* zeigen */ } btn.style.display = show || document.getElementById('siteOv') ? '' : 'none'; }
+  setInterval(vis, 400); vis();
 })();
 // ---- Oberfläche: Sprache, Intro, Hauptmenü, Auswahl, Karriere, Ergebnisse -------
 let LANG = 'de';
